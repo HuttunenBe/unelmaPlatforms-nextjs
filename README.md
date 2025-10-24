@@ -11,13 +11,17 @@ _______
 - 🛠️ Juha – Frontend Development
 
 ## 🚀 Features
-- Homepage - with
-- Blog page -
+- Homepage - with buttons to 
+- Blog page - 
 - About page -
-- Contact page -
+- Contact page - contact form 
+- Newsletter sign up -
 - Mobile-first design
 
 ## ⚙️ Setup Instructions
+- Git clone ____
+- npm install
+- npm run dev
 
 ## 🛠️ Tech Stack:
 - 🪶 React/Next.js
