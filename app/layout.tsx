@@ -4,7 +4,6 @@ import './globals.css';
 import Header from '@/components/Header'; 
 import Footer from '@/components/Footer'; 
 
-// --- Static Data Definitions for Props ---
 
 const NAV_LINKS = [
 
