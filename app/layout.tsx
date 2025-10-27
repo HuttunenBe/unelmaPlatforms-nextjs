@@ -1,8 +1,8 @@
 
 
 import './globals.css'; 
-import Header from '@/components/Header'; 
-import Footer from '@/components/Footer'; 
+import Header from '@/components/Header/Header'; 
+import Footer from '@/components/Footer/Footer'; 
 
 
 const NAV_LINKS = [
@@ -45,4 +45,4 @@ export default function RootLayout({
       </body>
     </html>
   );
-}
+} 
