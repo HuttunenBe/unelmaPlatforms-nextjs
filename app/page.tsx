@@ -6,3 +6,5 @@ export default function Home() {
     </div>
   );
 }
+
+// This is home page. Features? 

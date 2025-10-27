@@ -6,3 +6,5 @@ export default function Blog() {
     </div>
   );
 }
+
+// Features: Categories? Search? ?Paginaton? 
