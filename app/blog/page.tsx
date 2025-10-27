@@ -1,4 +1,3 @@
-
 export default function Blog() {
   return (
     <div>
@@ -7,4 +6,4 @@ export default function Blog() {
   );
 }
 
-// Features: Categories? Search? ?Paginaton? 
+// Features: Categories? Search? ?Paginaton?

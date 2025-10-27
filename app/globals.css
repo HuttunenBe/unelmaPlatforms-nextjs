@@ -1,13 +1,22 @@
-/* ---Header----*/
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-.app-header {
+Header {
   padding: 15px 30px;
   background-color: #1a1a1a;
   color: white;
   display: flex;
+  padding: 2rem;
   justify-content: space-between;
   align-items: center;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+button {
+  margin: 1rem;
 }
 
 .app-header-logo-link {
@@ -25,6 +34,8 @@
   text-decoration: none;
   padding: 5px 0;
   transition: opacity 0.2s;
+  margin-left: 1rem;
+  font-size: 1.4rem;
 }
 
 .app-nav-link:hover {
