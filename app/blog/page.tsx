@@ -36,4 +36,4 @@ export default async function BlogPage() {
   );
 }
 
-// Features: Categories? Search? ?Paginaton? 
+// Features: Categories? Search? ?Paginaton?

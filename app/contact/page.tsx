@@ -1,7 +1,8 @@
-
 export default function Contact() {
   return (
-<div>      <p>This is contact page</p>
+    <div>
+      {' '}
+      <p>This is contact page</p>
     </div>
   );
 }
