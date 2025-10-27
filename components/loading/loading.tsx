@@ -1,7 +1,7 @@
 
 export default function Loading() {
   return (
-<div>      <p>Placeholder for loading</p>
+<div>      <p>Placeholder for Loading</p>
     </div>
   );
 }
