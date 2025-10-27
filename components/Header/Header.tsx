@@ -15,7 +15,7 @@ const Header: FC<HeaderProps> = ({ navLinks, isUserLoggedIn }) => {
           alt="Unelma Platforms Logo"
           width={50}
           height={50}
-        />{' '}
+        />
         <h1>UNELMA Solutions</h1>
       </Link>
       {/* <li>
