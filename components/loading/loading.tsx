@@ -2,7 +2,7 @@ export default function Loading() {
   return (
     <div>
       {' '}
-      <p>Placeholder for Loading</p>
+      <p>Placeholder for  Loading</p>
     </div>
   );
 }
