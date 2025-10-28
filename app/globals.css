@@ -84,7 +84,7 @@ button {
 }
 
 
-/*----LOading Spinner here:---- */
+/*----LOading Spinner---- */
 
 .loading-spinner {
   --loading-spinner-size:50px;
@@ -121,4 +121,33 @@ button {
     transform: rotate(360deg);
    
   }
+}
+
+/* -- BACK TO TOP BUTTON -- */
+
+.backToTopBtn {
+  position: fixed; 
+  bottom: 20px;    
+  right: 20px;    
+  
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 50%; 
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  line-height: 50px;
+  text-align: center;
+  cursor: pointer;
+  
+  transition: opacity 0.3s, visibility 0.3s; 
+  
+  z-index: 1000; 
+  
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
+}
+
+.backToTopBtn:hover {
+  background-color: #2563eb; 
 }
