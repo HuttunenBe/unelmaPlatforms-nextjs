@@ -6,12 +6,10 @@ import Footer from '@/components/Footer/Footer';
 import StoreProvider from '@/components/StoreProvider/StoreProvider';
 
 const NAV_LINKS = [
-
   { name: 'Home', path: '/' },
   { name: 'Blog', path: '/blog' },
   { name: 'About Us', path: '/about' },
   { name: 'Contact', path: '/contact' },
-  
 ];
 
 const IS_USER_LOGGED_IN = false; // Placeholder: This will be managed by AuthContext later
@@ -37,10 +35,8 @@ export default function RootLayout({
             />
         
         {/* Main content area */}
-        <main style={{ minHeight: '80vh', padding: '20px' }}>
-            {children}
-        </main>
-        
+        <main style={{ minHeight: '100vh', padding: '20px' }}>{children}</main>
+
         {/* Pass the static data into the Footer */}
         <Footer 
             copyrightHolder={COPYRIGHT_HOLDER} 
@@ -49,4 +45,4 @@ export default function RootLayout({
             </StoreProvider>
     </html>
   );
-} 
+}
