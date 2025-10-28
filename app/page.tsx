@@ -1,9 +1,12 @@
 
+import LoadingSpinner from '@/components/LoadingSpinner/LoadingSpinner';
 import { FC } from 'react';
 
 const Home: FC = () => {
   return (
     
+    <main>
+
     <div style={{ padding: '40px 20px', textAlign: 'center' }}>
       <h1>Welcome to the UNELMA Solutions webpage!</h1>
       <p>here will be some amazing content and other stuff</p>
@@ -12,7 +15,14 @@ const Home: FC = () => {
       
 
       {/* change all this nonsense above :)*/ }
+
+      <LoadingSpinner size="medium" color="#FF00FF
+      "/>
+
+
+      {/* testing the spinner */}
     </div>
+    </main>
   );
 };
 

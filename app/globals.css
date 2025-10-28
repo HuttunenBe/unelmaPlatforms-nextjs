@@ -82,3 +82,43 @@ button {
   color: #777;
   margin: 0;
 }
+
+
+/*----LOading Spinner here:---- */
+
+.loading-spinner {
+  --loading-spinner-size:50px;
+
+ width: var(--loading-spinner-size);
+ height: var(--loading-spinner-size);
+ border: calc(var(--loading-spinner-size) / 10) solid #dddddd;
+ 
+ border-radius: 50%;
+ 
+ box-sizing: border-box;
+ animation: spin 0.75s linear infinite;
+
+
+}
+
+.loading-spinner--small{
+  --loading-spinner-size:25px;
+}
+.loading-spinner--medium{
+  --loading-spinner-size:50px;
+}
+.loading-spinner--large{
+  --loading-spinner-size:75px;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+   
+  }
+
+  100% {
+    transform: rotate(360deg);
+   
+  }
+}
