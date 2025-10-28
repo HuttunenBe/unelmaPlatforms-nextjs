@@ -5,7 +5,17 @@ import type { Blog } from "@/types/blog.types";
 export default async function BlogPage() {
   const blogs = await getBlogPosts();
 
-  console.log(blogs)
+  if (!blogs.length) {
+    return (
+      <div>
+        <h1 className="text-2xl font-semibold">Blog</h1>
+        <p>
+          Failed to fetch blogs.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div>
       <h1>Blog</h1>
@@ -18,22 +28,20 @@ export default async function BlogPage() {
               height={100}
               alt={b.title}
               src={`${process.env.STRAPI_URL}${b.image.url}`}
-              // unoptimized={true} should be removed in prod
-              // right now it allows to fetch image from localhost
-              unoptimized={true}
+              unoptimized
             />
           )}
           <p>{b.excerpt}</p>
-          <p>{b.author?.name}</p>
-          <p>{b.category?.name}</p>
-          <p className="text-sm text-gray-500">
-            Published: {new Date(b.publishedDate).toLocaleDateString()}
+          <p>Author: {b.author?.name || "Unknown"}</p>
+          <p>Category: {b.category?.name || "Uncategorized"}</p>
+          <p>
+            Published: {b.publishedDate ? new Date(b.publishedDate).toLocaleDateString() : "Unknown"}
           </p>
-          <a href={`/blog/${b.slug}`}>Read more</a>
+          <a href={`/blog/${b.slug}`}>
+            Read more
+          </a>
         </div>
       ))}
     </div>
   );
 }
-
-// Features: Categories? Search? ?Paginaton?
