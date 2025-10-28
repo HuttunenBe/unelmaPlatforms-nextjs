@@ -3,11 +3,12 @@
 import './globals.css'; 
 import Header from '@/components/Header/Header'; 
 import Footer from '@/components/Footer/Footer'; 
-
+import StoreProvider from '@/components/StoreProvider/StoreProvider';
 
 const NAV_LINKS = [
 
   { name: 'Home', path: '/' },
+  { name: 'Blog', path: '/blog' },
   { name: 'About Us', path: '/about' },
   { name: 'Contact', path: '/contact' },
   
@@ -26,12 +27,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <StoreProvider>
+
       <body>
         {/* Pass the static data into the Header */}
         <Header 
             navLinks={NAV_LINKS} 
             isUserLoggedIn={IS_USER_LOGGED_IN} 
-        />
+            />
         
         {/* Main content area */}
         <main style={{ minHeight: '80vh', padding: '20px' }}>
@@ -41,8 +44,9 @@ export default function RootLayout({
         {/* Pass the static data into the Footer */}
         <Footer 
             copyrightHolder={COPYRIGHT_HOLDER} 
-        />
+            />
       </body>
+            </StoreProvider>
     </html>
   );
 } 
