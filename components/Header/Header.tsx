@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { FC } from 'react';
 import Navigation from './Navigation';
-import { HeaderProps } from '@/types';
+import { HeaderProps } from '@/types/contact.types';
 import Image from 'next/image';
 
 const Header: FC<HeaderProps> = ({ navLinks, isUserLoggedIn }) => {
