@@ -45,7 +45,7 @@ export default function ContactForm() {
       showSuccessMessage('Thank You!');
       form.reset();
     } catch (error: any) {
-      showErrorMessage('Something went wrong while sending your message.');
+      showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
     }
