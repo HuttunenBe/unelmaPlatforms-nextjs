@@ -10,3 +10,4 @@ export type NewsletterFormValues = {
   email: string;
   source?: string;
 };
+
