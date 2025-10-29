@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { FormValues } from '@/types/contact.types';
+import { ContactFormValues } from '@/types/contact.types';
 import { showSuccessMessage, showErrorMessage } from '../SweetAlert/SweetAlert';
 import { ContactValidation } from '../ContactValidation/ContactValidation';
 
@@ -12,9 +12,9 @@ export default function ContactForm() {
     if (loading) return;
 
     const form = e.currentTarget;
-    const formValues: FormValues = Object.fromEntries(
+    const formValues: ContactFormValues = Object.fromEntries(
       new FormData(form).entries(),
-    ) as unknown as FormValues;
+    ) as unknown as ContactFormValues;
 
     formValues.email = (formValues.email || '').trim().toLowerCase();
     formValues.name = (formValues.name || '').trim();
@@ -54,7 +54,7 @@ export default function ContactForm() {
   return ( 
     <div>
       <h2>Keep In Touch</h2>
-      <form onSubmit={onSubmit} aria-busy={loading} /*noValidate*/>
+      <form onSubmit={onSubmit} aria-busy={loading} noValidate>
         <label htmlFor="name">Your Name</label>
         <input type="text" name="name" placeholder="Name" required />
         <label htmlFor="email">Your Email</label>
