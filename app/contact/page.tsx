@@ -8,7 +8,7 @@ export default function Contact() {
   return (
     <div>
       <p>This is contact page</p>
-      <ContactInfo/>
+      <ContactInfo />
       <h2>Contact Unelma</h2>
       <ContactForm />
       <NewsletterForm />

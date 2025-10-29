@@ -1,8 +1,8 @@
 'use client';
 import { showErrorMessage } from '@/components/SweetAlert/SweetAlert';
-import { FormValues } from '@/types/contact.types';
+import { ContactFormValues } from '@/types/contact.types';
 
-export function ContactValidation(formValues: FormValues): boolean {
+export function ContactValidation(formValues: ContactFormValues): boolean {
   const email = (formValues.email || '').trim();
   const name = (formValues.name || '').trim();
   const message = (formValues.message || '').trim();
