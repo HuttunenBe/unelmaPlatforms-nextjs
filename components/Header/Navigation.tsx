@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { FC } from 'react';
 import { useState, useEffect, useRef } from 'react';
-import { NavProps } from '@/types/contact.types';
+import { NavProps } from '@/types/navigation.types';
 
 const Navigation: FC<NavProps> = ({ navLinks }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
