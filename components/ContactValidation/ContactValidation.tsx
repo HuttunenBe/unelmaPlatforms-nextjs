@@ -13,7 +13,7 @@ export function ContactValidation(formValues: FormValues): boolean {
     return false;
   }
 
-  if (
+  if ( 
     !email.includes('@') ||
     email.indexOf('.') < email.indexOf('@') ||
     email.length < 5 ||

@@ -51,7 +51,7 @@ export default function ContactForm() {
     }
   };
 
-  return (
+  return ( 
     <div>
       <h2>Keep In Touch</h2>
       <form onSubmit={onSubmit} aria-busy={loading} /*noValidate*/>
