@@ -1,11 +1,11 @@
 'use client';
 import { useState } from 'react';
 import { FormValues } from '@/types/contact.types';
+import { showSuccessMessage, showErrorMessage } from '../SweetAlert/SweetAlert';
+import { ContactValidation } from '../ContactValidation/ContactValidation';
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
-  const [successMessage, setSuccessMessage] = useState('');
-  const [errorMessage, setErrorMessage] = useState('');
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -16,20 +16,14 @@ export default function ContactForm() {
       new FormData(form).entries(),
     ) as unknown as FormValues;
 
-    formValues.email = (formValues.email || '').toLowerCase();
-    formValues.name = formValues.name || '';
-    formValues.phone = formValues.phone || '';
-    formValues.message = formValues.message || '';
+    formValues.email = (formValues.email || '').trim().toLowerCase();
+    formValues.name = (formValues.name || '').trim();
+    formValues.phone = (formValues.phone || '').trim();
+    formValues.message = (formValues.message || '').trim();
+
+    if (!ContactValidation(formValues)) return;
 
     setLoading(true);
-    setSuccessMessage('');
-    setErrorMessage('');
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formValues.email)) {
-      setErrorMessage('Please enter a valid email address.');
-      setLoading(false);
-      return;
-    }
 
     try {
       const response = await fetch('/api/contact', {
@@ -48,10 +42,10 @@ export default function ContactForm() {
       await response.json();
       await new Promise(resolve => setTimeout(resolve, 1000));
 
-      setSuccessMessage('Thank you for contacting us!');
+      showSuccessMessage('Thank You!');
       form.reset();
     } catch (error: any) {
-      setErrorMessage(error.message || 'Please try again.');
+      showErrorMessage('Something went wrong while sending your message.');
     } finally {
       setLoading(false);
     }
@@ -60,10 +54,9 @@ export default function ContactForm() {
   return (
     <div>
       <h2>Keep In Touch</h2>
-      <form onSubmit={onSubmit} aria-busy={loading}>
+      <form onSubmit={onSubmit} aria-busy={loading} /*noValidate*/>
         <label htmlFor="name">Your Name</label>
         <input type="text" name="name" placeholder="Name" required />
-
         <label htmlFor="email">Your Email</label>
         <input
           type="email"
@@ -71,20 +64,13 @@ export default function ContactForm() {
           placeholder="your@email.com"
           required
         />
-
-        <label htmlFor="phone">Phone</label>
         <input type="tel" name="phone" placeholder="+1234567890" />
-
         <label htmlFor="message">Message</label>
         <textarea name="message" placeholder="How can we help?" />
-
         <button type="submit" disabled={loading}>
           {loading ? 'Submitting...' : 'Send message'}
         </button>
       </form>
-
-      {successMessage && <p>{successMessage}</p>}
-      {errorMessage && <p>{errorMessage}</p>}
     </div>
   );
 }
