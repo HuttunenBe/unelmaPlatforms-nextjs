@@ -1,4 +1,5 @@
 'use client';
+import { showSuccessMessage, showErrorMessage } from '../SweetAlert/SweetAlert';
 
 export default function NewsletterForm() {
   return (
@@ -12,7 +13,7 @@ export default function NewsletterForm() {
       {/*This "Based.." is from Unelma website*/}
       <form>
         <label>Email</label>
-        <input
+        <input 
           type="email"
           placeholder="Please input your email"
           required
