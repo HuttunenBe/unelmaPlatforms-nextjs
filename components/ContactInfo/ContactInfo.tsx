@@ -10,7 +10,7 @@ export default function ContactInfo() {
         />
         <h2>Email Address</h2>
         <p>info@unelmaplatforms.com</p>
-      </section>
+      </section> 
 
       <section>
         <img
