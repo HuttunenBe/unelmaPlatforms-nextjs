@@ -67,7 +67,7 @@ export default function NewsletterForm() {
         <button type="submit" disabled={loading}>
           {' '}
           {loading ? (
-            <LoadingSpinner size="small" color="#FF00FF" />
+            <LoadingSpinner size="small" color="#ab1ff1ff" />
           ) : (
             'Send Message'
           )}
