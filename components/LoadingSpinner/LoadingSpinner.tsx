@@ -1,10 +1,5 @@
 "use client"
-
-interface LoadingSpinnerProps{
-  color?: string;
-  size?: "small" | "medium" | "large";
-}
-
+import { LoadingSpinnerProps } from '@/types/loading.types';
 
 export default function LoadingSpinner({ color = "#3b82f6", size = "medium" }: LoadingSpinnerProps) {
   return (
@@ -13,3 +8,6 @@ export default function LoadingSpinner({ color = "#3b82f6", size = "medium" }: L
    />
   );
 }
+
+
+

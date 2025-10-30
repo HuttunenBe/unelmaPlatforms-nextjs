@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ContactFormValues } from '@/types/contact.types';
 import { showSuccessMessage, showErrorMessage } from '../SweetAlert/SweetAlert';
 import { ContactValidation } from '../ContactValidation/ContactValidation';
+import LoadingSpinner from '../LoadingSpinner/LoadingSpinner';
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
@@ -68,7 +69,12 @@ export default function ContactForm() {
         <label htmlFor="message">Message</label>
         <textarea name="message" placeholder="How can we help?" />
         <button type="submit" disabled={loading}>
-          {loading ? 'Submitting...' : 'Send message'}
+          {' '}
+          {loading ? (
+            <LoadingSpinner size="small" color="#FF00FF" />
+          ) : (
+            'Send Message'
+          )}
         </button>
       </form>
     </div>
