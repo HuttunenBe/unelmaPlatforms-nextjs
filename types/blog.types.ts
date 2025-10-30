@@ -10,8 +10,12 @@ export interface Blog {
 }
 
 
-export interface ShowMoreButtonTypes {
+/*export interface ShowMoreButtonTypes {
   data: string[];
+} // For mockup data. Remove later.*/
+
+export interface ShowMoreButtonProps {
+  data: Blog[];
 }
 
 export interface CategorizationProps {

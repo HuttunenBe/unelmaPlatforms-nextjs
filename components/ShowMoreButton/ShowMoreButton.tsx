@@ -1,15 +1,24 @@
 'use client';
 import { useState } from 'react';
-import { ShowMoreButtonTypes } from '@/types/blog.types';
+import { Blog } from '@/types/blog.types';
 
-export default function ShowMoreButton({ data }: ShowMoreButtonTypes) {
+interface ShowMoreButtonProps {
+  data: Blog[];
+}
+
+export default function ShowMoreButton({ data }: ShowMoreButtonProps) {
   const [showAll, setShowAll] = useState(false);
   const itemsToShow = showAll ? data : data.slice(0, 5);
 
   return (
     <div>
-      {itemsToShow.map((item, index) => (
-        <p key={index}>{item}</p>
+      {itemsToShow.map((blog) => (
+        <div key={blog.id}>
+          <h3>{blog.title}</h3>
+          <p>{blog.excerpt}</p>
+          <p>{blog.category?.name}</p>
+         <p>{blog.author?.name}</p>
+        </div>
       ))}
 
       {data.length && (
@@ -21,4 +30,4 @@ export default function ShowMoreButton({ data }: ShowMoreButtonTypes) {
   );
 }
 
-//       <ShowMoreButton data={mockDataShowMore} /> How to Pass!!!
+//       <ShowMoreButton data={mockDataShowMore} /> How to Pass!!!   <ShowMoreButton data={mockDataBlogTypes} />
