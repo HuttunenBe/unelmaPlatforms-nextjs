@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ContactFormValues } from '@/types/contact.types';
 import { showSuccessMessage, showErrorMessage } from '../SweetAlert/SweetAlert';
 import { ContactValidation } from '../ContactValidation/ContactValidation';
+import LoadingSpinner from '../LoadingSpinner/LoadingSpinner';
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
@@ -45,13 +46,13 @@ export default function ContactForm() {
       showSuccessMessage('Thank You!');
       form.reset();
     } catch (error: any) {
-      showErrorMessage('Something went wrong while sending your message.');
+      showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
     }
   };
 
-  return ( 
+  return (
     <div>
       <h2>Keep In Touch</h2>
       <form onSubmit={onSubmit} aria-busy={loading} noValidate>
@@ -68,7 +69,12 @@ export default function ContactForm() {
         <label htmlFor="message">Message</label>
         <textarea name="message" placeholder="How can we help?" />
         <button type="submit" disabled={loading}>
-          {loading ? 'Submitting...' : 'Send message'}
+          {' '}
+          {loading ? (
+            <LoadingSpinner size="small" color="#FF00FF" />
+          ) : (
+            'Send Message'
+          )}
         </button>
       </form>
     </div>
