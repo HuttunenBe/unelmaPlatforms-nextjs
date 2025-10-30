@@ -1,6 +1,7 @@
+import Categorization from '@/components/Categorization/BlogCategorization';
 import ShowMoreButton from '@/components/ShowMoreButton/ShowMoreButton';
 
-const mockData = [
+const mockDataShowMore = [
   'frog astronaut',
   'moon frog',
   'rocket frog',
@@ -20,16 +21,15 @@ const mockData = [
   'saturn frog',
   'interstellar frog',
   'astro frog',
-  'comet frog'
+  'comet frog',
 ];
-
 
 export default function About() {
   return (
     <div>
-      {" "}
+      {' '}
       <p>This is about page</p>
-       <ShowMoreButton data={mockData} />
+      <ShowMoreButton data={mockDataShowMore} />
     </div>
   );
 }
