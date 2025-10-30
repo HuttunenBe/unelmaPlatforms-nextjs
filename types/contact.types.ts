@@ -1,14 +1,13 @@
-export interface NavLink {
+export type ContactFormValues = {
   name: string;
-  path: string;
-}
+  email: string;
+  phone?: string;
+  message: string;
+};
 
-export interface NavProps {
-  navLinks: NavLink[];
-  isUserLoggedIn: boolean;
-}
+export type NewsletterFormValues = {
+  name: string;
+  email: string;
+  source?: string;
+};
 
-export interface HeaderProps {
-  navLinks: NavLink[];
-  isUserLoggedIn: boolean;
-}

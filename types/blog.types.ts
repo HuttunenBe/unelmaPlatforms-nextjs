@@ -8,3 +8,7 @@ export interface Blog {
   image?: { url: string; alternativeText?: string };
   publishedDate: Date;
 }
+
+export interface ShowMoreButtonTypes {
+  data: string[];
+}
