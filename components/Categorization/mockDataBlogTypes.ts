@@ -79,7 +79,7 @@ export const mockDataBlogTypes: Blog[] = [
     author: { name: "Lily Star" },
     category: { name: "Ai Frogs" },
     image: { url: "/images/star-gazer-frog.jpg" },
-    publishedDate: new Date("2024-08-01"),
+    publishedDate: new Date("2024-08-01"), // fixed date
   },
   {
     id: 9,

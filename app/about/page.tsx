@@ -7,6 +7,7 @@ export default function About() {
     <div>
       {' '}
       <p>This is about page</p>
+      <Categorization blogs={mockDataBlogTypes} />
       <ShowMoreButton data={mockDataBlogTypes} />
     </div>
   );

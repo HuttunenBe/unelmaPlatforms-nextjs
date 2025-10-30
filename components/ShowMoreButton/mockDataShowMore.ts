@@ -1,4 +1,4 @@
-import Categorization from '@/components/Categorization/BlogCategorization';
+/*import Categorization from '@/components/Categorization/BlogCategorization';
 import ShowMoreButton from '@/components/ShowMoreButton/ShowMoreButton';
 
 export const mockDataShowMore = [
@@ -23,4 +23,4 @@ export const mockDataShowMore = [
   'astro frog',
   'comet frog',
 ];
-
+*/

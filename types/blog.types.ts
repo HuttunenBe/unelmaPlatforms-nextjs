@@ -7,6 +7,7 @@ export interface Blog {
   category?: { name: string };
   image?: { url: string; alternativeText?: string };
   publishedDate: Date;
+  //date? 
 }
 
 
