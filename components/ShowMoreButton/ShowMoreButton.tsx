@@ -20,3 +20,5 @@ export default function ShowMoreButton({ data }: ShowMoreButtonTypes) {
     </div>
   );
 }
+
+//       <ShowMoreButton data={mockDataShowMore} /> How to Pass!!!

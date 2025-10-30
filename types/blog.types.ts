@@ -9,6 +9,11 @@ export interface Blog {
   publishedDate: Date;
 }
 
+
+export interface ShowMoreButtonTypes {
+  data: string[];
+}
+
 export interface CategorizationProps {
   blogs: Blog[];
 }

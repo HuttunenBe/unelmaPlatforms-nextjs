@@ -32,3 +32,5 @@ const BlogCategorization = ({ blogs }: CategorizationProps) => {
 };
 
 export default BlogCategorization;
+
+// <Categorization blogs={mockDataBlogTypes} /> How to Pass!!!
