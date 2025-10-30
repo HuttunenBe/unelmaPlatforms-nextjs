@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { showSuccessMessage, showErrorMessage } from '../SweetAlert/SweetAlert';
 import { NewsletterFormValues } from '@/types/contact.types';
 import { NewsLetterValidation } from '../NewsLetterValidation/NewsLetterValidation';
+import LoadingSpinner from '../LoadingSpinner/LoadingSpinner';
 
 export default function NewsletterForm() {
   const [loading, setLoading] = useState(false);
@@ -26,20 +27,6 @@ export default function NewsletterForm() {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formValues),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(
-          errorData.message || `HTTP error! Status: ${response.status}`,
-        );
-      }
-
-      await response.json();
       await new Promise(resolve => setTimeout(resolve, 1000));
 
       showSuccessMessage('Thank you!');
@@ -78,7 +65,12 @@ export default function NewsletterForm() {
           <option value="choose3">Op2</option>
         </select>
         <button type="submit" disabled={loading}>
-          {loading ? 'Submitting...' : 'Send message'}
+          {' '}
+          {loading ? (
+            <LoadingSpinner size="small" color="#FF00FF" />
+          ) : (
+            'Send Message'
+          )}
         </button>
       </form>
     </div>
