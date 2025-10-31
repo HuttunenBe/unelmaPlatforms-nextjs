@@ -1,8 +1,6 @@
 'use client';
-import LoginForm from '@/components/LoginForm/LoginForm';
+import LoginForm from '@/components/LoginPage/LoginForm/LoginForm';
 
 export default function Login() {
-  return (
-    <LoginForm/>
-  );
+  return <LoginForm />;
 }

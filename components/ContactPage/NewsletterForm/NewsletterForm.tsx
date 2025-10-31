@@ -1,10 +1,13 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
-import { showSuccessMessage, showErrorMessage } from '../SweetAlert/SweetAlert';
+import {
+  showSuccessMessage,
+  showErrorMessage,
+} from '../../Common/SweetAlert/SweetAlert';
 import { NewsletterFormValues } from '@/types/contact.types';
 import { NewsLetterValidation } from '../NewsLetterValidation/NewsLetterValidation';
-import LoadingSpinner from '../LoadingSpinner/LoadingSpinner';
+import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
 
 export default function NewsletterForm() {
   const [loading, setLoading] = useState(false);

@@ -1,9 +1,12 @@
 'use client';
 import { useState } from 'react';
 import { ContactFormValues } from '@/types/contact.types';
-import { showSuccessMessage, showErrorMessage } from '../SweetAlert/SweetAlert';
+import {
+  showSuccessMessage,
+  showErrorMessage,
+} from '../../Common/SweetAlert/SweetAlert';
 import { ContactValidation } from '../ContactValidation/ContactValidation';
-import LoadingSpinner from '../LoadingSpinner/LoadingSpinner';
+import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);

@@ -1,5 +1,5 @@
 'use client';
-import { showErrorMessage } from '@/components/SweetAlert/SweetAlert';
+import { showErrorMessage } from '@/components/Common/SweetAlert/SweetAlert';
 import { NewsletterFormValues } from '@/types/contact.types';
 
 export function NewsLetterValidation(

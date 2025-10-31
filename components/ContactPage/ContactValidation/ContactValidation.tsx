@@ -1,5 +1,5 @@
 'use client';
-import { showErrorMessage } from '@/components/SweetAlert/SweetAlert';
+import { showErrorMessage } from '@/components/Common/SweetAlert/SweetAlert';
 import { ContactFormValues } from '@/types/contact.types';
 
 export function ContactValidation(formValues: ContactFormValues): boolean {
@@ -13,7 +13,7 @@ export function ContactValidation(formValues: ContactFormValues): boolean {
     return false;
   }
 
-  if ( 
+  if (
     !email.includes('@') ||
     email.indexOf('.') < email.indexOf('@') ||
     email.length < 5 ||

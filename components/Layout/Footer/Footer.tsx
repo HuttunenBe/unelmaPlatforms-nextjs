@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { FC } from 'react';
-import SocialmediaLinks from '../SocialmediaLinks/SocialmediaLinks';
+import SocialmediaLinks from '../../Common/SocialmediaLinks/SocialmediaLinks';
 
 interface FooterProps {
   copyrightHolder: string;

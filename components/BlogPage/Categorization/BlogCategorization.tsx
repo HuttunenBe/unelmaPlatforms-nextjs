@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import BlogCategoryButtons from './BlogCategoryButtons';
 import { Blog, CategorizationProps } from '@/types/blog.types';
-import ShowMoreButton from '../ShowMoreButton/ShowMoreButton';
+import ShowMoreButton from '../../Common/ShowMoreButton/ShowMoreButton';
 
 const BlogCategorization = ({ blogs }: CategorizationProps) => {
   const [type, setType] = useState<string | null>(null);
