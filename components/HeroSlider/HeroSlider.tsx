@@ -42,7 +42,7 @@ export default function HeroSlider() {
        
         transform: `translateX(-${activeIndex * 100}%)` 
       }}>
-        {mockSlides.map((slide, _) => (
+        {mockSlides.map((slide) => (
           <div key={slide.id} className="slide-item">
             <h2>{slide.title}</h2>
             <p>{slide.subtitle}</p>
