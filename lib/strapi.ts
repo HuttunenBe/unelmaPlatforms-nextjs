@@ -1,6 +1,6 @@
 export async function getBlogPosts() {
   try {
-    const res = await fetch(`${process.env.STRAPI_URL}/api/blogs?populate=*`, {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?populate=*`, {
       cache: 'no-store',
     });
 
@@ -20,7 +20,7 @@ export async function getBlogPosts() {
 export async function getBlogBySlug(slug: string) {
   try {
     const res = await fetch(
-      `${process.env.STRAPI_URL}/api/blogs?filters[slug][$eq]=${slug}&populate=*`,
+      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?filters[slug][$eq]=${slug}&populate=*`,
       { cache: 'no-store' }
     );
 
