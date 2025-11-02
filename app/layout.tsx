@@ -4,6 +4,7 @@ import './globals.css';
 import Header from '@/components/Layout/Header/Header'; 
 import Footer from '@/components/Layout/Footer/Footer'; 
 import StoreProvider from '@/components/StoreProvider/StoreProvider';
+import { NextAuthProvider } from '@/components/NextAuthProvider/NextAuthProvider';
 
 const NAV_LINKS = [
   { name: 'Home', path: '/' },
@@ -25,8 +26,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <StoreProvider>
-
+      <NextAuthProvider>
+        <StoreProvider>
+          
       <body>
         {/* Pass the static data into the Header */}
         <Header 
@@ -42,7 +44,9 @@ export default function RootLayout({
             copyrightHolder={COPYRIGHT_HOLDER} 
             />
       </body>
-            </StoreProvider>
+      </StoreProvider>
+      </NextAuthProvider>
+            
     </html>
   );
 }

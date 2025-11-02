@@ -1,6 +1,5 @@
 "use server";
 
-import { signIn } from "next-auth/react";
 import { signUpFormSchema } from "../schemas/user.schema";
 import { formatError } from "../utils";
 
@@ -33,21 +32,11 @@ export async function signUserUp(prevState: unknown, formData: FormData) {
     const data = await res.json();
 
     if (!res.ok) {
-      return {
-        success: false,
-        message: data?.error?.message || "Registration failed",
-      };
+      return { success: false, message: data?.error?.message || "Registration failed" };
     }
-
-    // await signIn("credentials", {
-    //   identifier: user.email,
-    //   password: user.password,
-    //   redirect: false,
-    // });
 
     return { success: true, message: "User registered successfully" };
   } catch (error) {
-
     return { success: false, message: formatError(error) };
   }
 }

@@ -5,7 +5,7 @@ import { FC } from 'react';
 import { useState, useEffect, useRef } from 'react';
 import { NavProps } from '@/types/navigation.types';
 
-const Navigation: FC<NavProps> = ({ navLinks }) => {
+const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef(null);
   {
@@ -40,8 +40,9 @@ const Navigation: FC<NavProps> = ({ navLinks }) => {
         <Link key={link.path} href={link.path} className="app-nav-link">
           {link.name}
         </Link>
+        
       ))}
-
+      {!isUserLoggedIn && <Link className="app-nav-link" href="/register">Register</Link>}
       {/** mobile menu part */}
       <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
         {mobileMenuOpen ? '✖' : '☰'} {/* From open to close */}
@@ -57,6 +58,7 @@ const Navigation: FC<NavProps> = ({ navLinks }) => {
                 </Link>
               </li>
             ))}
+            {!isUserLoggedIn && <Link href="/register">Register</Link>}
           </ul>
         </div>
       )}

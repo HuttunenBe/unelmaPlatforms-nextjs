@@ -20,3 +20,14 @@ export const signUpFormSchema = z.object({
   message: "Passwords do not match",
   path: ["confirmPassword"],
 });
+
+export const signInFormSchema = z.object({
+  username: z
+    .string()
+    .min(2, "Username must be at least 2 characters")
+    .max(30, "Username must be at most 30 characters"),
+  password: z
+    .string()
+    .min(6, "Password must be at least 6 characters")
+    .max(100, "Password must be at most 100 characters"),
+});
