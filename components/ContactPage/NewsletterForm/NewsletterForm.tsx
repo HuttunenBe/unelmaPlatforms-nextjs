@@ -18,7 +18,7 @@ export default function NewsletterForm() {
 
     const form = e.currentTarget;
     const formValues: NewsletterFormValues = Object.fromEntries(
-      new FormData(form).entries(),
+      new FormData(form).entries()
     ) as unknown as NewsletterFormValues;
 
     formValues.name = (formValues.name || '').trim();
@@ -32,7 +32,16 @@ export default function NewsletterForm() {
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
 
-      showSuccessMessage('Thank you!');
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formValues),
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error('Failed to subscribe');
+
+      showSuccessMessage('Subsribed succesfully!');
       form.reset();
     } catch (error: any) {
       showErrorMessage('Something went wrong.');
@@ -51,6 +60,7 @@ export default function NewsletterForm() {
         height={50}
       />
       <p>This is text paragraph</p>
+
       <form onSubmit={onSubmit} aria-busy={loading} noValidate>
         <label htmlFor="name">Name</label>
         <input type="text" name="name" placeholder="Name" required></input>
@@ -64,9 +74,10 @@ export default function NewsletterForm() {
         <label htmlFor="source">How did you find us?</label>
         <select name="source">
           <option value="">Choose one</option>
-          <option value="choose2">Op1</option>
-          <option value="choose3">Op2</option>
+          <option value="Social media">Social media</option>
+          <option value="Friend">Friend</option>
         </select>
+
         <button type="submit" disabled={loading}>
           {' '}
           {loading ? (
