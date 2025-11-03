@@ -36,3 +36,17 @@ export async function getBlogBySlug(slug: string) {
     return null;
   }
 }
+
+export async function getCommentsByBlogId(blogId: number) {
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/comments?filters[blog][id][$eq]=${blogId}&populate=*`,
+      { cache: 'no-store' }
+    );
+    const { data } = await res.json();
+    return data || [];
+  } catch (error) {
+    console.error("Error fetching comments:", error);
+    return [];
+  }
+}

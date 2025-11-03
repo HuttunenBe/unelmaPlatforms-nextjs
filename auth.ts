@@ -40,16 +40,25 @@ export const authOptions: NextAuthOptions = {
       },
     }),
   ],
-  callbacks: {
-    async jwt({ token, user }) {
-      if (user?.jwt) token.jwt = user.jwt;
-      return token;
-    },
-    async session({ session, token }) {
-      if (token?.jwt) session.jwt = token.jwt as string;
-      return session;
-    },
+ callbacks: {
+  async jwt({ token, user }) {
+    if (user) {
+      token.jwt = user.jwt;
+      token.id = user.id;
+      token.name = user.name;
+      token.email = user.email;
+    }
+    return token;
   },
+    async session({ session, token }) {
+    if (token?.jwt) session.jwt = token.jwt as string;
+    if (token?.id && session.user) {
+      session.user.id = token.id as number;
+    }
+    return session;
+  },
+},
+
 };
 
 export default NextAuth(authOptions);
