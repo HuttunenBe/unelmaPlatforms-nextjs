@@ -1,8 +1,8 @@
 'use client';
-import ContactForm from '@/components/ContactForm/ContactForm';
-import NewsletterForm from '@/components/NewsletterForm/NewsletterForm';
-import SocialmediaLinks from '@/components/SocialmediaLinks/SocialmediaLinks';
-import ContactInfo from '@/components/ContactInfo/ContactInfo';
+import ContactForm from '@/components/ContactPage/ContactForm/ContactForm';
+import NewsletterForm from '@/components/ContactPage/NewsletterForm/NewsletterForm';
+import SocialmediaLinks from '@/components/Common/SocialmediaLinks/SocialmediaLinks';
+import ContactInfo from '@/components/ContactPage/ContactInfo/ContactInfo';
 
 export default function Contact() {
   return (
