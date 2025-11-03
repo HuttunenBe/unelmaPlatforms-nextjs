@@ -37,8 +37,10 @@ export default function RootLayout({
             />
         
         {/* Main content area */}
-        <main style={{ minHeight: '100vh', padding: '20px' }}>{children}</main>
-
+        {/* <main style={{ minHeight: '100vh', padding: '20px' }}>{children}</main> */}
+        <main className='w-full'> 
+    {children}
+</main>
         {/* Pass the static data into the Footer */}
         <Footer 
             copyrightHolder={COPYRIGHT_HOLDER} 

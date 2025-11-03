@@ -1,27 +1,40 @@
 import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
+import HeroSection from '@/components/Home/HeroSection/HeroSection';
+import MissionSection from '@/components/Home/MissionSection/MissionSection';
+import NewsletterSection from '@/components/Home/NewsLetterSection/NewsLetterSection';
+import PartnersSection from '@/components/Home/PartnersSection/PartnersSection';
+import ServicesGrid from '@/components/Home/ServicesGrid/ServicesGrid';
+import TestimonialSection from '@/components/Home/TestimonialSection/Testimonials';
+import UserSliderSection from '@/components/Home/UserSliderSection/UserSlider';
+import WorkflowSection from '@/components/Home/WorkFlowSection/WorkFlow';
 import { FC } from 'react';
 
 const Home: FC = () => {
   return (
     <main>
-      <div style={{ padding: '40px 20px', textAlign: 'center' }}>
-        <h1>Welcome to the UNELMA Solutions webpage!</h1>
-        <p>here will be some amazing content and other stuff</p>
-        <p>and also some space frogs</p>
-        <p>and cats, lots of cute cat videos</p>
-        <button>Learn More</button>
-        <button>Get Started</button>
+      
+      <HeroSection
 
-        {/* change all this nonsense above :)*/}
+      />
+    <PartnersSection
 
-        <LoadingSpinner
-          size="medium"
-          color="#FF00FF
-      "
-        />
+    />
+<ServicesGrid
+/>
 
-        {/* testing the spinner */}
-      </div>
+<MissionSection
+/>
+
+<TestimonialSection
+/>
+
+<UserSliderSection
+/>
+
+<WorkflowSection
+/>
+<NewsletterSection
+/>
     </main>
   );
 };
