@@ -17,7 +17,7 @@ export default function ContactForm() {
 
     const form = e.currentTarget;
     const formValues: ContactFormValues = Object.fromEntries(
-      new FormData(form).entries(),
+      new FormData(form).entries()
     ) as unknown as ContactFormValues;
 
     formValues.email = (formValues.email || '').trim().toLowerCase();
@@ -39,7 +39,7 @@ export default function ContactForm() {
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(
-          errorData.message || `HTTP error! Status: ${response.status}`,
+          errorData.message || `HTTP error! Status: ${response.status}`
         );
       }
 
@@ -54,6 +54,27 @@ export default function ContactForm() {
       setLoading(false);
     }
   };
+
+  /**try {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formValues),
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error('Failed to subscribe');
+
+      showSuccessMessage('Subsribed succesfully!');
+      form.reset();
+    } catch (error: any) {
+      showErrorMessage('Something went wrong.');
+    } finally {
+      setLoading(false);
+    }
+  }; */
 
   return (
     <div>
