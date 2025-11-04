@@ -1,10 +1,17 @@
 import { getBlogPosts } from '@/lib/strapi';
 import BlogSearchAndList from '@/components/Blog/BlogSearchAndList';
-import type { Blog } from '@/types/blog.types';
-import Image from 'next/image';
+import PaginationControls from '@/components/BlogPage/Pagination/PaginationControls';
 
-export default async function BlogPage() {
-  const blogs = await getBlogPosts();
+interface BlogPageProps {
+  searchParams: Promise<{ page?: string }>;
+}
+
+export default async function BlogPage({ searchParams }: BlogPageProps) {
+  const params = await searchParams;
+  const page = Number(params.page) || 1;
+
+  const { data: blogs, meta } = await getBlogPosts(page, 5);
+  const pagination = meta?.pagination;
 
   if (!blogs.length) {
     return (
@@ -22,31 +29,7 @@ export default async function BlogPage() {
         strapiUrl={process.env.STRAPI_URL || ''}
       />
 
-      <h1>Blog</h1>
-      {blogs.map((b: Blog) => (
-        <div key={b.id}>
-          <h2>{b.title}</h2>
-          {b.image?.url && (
-            <Image
-              width={100}
-              height={100}
-              alt={b.title}
-              src={`${process.env.STRAPI_URL}${b.image.url}`}
-              unoptimized
-            />
-          )}
-          <p>{b.excerpt}</p>
-          <p>Author: {b.author?.name || 'Unknown'}</p>
-          <p>Category: {b.category?.name || 'Uncategorized'}</p>
-          <p>
-            Published:{' '}
-            {b.publishedDate
-              ? new Date(b.publishedDate).toLocaleDateString()
-              : 'Unknown'}
-          </p>
-          <a href={`/blog/${b.slug}`}>Read more</a>
-        </div>
-      ))}
+      {pagination && <PaginationControls pagination={pagination} />}
     </div>
   );
 }
