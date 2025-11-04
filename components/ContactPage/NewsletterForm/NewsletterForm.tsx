@@ -18,7 +18,7 @@ export default function NewsletterForm() {
 
     const form = e.currentTarget;
     const formValues: NewsletterFormValues = Object.fromEntries(
-      new FormData(form).entries()
+      new FormData(form).entries(),
     ) as unknown as NewsletterFormValues;
 
     formValues.name = (formValues.name || '').trim();
@@ -49,59 +49,91 @@ export default function NewsletterForm() {
       setLoading(false);
     }
   };
-
   return (
-    <div>
-      <section>
-      <p>Let's fill it down</p>
-      <h2>First off, what are your name and email?</h2>
+    // Uses a light gray background and minimal padding for a compact look
 
-      <form onSubmit={onSubmit} aria-busy={loading} noValidate>
-        <label htmlFor="newsletterName">Full Name</label>
-        <input
-          type="text"
-          name="name"
-          placeholder="John Wick"
-          id="newsletterName"
-          required
-        ></input>
-        <label htmlFor="newsletterEmail">Email</label>
-        <input
-          type="email"
-          name="email"
-          id="newsletterEmail"
-          placeholder="me@email.com"
-          required
+    <section className="w-full bg-gray-100 flex flex-col items-center py-16">
+      {/* Centering Wrapper: Max-Width, Centering, Padding */}
+      <div className="w-full max-w-xl mx-auto px-10 flex flex-col items-center text-center">
+        <p className="text-lg text-gray-600 mb-8">Let's fill it down</p>
+
+        <h2 className="text-3xl font-bold text-gray-900 mb-6">
+          First off, what are your name and email?
+        </h2>
+        {/* Placeholder for the Newsletter Form */}
+
+        <form
+          onSubmit={onSubmit}
+          aria-busy={loading}
+          noValidate
+          className="w-full flex flex-col gap-4"
+        >
+          <label htmlFor="newsletterName">Full Name</label>
+          <input
+            type="text"
+            name="name"
+            id="newsletterName"
+            placeholder="John Wick"
+            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+            required
+          />
+
+          <label htmlFor="newsletterEmail">Email</label>
+          <input
+            type="email"
+            name="email"
+            id="newsletterEmail"
+            placeholder="me@email.com"
+            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+            required
+          />
+
+          <label htmlFor="newsletterSource">Where did you hear from us?</label>
+          <select
+            name="source"
+            id="newsletterSource"
+            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+          >
+            <option value="">Please choose an option</option>
+            <option value="Social media">Social media</option>
+            <option value="Friend">Friend</option>
+          </select>
+          <div className="flex flex-col items-center mt-4">
+            <Image
+              src="/unelma.png"
+              alt="Unelma Platforms Logo"
+              width={40}
+              height={40}
+            />
+            <button
+              type="submit"
+              className="hidden"
+              disabled={loading}
+              //className="p-4 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition-colors"
+            >
+              {loading ? (
+                <LoadingSpinner size="small" color="#ab1ff1ff" />
+              ) : (
+                'Send Message'
+              )}
+            </button>
+          </div>
+        </form>
+
+        <Image
+          src="/frontpageNewsletter.jpg"
+          alt="Image woman"
+          width={600}
+          height={600}
+          className="mt-8"
         />
-        <label htmlFor="newsletterSource">Where did you hear from us?</label>
-        <select name="source" id="newsletterSource">
-          <option value="">Please choose on option</option>
-          <option value="Social media">Social media</option>
-          <option value="Friend">Friend</option>
-        </select>
-        
-          <Image
-        src="/unelma.png"
-        alt="Unelma Platforms Logo"
-        width={40}
-        height={40}
-      />
-        <button type="submit" disabled={loading}>
-          {' '}
-          {loading ? (
-            <LoadingSpinner size="small" color="#ab1ff1ff" />
-          ) : (
-            'Send Message'
-          )}
-        </button>
-      </form>
-          <Image
-        src="/frontpageNewsletter.jpg"
-        alt="Image woman"
-        width={600}
-        height={600}
-      />
-      <p>"Every project we creare is built on trust, innovation and love for our clients. In cloud computing and cybersecurity we're not just solving probems - we're making the world better!" - Unelma</p>
-   </section> </div>
+
+        <p className="mt-4 text-gray-700 text-center">
+          "Every project we create is built on trust, innovation and love for
+          our clients. In cloud computing and cybersecurity, we're not just
+          solving problems - we're making the world better!" - Unelma
+        </p>
+      </div>
+    </section>
   );
 }

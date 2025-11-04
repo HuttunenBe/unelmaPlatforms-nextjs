@@ -6,7 +6,7 @@ export default function SocialmediaLinks({ style }: SocialMediaLinksProps) {
   return (
     <div className="flex gap-4 mt-4">
       <a
-        href="https://www.facebook.com"
+        href="https://www.facebook.com/unelmaplatforms"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Find Unelma on Facebook"
@@ -16,7 +16,7 @@ export default function SocialmediaLinks({ style }: SocialMediaLinksProps) {
       </a>
 
       <a
-        href="https://www.twitter.com"
+        href="https://x.com/unelmaplatforms"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Find Unelma on Twitter"
@@ -25,7 +25,7 @@ export default function SocialmediaLinks({ style }: SocialMediaLinksProps) {
         link 2
       </a>
       <a
-        href="https://www.twitter.com"
+        href="https://www.linkedin.com/company/unelma-platforms"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Find Unelma on Linkedin"
