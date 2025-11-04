@@ -20,8 +20,8 @@ export default function ContactForm() {
       new FormData(form).entries()
     ) as unknown as ContactFormValues;
 
-    formValues.email = (formValues.email || '').trim().toLowerCase();
     formValues.name = (formValues.name || '').trim();
+    formValues.email = (formValues.email || '').trim().toLowerCase();
     formValues.phone = (formValues.phone || '').trim();
     formValues.message = (formValues.message || '').trim();
 
@@ -46,7 +46,9 @@ export default function ContactForm() {
       await response.json();
       await new Promise(resolve => setTimeout(resolve, 1000));
 
-      showSuccessMessage('Thank You!');
+      showSuccessMessage(
+        'Thank you for reaching out! We’ll get back to you soon.'
+      );
       form.reset();
     } catch (error: any) {
       showErrorMessage('Something went wrong. Try again!');
@@ -80,18 +82,35 @@ export default function ContactForm() {
     <div>
       <h2>Keep In Touch</h2>
       <form onSubmit={onSubmit} aria-busy={loading} noValidate>
-        <label htmlFor="name">Your Name</label>
-        <input type="text" name="name" placeholder="Name" required />
-        <label htmlFor="email">Your Email</label>
+        <label htmlFor="contactName">Your Name</label>
+        <input
+          type="text"
+          name="name"
+          placeholder="Name"
+          id="contactName"
+          required
+        />
+        <label htmlFor="contactEmail">Your Email</label>
         <input
           type="email"
           name="email"
           placeholder="your@email.com"
+          id="contactEmail"
           required
         />
-        <input type="tel" name="phone" placeholder="+1234567890" />
-        <label htmlFor="message">Message</label>
-        <textarea name="message" placeholder="How can we help?" />
+        <label htmlFor="contactPhone">Phone Number</label>
+        <input
+          type="tel"
+          name="phone"
+          placeholder="+1234567890"
+          id="contactPhone"
+        />
+        <label htmlFor="contactMessage">Message</label>
+        <textarea
+          name="message"
+          placeholder="How can we help?"
+          id="contactMessage"
+        />
         <button type="submit" disabled={loading}>
           {' '}
           {loading ? (
