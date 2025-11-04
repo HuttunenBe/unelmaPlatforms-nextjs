@@ -1,17 +1,20 @@
-import { getBlogPosts } from "@/lib/strapi";
+import { getBlogCategories, getBlogPosts } from "@/lib/strapi";
 import BlogSearchAndList from "@/components/Blog/BlogSearchAndList";
 import PaginationControls from "@/components/BlogPage/Pagination/PaginationControls";
 
 interface BlogPageProps {
-  searchParams: Promise<{ page?: string; search?: string }>;
+  searchParams: Promise<{ page?: string; search?: string; category?: string }>;
 }
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {
   const params = await searchParams;
   const page = Number(params.page) || 1;
   const search = params.search || "";
+  const category = params.category || "";
 
-  const { data: blogs, meta } = await getBlogPosts(page, 5, search);
+  const { data: blogs, meta } = await getBlogPosts(page, 5, search, category);
+  const categories = await getBlogCategories();
+
   const pagination = meta?.pagination;
 
   return (
@@ -20,6 +23,8 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         initialBlogs={blogs}
         strapiUrl={process.env.STRAPI_URL || ""}
         initialSearch={search}
+        categories={categories}
+        initialCategory={category}
       />
       {pagination && <PaginationControls pagination={pagination} />}
     </div>

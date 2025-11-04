@@ -1,4 +1,26 @@
-export async function getBlogPosts(page = 1, pageSize = 5, search?: string) {
+export async function getBlogCategories() {
+  try {
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/categories`,
+      { cache: "no-store" }
+    );
+
+    if (!res.ok) throw new Error("Failed to fetch categories");
+
+    const { data } = await res.json();
+    return data ?? [];
+  } catch (err) {
+    console.error("Error fetching categories:", err);
+    return [];
+  }
+}
+
+export async function getBlogPosts(
+  page = 1,
+  pageSize = 5,
+  search?: string,
+  category?: string
+) {
   try {
     const params = new URLSearchParams({
       "pagination[page]": String(page),
@@ -11,10 +33,14 @@ export async function getBlogPosts(page = 1, pageSize = 5, search?: string) {
       params.append("filters[$or][1][excerpt][$containsi]", search);
     }
 
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?${params.toString()}`,
-      { cache: "no-store" }
-    );
+    if (category?.trim()) {
+      params.append("filters[category][slug][$eq]", category);
+    }
+
+    console.log(params)
+    const url = `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?${params.toString()}`;
+
+    const res = await fetch(url, { cache: "no-store" });
 
     if (!res.ok) throw new Error(`Strapi error: ${res.status}`);
 
@@ -25,6 +51,7 @@ export async function getBlogPosts(page = 1, pageSize = 5, search?: string) {
     return { data: [], meta: null };
   }
 }
+
 
 
 export async function getBlogBySlug(slug?: string) {

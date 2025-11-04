@@ -22,3 +22,17 @@ export interface ShowMoreButtonProps {
 export interface CategorizationProps {
   blogs: Blog[];
 }
+
+export interface BlogCategory {
+  id: number;
+  name: string;
+  slug: string;
+}
+
+export interface BlogSearchAndListProps {
+  initialBlogs: Blog[];
+  strapiUrl: string;
+  initialSearch?: string;
+  categories: BlogCategory[];
+  initialCategory?: string;
+}

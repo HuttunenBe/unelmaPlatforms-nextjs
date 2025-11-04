@@ -5,33 +5,43 @@ import { useRouter } from "next/navigation";
 import SearchBar from "@/components/SearchBar/SearchBar";
 import Image from "next/image";
 import Link from "next/link";
-import type { Blog } from "@/types/blog.types";
+import BlogCategoryButtons from "../BlogPage/Categorization/BlogCategoryButtons";
+import { BlogSearchAndListProps } from "@/types/blog.types";
 
-interface BlogSearchAndListProps {
-  initialBlogs: Blog[];
-  strapiUrl: string;
-  initialSearch?: string;
-}
 
 export default function BlogSearchAndList({
   initialBlogs,
   strapiUrl,
   initialSearch = "",
+  categories,
+  initialCategory = "",
 }: BlogSearchAndListProps) {
   const [searchQuery, setSearchQuery] = useState(initialSearch);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(
+    initialCategory || null
+  );
   const router = useRouter();
+
+  const updateURL = (query?: string, category?: string | null) => {
+    const params = new URLSearchParams();
+    if (query) params.set("search", query);
+    if (category) params.set("category", category);
+    router.push(`/blog?${params.toString()}`);
+  };
 
   const handleSearch = (query: string) => {
     setSearchQuery(query);
-    if (query.trim() !== "") {
-      router.push(`/blog?search=${encodeURIComponent(query)}`);
-    } else {
-      router.push("/blog");
-    }
+    updateURL(query, selectedCategory);
   };
 
-  const handleClearSearch = () => {
+  const handleCategorySelect = (category: string | null) => {
+    setSelectedCategory(category);
+    updateURL(searchQuery, category);
+  };
+
+  const handleClear = () => {
     setSearchQuery("");
+    setSelectedCategory(null);
     router.push("/blog");
   };
 
@@ -43,11 +53,9 @@ export default function BlogSearchAndList({
           placeholder="Search blogs..."
           value={searchQuery}
         />
-
-        {searchQuery && (
+        {(searchQuery || selectedCategory) && (
           <button
-            type="button"
-            onClick={handleClearSearch}
+            onClick={handleClear}
             className="text-sm underline cursor-pointer"
           >
             Clear
@@ -55,15 +63,18 @@ export default function BlogSearchAndList({
         )}
       </div>
 
+      <BlogCategoryButtons
+        categories={categories}
+        selectedCategory={selectedCategory}
+        setType={handleCategorySelect}
+      />
+
       <h1 className="text-2xl font-semibold mb-6 text-gray-800">Blog</h1>
 
       {initialBlogs.length > 0 ? (
         <div className="space-y-8">
-          {initialBlogs.map((b: Blog) => (
-            <div
-              key={b.id}
-              className="border-b border-gray-200 pb-6 last:border-none"
-            >
+          {initialBlogs.map((b) => (
+            <div key={b.id} className="border-b border-gray-200 pb-6">
               <h2 className="text-xl font-medium mb-2">{b.title}</h2>
 
               {b.image?.url && (
@@ -102,11 +113,10 @@ export default function BlogSearchAndList({
         </div>
       ) : (
         <p className="text-center text-gray-600 mt-10">
-          {searchQuery
-            ? `No blog posts found matching “${searchQuery}”.`
-            : "No blog posts available yet."}
+          No blogs found for current filters.
         </p>
       )}
     </div>
   );
 }
+
