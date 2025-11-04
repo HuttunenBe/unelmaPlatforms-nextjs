@@ -5,7 +5,7 @@ export async function POST(req: Request) {
   try {
     const body: ContactFormValues = await req.json();
 
-      const error = validateContact(body);
+    const error = validateContact(body);
     if (error) {
       return new Response(JSON.stringify({ error }), { status: 400 });
     }

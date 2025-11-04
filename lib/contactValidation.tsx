@@ -18,9 +18,6 @@ export function validateContact(formData: ContactFormValues): string | null {
   if (!emailRegex.test(email)) {
     return 'Not valid email address';
   }
-    
-    
-
 
   if (email.length < 5) return 'Email must be at least 5 characters.';
   if (email.length > 70) return 'Email cannot exceed 70 characters.';

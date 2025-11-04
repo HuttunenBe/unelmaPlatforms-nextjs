@@ -5,16 +5,15 @@ export async function POST(req: Request) {
   try {
     const body: NewsletterFormValues = await req.json();
 
-      const error = validateNewsletter(body);
+    const error = validateNewsletter(body);
     if (error) {
       return new Response(JSON.stringify({ error }), { status: 400 });
     }
-    
+
     const { name, email, source } = body;
     const apiEndpoint = process.env.UNELMA_API_ENDPOINT;
     const apiToken = process.env.YOUR_API_TOKEN;
     const listUid = process.env.UNELMA_LIST_UID;
-
 
     if (!apiEndpoint || !apiToken || !listUid) {
       return new Response(JSON.stringify({ error: 'Missing API info' }), {
