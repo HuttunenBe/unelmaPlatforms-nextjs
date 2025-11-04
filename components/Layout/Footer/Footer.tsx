@@ -1,25 +1,123 @@
 import Link from 'next/link';
 import { FC } from 'react';
 import SocialmediaLinks from '../../Common/SocialmediaLinks/SocialmediaLinks';
+import Image from 'next/image';
 
 interface FooterProps {
   copyrightHolder: string;
 }
 
+// Mock data for internal links
+const contactLinks = [
+  { name: 'About Us', href: '/about' },
+  { name: 'Partners', href: '/partners' },
+  { name: 'For Business', href: '/business' },
+  { name: 'Careers', href: '/careers' },
+];
+
+const resourceLinks = [
+  { name: 'Help Center', href: '/help' },
+  { name: 'Privacy & Terms', href: '/privacy' },
+];
+
+// New data for account/app links
+const accountLinks = [
+    { name: 'Create an Account', href: '/register' },
+    { name: 'Sign In', href: '/signin' },
+    { name: 'Android App', href: '/android' },
+    { name: 'iOS App', href: '/ios' },
+];
+
 const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="app-footer">
-      <nav className="app-footer-nav">
-        <Link href="/contact" className="app-footer-link">
-          Contact Us
-        </Link>
-      </nav>
-      <p className="app-copyright">
-        &copy; {currentYear} {copyrightHolder}. All rights reserved.
-      </p>
-      <SocialmediaLinks style={{ height: 40 }} />
+    <footer className="w-full bg-gray-900 text-white flex flex-col items-center py-16 app-footer">
+      <div className="w-full max-w-6xl mx-auto px-10">
+        
+        {/* 5-Column Grid Layout: FORCED WITH INLINE STYLE for reliability */}
+        <div 
+          className="grid gap-y-10 lg:gap-x-12 pb-10 border-b border-gray-700"
+          style={{ 
+            display: 'grid', 
+            gridTemplateColumns: 'repeat(5, minmax(0, 1fr))' 
+          }}
+        >
+          
+          {/* Column 1: Logo, Social Media, Copyrights */}
+          <div className="flex flex-col items-start">
+            <Image
+              src="/spacefrog.png" 
+              alt="Company Logo"
+              width={60}
+              height={60}
+              className="mb-4"
+            />
+            <div className="mb-6">
+                <SocialmediaLinks style={{ height: 40 }} />
+            </div>
+            <p className="text-sm text-gray-400 app-copyright">
+              &copy; {currentYear} {copyrightHolder}. All rights reserved.
+            </p>
+          </div>
+
+        {/* Column 2: Address */}
+        <div className="flex flex-col">
+            <h4 className="text-lg font-semibold mb-4">Address</h4>
+        
+            <p className="text-gray-400 text-sm"> 
+              123 Platform Blvd, <br />
+              Suite 400, Global City, <br />
+              World 90210
+            </p>
+          </div>
+
+          {/* Column 3: Contact Info  */}
+          <div className="flex flex-col">
+            <h4 className="text-lg font-semibold mb-4">Contact</h4>
+            <nav className="flex flex-col space-y-2">
+              {accountLinks.map((link) => (
+                <Link key={link.name} href={link.href} className="text-gray-400 hover:text-blue-400 transition-colors app-footer-link">
+                  {link.name}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          {/* Column 4: Company Links */}
+          <div className="flex flex-col">
+            <h4 className="text-lg font-semibold mb-4">Company</h4>
+            <nav className="flex flex-col space-y-2">
+              {contactLinks.map((link) => (
+                <Link key={link.name} href={link.href} className="text-gray-400 hover:text-blue-400 transition-colors app-footer-link">
+                  {link.name}
+                </Link>
+              ))}
+            </nav>
+          </div>
+          
+          {/* Column 5: Resources Links */}
+          <div className="flex flex-col">
+            <h4 className="text-lg font-semibold mb-4">Resources</h4>
+            <nav className="flex flex-col space-y-2">
+              {resourceLinks.map((link) => (
+                <Link key={link.name} href={link.href} className="text-gray-400 hover:text-blue-400 transition-colors app-footer-link">
+                  {link.name}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+        </div>
+
+        {/* Small Bottom Text */}
+        <div className="text-center pt-8">
+            <p className="text-sm text-gray-500">
+                Crafted with passion by dedicated developers.
+            </p>
+        </div>
+        
+      </div>
     </footer>
   );
 };

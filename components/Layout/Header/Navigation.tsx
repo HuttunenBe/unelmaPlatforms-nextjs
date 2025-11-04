@@ -42,7 +42,9 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
         </Link>
         
       ))}
-      {!isUserLoggedIn && <Link className="app-nav-link" href="/register">Register</Link>}
+      {/* {!isUserLoggedIn && <Link className="app-nav-link" href="/register">Register</Link>} REMOVED THESE AND ADD IN HEADER REGISTER BUTTON -Jay */}
+
+
       {/** mobile menu part */}
       <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
         {mobileMenuOpen ? '✖' : '☰'} {/* From open to close */}
@@ -58,7 +60,7 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
                 </Link>
               </li>
             ))}
-            {!isUserLoggedIn && <Link href="/register">Register</Link>}
+            {/* {!isUserLoggedIn && <Link href="/register">Register</Link>} LOOK ABOVE! THESE CAN BE DELETED? */} 
           </ul>
         </div>
       )}

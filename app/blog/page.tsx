@@ -2,10 +2,10 @@ import { getBlogPosts } from '@/lib/strapi';
 import BlogSearchAndList from '@/components/Blog/BlogSearchAndList';
 import type { Blog } from '@/types/blog.types';
 import Image from 'next/image';
-
+ 
 export default async function BlogPage() {
   const blogs = await getBlogPosts();
-
+ 
   if (!blogs.length) {
     return (
       <div>
@@ -14,14 +14,14 @@ export default async function BlogPage() {
       </div>
     );
   }
-
+ 
   return (
     <div>
       <BlogSearchAndList
         initialBlogs={blogs}
         strapiUrl={process.env.STRAPI_URL || ''}
       />
-
+ 
       <h1>Blog</h1>
       {blogs.map((b: Blog) => (
         <div key={b.id}>
@@ -50,3 +50,5 @@ export default async function BlogPage() {
     </div>
   );
 }
+ 
+ 
