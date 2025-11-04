@@ -10,34 +10,28 @@ import UserSliderSection from '@/components/Home/UserSliderSection/UserSlider';
 import WorkflowSection from '@/components/Home/WorkFlowSection/WorkFlow';
 import { FC } from 'react';
 import Link from 'next/link';
+import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
 
 const Home: FC = () => {
   return (
+    <>
     <main>
       
-      <HeroSection
+<HeroSection/>
+<PartnersSection/>
+<ServicesGrid/>
 
-      />
-    <PartnersSection
+<MissionSection/>
 
-    />
-<ServicesGrid
-/>
+<TestimonialSection/>
 
-<MissionSection
-/>
+<UserSliderSection/>
 
-<TestimonialSection
-/>
-
-<UserSliderSection
-/>
-
-<WorkflowSection
-/>
-<NewsletterSection
-/>
+<WorkflowSection/>
+<NewsletterSection />
     </main>
+    <BackToTopButton />
+    </>
   );
 };
 

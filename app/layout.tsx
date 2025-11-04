@@ -4,6 +4,8 @@ import './globals.css';
 import Header from '@/components/Layout/Header/Header'; 
 import Footer from '@/components/Layout/Footer/Footer'; 
 import StoreProvider from '@/components/StoreProvider/StoreProvider';
+import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
+
 import { NextAuthProvider } from '@/components/NextAuthProvider/NextAuthProvider';
 
 const NAV_LINKS = [
@@ -45,6 +47,7 @@ export default function RootLayout({
         <Footer 
             copyrightHolder={COPYRIGHT_HOLDER} 
             />
+            <BackToTopButton />
       </body>
       </StoreProvider>
       </NextAuthProvider>
