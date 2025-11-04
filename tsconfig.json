@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "jest.config.js"  ],
+, "jest.config.js", "components/Common/ShowMoreButton/ShowMoreButton.jsx", "components/Categorization/BlogCategoryButtons.tsx"  ],
   "exclude": ["node_modules"]
 }
