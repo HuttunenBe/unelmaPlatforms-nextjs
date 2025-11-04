@@ -37,7 +37,6 @@ export default function BlogSearchAndList({
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      {/* Search bar */}
       <div className="flex items-center gap-2 mb-6">
         <SearchBar
           onSearch={handleSearch}
@@ -49,7 +48,7 @@ export default function BlogSearchAndList({
           <button
             type="button"
             onClick={handleClearSearch}
-            className="text-sm text-gray-600 hover:text-gray-900 underline"
+            className="text-sm underline cursor-pointer"
           >
             Clear
           </button>

@@ -39,12 +39,12 @@ export default function SearchBar({
         value={searchTerm}
         onChange={handleChange}
         aria-label={placeholder}
-        className="flex-grow px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none"
+        className="grow px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none"
       />
 
       <button
         type="submit"
-        className="px-3 py-2 text-gray-600 hover:text-gray-900 transition-colors"
+        className="px-3 py-2 bg-blue-500 cursor-pointer transition-colors"
         aria-label="Search"
       >
         🔎
