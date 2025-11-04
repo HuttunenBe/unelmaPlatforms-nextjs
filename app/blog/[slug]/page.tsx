@@ -9,9 +9,11 @@ export default async function BlogPostPage({
 }) {
   const { slug } = await params;
   const blog = await getBlogBySlug(slug);
-  const comments = await getCommentsByBlogId(blog.id);
+  const comments = await getCommentsByBlogId(blog?.id);
 
-  if (!blog) return <p className="text-center text-gray-600">Blog not found</p>;
+  if (!blog) return <p className="text-center text-gray-600 m-10">Blog not found</p>;
+
+  console.log(blog)
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
