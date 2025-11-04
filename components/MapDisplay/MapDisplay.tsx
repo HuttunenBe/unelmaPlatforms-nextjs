@@ -1,26 +1,43 @@
 'use client';
+import { useState } from 'react';
 
-export const Map = ({
-  location = 'Viru väljak 10111 Tallinn, Estonia',
-  zoom = 15,
-}: {
-  location?: string;
-  zoom?: number;
-}) => {
+export const MapDisplay = () => {
+  const locations = {
+    Estonia: 'Viru väljak 10111, Tallinn, Estonia',
+    Nepal: 'Ratnanagar, Chitwan 44204, Nepal',
+    Canada: '215 Anne Street N, Barrie, Ontario, Canada',
+  };
+
+  const [selectedLocations, setSelectedLocations] =
+    useState<keyof typeof locations>('Estonia');
+
   return (
     <div>
+      <select
+        value={selectedLocations}
+        onChange={e =>
+          setSelectedLocations(e.target.value as keyof typeof locations)
+        }
+      >
+        {Object.keys(locations).map(key => (
+          <option key={key} value={key}>
+            {key}
+          </option>
+        ))}
+      </select>
+
       <iframe
-        title={`Unelma Estonian ${location}`}
+        title={`Map ${selectedLocations}`}
         width="100%"
-        height="400px"
+        height="400"
         loading="lazy"
         style={{ border: 0 }}
         allowFullScreen
         referrerPolicy="no-referrer-when-downgrade"
         src={`https://www.google.com/maps?q=${encodeURIComponent(
-          location
-        )}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`}
-      ></iframe>
+          locations[selectedLocations]
+        )}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+      />
     </div>
   );
 };

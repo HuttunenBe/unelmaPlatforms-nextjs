@@ -8,32 +8,41 @@ export function ContactValidation(formValues: ContactFormValues): boolean {
   const message = (formValues.message || '').trim();
   const phone = (formValues.phone || '').trim();
 
-  if (!name || !email || !message) {
-    showErrorMessage('Missing Information. Please fill in required fields.');
+  if (!name) {
+    showErrorMessage('Name is required.');
     return false;
   }
 
-  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  if (emailRegex.test(email) === false) {
-     showErrorMessage('Please enter a valid email address.');
+  if (!email) {
+    showErrorMessage('Email is required');
     return false;
   }
 
-if (email.length < 5 || email.length > 70) {
-  if (email.length < 5) {
-    showErrorMessage('Email must be at least 5 characters.');
-  } else {
-    showErrorMessage('Email cannot be over 70 characters.');
+  if (!message) {
+    showErrorMessage('Message is required.');
+    return false;
   }
-  return false;
-}
-
 
   if (name.length < 2 || name.length > 60) {
     if (name.length < 2) {
       showErrorMessage('Name must be at least 2 characters long');
     } else {
       showErrorMessage('Message can not be over 2000 characters long.');
+    }
+    return false;
+  }
+
+  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+  if (!emailRegex.test(email)) {
+     showErrorMessage('Please enter a valid email address.');
+    return false;
+  }
+
+  if (email.length < 5 || email.length > 70) {
+    if (email.length < 5) {
+      showErrorMessage('Email must be at least 5 characters.');
+    } else {
+      showErrorMessage('Email cannot be over 70 characters.');
     }
     return false;
   }

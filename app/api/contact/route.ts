@@ -1,7 +1,16 @@
+import { validateContact } from '@/lib/contactValidation';
+import { ContactFormValues } from '@/types/contact.types';
+
 export async function POST(req: Request) {
   try {
-    const { name, email, phone, message } = await req.json();
+    const body: ContactFormValues = await req.json();
 
+      const error = validateContact(body);
+    if (error) {
+      return new Response(JSON.stringify({ error }), { status: 400 });
+    }
+
+    const { name, email, phone, message } = body;
     const apiEndpoint = process.env.UNELMA_API_ENDPOINT;
     const apiToken = process.env.YOUR_API_TOKEN;
     const listUid = process.env.UNELMA_LIST_UID_CONTACT;
@@ -29,13 +38,13 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       return new Response(
-        JSON.stringify({ error: data.message || 'Failed to subscribe' }),
+        JSON.stringify({ error: data.message || 'Failed to send message' }),
         { status: response.status }
       );
     }
 
     return new Response(
-      JSON.stringify({ message: 'Subscribed successfully' }),
+      JSON.stringify({ message: 'Message sent successfully' }),
       { status: 200 }
     );
   } catch (error) {
