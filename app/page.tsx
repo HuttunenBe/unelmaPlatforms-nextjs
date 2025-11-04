@@ -1,4 +1,4 @@
-import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
+// import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 import HeroSection from '@/components/Home/HeroSection/HeroSection';
 import MissionSection from '@/components/Home/MissionSection/MissionSection';
 import NewsletterSection from '@/components/Home/NewsLetterSection/NewsLetterSection';
