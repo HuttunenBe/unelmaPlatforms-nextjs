@@ -1,5 +1,6 @@
 import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 import { FC } from 'react';
+import Link from 'next/link';
 
 const Home: FC = () => {
   return (
@@ -9,8 +10,12 @@ const Home: FC = () => {
         <p>here will be some amazing content and other stuff</p>
         <p>and also some space frogs</p>
         <p>and cats, lots of cute cat videos</p>
-        <button>Learn More</button>
-        <button>Get Started</button>
+          <Link href="/about">
+      <button>Learn More</button> 
+      </Link>
+      <Link href="/contact">
+      <button>Get Started</button>
+      </Link>
 
         {/* change all this nonsense above :)*/}
 
