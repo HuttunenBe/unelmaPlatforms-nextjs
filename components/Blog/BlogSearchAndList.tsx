@@ -36,55 +36,73 @@ export default function BlogSearchAndList({
   };
 
   return (
-    <div>
-      <SearchBar
-        onSearch={handleSearch}
-        placeholder="Search blogs..."
-        value={searchQuery}
-      />
+    <div className="max-w-3xl mx-auto px-4 py-8">
+      {/* Search bar */}
+      <div className="flex items-center gap-2 mb-6">
+        <SearchBar
+          onSearch={handleSearch}
+          placeholder="Search blogs..."
+          value={searchQuery}
+        />
 
-      {searchQuery && (
-        <button type="button" onClick={handleClearSearch}>
-          Clear search
-        </button>
-      )}
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={handleClearSearch}
+            className="text-sm text-gray-600 hover:text-gray-900 underline"
+          >
+            Clear
+          </button>
+        )}
+      </div>
 
-      <h1 style={{ marginTop: "1rem" }}>Blog</h1>
+      <h1 className="text-2xl font-semibold mb-6 text-gray-800">Blog</h1>
 
       {initialBlogs.length > 0 ? (
-        initialBlogs.map((b: Blog) => (
-          <div
-            key={b.id}
-            style={{
-              borderBottom: "1px solid #ddd",
-              paddingBottom: "1rem",
-              marginBottom: "1rem",
-            }}
-          >
-            <h2>{b.title}</h2>
-            {b.image?.url && (
-              <Image
-                width={100}
-                height={100}
-                alt={b.title}
-                src={`${strapiUrl}${b.image.url}`}
-                unoptimized
-              />
-            )}
-            <p>{b.excerpt}</p>
-            <p>{b.author?.name}</p>
-            <p>{b.category?.name}</p>
-            <p style={{ fontSize: "0.9rem", color: "#555" }}>
-              Published:{" "}
-              {b.publishedDate
-                ? new Date(b.publishedDate).toLocaleDateString()
-                : "Unknown"}
-            </p>
-            <Link href={`/blog/${b.slug}`}>Read more</Link>
-          </div>
-        ))
+        <div className="space-y-8">
+          {initialBlogs.map((b: Blog) => (
+            <div
+              key={b.id}
+              className="border-b border-gray-200 pb-6 last:border-none"
+            >
+              <h2 className="text-xl font-medium mb-2">{b.title}</h2>
+
+              {b.image?.url && (
+                <div className="mb-3">
+                  <Image
+                    width={600}
+                    height={400}
+                    alt={b.title}
+                    src={`${strapiUrl}${b.image.url}`}
+                    unoptimized
+                    className="rounded-md w-full h-auto object-cover"
+                  />
+                </div>
+              )}
+
+              <p className="text-gray-700 mb-2">{b.excerpt}</p>
+
+              <div className="text-sm text-gray-500 space-x-2 mb-3">
+                <span>{b.author?.name || "Unknown Author"}</span>
+                <span>{b.category?.name || "Uncategorized"}</span>
+                <span>
+                  {b.publishedAt
+                    ? new Date(b.publishedAt).toLocaleDateString()
+                    : "Unknown date"}
+                </span>
+              </div>
+
+              <Link
+                href={`/blog/${b.slug}`}
+                className="text-blue-600 hover:underline text-sm"
+              >
+                Read more →
+              </Link>
+            </div>
+          ))}
+        </div>
       ) : (
-        <p>
+        <p className="text-center text-gray-600 mt-10">
           {searchQuery
             ? `No blog posts found matching “${searchQuery}”.`
             : "No blog posts available yet."}

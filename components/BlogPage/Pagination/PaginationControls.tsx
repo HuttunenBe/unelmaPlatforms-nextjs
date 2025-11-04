@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import React from "react";
 
 interface PaginationControlsProps {
   pagination: {
@@ -28,29 +27,31 @@ export default function PaginationControls({ pagination }: PaginationControlsPro
   };
 
   return (
-    <div style={styles.container}>
+    <div className="flex items-center justify-between gap-4 m-8">
       <button
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={!hasPrevPage}
-        style={{
-          ...styles.button,
-          ...(hasPrevPage ? styles.buttonActive : styles.buttonDisabled),
-        }}
+        className={`px-4 py-2 rounded-md border text-sm transition-colors duration-200 ${
+          hasPrevPage
+            ? "bg-gray-100 hover:bg-gray-200 text-gray-800 border-gray-300"
+            : "bg-gray-50 text-gray-400 border-gray-200 cursor-not-allowed"
+        }`}
       >
         ← Previous
       </button>
 
-      <span style={styles.text}>
+      <span className="text-sm text-gray-600">
         Page {pagination.page} of {pagination.pageCount}
       </span>
 
       <button
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={!hasNextPage}
-        style={{
-          ...styles.button,
-          ...(hasNextPage ? styles.buttonActive : styles.buttonDisabled),
-        }}
+        className={`px-4 py-2 rounded-md border text-sm transition-colors duration-200 ${
+          hasNextPage
+            ? "bg-gray-100 hover:bg-gray-200 text-gray-800 border-gray-300"
+            : "bg-gray-50 text-gray-400 border-gray-200 cursor-not-allowed"
+        }`}
       >
         Next →
       </button>
@@ -58,33 +59,3 @@ export default function PaginationControls({ pagination }: PaginationControlsPro
   );
 }
 
-const styles: Record<string, React.CSSProperties> = {
-  container: {
-    marginTop: "2rem",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    gap: "1rem",
-  },
-  button: {
-    padding: "0.5rem 1rem",
-    borderRadius: "6px",
-    border: "1px solid #ccc",
-    cursor: "pointer",
-    fontSize: "0.9rem",
-    transition: "all 0.2s ease-in-out",
-  },
-  buttonActive: {
-    backgroundColor: "#e6e6e6",
-    color: "#000",
-  },
-  buttonDisabled: {
-    backgroundColor: "#f2f2f2",
-    color: "#999",
-    cursor: "not-allowed",
-  },
-  text: {
-    fontSize: "0.9rem",
-    color: "#555",
-  },
-};

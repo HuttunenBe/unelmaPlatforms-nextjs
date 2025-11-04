@@ -8,7 +8,11 @@ interface SearchBarProps {
   value?: string;
 }
 
-export default function SearchBar({ onSearch, placeholder = "Search...", value = "" }: SearchBarProps) {
+export default function SearchBar({
+  onSearch,
+  placeholder = "Search...",
+  value = "",
+}: SearchBarProps) {
   const [searchTerm, setSearchTerm] = useState(value);
 
   useEffect(() => {
@@ -25,17 +29,26 @@ export default function SearchBar({ onSearch, placeholder = "Search...", value =
   };
 
   return (
-    <form className="searchBarForm" onSubmit={handleFormSubmit}>
+    <form
+      onSubmit={handleFormSubmit}
+      className="flex items-center w-full max-w-md border border-gray-300 rounded-md overflow-hidden bg-white shadow-sm focus-within:ring-2 focus-within:ring-blue-500 transition-all"
+    >
       <input
         type="text"
         placeholder={placeholder}
         value={searchTerm}
         onChange={handleChange}
-        className="searchBarInput"
         aria-label={placeholder}
+        className="flex-grow px-3 py-2 text-sm text-gray-800 placeholder-gray-400 focus:outline-none"
       />
-      {/* later will need to use proper icon or "search" text */}
-      <button type="submit">🔎</button>
+
+      <button
+        type="submit"
+        className="px-3 py-2 text-gray-600 hover:text-gray-900 transition-colors"
+        aria-label="Search"
+      >
+        🔎
+      </button>
     </form>
   );
 }
