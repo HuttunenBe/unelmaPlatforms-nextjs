@@ -8,19 +8,18 @@ interface CommentListProps {
 }
 
 export default function CommentList({ comments, blogId }: CommentListProps) {
-
-  console.log(comments)
   return (
-    <div>
-      {comments.length === 0 && <p>No comments yet.</p>}
-      
+    <div className="space-y-4">
+      {comments.length === 0 && (
+        <p className="text-gray-600">No comments yet. Be the first to share your thoughts!</p>
+      )}
+
       {comments.map((item: CommentItem) => (
         <Comment
           key={item.id}
           content={item.content}
           createdAt={item.createdAt}
-          // will fix later
-          author={item.users_permissions_user?.username ?? 'Someone'}
+          author={item.users_permissions_user?.username ?? "Someone"}
         />
       ))}
 
