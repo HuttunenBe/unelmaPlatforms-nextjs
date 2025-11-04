@@ -1,4 +1,5 @@
 import HeroSlider from '@/components/HeroSlider/HeroSlider';
+
 export default function UserSliderSection() {
   return (
     // Uses a simple white background for visual separation
