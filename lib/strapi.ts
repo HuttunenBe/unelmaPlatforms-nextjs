@@ -1,14 +1,20 @@
-export async function getBlogPosts(page = 1, pageSize = 5) {
+export async function getBlogPosts(page = 1, pageSize = 5, search?: string) {
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?populate=*&pagination[page]=${page}&pagination[pageSize]=${pageSize}`,
-      { cache: 'no-store' }
-    );
+    const params = new URLSearchParams({
+      "pagination[page]": page.toString(),
+      "pagination[pageSize]": pageSize.toString(),
+      "populate": "*",
+    });
 
-    if (!res.ok) {
-      console.error("Failed to fetch blogs:", res.status, res.statusText);
-      return { data: [], meta: null };
+    if (search) {
+      params.append("filters[$or][0][title][$containsi]", search);
+      params.append("filters[$or][1][excerpt][$containsi]", search);
     }
+
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?${params.toString()}`,
+      { cache: "no-store" }
+    );
 
     const json = await res.json();
     return json;
