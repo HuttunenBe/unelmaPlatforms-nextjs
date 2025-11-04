@@ -41,10 +41,10 @@ export default function NewsletterForm() {
       const data = await response.json();
       if (!response.ok) throw new Error('Failed to subscribe');
 
-      showSuccessMessage('Subsribed succesfully!');
+      showSuccessMessage('Thank you. Subscribed succesfully!');
       form.reset();
     } catch (error: any) {
-      showErrorMessage('Something went wrong.');
+      showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
     }
@@ -52,32 +52,40 @@ export default function NewsletterForm() {
 
   return (
     <div>
-      <h2>Subscribe to our Newsletter</h2>
-      <Image
-        src="/spacefrog.png"
-        alt="Unelma Platforms Logo"
-        width={50}
-        height={50}
-      />
-      <p>This is text paragraph</p>
+      <section>
+      <p>Let's fill it down</p>
+      <h2>First off, what are your name and email?</h2>
 
       <form onSubmit={onSubmit} aria-busy={loading} noValidate>
-        <label htmlFor="name">Name</label>
-        <input type="text" name="name" placeholder="Name" required></input>
-        <label htmlFor="name">Email</label>
+        <label htmlFor="newsletterName">Full Name</label>
+        <input
+          type="text"
+          name="name"
+          placeholder="John Wick"
+          id="newsletterName"
+          required
+        ></input>
+        <label htmlFor="newsletterEmail">Email</label>
         <input
           type="email"
           name="email"
-          placeholder="your@email.com"
+          id="newsletterEmail"
+          placeholder="me@email.com"
           required
         />
-        <label htmlFor="source">How did you find us?</label>
-        <select name="source">
-          <option value="">Choose one</option>
+        <label htmlFor="newsletterSource">Where did you hear from us?</label>
+        <select name="source" id="newsletterSource">
+          <option value="">Please choose on option</option>
           <option value="Social media">Social media</option>
           <option value="Friend">Friend</option>
         </select>
-
+        
+          <Image
+        src="/unelma.png"
+        alt="Unelma Platforms Logo"
+        width={40}
+        height={40}
+      />
         <button type="submit" disabled={loading}>
           {' '}
           {loading ? (
@@ -87,6 +95,13 @@ export default function NewsletterForm() {
           )}
         </button>
       </form>
-    </div>
+          <Image
+        src="/frontpageNewsletter.jpg"
+        alt="Image woman"
+        width={600}
+        height={600}
+      />
+      <p>"Every project we creare is built on trust, innovation and love for our clients. In cloud computing and cybersecurity we're not just solving probems - we're making the world better!" - Unelma</p>
+   </section> </div>
   );
 }
