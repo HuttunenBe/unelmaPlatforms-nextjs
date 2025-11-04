@@ -8,6 +8,7 @@ import TestimonialSection from '@/components/Home/TestimonialSection/Testimonial
 import UserSliderSection from '@/components/Home/UserSliderSection/UserSlider';
 import WorkflowSection from '@/components/Home/WorkFlowSection/WorkFlow';
 import { FC } from 'react';
+import Link from 'next/link';
 
 const Home: FC = () => {
   return (
