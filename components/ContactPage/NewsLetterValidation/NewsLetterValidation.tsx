@@ -9,8 +9,13 @@ export function NewsLetterValidation(
   const name = (formValues.name || '').trim();
   const source = (formValues.source || '').trim();
 
-  if (!name || !email) {
-    showErrorMessage('Missing Information. Please fill in required fields.');
+  if (!name) {
+    showErrorMessage('Name is required');
+    return false;
+  }
+
+  if (!email) {
+    showErrorMessage('Email is required.');
     return false;
   }
 
@@ -20,7 +25,7 @@ export function NewsLetterValidation(
   }
 
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-  if (emailRegex.test(email) === false) {
+  if (!emailRegex.test(email)) {
      showErrorMessage('Please enter a valid email address.');
     return false;
   }

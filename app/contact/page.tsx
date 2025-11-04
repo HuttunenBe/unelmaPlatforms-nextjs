@@ -5,7 +5,7 @@ import SocialmediaLinks from '@/components/Common/SocialmediaLinks/SocialmediaLi
 import ContactInfo from '@/components/ContactPage/ContactInfo/ContactInfo';
 /*import { MapProvider } from '@/providers/mapProvider';
 import { MapWrapper} from '@/components/Map/map';*/
-import { Map } from '@/components/Map/Map';
+import { MapDisplay } from '@/components/MapDisplay/MapDisplay';
 
 export default function Contact() {
   return (
@@ -15,7 +15,7 @@ export default function Contact() {
       <h2>Contact Unelma</h2>
       <ContactForm />
       <NewsletterForm />
-      <Map />
+      <MapDisplay />
     </div>
   );
 }
