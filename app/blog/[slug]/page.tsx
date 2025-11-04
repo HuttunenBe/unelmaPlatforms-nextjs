@@ -1,39 +1,54 @@
-import CommentList from "@/components/BlogPage/Comments/CommentList"
-import { getBlogBySlug, getCommentsByBlogId } from "@/lib/strapi"
-import Image from "next/image"
+import CommentList from "@/components/BlogPage/Comments/CommentList";
+import { getBlogBySlug, getCommentsByBlogId } from "@/lib/strapi";
+import Image from "next/image";
+import { BlocksRenderer } from "@strapi/blocks-react-renderer";
 
 export default async function BlogPostPage({
   params,
 }: {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params
-  const blog = await getBlogBySlug(slug)
+  const { slug } = await params;
+  const blog = await getBlogBySlug(slug);
+  const comments = await getCommentsByBlogId(blog?.id);
 
-  const comments = await getCommentsByBlogId(blog.id);
+  if (!blog) return <p className="text-center text-gray-600 m-10">Blog not found</p>;
 
-  if (!blog) return <p>Blog not found</p>
-  console.log(blog.content)
+  console.log(blog)
+
   return (
-    <div >
-
+    <div className="max-w-3xl mx-auto px-4 py-10">
       {blog.image?.url && (
         <Image
           src={`${process.env.STRAPI_URL}${blog.image.url}`}
           alt={blog.image.alternativeText || blog.title}
-          width={300}
-          height={300}
+          width={800}
+          height={500}
           unoptimized
+          className="rounded-lg mb-6 w-full h-auto object-cover shadow-sm"
         />
       )}
-      <p className="text-sm text-gray-500">Author: {blog.author?.name}</p>
-      <p className="text-sm text-gray-500">Category: {blog.category?.name}</p>
-       <p className="text-sm text-gray-500">
-        Published: {new Date(blog.publishedDate).toLocaleDateString()}
-      </p>
 
-      <h3 className="mt-6 font-semibold">Comments</h3>
-      <CommentList comments={comments} blogId={blog.id}/>
+      <h1 className="text-3xl font-semibold mb-3 text-gray-800">{blog.title}</h1>
+
+      <div className="flex flex-wrap gap-3 text-sm text-gray-500 mb-6">
+        <span>Author: {blog.author?.name || "Unknown"}</span>
+        <span>Category: {blog.category?.name || "Uncategorized"}</span>
+        <span>Published: {new Date(blog.publishedAt).toLocaleDateString()}</span>
+      </div>
+
+      <article className="prose prose-gray max-w-none mb-10">
+        {Array.isArray(blog.content) ? (
+          <BlocksRenderer content={blog.content} />
+        ) : (
+          <p className="text-gray-700">{blog.content || "No content available."}</p>
+        )}
+      </article>
+
+      <section>
+        <h3 className="text-xl font-semibold mb-4 text-gray-800">Comments</h3>
+        <CommentList comments={comments} blogId={blog.id} />
+      </section>
     </div>
   );
 }
