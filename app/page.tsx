@@ -1,3 +1,4 @@
+import HeroSlider from '@/components/HeroSlider/HeroSlider';
 // import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 import HeroSection from '@/components/Home/HeroSection/HeroSection';
 import MissionSection from '@/components/Home/MissionSection/MissionSection';
