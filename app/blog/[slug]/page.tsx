@@ -1,6 +1,7 @@
 import CommentList from "@/components/BlogPage/Comments/CommentList";
 import { getBlogBySlug, getCommentsByBlogId } from "@/lib/strapi";
 import Image from "next/image";
+import { BlocksRenderer } from "@strapi/blocks-react-renderer";
 
 export default async function BlogPostPage({
   params,
@@ -36,10 +37,13 @@ export default async function BlogPostPage({
         <span>Published: {new Date(blog.publishedAt).toLocaleDateString()}</span>
       </div>
 
-      <article
-        className="prose prose-gray max-w-none mb-10"
-        dangerouslySetInnerHTML={{ __html: blog.content }}
-      />
+      <article className="prose prose-gray max-w-none mb-10">
+        {Array.isArray(blog.content) ? (
+          <BlocksRenderer content={blog.content} />
+        ) : (
+          <p className="text-gray-700">{blog.content || "No content available."}</p>
+        )}
+      </article>
 
       <section>
         <h3 className="text-xl font-semibold mb-4 text-gray-800">Comments</h3>
