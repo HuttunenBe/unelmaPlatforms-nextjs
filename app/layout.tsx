@@ -4,6 +4,8 @@ import './globals.css';
 import Header from '@/components/Layout/Header/Header'; 
 import Footer from '@/components/Layout/Footer/Footer'; 
 import StoreProvider from '@/components/StoreProvider/StoreProvider';
+import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
+
 import { NextAuthProvider } from '@/components/NextAuthProvider/NextAuthProvider';
 
 const NAV_LINKS = [
@@ -37,12 +39,15 @@ export default function RootLayout({
             />
         
         {/* Main content area */}
-        <main style={{ minHeight: '100vh', padding: '20px' }}>{children}</main>
-
+        {/* <main style={{ minHeight: '100vh', padding: '20px' }}>{children}</main> */}
+        <main className='w-full'> 
+    {children}
+</main>
         {/* Pass the static data into the Footer */}
         <Footer 
             copyrightHolder={COPYRIGHT_HOLDER} 
             />
+            <BackToTopButton />
       </body>
       </StoreProvider>
       </NextAuthProvider>
