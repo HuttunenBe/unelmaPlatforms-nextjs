@@ -1,4 +1,5 @@
-import { getBlogBySlug } from "@/lib/strapi"
+import CommentList from "@/components/BlogPage/Comments/CommentList"
+import { getBlogBySlug, getCommentsByBlogId } from "@/lib/strapi"
 import Image from "next/image"
 
 export default async function BlogPostPage({
@@ -8,6 +9,8 @@ export default async function BlogPostPage({
 }) {
   const { slug } = await params
   const blog = await getBlogBySlug(slug)
+
+  const comments = await getCommentsByBlogId(blog.id);
 
   if (!blog) return <p>Blog not found</p>
   console.log(blog.content)
@@ -28,6 +31,9 @@ export default async function BlogPostPage({
        <p className="text-sm text-gray-500">
         Published: {new Date(blog.publishedDate).toLocaleDateString()}
       </p>
+
+      <h3 className="mt-6 font-semibold">Comments</h3>
+      <CommentList comments={comments} blogId={blog.id}/>
     </div>
   );
 }
