@@ -16,11 +16,6 @@ const BlogCategorization = ({ blogs }: CategorizationProps) => {
         new Date(a.publishedDate).getTime(),
     );
 
-  /*const filteredBlogs = blogs.filter(blog => {
-    const matchType = type ? blog.category?.name === type : true;
-    return matchType;
-  });*/
-
   return (
     <div>
       <BlogCategoryButtons setType={setType} />
