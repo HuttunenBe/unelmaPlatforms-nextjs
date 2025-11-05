@@ -5,7 +5,7 @@ import { FC } from 'react';
 import { useState, useEffect, useRef } from 'react';
 import { NavProps } from '@/types/navigation.types';
 
-const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
+const Navigation: FC<NavProps> = ({ navLinks }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef(null);
   {

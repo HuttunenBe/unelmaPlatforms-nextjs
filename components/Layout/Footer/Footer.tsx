@@ -56,25 +56,24 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
             <div className="mb-6">
                 <SocialmediaLinks style={{ height: 40 }} />
             </div>
-            <p className="text-sm text-gray-400 app-copyright">
-              &copy; {currentYear} {copyrightHolder}. All rights reserved.
-            </p>
+           
           </div>
 
         {/* Column 2: Address */}
         <div className="flex flex-col">
-            <h4 className="text-lg font-semibold mb-4">Address</h4>
+            <h4 className="text-lg font-semibold mb-4 text-blue-400">Address</h4>
         
             <p className="text-gray-400 text-sm"> 
-              123 Platform Blvd, <br />
-              Suite 400, Global City, <br />
-              World 90210
+            Unelma Platforms OÜ, <br />
+            Tallinn, Estonia region 10111, <br />
+            Estonia. Company <br />
+            Registry code: 16069962
             </p>
           </div>
 
           {/* Column 3: Contact Info  */}
           <div className="flex flex-col">
-            <h4 className="text-lg font-semibold mb-4">Contact</h4>
+            <h4 className="text-lg font-semibold mb-4 text-blue-400">Contact</h4>
             <nav className="flex flex-col space-y-2">
               {accountLinks.map((link) => (
                 <Link key={link.name} href={link.href} className="text-gray-400 hover:text-blue-400 transition-colors app-footer-link">
@@ -86,7 +85,7 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
 
           {/* Column 4: Company Links */}
           <div className="flex flex-col">
-            <h4 className="text-lg font-semibold mb-4">Company</h4>
+            <h4 className="text-lg font-semibold mb-4 text-blue-400">Company</h4>
             <nav className="flex flex-col space-y-2">
               {contactLinks.map((link) => (
                 <Link key={link.name} href={link.href} className="text-gray-400 hover:text-blue-400 transition-colors app-footer-link">
@@ -98,7 +97,7 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
           
           {/* Column 5: Resources Links */}
           <div className="flex flex-col">
-            <h4 className="text-lg font-semibold mb-4">Resources</h4>
+            <h4 className="text-lg font-semibold mb-4 text-blue-400">Resources</h4>
             <nav className="flex flex-col space-y-2">
               {resourceLinks.map((link) => (
                 <Link key={link.name} href={link.href} className="text-gray-400 hover:text-blue-400 transition-colors app-footer-link">
@@ -112,8 +111,8 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
 
         {/* Small Bottom Text */}
         <div className="text-center pt-8">
-            <p className="text-sm text-gray-500">
-                Crafted with passion by dedicated developers.
+        <p className="text-sm text-gray-400 app-copyright">
+              &copy; {currentYear} {copyrightHolder}. All rights reserved.
             </p>
         </div>
         
