@@ -107,9 +107,8 @@ export default function NewsletterForm() {
             />
             <button
               type="submit"
-              className="hidden"
               disabled={loading}
-              //className="p-4 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition-colors"
+              className="p-4 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition-colors"
             >
               {loading ? (
                 <LoadingSpinner size="small" color="#ab1ff1ff" />

@@ -1,4 +1,4 @@
-import NewsletterForm from '@/components/ContactPage/NewsletterForm/NewsletterForm';
+import NewsletterForm from '@/components/Newsletter/NewsletterForm/NewsletterForm';
 
 export default function NewsletterSection() {
   return (
