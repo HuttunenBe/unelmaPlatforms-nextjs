@@ -50,10 +50,10 @@ export default function Unsubscribe() {
   return (
     <section>
       <div className="max-w-md mx-auto m-8">
-        <h2 className="text-center text-3xl mb-10">
+<h2 className="text-center text-3xl font-bold mb-5 mt-10">
           We’re sorry to see you go
         </h2>
-        <p>Enter your email below to unsubscribe from our mailing list.</p>
+        <p className='text-center text-xl mb-10'>Enter your email below to unsubscribe from our mailing list.</p>
 
         <form
           onSubmit={onSubmit}
@@ -61,7 +61,7 @@ export default function Unsubscribe() {
           noValidate
           className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
         >
-          <label htmlFor="unsubscribeEmail">Email</label>
+          <label htmlFor="unsubscribeEmail" className='text-center text-xl font-bold  text-gray-700'>Email</label>
           <input
             type="email"
             name="email"
