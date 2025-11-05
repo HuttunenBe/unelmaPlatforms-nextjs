@@ -66,9 +66,9 @@ main {
 }
 
 /* 2. Main Navigation Bar (Logo | Nav | Auth) */
-.app-main-nav-container {
+/* .app-main-nav-container { */
   /* No border needed here, shadow on .app-header acts as separator */
-}
+/* } */
 
 .app-main-nav-content {
   max-width: 1200px;

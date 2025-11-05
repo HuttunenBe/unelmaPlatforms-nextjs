@@ -1,4 +1,4 @@
-import HeroSlider from '@/components/HeroSlider/HeroSlider';
+// import HeroSlider from '@/components/HeroSlider/HeroSlider';
 // import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 import HeroSection from '@/components/Home/HeroSection/HeroSection';
 import MissionSection from '@/components/Home/MissionSection/MissionSection';
@@ -9,7 +9,7 @@ import TestimonialSection from '@/components/Home/TestimonialSection/Testimonial
 import UserSliderSection from '@/components/Home/UserSliderSection/UserSlider';
 import WorkflowSection from '@/components/Home/WorkFlowSection/WorkFlow';
 import { FC } from 'react';
-import Link from 'next/link';
+// import Link from 'next/link';
 import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
 
 const Home: FC = () => {
