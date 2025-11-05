@@ -4,13 +4,13 @@ import { NewsletterFormValues } from '@/types/contact.types';
 export async function POST(req: Request) {
   try {
     const body: NewsletterFormValues = await req.json();
+    const { name, email, source } = body;
 
     const error = validateNewsletter(body);
     if (error) {
       return new Response(JSON.stringify({ error }), { status: 400 });
     }
 
-    const { name, email, source } = body;
     const apiEndpoint = process.env.UNELMA_API_ENDPOINT;
     const apiToken = process.env.YOUR_API_TOKEN;
     const listUid = process.env.UNELMA_LIST_UID;
@@ -21,30 +21,33 @@ export async function POST(req: Request) {
       });
     }
 
-    const response = await fetch(`${apiEndpoint}?api_token=${apiToken}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        EMAIL: email,
-        NAME: name,
-        FIND: source,
-        list_uid: listUid,
-        status: 'subscribed',
-      }),
-    });
+    const response = await fetch(
+      `${apiEndpoint}/subscribers?api_token=${apiToken}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          EMAIL: email,
+          NAME: name,
+          FIND: source,
+          list_uid: listUid,
+          status: 'subscribed',
+        }),
+      },
+    );
 
     const data = await response.json();
 
     if (!response.ok) {
       return new Response(
         JSON.stringify({ error: data.message || 'Failed to subscribe' }),
-        { status: response.status }
+        { status: response.status },
       );
     }
 
     return new Response(
       JSON.stringify({ message: 'Subscribed successfully' }),
-      { status: 200 }
+      { status: 200 },
     );
   } catch (error) {
     console.error(error);
