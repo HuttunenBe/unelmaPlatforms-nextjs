@@ -92,7 +92,7 @@ export default function ContactForm() {
         <input
           type="text"
           name="name"
-          placeholder="Name"
+          placeholder="Full name"
           id="contactName"
           className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
@@ -106,7 +106,9 @@ export default function ContactForm() {
           className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
         />
-        <label htmlFor="contactPhone">Phone Number</label>
+        <label htmlFor="contactPhone">
+          Phone Number <span className="text-gray-400 text-sm">(optional)</span>
+        </label>
         <input
           type="tel"
           name="phone"
