@@ -84,11 +84,14 @@ export default function NewsletterForm() {
             name="email"
             id="newsletterEmail"
             placeholder="me@email.com"
-            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 "
             required
           />
 
-          <label htmlFor="newsletterSource">Where did you hear from us?</label>
+          <label htmlFor="newsletterSource">
+            Where did you hear from us?{' '}
+            <span className="text-gray-400 text-sm">(optional)</span>
+          </label>
           <select
             name="source"
             id="newsletterSource"
