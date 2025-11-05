@@ -49,21 +49,33 @@ export default function Unsubscribe() {
 
   return (
     <section>
-      <div>
-        <h2>We’re sorry to see you go</h2>
+      <div className="max-w-md mx-auto m-8">
+        <h2 className="text-center text-3xl mb-10">
+          We’re sorry to see you go
+        </h2>
         <p>Enter your email below to unsubscribe from our mailing list.</p>
 
-        <form onSubmit={onSubmit} aria-busy={loading} noValidate>
+        <form
+          onSubmit={onSubmit}
+          aria-busy={loading}
+          noValidate
+          className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
+        >
           <label htmlFor="unsubscribeEmail">Email</label>
           <input
             type="email"
             name="email"
             id="unsubscribeEmail"
             placeholder="Enter your email"
+            className="border border-gray-300 p-3 text-gray-700 rounded-md"
             required
           />
 
-          <button type="submit" disabled={loading}>
+          <button
+            type="submit"
+            disabled={loading}
+            className="rounded-md bg-blue-600 text-white p-4"
+          >
             {loading ? (
               <LoadingSpinner size="small" color="#ff4d4f" />
             ) : (
