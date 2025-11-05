@@ -51,7 +51,7 @@ const services = [
           </h2>
   
           {/* 6-Item Grid Container: 1 column on mobile, 2 on medium, 3 on large screens */}
-          <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-8">
+          <div className="grid grid-cols-3 gap-8">
             
             {services.map((service) => (
               <div 
@@ -70,7 +70,7 @@ const services = [
                 </h3>
   
                 {/* Description */}
-                <p className="text-gray-600 mb-6 flex-grow">
+                <p className="text-gray-600 mb-6 grow">
                   {service.description}
                 </p>
   

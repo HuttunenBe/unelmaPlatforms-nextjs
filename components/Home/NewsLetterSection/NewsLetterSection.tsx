@@ -5,7 +5,7 @@ export default function NewsletterSection() {
     // Uses a light gray background and minimal padding for a compact look
     <section className="w-full bg-gray-100 flex flex-col items-center py-16">
       {/* Centering Wrapper: Max-Width, Centering, Padding */}
-      /*{' '}
+      
       <div className="w-full max-w-xl mx-auto px-10 flex flex-col items-center text-center">
         <h2 className="text-3xl font-bold text-gray-900 mb-6">
           Subscribe to Our Newsletter
@@ -22,7 +22,7 @@ export default function NewsletterSection() {
             type="email"
             placeholder="Enter your email address"
             // Input field takes up most of the space
-            className="flex-grow p-4 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+            className="grow p-4 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
             readOnly // Placeholder, not functional yet
           />
           <button
