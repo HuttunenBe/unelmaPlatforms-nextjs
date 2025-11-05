@@ -63,15 +63,16 @@ export default function HeroSlider() {
   };
 
   return (
-    <div className="slider-container">
+    <div className="slider-container"> 
+      
+     
       <div
-        className="slider-track"
+        className="slider-track" 
         style={{
           transform: `translateX(-${activeIndex * 100}%)`,
         }}
       >
-        <div className="slider-track flex overflow-x-auto space-x-4">
-
+      
         {mockSlides.map(slide => (
           <div key={slide.id} className="slide-item">
             <Image
@@ -85,15 +86,13 @@ export default function HeroSlider() {
             <h2>{slide.title}</h2>
             <p>{slide.subtitle}</p>
 
-            {/* Replace <a> with a Next.js <Link> later */}
             <a href="#" className="slider-button">
               {slide.buttonText}
             </a>
           </div>
         ))}
-      </div>
-
-      {/* Navigation Controls */}
+      </div> 
+     
       <button onClick={goToPrev} className="slider-control prev">
         &#10094; {/* Left arrow */}
       </button>
@@ -111,7 +110,7 @@ export default function HeroSlider() {
           ></span>
         ))}
       </div>
-      </div>
-          </div>
+          
+    </div> 
   );
 }
