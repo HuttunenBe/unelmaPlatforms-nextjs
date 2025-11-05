@@ -1,0 +1,138 @@
+'use client';
+import { useState } from 'react';
+import Image from 'next/image';
+import {
+  showSuccessMessage,
+  showErrorMessage,
+} from '../../Common/SweetAlert/SweetAlert';
+import { NewsletterFormValues } from '@/types/contact.types';
+import { NewsLetterValidation } from '../NewsLetterValidation/NewsLetterValidation';
+import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
+
+export default function NewsletterForm() {
+  const [loading, setLoading] = useState(false);
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (loading) return;
+
+    const form = e.currentTarget;
+    const formValues: NewsletterFormValues = Object.fromEntries(
+      new FormData(form).entries(),
+    ) as unknown as NewsletterFormValues;
+
+    formValues.name = (formValues.name || '').trim();
+    formValues.email = (formValues.email || '').trim().toLowerCase();
+    formValues.source = (formValues.source || '').trim();
+
+    if (!NewsLetterValidation(formValues)) return;
+
+    setLoading(true);
+
+    try {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
+      const response = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formValues),
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error('Failed to subscribe');
+
+      showSuccessMessage('Thank you. Subscribed succesfully!');
+      form.reset();
+    } catch (error: any) {
+      showErrorMessage('Something went wrong. Try again!');
+    } finally {
+      setLoading(false);
+    }
+  };
+  return (
+    // Uses a light gray background and minimal padding for a compact look
+
+    <section className="w-full bg-gray-100 flex flex-col items-center py-16">
+      {/* Centering Wrapper: Max-Width, Centering, Padding */}
+      <div className="w-full max-w-xl mx-auto px-10 flex flex-col items-center text-center">
+        <p className="text-lg text-gray-600 mb-8">Let's fill it down</p>
+
+        <h2 className="text-3xl font-bold text-gray-900 mb-6">
+          First off, what are your name and email?
+        </h2>
+        {/* Placeholder for the Newsletter Form */}
+
+        <form
+          onSubmit={onSubmit}
+          aria-busy={loading}
+          noValidate
+          className="w-full flex flex-col gap-4"
+        >
+          <label htmlFor="newsletterName">Full Name</label>
+          <input
+            type="text"
+            name="name"
+            id="newsletterName"
+            placeholder="John Wick"
+            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+            required
+          />
+
+          <label htmlFor="newsletterEmail">Email</label>
+          <input
+            type="email"
+            name="email"
+            id="newsletterEmail"
+            placeholder="me@email.com"
+            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+            required
+          />
+
+          <label htmlFor="newsletterSource">Where did you hear from us?</label>
+          <select
+            name="source"
+            id="newsletterSource"
+            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+          >
+            <option value="">Please choose an option</option>
+            <option value="Social media">Social media</option>
+            <option value="Friend">Friend</option>
+          </select>
+          <div className="flex flex-col items-center mt-4">
+            <Image
+              src="/unelma.png"
+              alt="Unelma Platforms Logo"
+              width={40}
+              height={40}
+            />
+            <button
+              type="submit"
+              disabled={loading}
+              className="p-4 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition-colors"
+            >
+              {loading ? (
+                <LoadingSpinner size="small" color="#ab1ff1ff" />
+              ) : (
+                'Send Message'
+              )}
+            </button>
+          </div>
+        </form>
+
+        <Image
+          src="/frontpageNewsletter.jpg"
+          alt="Image woman"
+          width={600}
+          height={600}
+          className="mt-8"
+        />
+
+        <p className="mt-4 text-gray-700 text-center">
+          "Every project we create is built on trust, innovation and love for
+          our clients. In cloud computing and cybersecurity, we're not just
+          solving problems - we're making the world better!" - Unelma
+        </p>
+      </div>
+    </section>
+  );
+}

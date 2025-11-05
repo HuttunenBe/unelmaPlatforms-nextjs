@@ -17,7 +17,7 @@ export default function ContactForm() {
 
     const form = e.currentTarget;
     const formValues: ContactFormValues = Object.fromEntries(
-      new FormData(form).entries()
+      new FormData(form).entries(),
     ) as unknown as ContactFormValues;
 
     formValues.name = (formValues.name || '').trim();
@@ -39,7 +39,7 @@ export default function ContactForm() {
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}));
         throw new Error(
-          errorData.message || `HTTP error! Status: ${response.status}`
+          errorData.message || `HTTP error! Status: ${response.status}`,
         );
       }
 
@@ -47,7 +47,7 @@ export default function ContactForm() {
       await new Promise(resolve => setTimeout(resolve, 1000));
 
       showSuccessMessage(
-        'Thank you for reaching out! We’ll get back to you soon.'
+        'Thank you for reaching out! We’ll get back to you soon.',
       );
       form.reset();
     } catch (error: any) {
@@ -79,15 +79,22 @@ export default function ContactForm() {
   }; */
 
   return (
-    <div>
-      <h2>Keep In Touch</h2>
-      <form onSubmit={onSubmit} aria-busy={loading} noValidate>
+    <div className="max-w-md mx-auto m-8">
+      <h2 className="text-center text-3xl mb-10">Keep In Touch</h2>
+
+      <form
+        onSubmit={onSubmit}
+        aria-busy={loading}
+        noValidate
+        className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
+      >
         <label htmlFor="contactName">Your Name</label>
         <input
           type="text"
           name="name"
           placeholder="Name"
           id="contactName"
+          className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
         />
         <label htmlFor="contactEmail">Your Email</label>
@@ -96,6 +103,7 @@ export default function ContactForm() {
           name="email"
           placeholder="your@email.com"
           id="contactEmail"
+          className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
         />
         <label htmlFor="contactPhone">Phone Number</label>
@@ -104,14 +112,20 @@ export default function ContactForm() {
           name="phone"
           placeholder="+1234567890"
           id="contactPhone"
+          className="border border-gray-300 p-3 text-gray-700 rounded-md"
         />
         <label htmlFor="contactMessage">Message</label>
         <textarea
           name="message"
           placeholder="How can we help?"
           id="contactMessage"
+          className="border border-gray-300 p-3 text-gray-700 rounded-md"
         />
-        <button type="submit" disabled={loading}>
+        <button
+          type="submit"
+          disabled={loading}
+          className="rounded-md bg-blue-600 text-white p-4"
+        >
           {' '}
           {loading ? (
             <LoadingSpinner size="small" color="#FF00FF" />

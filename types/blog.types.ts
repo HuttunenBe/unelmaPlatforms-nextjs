@@ -6,7 +6,7 @@ export interface Blog {
   author?: { name: string };
   category?: { name: string };
   image?: { url: string; alternativeText?: string };
-  publishedDate: Date;
+  publishedAt: Date;
   //date? 
 }
 
@@ -21,4 +21,18 @@ export interface ShowMoreButtonProps {
 
 export interface CategorizationProps {
   blogs: Blog[];
+}
+
+export interface BlogCategory {
+  id: number;
+  name: string;
+  slug: string;
+}
+
+export interface BlogSearchAndListProps {
+  initialBlogs: Blog[];
+  strapiUrl: string;
+  initialSearch?: string;
+  categories: BlogCategory[];
+  initialCategory?: string;
 }

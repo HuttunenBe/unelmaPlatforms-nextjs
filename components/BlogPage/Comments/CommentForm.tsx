@@ -14,15 +14,12 @@ interface CommentFormProps {
 export default function CommentForm({ blogId }: CommentFormProps) {
   const { data: session } = useSession();
   const [content, setContent] = useState("");
-
   const [state, formAction] = useActionState(postCommentAction, {
     success: false,
     message: "",
   });
 
-  if (!session) {
-    return <SocialLoginPrompt />;
-  }
+  if (!session) return <SocialLoginPrompt />;
 
   const handleSubmit = (formData: FormData) => {
     formAction(formData);
@@ -30,16 +27,14 @@ export default function CommentForm({ blogId }: CommentFormProps) {
   };
 
   return (
-    <div style={{ maxWidth: "30rem", margin: "1rem 0" }}>
+    <div className="max-w-lg mt-6">
       <form
         action={handleSubmit}
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "0.5rem",
-        }}
+        className="flex flex-col gap-3"
       >
-        <label htmlFor="content">Your comment</label>
+        <label htmlFor="content" className="text-sm font-medium text-gray-700">
+          Your comment
+        </label>
         <textarea
           id="content"
           name="content"
@@ -47,12 +42,7 @@ export default function CommentForm({ blogId }: CommentFormProps) {
           value={content}
           onChange={(e) => setContent(e.target.value)}
           required
-          style={{
-            minHeight: "5rem",
-            padding: "0.5rem",
-            borderRadius: "0.5rem",
-            border: "1px solid #ccc",
-          }}
+          className="min-h-[5rem] p-3 border border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <input type="hidden" name="blogId" value={blogId} />
 
@@ -60,10 +50,9 @@ export default function CommentForm({ blogId }: CommentFormProps) {
 
         {state.message && (
           <p
-            style={{
-              color: state.success ? "green" : "red",
-              marginTop: "0.5rem",
-            }}
+            className={`text-sm mt-1 ${
+              state.success ? "text-green-600" : "text-red-600"
+            }`}
           >
             {state.message}
           </p>
@@ -79,17 +68,13 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      style={{
-        padding: "0.5rem 1rem",
-        borderRadius: "0.5rem",
-        border: "none",
-        backgroundColor: pending ? "#aaa" : "#0070f3",
-        color: "white",
-        cursor: pending ? "not-allowed" : "pointer",
-      }}
+      className={`px-4 py-2 rounded-md text-white text-sm transition-colors ${
+        pending
+          ? "bg-gray-400 cursor-not-allowed"
+          : "bg-blue-600 hover:bg-blue-700"
+      }`}
     >
       {pending ? "Sending..." : "Send Comment"}
     </button>
   );
 }
-

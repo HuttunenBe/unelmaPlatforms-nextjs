@@ -1,27 +1,69 @@
-export async function getBlogPosts() {
+export async function getBlogCategories() {
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?populate=*`, {
-      cache: 'no-store',
-    });
+    const res = await fetch(
+      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/categories`,
+      { cache: "no-store" }
+    );
 
-    if (!res.ok) {
-      console.error("Failed to fetch blogs:", res.status, res.statusText);
-      return [];
-    }
+    if (!res.ok) throw new Error("Failed to fetch categories");
 
     const { data } = await res.json();
-    return data || [];
+    return data ?? [];
   } catch (err) {
-    console.error("Error fetching blogs:", err);
+    console.error("Error fetching categories:", err);
     return [];
   }
 }
 
-export async function getBlogBySlug(slug: string) {
+export async function getBlogPosts(
+  page = 1,
+  pageSize = 5,
+  search?: string,
+  category?: string
+) {
+  try {
+    const params = new URLSearchParams({
+      "pagination[page]": String(page),
+      "pagination[pageSize]": String(pageSize),
+      "populate": "*",
+    });
+
+    if (search?.trim()) {
+      params.append("filters[$or][0][title][$containsi]", search);
+      params.append("filters[$or][1][excerpt][$containsi]", search);
+    }
+
+    if (category?.trim()) {
+      params.append("filters[category][slug][$eq]", category);
+    }
+
+    console.log(params)
+    const url = `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?${params.toString()}`;
+
+    const res = await fetch(url, { cache: "no-store" });
+
+    if (!res.ok) throw new Error(`Strapi error: ${res.status}`);
+
+    const json = await res.json();
+    return json ?? { data: [], meta: null };
+  } catch (err) {
+    console.error("Error fetching blogs:", err);
+    return { data: [], meta: null };
+  }
+}
+
+
+
+export async function getBlogBySlug(slug?: string) {
+  if (!slug) {
+    console.warn("getBlogBySlug called without slug");
+    return null;
+  }
+
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?filters[slug][$eq]=${slug}&populate=*`,
-      { cache: 'no-store' }
+      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?filters[slug][$eq]=${encodeURIComponent(slug)}&populate=*`,
+      { cache: "no-store" }
     );
 
     if (!res.ok) {
@@ -37,16 +79,25 @@ export async function getBlogBySlug(slug: string) {
   }
 }
 
-export async function getCommentsByBlogId(blogId: number) {
+
+export async function getCommentsByBlogId(blogId?: number) {
+  if (!blogId) {
+    console.warn("getCommentsByBlogId called without blogId");
+    return [];
+  }
+
   try {
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/comments?filters[blog][id][$eq]=${blogId}&populate=*`,
-      { cache: 'no-store' }
+      { cache: "no-store" }
     );
+
+    if (!res.ok) throw new Error(`Strapi error: ${res.status}`);
+
     const { data } = await res.json();
-    return data || [];
-  } catch (error) {
-    console.error("Error fetching comments:", error);
+    return data ?? [];
+  } catch (err) {
+    console.error("Error fetching comments:", err);
     return [];
   }
 }

@@ -1,6 +1,6 @@
 'use client';
 import ContactForm from '@/components/ContactPage/ContactForm/ContactForm';
-import NewsletterForm from '@/components/ContactPage/NewsletterForm/NewsletterForm';
+import NewsletterForm from '@/components/Newsletter/NewsletterForm/NewsletterForm';
 import SocialmediaLinks from '@/components/Common/SocialmediaLinks/SocialmediaLinks';
 import ContactInfo from '@/components/ContactPage/ContactInfo/ContactInfo';
 /*import { MapProvider } from '@/providers/mapProvider';
@@ -10,11 +10,11 @@ import { MapDisplay } from '@/components/MapDisplay/MapDisplay';
 export default function Contact() {
   return (
     <div>
-      <p>This is contact page</p>
+      <h2 className="text-4xl text-center m-8 mt-20">
+        We would like to hear from you!
+      </h2>
       <ContactInfo />
-      <h2>Contact Unelma</h2>
       <ContactForm />
-      <NewsletterForm />
       <MapDisplay />
     </div>
   );

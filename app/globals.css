@@ -1,6 +1,10 @@
-@tailwind base;
+@import "tailwindcss";
+
+/* commented out because it start giving an error when i added tailwind import */
+
+/* @tailwind base;
 @tailwind components;
-@tailwind utilities;
+@tailwind utilities; */
 
 html,
 body {
