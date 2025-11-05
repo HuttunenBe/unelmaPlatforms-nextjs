@@ -1,5 +1,7 @@
 import NextAuth, { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import GoogleProvider from "next-auth/providers/google";
+import FacebookProvider from "next-auth/providers/facebook";
 
 export const authOptions: NextAuthOptions = {
   session: {
@@ -39,26 +41,46 @@ export const authOptions: NextAuthOptions = {
         };
       },
     }),
-  ],
- callbacks: {
-  async jwt({ token, user }) {
-    if (user) {
-      token.jwt = user.jwt;
-      token.id = user.id;
-      token.name = user.name;
-      token.email = user.email;
-    }
-    return token;
-  },
-    async session({ session, token }) {
-    if (token?.jwt) session.jwt = token.jwt as string;
-    if (token?.id && session.user) {
-      session.user.id = token.id as number;
-    }
-    return session;
-  },
-},
 
+     GoogleProvider({
+      clientId: process.env.GOOGLE_CLIENT_ID!,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+    }),
+
+     FacebookProvider({
+      clientId: process.env.FACEBOOK_CLIENT_ID!,
+      clientSecret: process.env.FACEBOOK_CLIENT_SECRET!,
+    }),
+  ],
+  callbacks: {
+    async jwt({ token, user, account }) {
+      if (user) {
+        token.jwt = user.jwt;
+        token.id = user.id;
+        token.name = user.name;
+        token.email = user.email;
+      }
+
+      if (account?.provider) {
+        token.provider = account.provider;
+      }
+
+      return token;
+    },
+
+    async session({ session, token }) {
+      if (token?.jwt) session.jwt = token.jwt as string;
+      if (token?.id && session.user) {
+        session.user.id = token.id as number;
+      }
+
+      if (token?.provider) {
+        session.provider = token.provider as string;
+      }
+
+      return session;
+    },
+  },
 };
 
 export default NextAuth(authOptions);
