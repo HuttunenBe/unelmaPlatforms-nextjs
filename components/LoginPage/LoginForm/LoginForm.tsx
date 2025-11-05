@@ -5,6 +5,7 @@ import { signIn } from 'next-auth/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signInFormSchema } from '@/lib/schemas/user.schema';
+import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner'; // если у тебя уже есть
 
 export default function LoginForm() {
   const [error, setError] = useState<string | null>(null);
@@ -38,37 +39,64 @@ export default function LoginForm() {
     if (res?.error) {
       setError(res.error);
     } else {
-      console.log('Login successful!');
       router.push('/profile');
     }
   };
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', maxWidth: '30rem', margin: '3rem auto' }}>
-      <h2>Login To Your Account</h2>
-      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', width: '100%' }}>
+    <div className="max-w-md mx-auto m-8">
+      <h2 className="text-center text-3xl mb-10 text-gray-800">Login to Your Account</h2>
+
+      <form
+        onSubmit={handleSubmit}
+        className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
+      >
         <label htmlFor="username">Username</label>
-        <input type="text" name="username" required />
+        <input
+          type="text"
+          name="username"
+          placeholder="Your username"
+          className="border border-gray-300 p-3 text-gray-700 rounded-md"
+          required
+        />
 
         <label htmlFor="password">Password</label>
-        <input type="password" name="password" required />
+        <input
+          type="password"
+          name="password"
+          placeholder="••••••••"
+          className="border border-gray-300 p-3 text-gray-700 rounded-md"
+          required
+        />
 
-        <button type="submit" disabled={loading}>
-          {loading ? 'Signing In...' : 'Sign In'}
+        <div className="flex items-center gap-2">
+          <input type="checkbox" id="remember" className="h-4 w-4" />
+          <label htmlFor="remember" className="text-sm text-gray-700">
+            Remember Me
+          </label>
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="rounded-md bg-blue-600 text-white p-4 hover:bg-blue-700 transition flex justify-center"
+        >
+          {loading ? <LoadingSpinner size="small" color="#fff" /> : 'Sign In'}
         </button>
+
+        {error && (
+          <p className="text-red-500 text-center mt-2 text-sm">{error}</p>
+        )}
       </form>
 
-      <div>
-        <label htmlFor="remember">Remember Me</label>
-        <input type="checkbox" id="remember" />
+      <div className="flex flex-col items-center mt-4 text-blue-700 text-sm gap-1">
+        <Link href="/register" className="hover:underline">
+          Create New Account?
+        </Link>
+        <Link href="/forgot-password" className="hover:underline">
+          Forgot Password?
+        </Link>
       </div>
-
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '0.5rem' }}>
-        <Link href="/register">Create New Account?</Link>
-        <Link href="/forgot-password">Forgot Password?</Link>
-      </div>
-
-      {error && <p style={{ color: 'red', textAlign: 'center', marginTop: '0.5rem' }}>{error}</p>}
     </div>
   );
 }
