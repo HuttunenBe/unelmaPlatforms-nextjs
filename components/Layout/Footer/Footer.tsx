@@ -48,7 +48,7 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
           {/* Column 1: Logo, Social Media, Copyrights */}
           <div className="flex flex-col items-start">
             <Image
-              src="/spacefrog.png" 
+              src="/unelma.png" 
               alt="Company Logo"
               width={60}
               height={60}

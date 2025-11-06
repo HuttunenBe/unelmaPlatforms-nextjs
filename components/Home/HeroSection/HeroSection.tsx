@@ -30,7 +30,7 @@ export default function HeroSection() {
         
         {/* 1. Logo  */}
         <Image
-          src="/spacefrog.png" 
+          src="/unelma.png" 
           alt="Company Logo"
           width={150}
           height={150}

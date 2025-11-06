@@ -19,7 +19,8 @@ export async function getBlogPosts(
   page = 1,
   pageSize = 5,
   search?: string,
-  category?: string
+  category?: string,
+  tag?: string
 ) {
   try {
     const params = new URLSearchParams({
@@ -37,7 +38,10 @@ export async function getBlogPosts(
       params.append("filters[category][slug][$eq]", category);
     }
 
-    console.log(params)
+    if (tag?.trim()) {
+      params.append("filters[tags][slug][$eq]", tag);
+    }
+
     const url = `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?${params.toString()}`;
 
     const res = await fetch(url, { cache: "no-store" });
@@ -51,8 +55,6 @@ export async function getBlogPosts(
     return { data: [], meta: null };
   }
 }
-
-
 
 export async function getBlogBySlug(slug?: string) {
   if (!slug) {
