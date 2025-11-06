@@ -65,7 +65,7 @@ export const authOptions: NextAuthOptions = {
 
   callbacks: {
     async signIn({ user, account }) {
-      if (account?.provider === "google" || account?.provider === "facebook") {
+      if (account?.provider === "google" || account?.provider === "facebook" || account?.provider == "github") {
         try {
           const checkRes = await fetch(
             `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users?filters[email][$eq]=${user.email}`
