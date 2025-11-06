@@ -39,11 +39,16 @@ export default function NewsletterForm() {
       });
 
       const data = await response.json();
-      if (!response.ok) throw new Error('Failed to subscribe');
 
-      showSuccessMessage('Thank you. Subscribed succesfully!');
+      if (!response.ok) {
+        showErrorMessage(data.error || 'Something went wrong.');
+        return;
+      }
+      await new Promise(resolve => setTimeout(resolve, 700));
+
+      showSuccessMessage(data.message);
       form.reset();
-    } catch (error: any) {
+    } catch (error) {
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
@@ -87,11 +92,12 @@ export default function NewsletterForm() {
 
             <label htmlFor="newsletterSource">
               Where did you hear from us?
+              <span className="text-gray-400 text-sm ml-1">(optional)</span>
             </label>
             <select
               name="source"
               id="newsletterSource"
-              className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+              className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 "
             >
               <option value="">Please choose an option</option>
               <option value="Social media">Social media</option>
