@@ -9,7 +9,7 @@ export default function HeroSection() {
      
       
       {/* Content Container  */}
-      <div className="relative z-10 flex flex-col items-center text-center p-8 max-w-4xl mt-[-200] ">
+      <div className="relative z-10 flex flex-col items-center text-center p-8 max-w-4xl ">
         
         {/* 1. Logo  */}
         <Image
