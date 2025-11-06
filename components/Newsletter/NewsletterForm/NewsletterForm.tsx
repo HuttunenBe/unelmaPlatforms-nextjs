@@ -51,10 +51,9 @@ export default function NewsletterForm() {
   };
   return (
     // Uses a light gray background and minimal padding for a compact look
-
-    <section className="w-full bg-gray-100 flex flex-col items-center py-16">
-      {/* Centering Wrapper: Max-Width, Centering, Padding */}
-      <div className="w-full max-w-xl mx-auto px-10 flex flex-col items-center text-center">
+    <section className="w-full bg-gray-100 py-16">
+      <div className="w-full max-w-6xl mx-auto px-10 grid md:grid-cols-2 gap-12 items-center">
+        <div className="flex flex-col items-center text-center md:text-left"></div>
         <p className="text-lg text-gray-600 mb-8">Let's fill it down</p>
 
         <h2 className="text-3xl font-bold text-gray-900 mb-6">
@@ -84,12 +83,11 @@ export default function NewsletterForm() {
             name="email"
             id="newsletterEmail"
             placeholder="me@email.com"
-            
-            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 "
+            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
             required
           />
 
-          <label htmlFor="newsletterSource">Where did you hear from us?   <span className="text-gray-400 text-sm">(optional)</span></label>
+          <label htmlFor="newsletterSource">Where did you hear from us?</label>
           <select
             name="source"
             id="newsletterSource"
@@ -120,20 +118,28 @@ export default function NewsletterForm() {
           </div>
         </form>
 
-        <Image
-          src="/frontpageNewsletter.jpg"
-          alt="Image woman"
-          width={600}
-          height={600}
-          className="mt-8"
-        />
+        {/* RIGHT COLUMN: Image with Text Overlay */}
+        <div className="relative rounded-lg overflow-hidden shadow-lg">
+          <Image
+            src="/frontpageNewsletter.jpg"
+            alt="Woman"
+            width={600}
+            height={600}
+            className="w-full object-cover"
+          />
 
-        <p className="mt-4 text-gray-700 text-center">
-          "Every project we create is built on trust, innovation and love for
-          our clients. In cloud computing and cybersecurity, we're not just
-          solving problems - we're making the world better!" - Unelma
-        </p>
+          {/* Overlay Text */}
+          <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center px-6">
+            <p className="text-white text-lg md:text-xl text-center font-semibold drop-shadow-lg">
+              "Every project we create is built on trust, innovation and love for
+              our clients. In cloud computing and cybersecurity, we're not just
+              solving problems — we're making the world better!"
+            </p>
+          </div>
+        </div>
+
       </div>
+      
     </section>
-  );
+  )
 }
