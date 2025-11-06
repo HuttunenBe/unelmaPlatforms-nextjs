@@ -10,7 +10,7 @@ export default function UserSliderSection() {
           Our happy clients
         </h2>
 
-        {/* Placeholder for the Testimonial Slider */}
+        {/* Placeholder for the Testimonial Slider
         <div className="w-full max-w-4xl bg-gray-100 p-12 border border-gray-300 rounded-lg shadow-inner">
           <p className="text-xl font-medium text-gray-600 mb-4">
             [SLIDER CONTAINER PLACEHOLDER]
@@ -21,7 +21,7 @@ export default function UserSliderSection() {
           <p className="mt-6 text-sm text-gray-400">
             * Functionality to be added later *
           </p>
-        </div>
+        </div> */}
         <HeroSlider />
       </div>
     </section>
