@@ -2,7 +2,7 @@
 
 const CommunityPage = () => {
   return (
-    <main className="min-h-screen pt-20 flex flex-col items-center justify-center">
+    <main className="min-h-screen pt-12 flex flex-col items-center ">
       <h1 className="text-4xl font-bold">Join Our Community</h1>
       <p className="mt-4 text-gray-600">Start contributing and sharing knowledge here.</p>
     </main>
