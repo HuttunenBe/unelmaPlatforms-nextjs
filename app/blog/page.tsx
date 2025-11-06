@@ -22,7 +22,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     <div>
       <BlogSearchAndList
         initialBlogs={blogs}
-        strapiUrl={process.env.STRAPI_URL || ""}
+        strapiUrl={process.env.NEXT_PUBLIC_STRAPI_URL || ""}
         initialSearch={search}
         categories={categories}
         initialCategory={category}

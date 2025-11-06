@@ -19,7 +19,7 @@ export default async function BlogPostPage({
     <div className="max-w-3xl mx-auto px-4 py-10">
       {blog.image?.url && (
         <Image
-          src={`${process.env.STRAPI_URL}${blog.image.url}`}
+          src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${blog.image.url}`}
           alt={blog.image.alternativeText || blog.title}
           width={800}
           height={500}
