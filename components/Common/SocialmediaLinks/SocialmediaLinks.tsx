@@ -11,7 +11,7 @@ export default function SocialmediaLinks({ style }: SocialMediaLinksProps) {
         rel="noopener noreferrer"
         aria-label="Find Unelma on Facebook"
       >
-        <img src="/spacefrog.png" alt="Facebook" style={style} />
+        <img src="/icons/facebook.png" alt="Facebook" style={style} />
         link 1
       </a>
 
@@ -21,7 +21,7 @@ export default function SocialmediaLinks({ style }: SocialMediaLinksProps) {
         rel="noopener noreferrer"
         aria-label="Find Unelma on Twitter"
       >
-        <img src="/spacefrog.png" alt="Twitter" style={style} />
+        <img src="/icons/twitter.png" alt="Twitter" style={style} />
         link 2
       </a>
       <a
@@ -30,7 +30,7 @@ export default function SocialmediaLinks({ style }: SocialMediaLinksProps) {
         rel="noopener noreferrer"
         aria-label="Find Unelma on Linkedin"
       >
-        <img src="/spacefrog.png" alt="Twitter" style={style} />
+        <img src="/icons/linkedin.png" alt="Twitter" style={style} />
         link 3
       </a>
     </div>

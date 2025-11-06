@@ -42,7 +42,7 @@ export async function POST(req: Request) {
     }
 
     return new Response(
-      JSON.stringify({ message: 'Message sent successfully' }),
+      JSON.stringify({ message: 'Thank you! Message sent successfully' }),
       { status: 200 },
     );
   } catch (error) {

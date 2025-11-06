@@ -39,11 +39,16 @@ export default function NewsletterForm() {
       });
 
       const data = await response.json();
-      if (!response.ok) throw new Error('Failed to subscribe');
 
-      showSuccessMessage('Thank you. Subscribed succesfully!');
+      if (!response.ok) {
+        showErrorMessage(data.error || 'Something went wrong.');
+        return;
+      }
+      await new Promise(resolve => setTimeout(resolve, 700));
+
+      showSuccessMessage(data.message);
       form.reset();
-    } catch (error: any) {
+    } catch (error) {
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
