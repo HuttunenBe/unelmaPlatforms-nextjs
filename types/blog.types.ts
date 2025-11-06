@@ -7,13 +7,8 @@ export interface Blog {
   category?: { name: string };
   image?: { url: string; alternativeText?: string };
   publishedAt: Date;
-  //date? 
+  tags?: BlogTag[];
 }
-
-
-/*export interface ShowMoreButtonTypes {
-  data: string[];
-} // For mockup data. Remove later.*/
 
 export interface ShowMoreButtonProps {
   data: Blog[];
@@ -35,4 +30,16 @@ export interface BlogSearchAndListProps {
   initialSearch?: string;
   categories: BlogCategory[];
   initialCategory?: string;
+  initialTag?: string;
+}
+
+export interface BlogTag {
+  id: number;
+  name: string;
+  slug: string;
+}
+
+export interface BlogTagsProps {
+  tags?: BlogTag[];
+  className?: string;
 }

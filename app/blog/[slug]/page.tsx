@@ -2,6 +2,7 @@ import CommentList from "@/components/BlogPage/Comments/CommentList";
 import { getBlogBySlug, getCommentsByBlogId } from "@/lib/strapi";
 import Image from "next/image";
 import { BlocksRenderer } from "@strapi/blocks-react-renderer";
+import BlogTags from "@/components/Blog/BlogTags";
 
 export default async function BlogPostPage({
   params,
@@ -13,8 +14,6 @@ export default async function BlogPostPage({
   const comments = await getCommentsByBlogId(blog?.id);
 
   if (!blog) return <p className="text-center text-gray-600 m-10">Blog not found</p>;
-
-  console.log(blog)
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
@@ -36,6 +35,8 @@ export default async function BlogPostPage({
         <span>Category: {blog.category?.name || "Uncategorized"}</span>
         <span>Published: {new Date(blog.publishedAt).toLocaleDateString()}</span>
       </div>
+
+      <BlogTags tags={blog.tags} className="mb-8" />
 
       <article className="prose prose-gray max-w-none mb-10">
         {Array.isArray(blog.content) ? (
