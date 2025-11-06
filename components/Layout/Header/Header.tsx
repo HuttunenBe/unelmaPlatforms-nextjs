@@ -33,7 +33,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
           {/* LEFT: Logo/Brand */}
           <Link href="/" className="app-logo-link">
             <Image
-              src="/spacefrog.png"
+              src="/unelma.png"
               alt="Unelma Platforms Logo"
               width={50}
               height={50}

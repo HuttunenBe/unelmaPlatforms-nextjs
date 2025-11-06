@@ -19,28 +19,28 @@ const mockSlides: Slide[] = [
     title: 'Welcome to Our Blog!',
     subtitle: 'Read our latest posts and guides.',
     buttonText: 'Explore Blogs',
-    image: '/spacefrog.png',
+    image: '/unelma.png',
   },
   {
     id: 2,
     title: 'New Product Launch',
     subtitle: 'Check out the features of our new platform.',
     buttonText: 'See Features',
-    image: '/spacefrog.png',
+    image: '/unelma.png',
   },
   {
     id: 3,
     title: 'Join Our Community',
     subtitle: 'Start contributing and share your knowledge.',
     buttonText: 'Get Started',
-    image: '/spacefrog.png',
+    image: '/unelma.png',
   },
   {
     id: 4,
     title: 'Go to work!',
     subtitle: 'Get your shit together and start working!.',
     buttonText: 'Get to work!',
-    image: '/spacefrog.png',
+    image: '/unelma.png',
   },
 ];
 
