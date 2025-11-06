@@ -87,11 +87,12 @@ export default function NewsletterForm() {
 
             <label htmlFor="newsletterSource">
               Where did you hear from us?
+              <span className="text-gray-400 text-sm ml-1">(optional)</span>
             </label>
             <select
               name="source"
               id="newsletterSource"
-              className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+              className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 "
             >
               <option value="">Please choose an option</option>
               <option value="Social media">Social media</option>
