@@ -1,5 +1,6 @@
 'use client';
 import Image from 'next/image';
+import Link from 'next/link';
 
 import React, { useState } from 'react';
 
@@ -11,6 +12,7 @@ interface Slide {
   subtitle: string;
   buttonText: string;
   image: string;
+  href: string;
 }
 
 const mockSlides: Slide[] = [
@@ -20,6 +22,7 @@ const mockSlides: Slide[] = [
     subtitle: 'Read our latest posts and guides.',
     buttonText: 'Explore Blogs',
     image: '/unelma.png',
+    href: '/blog',
   },
   {
     id: 2,
@@ -27,6 +30,7 @@ const mockSlides: Slide[] = [
     subtitle: 'Check out the features of our new platform.',
     buttonText: 'See Features',
     image: '/unelma.png',
+    href: '/features'
   },
   {
     id: 3,
@@ -34,6 +38,7 @@ const mockSlides: Slide[] = [
     subtitle: 'Start contributing and share your knowledge.',
     buttonText: 'Get Started',
     image: '/unelma.png',
+    href: '/community'
   },
   {
     id: 4,
@@ -41,6 +46,7 @@ const mockSlides: Slide[] = [
     subtitle: 'Get your shit together and start working!.',
     buttonText: 'Get to work!',
     image: '/unelma.png',
+    href: '/work'
   },
 ];
 
@@ -80,15 +86,15 @@ export default function HeroSlider() {
               alt={slide.title}
               width={200}
               height={100}
-              className="rounded-lg mb-4"
+              className="rounded-lg mb-4 w-auto h-auto"
             />
 
             <h2>{slide.title}</h2>
             <p>{slide.subtitle}</p>
 
-            <a href="#" className="slider-button">
+            <Link href={slide.href} className="slider-button">
               {slide.buttonText}
-            </a>
+            </Link>
           </div>
         ))}
       </div> 

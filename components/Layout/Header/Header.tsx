@@ -20,7 +20,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
           <p className="app-top-bar-text">
          BE THE FIRST TO KNOW! SIGN UP FOR OUR NEWSLETTER TODAY!
           </p>
-          <Link href="/newsletter" className="app-top-bar-link">
+          <Link href="/#newsletter-signup" className="app-top-bar-link">
             Subscribe
           </Link>
         </div>

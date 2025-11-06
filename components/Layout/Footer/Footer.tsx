@@ -52,7 +52,7 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
               alt="Company Logo"
               width={60}
               height={60}
-              className="mb-4"
+              className="mb-4 w-auto h-auto"
             />
             <div className="mb-6">
                 <SocialmediaLinks style={{ height: 40 }} />

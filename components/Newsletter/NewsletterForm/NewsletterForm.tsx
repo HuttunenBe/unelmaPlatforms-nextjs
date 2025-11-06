@@ -58,7 +58,7 @@ export default function NewsletterForm() {
     <section className="w-full bg-gray-100 mt-20 mb-20">
       <div className="w-full max-w-6xl mx-auto px-10 grid md:grid-cols-2 gap-12 items-center">
         <div className="flex flex-col items-center text-center md:text-left">
-          <p className="text-lg text-gray-600 mb-5">Let's fill it down</p>
+          <p className="text-lg text-gray-600 mb-5">Let&apos;s fill it down</p>
 
           <h2 className="text-3xl font-bold text-gray-900 mb-6">
             First off, what are your name and email?
@@ -137,9 +137,9 @@ export default function NewsletterForm() {
           <div className="absolute inset-0 bg-black/55"></div>
           <div className="absolute inset-0 flex items-end">
             <p className="text-white text-s p-6">
-              "Every project we create is built on trust, innovation and love
-              for our clients. In cloud computing and cybersecurity, we're not
-              just solving problems — we're making the world better!"
+              &quot; Every project we create is built on trust, innovation and love
+              for our clients. In cloud computing and cybersecurity, we&apos;re not
+              just solving problems &mdash; we&apos;re making the world better! &quot;
             </p>
           </div>
         </div>
