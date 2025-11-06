@@ -21,6 +21,25 @@ export async function POST(req: Request) {
       });
     }
 
+    const fetchUser = await fetch(
+      `${apiEndpoint}/subscribers/email/${encodeURIComponent(email)}?api_token=${apiToken}`,
+    );
+
+    const userData: any = await fetchUser.json();
+
+    if (fetchUser.ok && userData.subscribers) {
+      const subscriber = userData.subscribers.find(
+        (status: any) => status.list_uid === listUid,
+      );
+
+      if (subscriber && subscriber.status === 'subscribed') {
+        return new Response(
+          JSON.stringify({ message: 'You are already subscribed' }),
+          { status: 200 },
+        );
+      }
+    }
+
     const response = await fetch(
       `${apiEndpoint}/subscribers?api_token=${apiToken}`,
       {
@@ -36,7 +55,7 @@ export async function POST(req: Request) {
       },
     );
 
-    const data = await response.json();
+    const data: any = await response.json();
 
     if (!response.ok) {
       return new Response(

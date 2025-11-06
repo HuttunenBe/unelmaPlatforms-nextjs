@@ -36,27 +36,22 @@ export default function ContactForm() {
         body: JSON.stringify(formValues),
       });
 
+      const data = await response.json();
+
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        throw new Error(
-          errorData.message || `HTTP error! Status: ${response.status}`,
-        );
+        showErrorMessage(data.error || 'Something went wrong.');
+        return;
       }
+      await new Promise(resolve => setTimeout(resolve, 700));
 
-      await response.json();
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      showSuccessMessage(
-        'Thank you for reaching out! We’ll get back to you soon.',
-      );
+      showSuccessMessage(data.message);
       form.reset();
-    } catch (error: any) {
+    } catch (error) {
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
     }
   };
-
   /**try {
       await new Promise(resolve => setTimeout(resolve, 1000));
 
@@ -92,7 +87,7 @@ export default function ContactForm() {
         <input
           type="text"
           name="name"
-          placeholder="Full name"
+          placeholder="Name"
           id="contactName"
           className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
@@ -106,9 +101,7 @@ export default function ContactForm() {
           className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
         />
-        <label htmlFor="contactPhone">
-          Phone Number <span className="text-gray-400 text-sm">(optional)</span>
-        </label>
+        <label htmlFor="contactPhone">Phone Number</label>
         <input
           type="tel"
           name="phone"
