@@ -50,96 +50,94 @@ export default function NewsletterForm() {
     }
   };
   return (
-    // Uses a light gray background and minimal padding for a compact look
-    <section className="w-full bg-gray-100 py-16">
+    <section className="w-full bg-gray-100 mt-20 mb-20">
       <div className="w-full max-w-6xl mx-auto px-10 grid md:grid-cols-2 gap-12 items-center">
-        <div className="flex flex-col items-center text-center md:text-left"></div>
-        <p className="text-lg text-gray-600 mb-8">Let's fill it down</p>
+        <div className="flex flex-col items-center text-center md:text-left">
+          <p className="text-lg text-gray-600 mb-5">Let's fill it down</p>
 
-        <h2 className="text-3xl font-bold text-gray-900 mb-6">
-          First off, what are your name and email?
-        </h2>
-        {/* Placeholder for the Newsletter Form */}
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">
+            First off, what are your name and email?
+          </h2>
 
-        <form
-          onSubmit={onSubmit}
-          aria-busy={loading}
-          noValidate
-          className="w-full flex flex-col gap-4"
-        >
-          <label htmlFor="newsletterName">Full Name</label>
-          <input
-            type="text"
-            name="name"
-            id="newsletterName"
-            placeholder="John Wick"
-            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
-            required
-          />
-
-          <label htmlFor="newsletterEmail">Email</label>
-          <input
-            type="email"
-            name="email"
-            id="newsletterEmail"
-            placeholder="me@email.com"
-            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
-            required
-          />
-
-          <label htmlFor="newsletterSource">Where did you hear from us?</label>
-          <select
-            name="source"
-            id="newsletterSource"
-            className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+          <form
+            onSubmit={onSubmit}
+            aria-busy={loading}
+            noValidate
+            className="w-full flex flex-col gap-4"
           >
-            <option value="">Please choose an option</option>
-            <option value="Social media">Social media</option>
-            <option value="Friend">Friend</option>
-          </select>
-          <div className="flex flex-col items-center mt-4">
-            <Image
-              src="/unelma.png"
-              alt="Unelma Platforms Logo"
-              width={40}
-              height={40}
+            <label htmlFor="newsletterName">Full Name</label>
+            <input
+              type="text"
+              name="name"
+              id="newsletterName"
+              placeholder="John Wick"
+              className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+              required
             />
-            <button
-              type="submit"
-              disabled={loading}
-              className="p-4 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition-colors"
-            >
-              {loading ? (
-                <LoadingSpinner size="small" color="#ab1ff1ff" />
-              ) : (
-                'Send Message'
-              )}
-            </button>
-          </div>
-        </form>
 
-        {/* RIGHT COLUMN: Image with Text Overlay */}
-        <div className="relative rounded-lg overflow-hidden shadow-lg">
+            <label htmlFor="newsletterEmail">Email</label>
+            <input
+              type="email"
+              name="email"
+              id="newsletterEmail"
+              placeholder="me@email.com"
+              className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+              required
+            />
+
+            <label htmlFor="newsletterSource">
+              Where did you hear from us?
+            </label>
+            <select
+              name="source"
+              id="newsletterSource"
+              className="w-full p-4 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800"
+            >
+              <option value="">Please choose an option</option>
+              <option value="Social media">Social media</option>
+              <option value="Friend">Friend</option>
+            </select>
+
+            <div className="flex flex-col items-center mt-4">
+              <button
+                type="submit"
+                disabled={loading}
+                className="p-4 mt-3 bg-blue-600 text-white font-bold rounded-md"
+              >
+                {loading ? (
+                  <LoadingSpinner size="small" color="#ab1ff1ff" />
+                ) : (
+                  'Send Message'
+                )}
+              </button>
+
+              <Image
+                src="/unelma.png"
+                alt="Unelma Platforms Logo"
+                width={40}
+                height={40}
+                className="flex flex-col items-center mt-4"
+              ></Image>
+            </div>
+          </form>
+        </div>
+        <div className="relative">
           <Image
             src="/frontpageNewsletter.jpg"
             alt="Woman"
-            width={600}
-            height={600}
-            className="w-full object-cover"
+            width={800}
+            height={800}
           />
-
-          {/* Overlay Text */}
-          <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center px-6">
-            <p className="text-white text-lg md:text-xl text-center font-semibold drop-shadow-lg">
-              "Every project we create is built on trust, innovation and love for
-              our clients. In cloud computing and cybersecurity, we're not just
-              solving problems — we're making the world better!"
+          <div className="absolute inset-0 bg-black/55"></div>
+          <div className="absolute inset-0 flex items-end">
+            <p className="text-white text-s p-6">
+              "Every project we create is built on trust, innovation and love
+              for our clients. In cloud computing and cybersecurity, we're not
+              just solving problems — we're making the world better!"
             </p>
           </div>
         </div>
-
       </div>
-      
     </section>
-  )
+  );
 }
