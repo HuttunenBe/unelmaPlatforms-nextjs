@@ -26,6 +26,7 @@ const accountLinks = [
     { name: 'Sign In', href: '/signin' },
     { name: 'Android App', href: '/android' },
     { name: 'iOS App', href: '/ios' },
+    { name: 'Unsubscribe', href: '/unsubscribe'},
 ];
 
 const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
