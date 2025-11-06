@@ -101,7 +101,10 @@ export default function ContactForm() {
           className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
         />
-        <label htmlFor="contactPhone">Phone Number</label>
+        <label htmlFor="contactPhone">
+          Phone Number{' '}
+          <span className="text-gray-400 text-sm ml-2">(optional)</span>
+        </label>
         <input
           type="tel"
           name="phone"
