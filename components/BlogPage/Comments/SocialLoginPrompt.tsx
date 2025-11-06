@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { FcGoogle } from "react-icons/fc";
-import { FaFacebook } from "react-icons/fa";
+import { FaFacebook, FaGithub } from "react-icons/fa"; // 💙 new
 import LoadingSpinner from "@/components/Common/LoadingSpinner/LoadingSpinner";
 
 export default function SocialLoginPrompt() {
@@ -45,9 +45,20 @@ export default function SocialLoginPrompt() {
             <FaFacebook size={22} color="#4267B2" />
           )}
         </button>
+
+        <button
+          onClick={() => handleSignIn("github")}
+          disabled={loadingProvider !== null}
+          className="p-2 rounded-full hover:bg-gray-200 transition-colors disabled:opacity-60 flex items-center justify-center w-10 h-10"
+        >
+          {loadingProvider === "github" ? (
+            <LoadingSpinner size="small" />
+          ) : (
+            <FaGithub size={22} />
+          )}
+        </button>
       </div>
     </div>
   );
 }
-
 
