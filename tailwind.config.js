@@ -16,6 +16,9 @@ module.exports = {
       colors: {
         'brand-blue': '#1e40af', // Example custom color
       },
+      fontFamily: {
+        sans: ['var(--font-rubik)', 'sans-serif'],
+      },
     },
   },
   plugins: [],

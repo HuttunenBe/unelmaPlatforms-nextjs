@@ -1,4 +1,4 @@
-'use client'; 
+'use client';
 
 import Link from 'next/link';
 import { FC } from 'react';
@@ -12,53 +12,60 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
   const isUserLoggedIn = !!session;
 
   return (
-    <header className="app-header"> {/* Use a simple class for the header base */}
-      
-      {/* 1. TOP ROW: Newsletter CTA */}
-      <div className="app-top-bar">
-        <div className="app-top-bar-content">
-          <p className="app-top-bar-text">
-         BE THE FIRST TO KNOW! SIGN UP FOR OUR NEWSLETTER TODAY!
+    <header className="absolute inset-x-0 top-0 z-1">
+      {/* Top bar, desktop only */}
+      <div className="p-2 hidden md:block bg-black text-white text-xs md:border-b md:border-white/90">
+        <div className="mx-auto max-w-4xl px-4 py-2 flex items-center justify-center gap-3">
+          <p className="tracking-widest text-center text-white">
+            BE THE FIRST TO KNOW! SIGN UP FOR OUR NEWSLETTER TODAY!
           </p>
-          <Link href="/newsletter" className="app-top-bar-link">
-            Subscribe
+          <Link
+            href="/newsletter"
+            className="text-black px-6 py-2 bg-white rounded-xl transition easy-in-out hover:bg-gray-400 duration-300"
+          >
+            <strong className="tracking-wider font-bold">Subscribe</strong>
           </Link>
         </div>
       </div>
-      
-      {/* 2. MAIN NAVIGATION ROW */}
-      <div className="app-main-nav-container">
-        <div className="app-main-nav-content">
-          
-          {/* LEFT: Logo/Brand */}
-          <Link href="/" className="app-logo-link">
+
+      {/* Main row */}
+      <div className="w-full">
+        <div
+          className="
+            mx-auto max-w-7xl px-4 py-4
+            flex items-center justify-between       
+            md:grid md:grid-cols-3 md:items-center
+          "
+        >
+          {/* Logotype */}
+          <Link href="/" className="" aria-label="Unelma Platforms home">
             <Image
-              src="/spacefrog.png"
-              alt="Unelma Platforms Logo"
-              width={50}
-              height={50}
-              style={{ objectFit: "contain" }}
+              src="/home-page/unelma-logo-white.png"
+              alt="Unelma logotype"
+              width={120}
+              height={41}
+              className=""
+              priority
             />
-            <h3>UNELMA Solutions</h3>
           </Link>
-          
-          {/* MIDDLE: Navigation Component */}
-          <nav className="app-nav-wrapper">
-             <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
+
+          {/* Navigation, works on desktop only*/}
+          <nav className="hidden md:block md:justify-self-center">
+            <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
           </nav>
-          
-          {/* RIGHT: Login/Profile/Logout Buttons */}
-          <ul className="auth-controls">
+
+          {/* Authentication links, works on desktop only */}
+          <ul className="hidden md:flex md:justify-self-end items-center gap-4">
             {isUserLoggedIn ? (
               <>
                 <li>
-                  <Link href="/profile" className="auth-button profile-button">
+                  <Link href="/profile" className="">
                     Profile
                   </Link>
                 </li>
                 <li>
                   <button
-                    className="auth-button logout-button"
+                    className=""
                     onClick={() => signOut({ callbackUrl: '/' })}
                   >
                     Logout
@@ -68,18 +75,26 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             ) : (
               <>
                 <li>
-                  <Link href="/register" className="auth-button register-button">
-                    Register
+                  <Link href="/login" className="text-white hover:opacity-80">
+                    Log In
                   </Link>
                 </li>
                 <li>
-                  <Link href="/login" className="auth-button login-button">
-                    Login
+                  <Link
+                    href="/register"
+                    className="bg-sky-600 px-4 py-1 text-white hover:bg-sky-500 transition rounded-lg"
+                  >
+                    Sign In
                   </Link>
                 </li>
               </>
             )}
           </ul>
+
+          {/* Mobile hamburger, works on mobile only */}
+          <div className="md:hidden">
+            <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
+          </div>
         </div>
       </div>
     </header>
