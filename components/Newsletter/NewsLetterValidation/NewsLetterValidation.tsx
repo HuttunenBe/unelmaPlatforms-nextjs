@@ -7,7 +7,7 @@ export function NewsLetterValidation(
 ): boolean {
   const email = (formValues.email || '').trim();
   const name = (formValues.name || '').trim();
-  const source = (formValues.source || '').trim();
+  // const source = (formValues.source || '').trim(); // do I need trim here? Chekc if needed 
 
   if (!name) {
     showErrorMessage('Name is required');
