@@ -22,16 +22,16 @@ main {
 
 /* --- HEADER--- */
 
-.app-header {
+/* .app-header {
   position: sticky;
   top: 0;
   z-index: 50;
   background-color: white;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
+} */
 
 /* 1. Top Bar (Newsletter CTA) */
-.app-top-bar {
+/* .app-top-bar {
   background-color: #f5f5f5;
   font-size: 0.675rem;
   padding: 0.5rem 1rem;
@@ -62,15 +62,15 @@ main {
 }
 
 .app-top-bar-link:hover {
-  background-color: #1d4ed8;
-}
+  background-color: #1d4ed8; */
+/* } */
 
 /* 2. Main Navigation Bar (Logo | Nav | Auth) */
 /* .app-main-nav-container { */
 /* No border needed here, shadow on .app-header acts as separator */
 /* } */
 
-.app-main-nav-content {
+/* .app-main-nav-content {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0.75rem 0;
@@ -135,10 +135,10 @@ main {
   padding: 0;
   margin: 0;
   min-width: 0;
-}
+} */
 /* --FOOTER-- */
 
-.app-footer {
+/* .app-footer {
   padding: 20px;
   background-color: #f8f8f8;
   text-align: center;
@@ -160,7 +160,7 @@ main {
   font-size: 12px;
   color: #777;
   margin: 0;
-}
+} */
 
 /*----LOading Spinner here:---- */
 
@@ -218,6 +218,7 @@ main {
 
 .slide-item {
   min-width: 100%;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   justify-content: center;
