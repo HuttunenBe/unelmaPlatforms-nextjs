@@ -13,7 +13,7 @@ export default function SocialmediaLinks({ style }: SocialMediaLinksProps) {
         rel="noopener noreferrer"
       >
         <Image src="/icons/facebook.png" alt="Facebook" style={style} width={40} height={40} />
-        link 1
+        {/* link 1 */}
       </a>
 
       <a
@@ -22,7 +22,7 @@ export default function SocialmediaLinks({ style }: SocialMediaLinksProps) {
         rel="noopener noreferrer"
       >
         <Image src="/icons/twitter.png" alt="Twitter" style={style} width={40} height={40} />
-        link 2
+        {/* link 2 */}
       </a>
 
       <a
@@ -31,7 +31,7 @@ export default function SocialmediaLinks({ style }: SocialMediaLinksProps) {
         rel="noopener noreferrer"
       >
         <Image src="/icons/linkedin.png" alt="LinkedIn" style={style} width={40} height={40} />
-        link 3
+        {/* link 3 */}
       </a>
     </div>
   );
