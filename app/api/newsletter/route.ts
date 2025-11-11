@@ -29,19 +29,51 @@ export async function POST(req: Request) {
       `${apiEndpoint}/subscribers/email/${encodeURIComponent(email)}?api_token=${apiToken}`,
     );
 
-    //const userData = await fetchUser.json();
+    if (!fetchUser.ok) {
+      return new Response(
+        JSON.stringify({ error: 'Failed to fetch subscriber' }),
+        { status: fetchUser.status },
+      );
+    }
+
     const userData = (await fetchUser.json()) as UserResponse;
 
     if (fetchUser.ok && userData.subscribers) {
-      const subscriber = userData.subscribers?.find(
+      const subscriber = userData.subscribers.find(
         status => status.list_uid === listUid,
       );
 
-      if (subscriber && subscriber.status === 'subscribed') {
-        return new Response(
-          JSON.stringify({ message: 'You are already subscribed' }),
-          { status: 200 },
-        );
+      if (subscriber) {
+        if (subscriber.status === 'subscribed') {
+          return new Response(
+            JSON.stringify({ message: 'You are already subscribed.' }),
+            { status: 200 },
+          );
+        }
+
+        if (subscriber.status === 'unsubscribed') {
+          const toggleStatus = await fetch(
+            `${apiEndpoint}/lists/${listUid}/subscribers/${subscriber.id}/subscribe?api_token=${apiToken}`,
+            { method: 'PATCH' },
+          );
+
+          if (!toggleStatus.ok) {
+            const toggleData = (await toggleStatus.json()) as ResponseMessage;
+            return new Response(
+              JSON.stringify({
+                error: toggleData.message || 'Failed to re-subscribe',
+              }),
+              { status: toggleStatus.status },
+            );
+          }
+
+          return new Response(
+            JSON.stringify({
+              message: 'You have been re-subscribed successfully',
+            }),
+            { status: 200 },
+          );
+        }
       }
     }
 

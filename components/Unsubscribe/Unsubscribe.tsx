@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Swal from 'sweetalert2';
 import {
   showSuccessMessage,
   showErrorMessage,
@@ -24,6 +25,16 @@ export default function Unsubscribe() {
 
     if (!UnsubscribeValidation(formValues)) return;
 
+    const { isConfirmed } = await Swal.fire({
+      title: 'Are you sure?',
+      text: 'Press button to unsubscribe',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Confirm',
+    });
+
+    if (!isConfirmed) return;
+
     setLoading(true);
 
     try {
@@ -36,13 +47,10 @@ export default function Unsubscribe() {
       });
 
       const data = await response.json();
-
       if (!response.ok) {
         showErrorMessage(data.error || 'Unable to unsubscribe.');
         return;
       }
-
-      await new Promise(resolve => setTimeout(resolve, 700));
 
       showSuccessMessage(
         data.message || 'Thank you. Unsubscribed succesfully!',
@@ -64,7 +72,6 @@ export default function Unsubscribe() {
         <p className="text-center text-xl mb-10">
           Enter your email below to unsubscribe from our mailing list.
         </p>
-
         <form
           onSubmit={onSubmit}
           aria-busy={loading}
@@ -91,12 +98,14 @@ export default function Unsubscribe() {
             disabled={loading}
             className="rounded-md bg-blue-600 text-white p-4"
           >
-            {loading ? (
-              <LoadingSpinner size="small" color="#ff4d4f" />
-            ) : (
-              'Unsubscribe'
-            )}
+            {' '}
+            Unsubscribe
           </button>
+          {loading && (
+            <div>
+              <LoadingSpinner size="small" color="#ff4d4f" />
+            </div>
+          )}
         </form>
       </div>
     </section>
