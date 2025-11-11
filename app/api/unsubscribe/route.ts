@@ -1,5 +1,5 @@
 import { validateUnSubscribe } from '@/lib/unsubscribeValidation';
-import { NewsletterFormValues } from '@/types/contact.types';
+import { NewsletterFormValues, UserResponse } from '@/types/contact.types';
 
 export async function PATCH(req: Request) {
   try {
@@ -19,6 +19,32 @@ export async function PATCH(req: Request) {
       return new Response(JSON.stringify({ error: 'Missing API info' }), {
         status: 500,
       });
+    }
+
+    const fetchUser = await fetch(
+      `${apiEndpoint}/subscribers/email/${encodeURIComponent(email)}?api_token=${apiToken}`,
+    );
+
+    const userData = (await fetchUser.json()) as UserResponse;
+
+    if (fetchUser.ok && userData.subscribers) {
+      const subscriber = userData.subscribers.find(
+        status => status.list_uid === listUid,
+      );
+
+      if (!subscriber) {
+        return new Response(
+          JSON.stringify({ error: 'You are not subscribed' }),
+          { status: 200 },
+        );
+      }
+
+      if (subscriber.status === 'unsubscribed') {
+        return new Response(
+          JSON.stringify({ message: 'You are already unsubscribed.' }),
+          { status: 200 },
+        );
+      }
     }
 
     const response = await fetch(

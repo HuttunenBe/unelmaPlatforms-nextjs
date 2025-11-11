@@ -44,9 +44,10 @@ export default function NewsletterForm() {
         showErrorMessage(data.error || 'Something went wrong.');
         return;
       }
+
       await new Promise(resolve => setTimeout(resolve, 700));
 
-      showSuccessMessage(data.message);
+      showSuccessMessage(data.message || 'Subscribed successfully!');
       form.reset();
     } catch (error) {
       showErrorMessage('Something went wrong. Try again!');
@@ -54,6 +55,7 @@ export default function NewsletterForm() {
       setLoading(false);
     }
   };
+
   return (
     <section className="w-full bg-gray-100 mt-20 mb-20">
       <div className="w-full max-w-6xl mx-auto px-10 grid md:grid-cols-2 gap-12 items-center">
@@ -137,9 +139,10 @@ export default function NewsletterForm() {
           <div className="absolute inset-0 bg-black/55"></div>
           <div className="absolute inset-0 flex items-end">
             <p className="text-white text-s p-6">
-              &quot; Every project we create is built on trust, innovation and love
-              for our clients. In cloud computing and cybersecurity, we&apos;re not
-              just solving problems &mdash; we&apos;re making the world better! &quot;
+              &quot; Every project we create is built on trust, innovation and
+              love for our clients. In cloud computing and cybersecurity,
+              we&apos;re not just solving problems &mdash; we&apos;re making the
+              world better! &quot;
             </p>
           </div>
         </div>
