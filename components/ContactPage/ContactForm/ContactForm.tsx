@@ -30,6 +30,8 @@ export default function ContactForm() {
     setLoading(true);
 
     try {
+      await new Promise(resolve => setTimeout(resolve, 1000));
+
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -42,9 +44,10 @@ export default function ContactForm() {
         showErrorMessage(data.error || 'Something went wrong.');
         return;
       }
+
       await new Promise(resolve => setTimeout(resolve, 700));
 
-      showSuccessMessage(data.message);
+      showSuccessMessage(data.message || 'Message sent succesfully!');
       form.reset();
     } catch (error) {
       showErrorMessage('Something went wrong. Try again!');
@@ -52,31 +55,10 @@ export default function ContactForm() {
       setLoading(false);
     }
   };
-  /**try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      const response = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formValues),
-      });
-
-      const data = await response.json();
-      if (!response.ok) throw new Error('Failed to subscribe');
-
-      showSuccessMessage('Subsribed succesfully!');
-      form.reset();
-    } catch (error: any) {
-      showErrorMessage('Something went wrong.');
-    } finally {
-      setLoading(false);
-    }
-  }; */
 
   return (
     <div className="max-w-md mx-auto m-8">
       <h2 className="text-center text-3xl mb-10">Keep In Touch</h2>
-
       <form
         onSubmit={onSubmit}
         aria-busy={loading}

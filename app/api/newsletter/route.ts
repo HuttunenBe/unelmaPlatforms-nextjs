@@ -1,5 +1,9 @@
 import { validateNewsletter } from '@/lib/newsletterValidation';
-import { NewsletterFormValues } from '@/types/contact.types';
+import {
+  NewsletterFormValues,
+  UserResponse,
+  ResponseMessage,
+} from '@/types/contact.types';
 
 export async function POST(req: Request) {
   try {
@@ -25,11 +29,12 @@ export async function POST(req: Request) {
       `${apiEndpoint}/subscribers/email/${encodeURIComponent(email)}?api_token=${apiToken}`,
     );
 
-    const userData: any = await fetchUser.json();
+    //const userData = await fetchUser.json();
+    const userData = (await fetchUser.json()) as UserResponse;
 
     if (fetchUser.ok && userData.subscribers) {
-      const subscriber = userData.subscribers.find(
-        (status: any) => status.list_uid === listUid,
+      const subscriber = userData.subscribers?.find(
+        status => status.list_uid === listUid,
       );
 
       if (subscriber && subscriber.status === 'subscribed') {
@@ -55,7 +60,7 @@ export async function POST(req: Request) {
       },
     );
 
-    const data: any = await response.json();
+    const data = (await response.json()) as ResponseMessage;
 
     if (!response.ok) {
       return new Response(
