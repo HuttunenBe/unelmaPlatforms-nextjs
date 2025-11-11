@@ -1,4 +1,4 @@
-import { getBlogCategories, getBlogPosts } from "@/lib/strapi";
+import { getBlogCategories, getBlogPosts } from "@/lib/strapi/blogs";
 import BlogSearchAndList from "@/components/Blog/BlogSearchAndList/BlogSearchAndList";
 import PaginationControls from "@/components/BlogPage/Pagination/PaginationControls";
 

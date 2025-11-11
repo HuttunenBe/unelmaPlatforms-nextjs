@@ -1,5 +1,5 @@
 import CommentList from "@/components/BlogPage/Comments/CommentList";
-import { getBlogBySlug, getCommentsByBlogId } from "@/lib/strapi";
+import { getBlogBySlug, getCommentsByBlogId } from "@/lib/strapi/blogs";
 import Image from "next/image";
 import { BlocksRenderer } from "@strapi/blocks-react-renderer";
 import BlogTags from "@/components/Blog/BlogTags";
