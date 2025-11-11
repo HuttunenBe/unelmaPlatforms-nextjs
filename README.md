@@ -14,16 +14,21 @@ _______
 
 ## 🚀 Features
 - Header - Logo with navigation to homepage, desktop and mobile navigation
-- Homepage - with buttons to 
-- Blog page - dispay blogs
-- About page -
-- Contact page - contact form with validation, newsletter sign up, map integration, social media links
-- Footer - social media links
-- Loading 
-- Login + Register
+- Homepage - Sliders, newsletter form with validation
+- Blog page - dispay blogs, searchbar and category buttons
+- About page - 
+- Contact page - contact form with validation, newsletter sign up, map integration, social media links, country phone number codes
+- Unsubscribe page - unsubscribe form that checks if someone is subscribed 
+- Footer - social media links and navigation
+- Loading spinner - Passed on multiple sites 
+- Custom alerts - sweet alerts 
+- Login + Register - Google, Facebook
 - Back to top button? 
-- Mobile-first design
+- Mobile-first design - Tailwind
 
+- Newsletter form 
+- Contact form 
+- Navigation with _____ 
 
 ## ⚙️ Setup Instructions
 - Git clone ____
@@ -37,7 +42,8 @@ _______
 - 🔙 Strapi
 - 🪣 Postgresql
 - ☀️ API ??
-- Maply? Google maps? 
+- Google maps
+
 
 ### What we learned/Improvments/Challenges
 

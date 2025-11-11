@@ -1,5 +1,9 @@
 import { validateNewsletter } from '@/lib/newsletterValidation';
-import { NewsletterFormValues } from '@/types/contact.types';
+import {
+  NewsletterFormValues,
+  UserResponse,
+  ResponseMessage,
+} from '@/types/contact.types';
 
 export async function POST(req: Request) {
   try {
@@ -25,18 +29,51 @@ export async function POST(req: Request) {
       `${apiEndpoint}/subscribers/email/${encodeURIComponent(email)}?api_token=${apiToken}`,
     );
 
-    const userData: any = await fetchUser.json();
+    if (!fetchUser.ok) {
+      return new Response(
+        JSON.stringify({ error: 'Failed to fetch subscriber' }),
+        { status: fetchUser.status },
+      );
+    }
+
+    const userData = (await fetchUser.json()) as UserResponse;
 
     if (fetchUser.ok && userData.subscribers) {
       const subscriber = userData.subscribers.find(
-        (status: any) => status.list_uid === listUid,
+        status => status.list_uid === listUid,
       );
 
-      if (subscriber && subscriber.status === 'subscribed') {
-        return new Response(
-          JSON.stringify({ message: 'You are already subscribed' }),
-          { status: 200 },
-        );
+      if (subscriber) {
+        if (subscriber.status === 'subscribed') {
+          return new Response(
+            JSON.stringify({ message: 'You are already subscribed.' }),
+            { status: 200 },
+          );
+        }
+
+        if (subscriber.status === 'unsubscribed') {
+          const toggleStatus = await fetch(
+            `${apiEndpoint}/lists/${listUid}/subscribers/${subscriber.id}/subscribe?api_token=${apiToken}`,
+            { method: 'PATCH' },
+          );
+
+          if (!toggleStatus.ok) {
+            const toggleData = (await toggleStatus.json()) as ResponseMessage;
+            return new Response(
+              JSON.stringify({
+                error: toggleData.message || 'Failed to re-subscribe',
+              }),
+              { status: toggleStatus.status },
+            );
+          }
+
+          return new Response(
+            JSON.stringify({
+              message: 'You have been re-subscribed successfully',
+            }),
+            { status: 200 },
+          );
+        }
       }
     }
 
@@ -55,7 +92,7 @@ export async function POST(req: Request) {
       },
     );
 
-    const data: any = await response.json();
+    const data = (await response.json()) as ResponseMessage;
 
     if (!response.ok) {
       return new Response(
