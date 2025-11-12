@@ -20,7 +20,7 @@ export interface Product {
   SKU: string;
   additionalInfo?: string;
   tags?: "new" | "popular" | null;
-  image?: string | null;
+  image?: { url: string; alternativeText?: string };
   product_category?: ProductCategory | null;
   createdAt: string;
   updatedAt: string;

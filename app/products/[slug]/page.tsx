@@ -1,0 +1,28 @@
+import { getProductBySlug } from "@/lib/strapi/products";
+import ProductReviewSection from "@/components/Product/Review/ProductReviewSection";
+import ProductHeader from "@/components/Product/ProductPage/ProductHeader";
+import ProductDetails from "@/components/Product/ProductPage/ProductDetails";
+import RelatedProducts from "@/components/Product/ProductPage/RelatedProducts";
+
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const product = await getProductBySlug(slug);
+
+  if (!product)
+    return <p className="text-center text-gray-600 m-10">Product not found</p>;
+
+  return (
+    <div className="max-w-6xl mx-auto px-6 py-12">
+      <ProductHeader product={product} />
+      <ProductDetails product={product} />
+      <ProductReviewSection product={product} />
+      <RelatedProducts currentProductId={product.id} />
+    </div>
+  );
+}
+
+
