@@ -49,7 +49,7 @@ export default function NewsletterForm() {
 
       showSuccessMessage(data.message || 'Subscribed successfully!');
       form.reset();
-    } catch (error) {
+    } catch {
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);

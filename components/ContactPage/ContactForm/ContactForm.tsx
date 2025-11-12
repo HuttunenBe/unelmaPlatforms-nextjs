@@ -49,7 +49,7 @@ export default function ContactForm() {
 
       showSuccessMessage(data.message || 'Message sent succesfully!');
       form.reset();
-    } catch (error) {
+    } catch {
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);

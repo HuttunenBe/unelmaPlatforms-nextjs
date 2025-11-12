@@ -56,7 +56,7 @@ export default function Unsubscribe() {
         data.message || 'Thank you. Unsubscribed succesfully!',
       );
       form.reset();
-    } catch (error) {
+    } catch {
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);

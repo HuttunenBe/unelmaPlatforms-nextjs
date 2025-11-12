@@ -5,7 +5,6 @@ export function validateNewsletter(
 ): string | null {
   const email = (formData.email || '').trim().toLocaleLowerCase();
   const name = (formData.name || '').trim();
-  const source = (formData.source || '').trim();
 
   if (!name) return 'Name is required.';
   if (!email) return 'Email is required.';
