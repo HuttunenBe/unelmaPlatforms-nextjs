@@ -5,7 +5,7 @@ import {
   showSuccessMessage,
   showErrorMessage,
 } from '../../Common/SweetAlert/SweetAlert';
-import { ContactValidation } from '../ContactValidation/ContactValidation';
+import { validateContact } from '../../../lib/contactValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
 
 export default function ContactForm() {
@@ -25,7 +25,11 @@ export default function ContactForm() {
     formValues.phone = (formValues.phone || '').trim();
     formValues.message = (formValues.message || '').trim();
 
-    if (!ContactValidation(formValues)) return;
+    const error = validateContact(formValues);
+    if (error) {
+      showErrorMessage(error);
+      return;
+    }
 
     setLoading(true);
 

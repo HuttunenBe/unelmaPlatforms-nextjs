@@ -14,9 +14,15 @@ export async function POST(req: Request) {
     const apiEndpoint = process.env.NEXT_PUBLIC_STRAPI_URL;
 
     if (!apiEndpoint) {
-      return new Response(JSON.stringify({ error: 'Missing API info' }), {
-        status: 500,
-      });
+      return new Response(
+        JSON.stringify({
+          error:
+            'Oops! Server error. We’re working to fix it. Try again later.',
+        }),
+        {
+          status: 500,
+        },
+      );
     }
 
     const response = await fetch(`${apiEndpoint}/api/contacts`, {
@@ -36,19 +42,31 @@ export async function POST(req: Request) {
 
     if (!response.ok) {
       return new Response(
-        JSON.stringify({ error: data.message || 'Failed to send message' }),
+        JSON.stringify({
+          error:
+            data.message ||
+            'Oops! We couldn’t send your message. Please try again.',
+        }),
         { status: response.status },
       );
     }
 
     return new Response(
-      JSON.stringify({ message: 'Thank you! Message sent successfully' }),
+      JSON.stringify({
+        message:
+          'Thank you for contacting Unelma! We will get back to you asap.',
+      }),
       { status: 200 },
     );
   } catch (error) {
     console.error(error);
-    return new Response(JSON.stringify({ error: 'Something went wrong' }), {
-      status: 500,
-    });
+    return new Response(
+      JSON.stringify({
+        error: 'Sorry, we encountered an unexpected error. Please try again.',
+      }),
+      {
+        status: 500,
+      },
+    );
   }
 }

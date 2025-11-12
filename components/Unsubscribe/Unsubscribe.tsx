@@ -7,7 +7,7 @@ import {
 } from '../Common/SweetAlert/SweetAlert';
 import LoadingSpinner from '../Common/LoadingSpinner/LoadingSpinner';
 import { NewsletterFormValues } from '@/types/contact.types';
-import { UnsubscribeValidation } from './UnsubsribeValidation';
+import { validateUnSubscribe } from '@/lib/unsubscribeValidation';
 
 export default function Unsubscribe() {
   const [loading, setLoading] = useState(false);
@@ -23,7 +23,12 @@ export default function Unsubscribe() {
 
     formValues.email = (formValues.email || '').trim().toLowerCase();
 
-    if (!UnsubscribeValidation(formValues)) return;
+    const error = validateUnSubscribe(formValues);
+    if (error) {
+      showErrorMessage(error);
+      return;
+    }
+    //if (!UnsubscribeValidation(formValues)) return;
 
     const { isConfirmed } = await Swal.fire({
       title: 'Are you sure?',

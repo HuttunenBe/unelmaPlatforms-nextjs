@@ -21,12 +21,10 @@ export type NewsletterFormValues = {
 };
 
 export type Subscribers = {
-  id: string;  
+  id: string;
   list_uid: string;
   status: 'subscribed' | 'unsubscribed';
 };
-
- 
 
 export interface UserResponse {
   subscribers?: Subscribers[];

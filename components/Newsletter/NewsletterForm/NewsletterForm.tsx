@@ -6,7 +6,7 @@ import {
   showErrorMessage,
 } from '../../Common/SweetAlert/SweetAlert';
 import { NewsletterFormValues } from '@/types/contact.types';
-import { NewsLetterValidation } from '../NewsLetterValidation/NewsLetterValidation';
+import { validateNewsletter } from '@/lib/newsletterValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
 
 export default function NewsletterForm() {
@@ -25,7 +25,12 @@ export default function NewsletterForm() {
     formValues.email = (formValues.email || '').trim().toLowerCase();
     formValues.source = (formValues.source || '').trim();
 
-    if (!NewsLetterValidation(formValues)) return;
+    //if (!NewsLetterValidation(formValues)) return;
+    const error = validateNewsletter(formValues);
+    if (error) {
+      showErrorMessage(error);
+      return;
+    }
 
     setLoading(true);
 

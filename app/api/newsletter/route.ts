@@ -20,95 +20,78 @@ export async function POST(req: Request) {
     const listUid = process.env.UNELMA_LIST_UID;
 
     if (!apiEndpoint || !apiToken || !listUid) {
-      return new Response(JSON.stringify({ error: 'Missing API info' }), {
-        status: 500,
-      });
+      return new Response(
+        JSON.stringify({
+          error: 'Oops! Server error. We’re working to fix it.',
+        }),
+        {
+          status: 500,
+        },
+      );
     }
 
     const fetchUser = await fetch(
       `${apiEndpoint}/subscribers/email/${encodeURIComponent(email)}?api_token=${apiToken}`,
     );
+    let subscribe = true;
+    if (fetchUser.ok) {
+      const userData = (await fetchUser.json()) as UserResponse;
 
-    if (!fetchUser.ok) {
-      return new Response(
-        JSON.stringify({ error: 'Failed to fetch subscriber' }),
-        { status: fetchUser.status },
-      );
-    }
+      if (userData.subscribers) {
+        const subscriber = userData.subscribers.find(
+          status => status.list_uid === listUid,
+        );
 
-    const userData = (await fetchUser.json()) as UserResponse;
-
-    if (fetchUser.ok && userData.subscribers) {
-      const subscriber = userData.subscribers.find(
-        status => status.list_uid === listUid,
-      );
-
-      if (subscriber) {
-        if (subscriber.status === 'subscribed') {
-          return new Response(
-            JSON.stringify({ message: 'You are already subscribed.' }),
-            { status: 200 },
-          );
-        }
-
-        if (subscriber.status === 'unsubscribed') {
-          const toggleStatus = await fetch(
-            `${apiEndpoint}/lists/${listUid}/subscribers/${subscriber.id}/subscribe?api_token=${apiToken}`,
-            { method: 'PATCH' },
-          );
-
-          if (!toggleStatus.ok) {
-            const toggleData = (await toggleStatus.json()) as ResponseMessage;
-            return new Response(
-              JSON.stringify({
-                error: toggleData.message || 'Failed to re-subscribe',
-              }),
-              { status: toggleStatus.status },
-            );
-          }
-
-          return new Response(
-            JSON.stringify({
-              message: 'You have been re-subscribed successfully',
-            }),
-            { status: 200 },
-          );
+        if (subscriber?.status !== 'subscribed') {
+          subscribe = false;
         }
       }
     }
-
-    const response = await fetch(
-      `${apiEndpoint}/subscribers?api_token=${apiToken}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          EMAIL: email,
-          NAME: name,
-          FIND: source,
-          list_uid: listUid,
-          status: 'subscribed',
-        }),
-      },
-    );
-
-    const data = (await response.json()) as ResponseMessage;
-
-    if (!response.ok) {
-      return new Response(
-        JSON.stringify({ error: data.message || 'Failed to subscribe' }),
-        { status: response.status },
+    if (subscribe) {
+      const response = await fetch(
+        `${apiEndpoint}/subscribers?api_token=${apiToken}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            EMAIL: email,
+            NAME: name,
+            FIND: source,
+            list_uid: listUid,
+            status: 'subscribed',
+          }),
+        },
       );
+
+      const data = (await response.json()) as ResponseMessage;
+
+      if (!response.ok) {
+        return new Response(
+          JSON.stringify({
+            error:
+              data.message || 'Subscription failed. Please try again shortly.',
+          }),
+          { status: response.status },
+        );
+      }
     }
 
     return new Response(
-      JSON.stringify({ message: 'Subscribed successfully' }),
+      JSON.stringify({
+        message:
+          'Welcome! If your email was not already subscribed, it has now been added to our list.',
+      }),
       { status: 200 },
     );
   } catch (error) {
     console.error(error);
-    return new Response(JSON.stringify({ error: 'Something went wrong' }), {
-      status: 500,
-    });
+    return new Response(
+      JSON.stringify({
+        error: 'Sorry, we encountered an unexpected error. Please try again.',
+      }),
+      {
+        status: 500,
+      },
+    );
   }
 }
