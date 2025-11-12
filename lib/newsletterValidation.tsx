@@ -1,7 +1,7 @@
 import { NewsletterFormValues } from '@/types/contact.types';
 
 export function validateNewsletter(
-  formData: NewsletterFormValues
+  formData: NewsletterFormValues,
 ): string | null {
   const email = (formData.email || '').trim().toLocaleLowerCase();
   const name = (formData.name || '').trim();

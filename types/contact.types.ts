@@ -5,6 +5,10 @@ export type ContactFormValues = {
   message: string;
 };
 
+export type ContactFormValuesWithHoneypot = ContactFormValues & {
+  url?: string;
+};
+
 export interface CountryNumbers {
   countryCode: string;
   countryName: string;
@@ -15,18 +19,18 @@ export interface CountryNumbers {
 // Type or interface
 
 export type NewsletterFormValues = {
-  name: string;
+  name?: string;
   email: string;
   source?: string;
 };
 
+export type ErrorMessage = string | null;
+
 export type Subscribers = {
-  id: string;  
+  id: string;
   list_uid: string;
   status: 'subscribed' | 'unsubscribed';
 };
-
- 
 
 export interface UserResponse {
   subscribers?: Subscribers[];
