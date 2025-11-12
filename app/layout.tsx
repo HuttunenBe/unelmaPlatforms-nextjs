@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { name: 'Blog', path: '/blog' },
   { name: 'About Us', path: '/about' },
   { name: 'Contact', path: '/contact' },
+  { name: 'Products', path: '/products'}
 ];
 
 const IS_USER_LOGGED_IN = false; // Placeholder: This will be managed by AuthContext later
