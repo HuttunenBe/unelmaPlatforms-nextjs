@@ -7,22 +7,32 @@ import {
 } from '../../Common/SweetAlert/SweetAlert';
 import { ContactValidation } from '../ContactValidation/ContactValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
+import CountryCodeDropdown from './CountryCodeDropdown';
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
+  const [phoneCode, setPhoneCode] = useState('+358');
+  
+  const handleCodeChange = (code: string) => {
+    setPhoneCode(code);
+  }
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (loading) return;
 
     const form = e.currentTarget;
+    const formData = new FormData(form);
+
     const formValues: ContactFormValues = Object.fromEntries(
       new FormData(form).entries(),
     ) as unknown as ContactFormValues;
 
+    const rawPhoneNumber = (formData.get('phoneNumberInput') as string || '').trim();
+
     formValues.name = (formValues.name || '').trim();
     formValues.email = (formValues.email || '').trim().toLowerCase();
-    formValues.phone = (formValues.phone || '').trim();
+    formValues.phone = rawPhoneNumber ? phoneCode + rawPhoneNumber : '';
     formValues.message = (formValues.message || '').trim();
 
     if (!ContactValidation(formValues)) return;
@@ -105,13 +115,21 @@ export default function ContactForm() {
           Phone Number{' '}
           <span className="text-gray-400 text-sm ml-2">(optional)</span>
         </label>
-        <input
-          type="tel"
-          name="phone"
-          placeholder="+1234567890"
-          id="contactPhone"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-        />
+
+        <div className="flex">
+          
+          <div className="w-2/5 sm:w-1/3 shrink-0">
+            <CountryCodeDropdown onCodeChange={handleCodeChange} />
+          </div>
+
+          <input
+            type="tel"
+            name="phoneNumberInput" 
+            placeholder="555-1234"
+            id="phoneNumberInput"
+            className="block w-full flex-1 rounded-none rounded-r-md border border-gray-300 p-3 text-gray-700 focus:ring-blue-500 focus:border-blue-500"
+          />
+        </div>
         <label htmlFor="contactMessage">Message</label>
         <textarea
           name="message"

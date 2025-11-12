@@ -12,6 +12,7 @@ export type NewsletterFormValues = {
 };
 
 export interface CountryNumbers {
+  
   countryCode: string;
   countryName: string;
   phoneCode: string;
