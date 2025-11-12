@@ -73,7 +73,7 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
       {mobileMenuOpen && (
         <div
           id="mobileMenuPanel"
-          className="fixed inset-0 z-[60] bg-white"
+          className="fixed inset-0 z-2 bg-white"
           role="dialog"
           aria-modal="true"
         >

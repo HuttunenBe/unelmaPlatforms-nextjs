@@ -44,8 +44,6 @@ const mockSlides: Slide[] = [
   },
 ];
 
-//End of Mock:
-
 export default function HeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
   const totalSlides = mockSlides.length;
@@ -63,16 +61,13 @@ export default function HeroSlider() {
   };
 
   return (
-    <div className="slider-container"> 
-      
-     
+    <div className="slider-container">
       <div
-        className="slider-track" 
+        className="slider-track"
         style={{
           transform: `translateX(-${activeIndex * 100}%)`,
         }}
       >
-      
         {mockSlides.map(slide => (
           <div key={slide.id} className="slide-item">
             <Image
@@ -91,8 +86,8 @@ export default function HeroSlider() {
             </a>
           </div>
         ))}
-      </div> 
-     
+      </div>
+
       <button onClick={goToPrev} className="slider-control prev">
         &#10094; {/* Left arrow */}
       </button>
@@ -110,7 +105,6 @@ export default function HeroSlider() {
           ></span>
         ))}
       </div>
-          
-    </div> 
+    </div>
   );
 }
