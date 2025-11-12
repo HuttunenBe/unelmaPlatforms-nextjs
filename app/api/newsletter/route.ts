@@ -33,7 +33,9 @@ export async function POST(req: Request) {
     const fetchUser = await fetch(
       `${apiEndpoint}/subscribers/email/${encodeURIComponent(email)}?api_token=${apiToken}`,
     );
+
     let subscribe = true;
+
     if (fetchUser.ok) {
       const userData = (await fetchUser.json()) as UserResponse;
 
@@ -42,11 +44,33 @@ export async function POST(req: Request) {
           status => status.list_uid === listUid,
         );
 
-        if (subscriber?.status !== 'subscribed') {
+        if (subscriber?.status === 'subscribed') {
+          subscribe = false;
+        } else if (subscriber?.status === 'unsubscribed') {
+          const response = await fetch(
+            `${apiEndpoint}/lists/${listUid}/subscribers/${subscriber.id}/subscribe?api_token=${apiToken}`,
+            {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+            },
+          );
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            return new Response(
+              JSON.stringify({
+                error:
+                  data.message || 'Something went wrong. Please try again.',
+              }),
+              { status: response.status },
+            );
+          }
           subscribe = false;
         }
       }
     }
+
     if (subscribe) {
       const response = await fetch(
         `${apiEndpoint}/subscribers?api_token=${apiToken}`,

@@ -31,6 +31,7 @@ export async function PATCH(req: Request) {
     );
 
     let unsubscribe = true;
+
     if (fetchUser.ok) {
       const userData = (await fetchUser.json()) as UserResponse;
 
