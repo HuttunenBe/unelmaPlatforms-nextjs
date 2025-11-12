@@ -1,6 +1,5 @@
 import { ContactFormValues } from '@/types/contact.types';
 
-// Core validation logic, used by both frontend & backend
 export function validateContact(formData: ContactFormValues): string | null {
   const email = (formData.email || '').trim().toLocaleLowerCase();
   const name = (formData.name || '').trim();

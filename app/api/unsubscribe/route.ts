@@ -35,7 +35,7 @@ export async function PATCH(req: Request) {
       if (!subscriber) {
         return new Response(
           JSON.stringify({ error: 'You are not subscribed' }),
-          { status: 200 },
+          { status: 400 },
         );
       }
 
