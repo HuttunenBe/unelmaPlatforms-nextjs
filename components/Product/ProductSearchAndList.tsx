@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import SearchControls from "@/components/Common/SearchControls/SearchControls";
 import CategoryButtons from "@/components/Common/CategoryButtons/CategoryButtons";
 import ProductList from "@/components/Product/ProductList";
+import PriceFilter from "./PriceFilter";
+import RatingFilter from "./RatingFilter";
 import { ProductCategory, Product } from "@/types/product.types";
 
 interface ProductSearchAndListProps {
@@ -24,41 +26,75 @@ export default function ProductSearchAndList({
   categories,
   initialSearch = "",
   initialCategory = "",
+  initialMinPrice = 0,
+  initialMaxPrice = 50000,
+  initialMinRating = 0,
 }: ProductSearchAndListProps) {
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(
     initialCategory || null
   );
+  const [minPrice, setMinPrice] = useState(initialMinPrice);
+  const [maxPrice, setMaxPrice] = useState(initialMaxPrice);
+  const [selectedRating, setSelectedRating] = useState(initialMinRating);
 
   const router = useRouter();
 
   const updateURL = (
     query?: string,
-    category?: string | null
+    category?: string | null,
+    min?: number,
+    max?: number,
+    rating?: number
   ) => {
     const params = new URLSearchParams();
+
     if (query) params.set("search", query);
     if (category) params.set("category", category);
+    if (min != null) params.set("minPrice", String(min));
+    if (max != null) params.set("maxPrice", String(max));
+    if (rating && rating > 0) params.set("minRating", String(rating));
+
     router.push(`/products?${params.toString()}`);
   };
 
   const handleSearch = (query: string) => {
     setSearchQuery(query);
-    updateURL(query, selectedCategory);
+    updateURL(query, selectedCategory, minPrice, maxPrice, selectedRating);
   };
 
   const handleCategorySelect = (category: string | null) => {
     setSelectedCategory(category);
-    updateURL(searchQuery, category);
+    updateURL(searchQuery, category, minPrice, maxPrice, selectedRating);
+  };
+
+  const handlePriceApply = (min: number, max: number) => {
+    setMinPrice(min);
+    setMaxPrice(max);
+    updateURL(searchQuery, selectedCategory, min, max, selectedRating);
+  };
+
+  const handleRatingSelect = (rating: number | null) => {
+    const newRating = rating ?? 0;
+    setSelectedRating(newRating);
+    updateURL(searchQuery, selectedCategory, minPrice, maxPrice, newRating);
   };
 
   const handleClear = () => {
     setSearchQuery("");
     setSelectedCategory(null);
+    setMinPrice(0);
+    setMaxPrice(50000);
+    setSelectedRating(0);
     router.push("/products");
   };
 
-  const hasFilters = !!(searchQuery || selectedCategory);
+  const hasFilters =
+    !!searchQuery ||
+    !!selectedCategory ||
+    minPrice > 0 ||
+    maxPrice < 50000 ||
+    selectedRating > 0;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
@@ -77,6 +113,17 @@ export default function ProductSearchAndList({
         selectedCategory={selectedCategory}
         onSelect={handleCategorySelect}
         allLabel="All Products"
+      />
+
+      <PriceFilter
+        initialMin={minPrice}
+        initialMax={maxPrice}
+        onApply={handlePriceApply}
+      />
+
+      <RatingFilter
+        initialRating={selectedRating}
+        onSelect={handleRatingSelect}
       />
 
       <h1 className="text-2xl font-semibold mb-6 text-gray-800">
