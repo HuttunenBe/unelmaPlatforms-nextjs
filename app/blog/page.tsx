@@ -1,6 +1,6 @@
+import BlogSearchAndList from "@/components/Blog/BlogSearchAndList";
+import PaginationControls from "@/components/Common/Pagination/PaginationControls";
 import { getBlogCategories, getBlogPosts } from "@/lib/strapi/blogs";
-import BlogSearchAndList from "@/components/Blog/BlogSearchAndList/BlogSearchAndList";
-import PaginationControls from "@/components/BlogPage/Pagination/PaginationControls";
 
 interface BlogPageProps {
   searchParams: Promise<{ page?: string; search?: string; category?: string; tag?: string }>;

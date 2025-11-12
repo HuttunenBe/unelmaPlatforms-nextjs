@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import BlogSearchControls from "./BlogSearchControls";
 import BlogPostCard from "./BlogPostCard";
-import BlogCategoryButtons from "@/components/BlogPage/Categorization/BlogCategoryButtons";
 import { BlogSearchAndListProps } from "@/types/blog.types";
+import SearchControls from "@/components/Common/SearchControls/SearchControls";
+import CategoryButtons from "@/components/Common/CategoryButtons/CategoryButtons";
+import BlogTagHeader from "./Tags/BlogTagHeader";
 
 export default function BlogSearchAndList({
   initialBlogs,
@@ -22,6 +23,7 @@ export default function BlogSearchAndList({
   const [selectedTag, setSelectedTag] = useState<string | null>(
     initialTag || null
   );
+
   const router = useRouter();
 
   const updateURL = (
@@ -53,32 +55,37 @@ export default function BlogSearchAndList({
     router.push("/blog");
   };
 
-  const handleBackToAll = () => {
-    setSelectedTag(null);
-    router.push("/blog");
-  };
+  const hasFilters = !!(searchQuery || selectedCategory || selectedTag);
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      <BlogSearchControls
+      {selectedTag && (
+        <BlogTagHeader
+          selectedTag={selectedTag}
+          onBackToAll={handleClear}
+        />
+      )}
+      
+      <SearchControls
         searchQuery={searchQuery}
         onSearch={handleSearch}
         onClear={handleClear}
-        hasFilters={!!(searchQuery || selectedCategory)}
-        selectedTag={selectedTag}
-        onBackToAll={handleBackToAll}
+        hasFilters={hasFilters}
+        placeholder="Search blogs..."
+        entityLabel="blogs"
       />
 
       {!selectedTag && (
-        <BlogCategoryButtons
+        <CategoryButtons
+          title="Browse Blogs by Category"
           categories={categories}
           selectedCategory={selectedCategory}
-          setType={handleCategorySelect}
+          onSelect={handleCategorySelect}
         />
       )}
 
       <h1 className="text-2xl font-semibold mb-6 text-gray-800">
-        {selectedTag ? "Blog" : "Blog"}
+        Blog Posts
       </h1>
 
       {initialBlogs.length > 0 ? (

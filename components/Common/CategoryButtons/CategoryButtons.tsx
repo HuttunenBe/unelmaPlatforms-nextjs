@@ -1,33 +1,35 @@
 'use client';
 
-interface BlogCategory {
+interface Category {
   id: number;
   name: string;
   slug: string;
 }
 
-interface BlogCategoryButtonsProps {
-  categories: BlogCategory[];
+interface CategoryButtonsProps {
+  title?: string;
+  categories: Category[];
   selectedCategory: string | null;
-  setType: (category: string | null) => void;
+  onSelect: (category: string | null) => void;
+  allLabel?: string;
 }
 
-export default function BlogCategoryButtons({
+export default function CategoryButtons({
+  title = "Browse by Category",
   categories,
   selectedCategory,
-  setType,
-}: BlogCategoryButtonsProps) {
+  onSelect,
+  allLabel = "Show All",
+}: CategoryButtonsProps) {
   return (
     <section className="mb-4">
-      <h2 className="text-lg font-medium mb-2 text-gray-800">
-        Browse Blogs by Category
-      </h2>
+      <h2 className="text-lg font-medium mb-2 text-gray-800">{title}</h2>
       <div className="flex flex-wrap gap-2">
         {categories.map((cat) => (
           <button
             key={cat.id}
-            onClick={() => setType(cat.slug)}
-            className={`px-3 py-1 border transition-colors cursor-pointer ${
+            onClick={() => onSelect(cat.slug)}
+            className={`px-3 py-1 border transition-colors cursor-pointer rounded-full ${
               selectedCategory === cat.slug
                 ? "bg-blue-500 text-white border-blue-500"
                 : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
@@ -38,14 +40,14 @@ export default function BlogCategoryButtons({
         ))}
 
         <button
-          onClick={() => setType(null)}
-          className={`px-3 py-1 border transition-colors cursor-pointer ${
+          onClick={() => onSelect(null)}
+          className={`px-3 py-1 border transition-colors cursor-pointer rounded-full ${
             selectedCategory === null
               ? "bg-blue-500 text-white border-blue-500"
               : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
           }`}
         >
-          Show All
+          {allLabel}
         </button>
       </div>
     </section>

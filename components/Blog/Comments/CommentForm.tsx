@@ -42,7 +42,7 @@ export default function CommentForm({ blogId }: CommentFormProps) {
           value={content}
           onChange={(e) => setContent(e.target.value)}
           required
-          className="min-h-[5rem] p-3 border border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="min-h-20 p-3 border border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <input type="hidden" name="blogId" value={blogId} />
 
