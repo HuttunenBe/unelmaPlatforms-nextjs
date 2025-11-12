@@ -18,6 +18,7 @@ export async function getProductCategories() {
 export async function getProducts(
   page = 1,
   pageSize = 8,
+  search?: string,
   category?: string,
   minPrice?: number,
   maxPrice?: number,
@@ -27,8 +28,13 @@ export async function getProducts(
     const params = new URLSearchParams({
       "pagination[page]": String(page),
       "pagination[pageSize]": String(pageSize),
-      "populate": "*",
+      populate: "*",
     });
+
+    if (search?.trim()) {
+      params.append("filters[$or][0][title][$containsi]", search);
+      params.append("filters[$or][1][description][$containsi]", search);
+    }
 
     if (category?.trim()) {
       params.append("filters[product_category][slug][$eq]", category);
@@ -51,7 +57,6 @@ export async function getProducts(
     if (!res.ok) throw new Error(`Strapi error: ${res.status}`);
 
     const json = await res.json();
-    console.log(json)
     return json ?? { data: [], meta: null };
   } catch (err) {
     console.error("Error fetching products:", err);
