@@ -4,7 +4,7 @@ import { NewsletterFormValues, UserResponse } from '@/types/contact.types';
 export async function PATCH(req: Request) {
   try {
     const body: NewsletterFormValues = await req.json();
-    const { email } = body;
+    const { email = '' } = body;
 
     const error = validateUnSubscribe(body);
     if (error) {
@@ -71,8 +71,7 @@ export async function PATCH(req: Request) {
       }),
       { status: 200 },
     );
-  } catch (error) {
-    console.error(error);
+  } catch {
     return new Response(
       JSON.stringify({
         error: 'Sorry, we encountered an unexpected error. Please try again.',

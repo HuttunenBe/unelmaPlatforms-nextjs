@@ -7,27 +7,40 @@ import {
 } from '../../Common/SweetAlert/SweetAlert';
 import { validateContact } from '../../../lib/contactValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
+import { ErrorMessage } from '@/types/contact.types';
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<ErrorMessage>(null);
+  const [formValues, setFormValues] = useState<ContactFormValues>({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+  });
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (loading) return;
 
-    const form = e.currentTarget;
-    const formValues: ContactFormValues = Object.fromEntries(
-      new FormData(form).entries(),
-    ) as unknown as ContactFormValues;
+    setError(null);
 
-    formValues.name = (formValues.name || '').trim();
-    formValues.email = (formValues.email || '').trim().toLowerCase();
-    formValues.phone = (formValues.phone || '').trim();
-    formValues.message = (formValues.message || '').trim();
+    const cleanedContactValues = {
+      name: (formValues.name || '').trim(),
+      email: (formValues.email || '').trim().toLowerCase(),
+      phone: (formValues.phone || '').trim(),
+      message: (formValues.message || '').trim(),
+    };
 
-    const error = validateContact(formValues);
-    if (error) {
-      showErrorMessage(error);
+    const formEntries = Object.fromEntries(
+      new FormData(e.currentTarget).entries(),
+    );
+    if (formEntries['url']) return;
+
+    const errorMessage = validateContact(cleanedContactValues);
+    if (errorMessage) {
+      setError(errorMessage);
+      showErrorMessage(errorMessage);
       return;
     }
 
@@ -39,7 +52,7 @@ export default function ContactForm() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formValues),
+        body: JSON.stringify(cleanedContactValues),
       });
 
       const data = await response.json();
@@ -52,8 +65,8 @@ export default function ContactForm() {
       await new Promise(resolve => setTimeout(resolve, 700));
 
       showSuccessMessage(data.message || 'Message sent succesfully!');
-      form.reset();
-    } catch (error) {
+      setFormValues({ name: '', email: '', phone: '', message: '' });
+    } catch {
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
@@ -63,60 +76,101 @@ export default function ContactForm() {
   return (
     <div className="max-w-md mx-auto m-8">
       <h2 className="text-center text-3xl mb-10">Keep In Touch</h2>
+
       <form
         onSubmit={onSubmit}
         aria-busy={loading}
         noValidate
         className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
       >
-        <label htmlFor="contactName">Your Name</label>
-        <input
-          type="text"
-          name="name"
-          placeholder="Name"
-          id="contactName"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-          required
-        />
-        <label htmlFor="contactEmail">Your Email</label>
-        <input
-          type="email"
-          name="email"
-          placeholder="your@email.com"
-          id="contactEmail"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-          required
-        />
-        <label htmlFor="contactPhone">
-          Phone Number{' '}
-          <span className="text-gray-400 text-sm ml-2">(optional)</span>
-        </label>
-        <input
-          type="tel"
-          name="phone"
-          placeholder="+1234567890"
-          id="contactPhone"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-        />
-        <label htmlFor="contactMessage">Message</label>
-        <textarea
-          name="message"
-          placeholder="How can we help?"
-          id="contactMessage"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-        />
-        <button
-          type="submit"
-          disabled={loading}
-          className="rounded-md bg-blue-600 text-white p-4"
-        >
-          {' '}
-          {loading ? (
-            <LoadingSpinner size="small" color="#FF00FF" />
-          ) : (
-            'Send Message'
-          )}
-        </button>
+        <fieldset disabled={loading} className="flex flex-col gap-4">
+          {/* Honeypot input to trap bots */}
+          <input
+            type="text"
+            name="url"
+            style={{ display: 'none' }}
+            // tabIndex={-1}
+            autoComplete="off"
+          />
+
+          <label htmlFor="contactName">Your Name</label>
+          <input
+            type="text"
+            name="name"
+            placeholder="Name"
+            id="contactName"
+            value={formValues.name}
+            onChange={e =>
+              setFormValues({
+                ...formValues,
+                name: e.target.value,
+              })
+            }
+            className="border border-gray-300 p-3 text-gray-700 rounded-md"
+            required
+          />
+          <label htmlFor="contactEmail">Your Email</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="your@email.com"
+            id="contactEmail"
+            value={formValues.email}
+            onChange={e =>
+              setFormValues({
+                ...formValues,
+                email: e.target.value,
+              })
+            }
+            className="border border-gray-300 p-3 text-gray-700 rounded-md"
+            required
+          />
+          <label htmlFor="contactPhone">
+            Phone Number{' '}
+            <span className="text-gray-400 text-sm ml-2">(optional)</span>
+          </label>
+          <input
+            type="tel"
+            name="phone"
+            placeholder="+1234567890"
+            value={formValues.phone}
+            onChange={e =>
+              setFormValues({
+                ...formValues,
+                phone: e.target.value,
+              })
+            }
+            id="contactPhone"
+            className="border border-gray-300 p-3 text-gray-700 rounded-md"
+          />
+          <label htmlFor="contactMessage">Message</label>
+          <textarea
+            name="message"
+            placeholder="How can we help?"
+            value={formValues.message}
+            onChange={e =>
+              setFormValues({
+                ...formValues,
+                message: e.target.value,
+              })
+            }
+            id="contactMessage"
+            className="border border-gray-300 p-3 text-gray-700 rounded-md"
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="rounded-md bg-blue-600 text-white p-4"
+          >
+            {' '}
+            {loading ? (
+              <LoadingSpinner size="small" color="#FF00FF" />
+            ) : (
+              'Send Message'
+            )}
+          </button>
+        </fieldset>
+        {error && <p className="text-red-500">{error}</p>}
       </form>
     </div>
   );

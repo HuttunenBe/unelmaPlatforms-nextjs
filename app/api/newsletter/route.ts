@@ -8,7 +8,7 @@ import {
 export async function POST(req: Request) {
   try {
     const body: NewsletterFormValues = await req.json();
-    const { name, email, source } = body;
+    const { name = '', email = '', source = '' } = body;
 
     const error = validateNewsletter(body);
     if (error) {
@@ -83,8 +83,7 @@ export async function POST(req: Request) {
       }),
       { status: 200 },
     );
-  } catch (error) {
-    console.error(error);
+  } catch {
     return new Response(
       JSON.stringify({
         error: 'Sorry, we encountered an unexpected error. Please try again.',
