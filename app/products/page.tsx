@@ -1,9 +1,10 @@
+import ProductSearchAndList from "@/components/Product/ProductSearchAndList";
 import { getProducts, getProductCategories } from "@/lib/strapi/products";
-import ProductList from "@/components/Product/ProductList";
 
 interface ProductPageProps {
   searchParams: Promise<{
     page?: string;
+    search?: string;
     category?: string;
     minPrice?: string;
     maxPrice?: string;
@@ -15,6 +16,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
   const params = await searchParams;
 
   const page = Number(params.page) || 1;
+  const search = params.search || "";
   const category = params.category || "";
   const minPrice = params.minPrice ? Number(params.minPrice) : undefined;
   const maxPrice = params.maxPrice ? Number(params.maxPrice) : undefined;
@@ -23,6 +25,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
   const { data: products } = await getProducts(
     page,
     6,
+    search,
     category,
     minPrice,
     maxPrice,
@@ -33,9 +36,10 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
 
   return (
     <div className="m-10">
-      <ProductList
+      <ProductSearchAndList
         initialProducts={products}
         strapiUrl={process.env.NEXT_PUBLIC_STRAPI_URL || ""}
+        initialSearch={search}
         categories={categories}
         initialCategory={category}
         initialMinPrice={minPrice}

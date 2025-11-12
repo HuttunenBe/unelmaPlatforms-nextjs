@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import { FcGoogle } from "react-icons/fc";
-import { FaFacebook, FaGithub } from "react-icons/fa"; // 💙 new
+import { FaFacebook, FaGithub } from "react-icons/fa";
 import LoadingSpinner from "@/components/Common/LoadingSpinner/LoadingSpinner";
 
 export default function SocialLoginPrompt() {
