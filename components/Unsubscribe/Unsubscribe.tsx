@@ -121,7 +121,6 @@ export default function Unsubscribe() {
                 setFormValues({ ...formValues, email: e.target.value })
               }
               className="border border-gray-300 p-3 text-gray-700 rounded-md"
-              required
             />
             <button
               type="submit"

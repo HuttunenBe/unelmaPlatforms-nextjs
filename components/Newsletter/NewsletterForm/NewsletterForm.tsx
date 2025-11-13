@@ -118,7 +118,6 @@ export default function NewsletterForm() {
                   })
                 }
                 className="w-full p-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm text-gray-800"
-                required
               />
               <label
                 htmlFor="newsletterEmail"
@@ -139,7 +138,6 @@ export default function NewsletterForm() {
                   })
                 }
                 className="w-full p-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm text-gray-800"
-                required
               />
               <label
                 htmlFor="newsletterSource"

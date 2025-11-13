@@ -106,7 +106,6 @@ export default function ContactForm() {
               })
             }
             className="border border-gray-300 p-3 text-gray-700 rounded-md"
-            required
           />
           <label htmlFor="contactEmail">Your Email</label>
           <input
@@ -122,7 +121,6 @@ export default function ContactForm() {
               })
             }
             className="border border-gray-300 p-3 text-gray-700 rounded-md"
-            required
           />
           <label htmlFor="contactPhone">
             Phone Number{' '}
