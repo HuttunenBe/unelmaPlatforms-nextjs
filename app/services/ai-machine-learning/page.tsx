@@ -6,12 +6,6 @@ const AiMachineLearningPage = () => {
     const router = useRouter();
     return (
       <main className="min-h-screen flex flex-col items-center pt-12">
-       <button 
-          onClick={() => router.back()} 
-          className="mt-8 mb-8 p-3 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-colors"
-        >
-          &larr; Back to Services
-        </button>   {/*This button can be removed */}
       
 
       <div className="w-[500px] h-80 bg-yellow-200 mb-10 
@@ -24,6 +18,12 @@ const AiMachineLearningPage = () => {
         <p className="mt-4 text-gray-600 text-lg leading-relaxed text-center mb-16 items-center max-w-3xl">We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing and machine learning. We have previously developed Unelma.AI an artificial intelligence as service with a strong foundation in academia and practice. The company’s purpose is to democratize artificial intelligence and help its customers become AI-first companies, transforming and creating a new business using AI. Unelma.AI executes AI projects to solve practical business problems.!</p>
 
 
+       <button 
+          onClick={() => router.back()} 
+          className="mt-8 mb-8 p-3 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-colors"
+        >
+          &larr; Back to Services
+        </button>   {/*This button can be removed */}
        
 
       </main>

@@ -1,16 +1,11 @@
 @import 'tailwindcss';
 
-/* commented out because it start giving an error when i added tailwind import */
-
-/* @tailwind base;
-@tailwind components;
-@tailwind utilities; */
+/* @import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities'; */
 
 html,
 body {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -20,173 +15,37 @@ main {
   flex-grow: 1;
 }
 
-/* --- HEADER--- */
+@layer components {
+  .loading-spinner {
+    --loading-spinner-size: 50px;
+    width: var(--loading-spinner-size);
+    height: var(--loading-spinner-size);
+    border: calc(var(--loading-spinner-size) / 10) solid #dddddd;
+    border-top-color: transparent;
+    border-radius: 50%;
+    box-sizing: border-box;
+    animation: spin 0.75s linear infinite;
+  }
 
-/* .app-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background-color: white;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-} */
+  .loading-spinner--small {
+    --loading-spinner-size: 25px;
+  }
+  .loading-spinner--large {
+    --loading-spinner-size: 75px;
+  }
 
-/* 1. Top Bar (Newsletter CTA) */
-/* .app-top-bar {
-  background-color: #f5f5f5;
-  font-size: 0.675rem;
-  padding: 0.5rem 1rem;
-  border-bottom: 1px solid #e5e5e5;
+  .slide-item:nth-child(2) {
+    background-color: #81aa8e;
+  }
+  .slide-item:nth-child(3) {
+    background-color: #8d6f96;
+  }
+  .slide-item:nth-child(4) {
+    background-color: #81575c;
+  }
 }
 
-.app-top-bar-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.app-top-bar-text {
-  color: #4b5563;
-}
-
-.app-top-bar-link {
-  font-weight: 600;
-  text-decoration: none;
-  padding: 0.25rem 0.75rem;
-  background-color: #2563eb;
-  color: white;
-  border-radius: 4px;
-  transition: background-color 0.2s ease-in-out;
-}
-
-.app-top-bar-link:hover {
-  background-color: #1d4ed8; */
-/* } */
-
-/* 2. Main Navigation Bar (Logo | Nav | Auth) */
-/* .app-main-nav-container { */
-/* No border needed here, shadow on .app-header acts as separator */
-/* } */
-
-/* .app-main-nav-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0.75rem 0;
-  display: flex;
-  justify-content: space-between !important;
-  align-items: center;
-  margin: 0 auto !important;
-}
-
-.app-logo-link {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  color: #1a1a1a;
-  gap: 0.5rem;
-}
-.app-logo-link img {
-  width: auto;
-  height: 100%;
-  object-fit: contain;
-}
-
-.app-nav-wrapper {
-  flex-grow: 1;
-  display: flex;
-  justify-content: center;
-  width: 100% !important;
-  padding: 0;
-  margin: 0;
-}
-
-.auth-controls {
-  display: flex;
-  align-items: center;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  gap: 0.75rem;
-}
-
-.auth-button {
-  background: transparent;
-  border: 1px solid white;
-  color: rgb(4, 4, 4);
-  padding: 5px 10px;
-  cursor: pointer;
-  border-radius: 5px;
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-
-.auth-button:hover {
-  background-color: white;
-  color: #1a1a1a;
-}
-
-.desktopMenu {
-  display: flex;
-  justify-content: center;
-  gap: 40px;
-  padding: 0;
-  margin: 0;
-  min-width: 0;
-} */
-/* --FOOTER-- */
-
-/* .app-footer {
-  padding: 20px;
-  background-color: #f8f8f8;
-  text-align: center;
-  border-top: 1px solid #ddd;
-}
-
-.app-footer-nav {
-  margin-bottom: 10px;
-}
-
-.app-footer-link {
-  margin: 0 15px;
-  color: #555;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.app-copyright {
-  font-size: 12px;
-  color: #777;
-  margin: 0;
-} */
-
-/*----LOading Spinner here:---- */
-
-.loading-spinner {
-  --loading-spinner-size: 50px;
-
-  width: var(--loading-spinner-size);
-  height: var(--loading-spinner-size);
-  border: calc(var(--loading-spinner-size) / 10) solid #dddddd;
-
-  border-radius: 50%;
-
-  box-sizing: border-box;
-  animation: spin 0.75s linear infinite;
-}
-
-.loading-spinner--small {
-  --loading-spinner-size: 25px;
-}
-.loading-spinner--medium {
-  --loading-spinner-size: 50px;
-}
-.loading-spinner--large {
-  --loading-spinner-size: 75px;
-}
-
+/* --- KEYFRAMES --- */
 @keyframes spin {
   0% {
     transform: rotate(0deg);
@@ -194,109 +53,5 @@ main {
 
   100% {
     transform: rotate(360deg);
-  }
-}
-
-/* --- HERO SLIDER --- */
-.slider-container {
-  position: relative;
-  width: 100%;
-  max-width: 900px;
-  height: 500px;
-  margin: 0 auto 40px;
-  overflow: hidden;
-  padding-bottom: 30px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-}
-
-.slider-track {
-  display: flex;
-  height: 100%;
-  transition: transform 0.5s ease-in-out;
-}
-
-.slide-item {
-  min-width: 100%;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 20px 20px 40px;
-  background-color: #e0bfa5;
-}
-
-.slide-item:nth-child(2) {
-  background-color: #81aa8e;
-}
-.slide-item:nth-child(3) {
-  background-color: #8d6f96;
-}
-.slide-item:nth-child(4) {
-  background-color: #81575c;
-}
-
-.slider-button {
-  margin-top: 20px;
-  padding: 10px 20px;
-  background-color: #3b82f6;
-  color: white;
-  text-decoration: none;
-  border-radius: 4px;
-}
-
-.slider-control {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(65, 131, 174, 0.5);
-  color: white;
-  border: none;
-  padding: 10px 15px;
-  cursor: pointer;
-  z-index: 10;
-  font-size: 20px;
-}
-
-.slider-control.prev {
-  left: 10px;
-  border-radius: 50px;
-}
-.slider-control.next {
-  right: 10px;
-  border-radius: 50px;
-}
-
-/* Indicators */
-.slider-indicators {
-  position: absolute;
-  bottom: 0px;
-  width: 100%;
-  text-align: center;
-  z-index: 50;
-}
-
-.indicator {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin: 0 5px;
-  background-color: rgba(0, 0, 0, 0.3);
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.indicator.active {
-  background-color: #3b82f6;
-}
-
-/*--MOBILE MENUS--*/
-
-@media (min-width: 768px) {
-  /* This targets the button element inside Navigation.tsx */
-  .desktopMenu > button {
-    display: none !important;
   }
 }
