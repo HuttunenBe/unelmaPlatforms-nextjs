@@ -1,4 +1,3 @@
-import Categorization from '@/components/BlogPage/Categorization/BlogCategorization';
 /*import ShowMoreButton from '@/components/Common/ShowMoreButton/ShowMoreButton';*/
 {/*import { mockDataBlogTypes } from '@/components/BlogPage/Categorization/mockDataBlogTypes';*/ }
 
