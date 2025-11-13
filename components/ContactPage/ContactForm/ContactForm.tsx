@@ -167,7 +167,7 @@ export default function ContactForm() {
             )}
           </button>
         </fieldset>
-        {error && <p className="text-red-500">{error}</p>}
+        {/*{error && <p className="text-red-500">{error}</p>} if we wanna use inlien errors + also add required fields*/}
       </form>
     </div>
   );

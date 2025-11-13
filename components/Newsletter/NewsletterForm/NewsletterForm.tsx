@@ -204,7 +204,6 @@ export default function NewsletterForm() {
               we&apos;re not just solving problems &mdash; we&apos;re making the
               world better! &quot;
             </p>
-            {error && <p className="text-red-500">{error}</p>}
           </div>
         </div>
       </div>

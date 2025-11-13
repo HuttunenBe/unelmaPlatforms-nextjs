@@ -137,7 +137,6 @@ export default function Unsubscribe() {
             )}
           </fieldset>
         </form>
-        {error && <p className="text-red-500">{error}</p>}
       </div>
     </section>
   );
