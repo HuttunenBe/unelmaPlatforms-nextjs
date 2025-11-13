@@ -10,6 +10,7 @@
     "test": "jest"
   },
   "dependencies": {
+    "@heroicons/react": "^2.2.0",
     "@reduxjs/toolkit": "^2.9.2",
     "@strapi/blocks-react-renderer": "^1.0.2",
     "next": "16.0.0",

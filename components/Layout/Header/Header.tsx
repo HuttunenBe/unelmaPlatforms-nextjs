@@ -1,4 +1,4 @@
-'use client'; 
+'use client';
 
 import Link from 'next/link';
 import { FC, useState } from 'react'; 
@@ -17,56 +17,60 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
   const closeMenu = () => setIsMenuOpen(false);
 
   return (
-  
-    <header className="sticky top-0 z-50 bg-white shadow-md">
-      
-      {/* 1. TOP ROW: Newsletter CTA */}
-      <div className="bg-gray-100 text-xs py-2 px-4 border-b border-gray-200">
-        <div className="max-w-7xl mx-auto flex justify-center items-center gap-2">
-          <p className="text-gray-600">
+    <header className="absolute inset-x-0 top-0 z-1">
+      {/* Top bar, desktop only */}
+      <div className="p-2 hidden md:block bg-black text-white text-xs md:border-b md:border-white/90">
+        <div className="mx-auto max-w-4xl px-4 py-2 flex items-center justify-center gap-3">
+          <p className="tracking-widest text-center text-white">
             BE THE FIRST TO KNOW! SIGN UP FOR OUR NEWSLETTER TODAY!
           </p>
-          <Link href="/#newsletter-signup" className="font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded px-2.5 py-1 transition duration-200">
-            Subscribe
+          <Link
+            href="/newsletter"
+            className="text-black px-6 py-2 bg-white rounded-xl transition easy-in-out hover:bg-gray-400 duration-300"
+          >
+            <strong className="tracking-wider font-bold">Subscribe</strong>
           </Link>
         </div>
       </div>
-      
-      {/* 2. MAIN NAVIGATION ROW */}
-      <div className="max-w-7xl mx-auto py-3 px-4 lg:px-8 flex items-center justify-between">
-          
-          {/* LEFT: Logo/Brand */}
-          <Link href="/" className="flex items-center text-gray-900 gap-2">
+
+      {/* Main row */}
+      <div className="w-full">
+        <div
+          className="
+            mx-auto max-w-7xl px-4 py-4
+            flex items-center justify-between       
+            md:grid md:grid-cols-3 md:items-center
+          "
+        >
+          {/* Logotype */}
+          <Link href="/" className="" aria-label="Unelma Platforms home">
             <Image
-              src="/unelma.png"
-              alt="Unelma Platforms Logo"
-              width={50}
-              height={50}
-              style={{ objectFit: "contain" }}
+              src="/home-page/unelma-logo-white.png"
+              alt="Unelma logotype"
+              width={120}
+              height={41}
+              className=""
+              priority
             />
-            <h3 className="text-xl font-bold">UNELMA Solutions</h3>
           </Link>
-          
-          {/* MIDDLE: Navigation Component (Desktop) */}
-         
-          <nav className="hidden md:flex grow justify-center w-full p-0 m-0">
-           
-             <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
+
+          {/* Navigation, works on desktop only*/}
+          <nav className="hidden md:block md:justify-self-center">
+            <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
           </nav>
-          
-          {/* RIGHT: Login/Profile/Logout Buttons (Desktop) */}
-         
-          <ul className="hidden md:flex items-center list-none p-0 m-0 gap-3">
+
+          {/* Authentication links, works on desktop only */}
+          <ul className="hidden md:flex md:justify-self-end items-center gap-4">
             {isUserLoggedIn ? (
               <>
                 <li>
-                  <Link href="/profile" className="px-3 py-1.5 border border-transparent text-gray-800 hover:text-blue-600 rounded transition duration-200">
+                  <Link href="/profile" className="">
                     Profile
                   </Link>
                 </li>
                 <li>
                   <button
-                    className="px-3 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700 transition duration-200"
+                    className=""
                     onClick={() => signOut({ callbackUrl: '/' })}
                   >
                     Logout
@@ -76,34 +80,27 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             ) : (
               <>
                 <li>
-                  <Link href="/register" className="px-3 py-1.5 border border-gray-400 text-gray-800 rounded hover:border-blue-600 transition duration-200">
-                    Register
+                  <Link href="/login" className="text-white hover:opacity-80">
+                    Log In
                   </Link>
                 </li>
                 <li>
-                  <Link href="/login" className="px-3 py-1.5 bg-blue-600 text-white rounded hover:bg-blue-700 transition duration-200">
-                    Login
+                  <Link
+                    href="/register"
+                    className="bg-sky-600 px-4 py-1 text-white hover:bg-sky-500 transition rounded-lg"
+                  >
+                    Sign In
                   </Link>
                 </li>
               </>
             )}
           </ul>
 
-          {/* 💥 Hamburger Button for Mobile 💥 */}
-         
-          <button onClick={toggleMenu} className="md:hidden text-gray-800 hover:text-blue-600 p-2 z-50">
-             {isMenuOpen ? (
-                 // Close Icon (X)
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-             ) : (
-                 // Hamburger Icon
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-                </svg>
-             )}
-          </button>
+          {/* Mobile hamburger, works on mobile only */}
+          <div className="md:hidden">
+            <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
+          </div>
+        </div>
       </div>
 
       {/* MOBILE MENU PANEL */}
