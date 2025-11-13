@@ -23,14 +23,15 @@ export default function Unsubscribe() {
 
     setError(null);
 
-    const email = formValues.email.trim().toLowerCase();
-
+    const cleanedEmail = {
+      email: formValues.email.trim().toLowerCase(),
+    };
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
     if (formEntries['website']) return;
 
-    const errorMessage = validateUnSubscribe({ email });
+    const errorMessage = validateUnSubscribe(cleanedEmail);
     if (errorMessage) {
       setError(errorMessage);
       showErrorMessage(errorMessage);
@@ -56,7 +57,7 @@ export default function Unsubscribe() {
       const response = await fetch('/api/unsubscribe', {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify(cleanedEmail),
       });
 
       const data = await response.json();
@@ -80,12 +81,12 @@ export default function Unsubscribe() {
   };
 
   return (
-    <section>
-      <div className="max-w-md mx-auto m-8">
-        <h2 className="text-center text-3xl font-bold mb-5 mt-10">
+    <section className="bg-gray-100 py-20">
+      <div className="max-w-xl w-full mx-auto bg-white rounded-xl shadow-lg p-10 flex flex-col gap-6">
+        <h2 className="text-center text-3xl font-bold text-gray-800">
           We’re sorry to see you go
         </h2>
-        <p className="text-center text-xl mb-10">
+        <p className="text-center text-gray-600">
           Enter your email below to unsubscribe from our mailing list.
         </p>
         <form
@@ -97,7 +98,6 @@ export default function Unsubscribe() {
           {' '}
           <fieldset disabled={loading} className="flex flex-col gap-4">
             {' '}
-            {/* disable inputs while form loading */}
             <input
               type="text"
               name="website"
@@ -126,14 +126,14 @@ export default function Unsubscribe() {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-md bg-blue-600 text-white p-4"
+              className="rounded-md bg-blue-800 text-white p-4"
             >
               {' '}
               Unsubscribe
             </button>
             {loading && (
-              <div>
-                <LoadingSpinner size="small" color="#ff4d4f" />
+              <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-51">
+                <LoadingSpinner size="large" color="#ff4d4f" />
               </div>
             )}
           </fieldset>

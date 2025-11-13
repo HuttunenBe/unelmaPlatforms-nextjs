@@ -28,7 +28,7 @@ export default function ContactForm() {
     const cleanedContactValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
-      phone: (formValues.phone || '').trim(),
+      phone: (formValues.phone || '').trim() || null,
       message: (formValues.message || '').trim(),
     };
 
@@ -84,7 +84,6 @@ export default function ContactForm() {
         className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
       >
         <fieldset disabled={loading} className="flex flex-col gap-4">
-          {/* Honeypot input to trap bots */}
           <input
             type="text"
             name="url"
@@ -133,7 +132,7 @@ export default function ContactForm() {
             type="tel"
             name="phone"
             placeholder="+1234567890"
-            value={formValues.phone}
+            value={formValues.phone || ''}
             onChange={e =>
               setFormValues({
                 ...formValues,
