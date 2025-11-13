@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import SearchControls from "@/components/Common/SearchControls/SearchControls";
 import CategoryButtons from "@/components/Common/CategoryButtons/CategoryButtons";
 import ProductList from "@/components/Product/ProductList";
-import PriceFilter from "./PriceFilter";
+import PriceFilter from "./PriceFilter/PriceFilter";
 import RatingFilter from "./RatingFilter";
 import { ProductCategory, Product } from "@/types/product.types";
 
@@ -18,6 +18,7 @@ interface ProductSearchAndListProps {
   initialMinPrice?: number;
   initialMaxPrice?: number;
   initialMinRating?: number;
+  maxValue: number;
 }
 
 export default function ProductSearchAndList({
@@ -26,19 +27,25 @@ export default function ProductSearchAndList({
   categories,
   initialSearch = "",
   initialCategory = "",
-  initialMinPrice = 0,
-  initialMaxPrice = 50000,
+  initialMinPrice,
+  initialMaxPrice,
   initialMinRating = 0,
+  maxValue
 }: ProductSearchAndListProps) {
+  
+  const router = useRouter();
+
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(
     initialCategory || null
   );
-  const [minPrice, setMinPrice] = useState(initialMinPrice);
-  const [maxPrice, setMaxPrice] = useState(initialMaxPrice);
-  const [selectedRating, setSelectedRating] = useState(initialMinRating);
 
-  const router = useRouter();
+  const [minPrice, setMinPrice] = useState(initialMinPrice ?? 0);
+  const [maxPrice, setMaxPrice] = useState(
+    initialMaxPrice !== undefined ? initialMaxPrice : maxValue
+  );
+
+  const [selectedRating, setSelectedRating] = useState(initialMinRating);
 
   const updateURL = (
     query?: string,
@@ -84,7 +91,7 @@ export default function ProductSearchAndList({
     setSearchQuery("");
     setSelectedCategory(null);
     setMinPrice(0);
-    setMaxPrice(50000);
+    setMaxPrice(maxValue);
     setSelectedRating(0);
     router.push("/products");
   };
@@ -93,11 +100,12 @@ export default function ProductSearchAndList({
     !!searchQuery ||
     !!selectedCategory ||
     minPrice > 0 ||
-    maxPrice < 50000 ||
+    maxPrice < maxValue ||
     selectedRating > 0;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8">
+    
       <SearchControls
         searchQuery={searchQuery}
         onSearch={handleSearch}
@@ -116,8 +124,9 @@ export default function ProductSearchAndList({
       />
 
       <PriceFilter
-        initialMin={minPrice}
-        initialMax={maxPrice}
+        defaultMin={minPrice}
+        defaultMax={maxPrice}
+        sliderMax={maxValue}
         onApply={handlePriceApply}
       />
 
@@ -126,9 +135,7 @@ export default function ProductSearchAndList({
         onSelect={handleRatingSelect}
       />
 
-      <h1 className="text-2xl font-semibold mb-6 text-gray-800">
-        Products
-      </h1>
+      <h1 className="text-2xl font-semibold mb-6 text-gray-800">Products</h1>
 
       {initialProducts.length > 0 ? (
         <ProductList
@@ -145,3 +152,4 @@ export default function ProductSearchAndList({
     </div>
   );
 }
+
