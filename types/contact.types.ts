@@ -1,7 +1,7 @@
 export type ContactFormValues = {
   name: string;
   email: string;
-  phone?: string;
+  phone?: string | null;
   message: string;
 };
 
@@ -10,6 +10,7 @@ export type ContactFormValuesWithHoneypot = ContactFormValues & {
 };
 
 export interface CountryNumbers {
+  
   countryCode: string;
   countryName: string;
   phoneCode: string;
@@ -21,7 +22,7 @@ export interface CountryNumbers {
 export type NewsletterFormValues = {
   name?: string;
   email: string;
-  source?: string;
+  source?: string | null;
 };
 
 export type ErrorMessage = string | null;

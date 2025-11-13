@@ -8,9 +8,16 @@ import {
 import { validateContact } from '../../../lib/contactValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
 import { ErrorMessage } from '@/types/contact.types';
+import CountryCodeDropdown from './CountryCodeDropdown';
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
+  const [phoneCode, setPhoneCode] = useState('+358');
+
+  const handleCodeChange = (code: string) => {
+    setPhoneCode(code);
+  };
+
   const [error, setError] = useState<ErrorMessage>(null);
   const [formValues, setFormValues] = useState<ContactFormValues>({
     name: '',
@@ -28,7 +35,7 @@ export default function ContactForm() {
     const cleanedContactValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
-      phone: (formValues.phone || '').trim(),
+      phone: (formValues.phone || '').trim() || null,
       message: (formValues.message || '').trim(),
     };
 
@@ -84,7 +91,6 @@ export default function ContactForm() {
         className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
       >
         <fieldset disabled={loading} className="flex flex-col gap-4">
-          {/* Honeypot input to trap bots */}
           <input
             type="text"
             name="url"
@@ -107,7 +113,6 @@ export default function ContactForm() {
               })
             }
             className="border border-gray-300 p-3 text-gray-700 rounded-md"
-            required
           />
           <label htmlFor="contactEmail">Your Email</label>
           <input
@@ -123,26 +128,31 @@ export default function ContactForm() {
               })
             }
             className="border border-gray-300 p-3 text-gray-700 rounded-md"
-            required
           />
           <label htmlFor="contactPhone">
             Phone Number{' '}
             <span className="text-gray-400 text-sm ml-2">(optional)</span>
           </label>
-          <input
-            type="tel"
-            name="phone"
-            placeholder="+1234567890"
-            value={formValues.phone}
-            onChange={e =>
-              setFormValues({
-                ...formValues,
-                phone: e.target.value,
-              })
-            }
-            id="contactPhone"
-            className="border border-gray-300 p-3 text-gray-700 rounded-md"
-          />
+
+          <div className="flex">
+            <div className="w-2/5 sm:w-1/3 shrink-0">
+              <CountryCodeDropdown onCodeChange={handleCodeChange} />
+            </div>
+            <input
+              type="tel"
+              name="phone"
+              placeholder="+1234567890"
+              value={formValues.phone || ''}
+              onChange={e =>
+                setFormValues({
+                  ...formValues,
+                  phone: e.target.value,
+                })
+              }
+              id="contactPhone"
+              className="border border-gray-300 p-3 text-gray-700 rounded-md"
+            />
+          </div>
           <label htmlFor="contactMessage">Message</label>
           <textarea
             name="message"
@@ -170,7 +180,7 @@ export default function ContactForm() {
             )}
           </button>
         </fieldset>
-        {error && <p className="text-red-500">{error}</p>}
+        {/*{error && <p className="text-red-500">{error}</p>} if we wanna use inlien errors + also add required fields*/}
       </form>
     </div>
   );
