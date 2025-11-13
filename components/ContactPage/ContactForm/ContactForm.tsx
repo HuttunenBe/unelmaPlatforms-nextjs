@@ -35,7 +35,9 @@ export default function ContactForm() {
     const cleanedContactValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
-      phone: (formValues.phone || '').trim() || null,
+      phone: formValues.phone
+        ? phoneCode + formValues.phone.replace(/\D/g, '')
+        : null,
       message: (formValues.message || '').trim(),
     };
 

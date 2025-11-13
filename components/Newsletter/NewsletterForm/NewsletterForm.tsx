@@ -100,11 +100,13 @@ export default function NewsletterForm() {
                 autoComplete="off"
               />
               <label
+                
                 htmlFor="newsletterName"
                 className="font-semibold text-blue-800"
               >
-                Full Name
+                Full Name         <span className="text-gray-400 text-xs ml-1">(optional)</span>
               </label>
+              
               <input
                 type="text"
                 name="name"
