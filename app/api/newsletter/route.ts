@@ -80,7 +80,8 @@ export async function POST(req: Request) {
           body: JSON.stringify({
             EMAIL: email,
             NAME: name,
-            FIND: source,
+            SOURCE: source, // check 
+            //FIND: source
             list_uid: listUid,
             status: 'subscribed',
           }),
