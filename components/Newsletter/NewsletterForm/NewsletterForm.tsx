@@ -76,9 +76,9 @@ export default function NewsletterForm() {
   };
 
   return (
-<section className="mt-20 mb-2">
-  <div className="w-full max-w-6xl mx-auto px-10 grid md:grid-cols-2 gap-12 items-stretch">
-    <div className="flex flex-col items-center text-center md:text-left bg-white shadow-lg rounded-2xl p-10 md:p-12 gap-6 h-full">
+    <section className="mt-20 mb-2">
+      <div className="w-full max-w-6xl mx-auto px-10 grid md:grid-cols-2 gap-12 items-stretch">
+        <div className="flex flex-col items-center text-center md:text-left bg-white shadow-lg rounded-2xl p-10 md:p-12 gap-6 h-full">
           <p className="text-m text-gray-400 mb-2 font-semibold self-center">
             Let&apos;s fill it down
           </p>
@@ -192,13 +192,13 @@ export default function NewsletterForm() {
 
         <div className="relative rounded-2xl overflow-hidden shadow-lg">
           <Image
-            src="/mockup2.jpg"
+            src="/mockupImage2.jpg"
             alt="Woman"
             width={600}
             height={600}
             className="rounded-2xl"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-blue/40 to-blue/0"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/100 via-blue/10 to-blue/0"></div>
           <div className="absolute inset-0 flex items-end">
             <p className="text-white text-[0.95rem] p-6 text-center mb-2 max-w-md mx-auto leading-relaxed">
               &quot; Every project we create is built on trust, innovation and
