@@ -1,4 +1,4 @@
-'use client';
+/*'use client';
 import { showErrorMessage } from '@/components/Common/SweetAlert/SweetAlert';
 import { NewsletterFormValues } from '@/types/contact.types';
 
@@ -41,3 +41,4 @@ export function NewsLetterValidation(
 
   return true; // passes all checks
 }
+*/

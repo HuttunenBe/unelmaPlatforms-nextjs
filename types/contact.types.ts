@@ -1,14 +1,12 @@
 export type ContactFormValues = {
   name: string;
   email: string;
-  phone?: string;
+  phone?: string | null;
   message: string;
 };
 
-export type NewsletterFormValues = {
-  name: string;
-  email: string;
-  source?: string;
+export type ContactFormValuesWithHoneypot = ContactFormValues & {
+  url?: string;
 };
 
 export interface CountryNumbers {
@@ -16,4 +14,30 @@ export interface CountryNumbers {
   countryCode: string;
   countryName: string;
   phoneCode: string;
+}
+
+// Newsletter
+// Type or interface
+
+export type NewsletterFormValues = {
+  name?: string;
+  email: string;
+  source?: string | null;
+};
+
+export type ErrorMessage = string | null;
+
+export type Subscribers = {
+  id: string;
+  list_uid: string;
+  status: 'subscribed' | 'unsubscribed';
+};
+
+export interface UserResponse {
+  subscribers?: Subscribers[];
+}
+
+export interface ResponseMessage {
+  error?: string;
+  message?: string;
 }

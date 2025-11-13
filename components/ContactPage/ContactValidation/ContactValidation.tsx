@@ -1,15 +1,15 @@
-'use client';
+/*'use client';
 import { showErrorMessage } from '@/components/Common/SweetAlert/SweetAlert';
 import { ContactFormValues } from '@/types/contact.types';
 
-export function ContactValidation(formValues: ContactFormValues): boolean {
+export function ContactValidation(formValues: ContactFormValues): null | string {
   const email = (formValues.email || '').trim();
   const name = (formValues.name || '').trim();
   const message = (formValues.message || '').trim();
   const phone = (formValues.phone || '').trim();
 
   if (!name) {
-    showErrorMessage('Name is required.');
+    showErrorMessage'Name is required.'
     return false;
   }
 
@@ -70,3 +70,4 @@ export function ContactValidation(formValues: ContactFormValues): boolean {
 
   return true; // passes all checks
 }
+*/

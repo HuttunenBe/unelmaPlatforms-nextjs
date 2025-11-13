@@ -1,8 +1,8 @@
-import CommentList from "@/components/BlogPage/Comments/CommentList";
-import { getBlogBySlug, getCommentsByBlogId } from "@/lib/strapi";
+import { getBlogBySlug, getCommentsByBlogId } from "@/lib/strapi/blogs";
 import Image from "next/image";
 import { BlocksRenderer } from "@strapi/blocks-react-renderer";
-import BlogTags from "@/components/Blog/BlogTags";
+import BlogTags from "@/components/Blog/Tags/BlogTags";
+import CommentList from "@/components/Blog/Comments/CommentList";
 
 export default async function BlogPostPage({
   params,
