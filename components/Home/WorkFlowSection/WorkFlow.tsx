@@ -1,12 +1,12 @@
-// components/home/WorkflowSection.tsx
+
 
 export default function WorkflowSection() {
     return (
       
-      <section className="w-full bg-gray-800 flex flex-col items-center py-20 text-white"
+      <section className="w-full bg-gray-800 flex flex-col items-center py-20 text-black"
       style={{ backgroundColor: '#dcfce7' }}>
         
-        {/* Centering Wrapper: Max-Width, Centering, Padding */}
+       
         <div className="w-full max-w-6xl mx-auto px-10 flex flex-col items-center text-center">
           
           <h2 className="text-4xl font-extrabold mb-12">
@@ -20,7 +20,7 @@ export default function WorkflowSection() {
               </p>
           </div>
           
-          <p className="mt-8 text-lg font-light max-w-3xl text-gray-300">
+          <p className="mt-8 text-lg font-light max-w-3xl text-black-300">
               Our agile, transparent process ensures predictable delivery and client involvement at every stage, from concept to launch.
           </p>
           

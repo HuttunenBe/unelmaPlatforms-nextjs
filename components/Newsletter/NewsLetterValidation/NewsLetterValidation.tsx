@@ -1,4 +1,4 @@
-'use client';
+/*'use client';
 import { showErrorMessage } from '@/components/Common/SweetAlert/SweetAlert';
 import { NewsletterFormValues } from '@/types/contact.types';
 
@@ -7,7 +7,7 @@ export function NewsLetterValidation(
 ): boolean {
   const email = (formValues.email || '').trim();
   const name = (formValues.name || '').trim();
-  const source = (formValues.source || '').trim();
+  // const source = (formValues.source || '').trim(); // do I need trim here? Chekc if needed 
 
   if (!name) {
     showErrorMessage('Name is required');
@@ -41,3 +41,4 @@ export function NewsLetterValidation(
 
   return true; // passes all checks
 }
+*/

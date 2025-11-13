@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import SearchBar from "@/components/SearchBar/SearchBar";
-import Image from "next/image";
-import Link from "next/link";
-import BlogCategoryButtons from "../BlogPage/Categorization/BlogCategoryButtons";
+import BlogPostCard from "./BlogPostCard";
 import { BlogSearchAndListProps } from "@/types/blog.types";
-
+import SearchControls from "@/components/Common/SearchControls/SearchControls";
+import CategoryButtons from "@/components/Common/CategoryButtons/CategoryButtons";
+import BlogTagHeader from "./Tags/BlogTagHeader";
 
 export default function BlogSearchAndList({
   initialBlogs,
@@ -15,100 +14,84 @@ export default function BlogSearchAndList({
   initialSearch = "",
   categories,
   initialCategory = "",
+  initialTag = "",
 }: BlogSearchAndListProps) {
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(
     initialCategory || null
   );
+  const [selectedTag, setSelectedTag] = useState<string | null>(
+    initialTag || null
+  );
+
   const router = useRouter();
 
-  const updateURL = (query?: string, category?: string | null) => {
+  const updateURL = (
+    query?: string,
+    category?: string | null,
+    tag?: string | null
+  ) => {
     const params = new URLSearchParams();
     if (query) params.set("search", query);
     if (category) params.set("category", category);
+    if (tag) params.set("tag", tag);
     router.push(`/blog?${params.toString()}`);
   };
 
   const handleSearch = (query: string) => {
     setSearchQuery(query);
-    updateURL(query, selectedCategory);
+    updateURL(query, selectedCategory, selectedTag);
   };
 
   const handleCategorySelect = (category: string | null) => {
     setSelectedCategory(category);
-    updateURL(searchQuery, category);
+    updateURL(searchQuery, category, selectedTag);
   };
 
   const handleClear = () => {
     setSearchQuery("");
     setSelectedCategory(null);
+    setSelectedTag(null);
     router.push("/blog");
   };
 
+  const hasFilters = !!(searchQuery || selectedCategory || selectedTag);
+
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
-      <div className="flex items-center gap-2 mb-6">
-        <SearchBar
-          onSearch={handleSearch}
-          placeholder="Search blogs..."
-          value={searchQuery}
+      {selectedTag && (
+        <BlogTagHeader
+          selectedTag={selectedTag}
+          onBackToAll={handleClear}
         />
-        {(searchQuery || selectedCategory) && (
-          <button
-            onClick={handleClear}
-            className="text-sm underline cursor-pointer"
-          >
-            Clear
-          </button>
-        )}
-      </div>
-
-      <BlogCategoryButtons
-        categories={categories}
-        selectedCategory={selectedCategory}
-        setType={handleCategorySelect}
+      )}
+      
+      <SearchControls
+        searchQuery={searchQuery}
+        onSearch={handleSearch}
+        onClear={handleClear}
+        hasFilters={hasFilters}
+        placeholder="Search blogs..."
+        entityLabel="blogs"
       />
 
-      <h1 className="text-2xl font-semibold mb-6 text-gray-800">Blog</h1>
+      {!selectedTag && (
+        <CategoryButtons
+          title="Browse Blogs by Category"
+          categories={categories}
+          selectedCategory={selectedCategory}
+          onSelect={handleCategorySelect}
+        />
+      )}
+
+      <h1 className="text-2xl font-semibold mb-6 text-gray-800">
+        Blog Posts
+      </h1>
 
       {initialBlogs.length > 0 ? (
         <div className="space-y-8">
           {initialBlogs.map((b) => (
-            <div key={b.id} className="border-b border-gray-200 pb-6">
-              <h2 className="text-xl font-medium mb-2">{b.title}</h2>
-
-              {b.image?.url && (
-                <div className="mb-3">
-                  <Image
-                    width={600}
-                    height={400}
-                    alt={b.title}
-                    src={`${strapiUrl}${b.image.url}`}
-                    unoptimized
-                    className="rounded-md w-full h-auto object-cover"
-                  />
-                </div>
-              )}
-
-              <p className="text-gray-700 mb-2">{b.excerpt}</p>
-
-              <div className="text-sm text-gray-500 space-x-2 mb-3">
-                <span>{b.author?.name || "Unknown Author"}</span>
-                <span>{b.category?.name || "Uncategorized"}</span>
-                <span>
-                  {b.publishedAt
-                    ? new Date(b.publishedAt).toLocaleDateString()
-                    : "Unknown date"}
-                </span>
-              </div>
-
-              <Link
-                href={`/blog/${b.slug}`}
-                className="text-blue-600 hover:underline text-sm"
-              >
-                Read more →
-              </Link>
-            </div>
+            <BlogPostCard key={b.id} post={b} strapiUrl={strapiUrl} />
           ))}
         </div>
       ) : (
@@ -119,4 +102,3 @@ export default function BlogSearchAndList({
     </div>
   );
 }
-

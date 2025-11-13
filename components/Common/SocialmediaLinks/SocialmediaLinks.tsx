@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 type SocialMediaLinksProps = {
   style?: React.CSSProperties; // allows inline styles
 };
@@ -9,29 +11,27 @@ export default function SocialmediaLinks({ style }: SocialMediaLinksProps) {
         href="https://www.facebook.com/unelmaplatforms"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Find Unelma on Facebook"
       >
-        <img src="/spacefrog.png" alt="Facebook" style={style} />
-        link 1
+        <Image src="/icons/facebook.png" alt="Facebook" style={style} width={40} height={40} />
+        {/* link 1 */}
       </a>
 
       <a
         href="https://x.com/unelmaplatforms"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Find Unelma on Twitter"
       >
-        <img src="/spacefrog.png" alt="Twitter" style={style} />
-        link 2
+        <Image src="/icons/twitter.png" alt="Twitter" style={style} width={40} height={40} />
+        {/* link 2 */}
       </a>
+
       <a
         href="https://www.linkedin.com/company/unelma-platforms"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Find Unelma on Linkedin"
       >
-        <img src="/spacefrog.png" alt="Twitter" style={style} />
-        link 3
+        <Image src="/icons/linkedin.png" alt="LinkedIn" style={style} width={40} height={40} />
+        {/* link 3 */}
       </a>
     </div>
   );
