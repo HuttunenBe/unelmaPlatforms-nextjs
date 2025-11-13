@@ -8,9 +8,16 @@ import {
 import { validateContact } from '../../../lib/contactValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
 import { ErrorMessage } from '@/types/contact.types';
- 
+import CountryCodeDropdown from './CountryCodeDropdown';
+
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
+  const [phoneCode, setPhoneCode] = useState('+358');
+
+  const handleCodeChange = (code: string) => {
+    setPhoneCode(code);
+  };
+
   const [error, setError] = useState<ErrorMessage>(null);
   const [formValues, setFormValues] = useState<ContactFormValues>({
     name: '',
@@ -18,52 +25,52 @@ export default function ContactForm() {
     phone: '',
     message: '',
   });
- 
+
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (loading) return;
- 
+
     setError(null);
- 
+
     const cleanedContactValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
       phone: (formValues.phone || '').trim() || null,
       message: (formValues.message || '').trim(),
     };
- 
+
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
     if (formEntries['url']) return;
- 
+
     const errorMessage = validateContact(cleanedContactValues);
     if (errorMessage) {
       setError(errorMessage);
       showErrorMessage(errorMessage);
       return;
     }
- 
+
     setLoading(true);
- 
+
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
- 
+
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(cleanedContactValues),
       });
- 
+
       const data = await response.json();
- 
+
       if (!response.ok) {
         showErrorMessage(data.error || 'Something went wrong.');
         return;
       }
- 
+
       await new Promise(resolve => setTimeout(resolve, 700));
- 
+
       showSuccessMessage(data.message || 'Message sent succesfully!');
       setFormValues({ name: '', email: '', phone: '', message: '' });
     } catch {
@@ -72,11 +79,11 @@ export default function ContactForm() {
       setLoading(false);
     }
   };
- 
+
   return (
     <div className="max-w-md mx-auto m-8">
       <h2 className="text-center text-3xl mb-10">Keep In Touch</h2>
- 
+
       <form
         onSubmit={onSubmit}
         aria-busy={loading}
@@ -91,7 +98,7 @@ export default function ContactForm() {
             // tabIndex={-1}
             autoComplete="off"
           />
- 
+
           <label htmlFor="contactName">Your Name</label>
           <input
             type="text"
@@ -126,27 +133,25 @@ export default function ContactForm() {
             Phone Number{' '}
             <span className="text-gray-400 text-sm ml-2">(optional)</span>
           </label>
- 
- 
-             <div className="flex">
-          
-          <div className="w-2/5 sm:w-1/3 shrink-0">
-            <CountryCodeDropdown onCodeChange={handleCodeChange} />
-          </div>
-          <input
-            type="tel"
-            name="phone"
-            placeholder="+1234567890"
-            value={formValues.phone || ''}
-            onChange={e =>
-              setFormValues({
-                ...formValues,
-                phone: e.target.value,
-              })
-            }
-            id="contactPhone"
-            className="border border-gray-300 p-3 text-gray-700 rounded-md"
-          />
+
+          <div className="flex">
+            <div className="w-2/5 sm:w-1/3 shrink-0">
+              <CountryCodeDropdown onCodeChange={handleCodeChange} />
+            </div>
+            <input
+              type="tel"
+              name="phone"
+              placeholder="+1234567890"
+              value={formValues.phone || ''}
+              onChange={e =>
+                setFormValues({
+                  ...formValues,
+                  phone: e.target.value,
+                })
+              }
+              id="contactPhone"
+              className="border border-gray-300 p-3 text-gray-700 rounded-md"
+            />
           </div>
           <label htmlFor="contactMessage">Message</label>
           <textarea
@@ -180,5 +185,3 @@ export default function ContactForm() {
     </div>
   );
 }
- 
- 
