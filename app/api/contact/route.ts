@@ -1,16 +1,25 @@
 import { ContactFormValues, ResponseMessage } from '@/types/contact.types';
 import { validateContact } from '@/lib/contactValidation';
+import ratelimit from '@/lib/security/rateLimit';
 
-export async function POST(req: Request) {
+const routeHandler = async (req: Request) => {
   try {
-    const body: ContactFormValues = await req.json();
+    const body: ContactFormValues & { url?: string } = await req.json();
+
+    if (body.url) return new Response(null, { status: 204 });
 
     const error = validateContact(body);
     if (error) {
       return new Response(JSON.stringify({ error }), { status: 400 });
     }
 
-    const { name = '', email = '', phone = '', message = '', date = new Date().toISOString() } = body;
+    const {
+      name = '',
+      email = '',
+      phone = '',
+      message = '',
+      date = new Date().toISOString(),
+    } = body;
     const apiEndpoint = process.env.NEXT_PUBLIC_STRAPI_URL;
 
     if (!apiEndpoint) {
@@ -69,4 +78,9 @@ export async function POST(req: Request) {
       },
     );
   }
-}
+};
+
+export const POST: (req: Request) => Promise<Response> = ratelimit(
+  10,
+  60_000,
+)(routeHandler);

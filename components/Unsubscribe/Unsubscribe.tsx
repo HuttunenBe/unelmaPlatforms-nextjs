@@ -26,10 +26,11 @@ export default function Unsubscribe() {
     const cleanedEmail = {
       email: formValues.email.trim().toLowerCase(),
     };
+
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if (formEntries['website']) return;
+    if ((formEntries['website'] || '').toString().trim()) return;
 
     const errorMessage = validateUnSubscribe(cleanedEmail);
     if (errorMessage) {
@@ -130,7 +131,6 @@ export default function Unsubscribe() {
               {' '}
               Unsubscribe
             </button>
-          
             {loading && (
               <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-51">
                 <LoadingSpinner size="large" color="#ff4d4f" />
