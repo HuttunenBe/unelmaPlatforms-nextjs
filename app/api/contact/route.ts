@@ -10,7 +10,7 @@ export async function POST(req: Request) {
       return new Response(JSON.stringify({ error }), { status: 400 });
     }
 
-    const { name = '', email = '', phone = '', message = '' } = body;
+    const { name = '', email = '', phone = '', message = '', date = new Date().toISOString() } = body;
     const apiEndpoint = process.env.NEXT_PUBLIC_STRAPI_URL;
 
     if (!apiEndpoint) {
@@ -34,6 +34,7 @@ export async function POST(req: Request) {
           email,
           phone: phone || null,
           message,
+          date,
         },
       }),
     });
