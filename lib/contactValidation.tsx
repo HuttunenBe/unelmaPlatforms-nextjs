@@ -26,7 +26,7 @@ export function validateContact(formData: ContactFormValues): string | null {
 
   if (
     phone &&
-    (!/^[0-9]{5,15}$/.test(phone) || //repeat here 
+    (!/^\+?[0-9\s\-]{5,15}$/.test(phone) ||
       phone.length < 5 ||
       phone.length > 15)
   ) {
