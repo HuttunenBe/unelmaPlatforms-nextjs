@@ -42,7 +42,8 @@ export default function ContactForm() {
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if (formEntries['url']) return;
+    if ((formEntries['url'] || '').toString().trim()) return;
+
 
     const errorMessage = validateContact(cleanedContactValues);
     if (errorMessage) {
