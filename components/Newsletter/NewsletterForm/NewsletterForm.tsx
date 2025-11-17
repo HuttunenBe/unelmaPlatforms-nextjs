@@ -6,26 +6,42 @@ import {
   showErrorMessage,
 } from '../../Common/SweetAlert/SweetAlert';
 import { NewsletterFormValues } from '@/types/contact.types';
-import { NewsLetterValidation } from '../NewsLetterValidation/NewsLetterValidation';
+import { validateNewsletter } from '@/lib/newsletterValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
+import { ErrorMessage } from '@/types/contact.types';
 
 export default function NewsletterForm() {
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<ErrorMessage>(null);
+  const [formValues, setFormValues] = useState<NewsletterFormValues>({
+    name: '',
+    email: '',
+    source: '',
+  });
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (loading) return;
 
-    const form = e.currentTarget;
-    const formValues: NewsletterFormValues = Object.fromEntries(
-      new FormData(form).entries(),
-    ) as unknown as NewsletterFormValues;
+    setError(null);
 
-    formValues.name = (formValues.name || '').trim();
-    formValues.email = (formValues.email || '').trim().toLowerCase();
-    formValues.source = (formValues.source || '').trim();
+    const cleanedNewsletterValues = {
+      name: (formValues.name || '').trim(),
+      email: (formValues.email || '').trim().toLowerCase(),
+      source: (formValues.source || '').trim() || null,
+    };
 
-    if (!NewsLetterValidation(formValues)) return;
+    const formEntries = Object.fromEntries(
+      new FormData(e.currentTarget).entries(),
+    );
+    if ((formEntries['homepage'] || '').toString().trim()) return;
+
+    const errorMessage = validateNewsletter(cleanedNewsletterValues);
+    if (errorMessage) {
+      setError(errorMessage);
+      showErrorMessage(errorMessage);
+      return;
+    }
 
     setLoading(true);
 
@@ -35,15 +51,24 @@ export default function NewsletterForm() {
       const response = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formValues),
+        body: JSON.stringify(cleanedNewsletterValues),
       });
 
       const data = await response.json();
-      if (!response.ok) throw new Error('Failed to subscribe');
 
-      showSuccessMessage('Thank you. Subscribed succesfully!');
-      form.reset();
-    } catch (error: any) {
+      if (!response.ok) {
+        showErrorMessage(data.error || 'Something went wrong.');
+        return;
+      }
+
+      await new Promise(resolve => setTimeout(resolve, 700));
+
+      showSuccessMessage(data.message || 'Subscribed successfully!');
+
+      setError(null);
+      setFormValues({ email: '', name: '', source: '' });
+    } catch {
+      setError('sSomething went wrong. Try again!');
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);

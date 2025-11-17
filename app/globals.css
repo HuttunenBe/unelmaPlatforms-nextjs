@@ -1,1 +1,57 @@
 @import 'tailwindcss';
+
+/* @import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities'; */
+
+html,
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex-grow: 1;
+}
+
+@layer components {
+  .loading-spinner {
+    --loading-spinner-size: 50px;
+    width: var(--loading-spinner-size);
+    height: var(--loading-spinner-size);
+    border: calc(var(--loading-spinner-size) / 10) solid #dddddd;
+    border-top-color: transparent;
+    border-radius: 50%;
+    box-sizing: border-box;
+    animation: spin 0.75s linear infinite;
+  }
+
+  .loading-spinner--small {
+    --loading-spinner-size: 25px;
+  }
+  .loading-spinner--large {
+    --loading-spinner-size: 75px;
+  }
+
+  .slide-item:nth-child(2) {
+    background-color: #81aa8e;
+  }
+  .slide-item:nth-child(3) {
+    background-color: #8d6f96;
+  }
+  .slide-item:nth-child(4) {
+    background-color: #81575c;
+  }
+}
+
+/* --- KEYFRAMES --- */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

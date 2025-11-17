@@ -2,6 +2,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 const services = [
@@ -10,36 +11,42 @@ const services = [
     description:
       "Cyber security is fundamental in today's day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company in security-related tasks efficiently and conveniently.",
     icon: '/services-section/cyber.svg',
+    href: '/services/cyber-security'
   },
   {
     title: 'Data management',
     description:
       "Data management is collecting, organizing, protecting, and storing an organization's data so it can be analyzed for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of the vast data.",
     icon: '/services-section/datam.svg',
+    href: '/services/data-management'
   },
   {
     title: 'Data science',
     description:
       'Our core expertise is in data science and artificial intelligence—using scientific methods and algorithms to extract insights from complex data and apply them across diverse domains.',
     icon: '/services-section/datas.svg',
+    href: '/services/data-science'
   },
   {
     title: 'Cloud service',
     description:
       'We are masters of cloud services as we have developed one of the platforms called "Unelma Cloud". Cloud service may refer to a wide range of services delivered on demand to companies and customers over the internet.',
     icon: '/services-section/cloud.svg',
+    href: '/services/cloud-services'
   },
   {
     title: 'AI and machine learning',
     description:
       'We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing, and machine learning. We have previously developed Unelma.',
     icon: '/services-section/ai.svg',
+    href: '/services/ai-machine-learning'
   },
   {
     title: 'Web and mobile development',
     description:
       'We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science.',
     icon: '/services-section/web.svg',
+    href: '/services/web-mobile-development'
   },
 ];
 
@@ -130,9 +137,10 @@ export default function ServicesGrid() {
                   <p className="mb-6 text-sm leading-relaxed text-white/90">
                     {s.description}
                   </p>
-                  <button className="rounded-lg bg-[#2e6f92] px-5 py-2 text-white hover:bg-[#265f7c] transition">
+                 <Link href={s.href} 
+                  className="rounded-lg bg-[#2e6f92] px-5 py-2 text-white hover:bg-[#265f7c] transition">
                     See details
-                  </button>
+                  </Link>
                 </div>
               </article>
             ))}
@@ -183,7 +191,7 @@ export default function ServicesGrid() {
 
               <button className="rounded-lg bg-[#2e6f92] px-5 py-2 text-white hover:bg-[#265f7c] transition">
                 See details
-              </button>
+              </Link>
             </article>
           ))}
         </div>
