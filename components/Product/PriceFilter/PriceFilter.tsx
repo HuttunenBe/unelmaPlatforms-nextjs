@@ -26,7 +26,6 @@ export default function PriceFilter({
   );
 
   const trackRef = useRef<HTMLDivElement | null>(null);
-
   const minGap = Math.round(safeSliderMax * 0.02);
 
   const updateTrack = () => {
@@ -50,8 +49,17 @@ export default function PriceFilter({
   };
 
   return (
-    <div className="w-[400px] border bg-white rounded-xl p-6 my-6 border-gray-200">
-      <h2 className="text-lg font-bold">Price Filter</h2>
+    <div
+      className="
+        w-full 
+        border bg-white rounded-xl 
+        p-4 sm:p-6 my-6 
+        border-gray-200
+      "
+    >
+      <h2 className="text-base sm:text-lg font-bold text-[#0E2839]">
+        Price Filter
+      </h2>
 
       <div className="relative mt-4 h-10">
         <input
@@ -78,30 +86,42 @@ export default function PriceFilter({
           }}
         />
 
-        <div className="relative w-full h-2 bg-gray-200 rounded-md">
+        <div className="relative w-full h-2 bg-[#E5E5E5] rounded-md">
           <div
             ref={trackRef}
-            className="absolute h-2 bg-linear-to-r from-blue-900 to-blue-400 rounded-md"
+            className="absolute h-2 bg-[#0E2839] rounded-md"
           ></div>
         </div>
       </div>
 
-      <div className="flex justify-between mt-3 text-gray-600">
-        <span>{currencySymbol}{minPrice.toLocaleString()}</span>
-        <span>{currencySymbol}{maxPrice.toLocaleString()}</span>
+      <div className="flex justify-between mt-3 text-[#8E8B8B] font-medium text-sm sm:text-base">
+        <span>
+          {currencySymbol}
+          {minPrice.toLocaleString()}
+        </span>
+        <span>
+          {currencySymbol}
+          {maxPrice.toLocaleString()}
+        </span>
       </div>
 
-      <div className="flex gap-2 mt-4">
+      <div className="flex gap-3 mt-5 flex-col sm:flex-row">
         <button
           onClick={() => onApply(minPrice, maxPrice)}
-          className="flex-1 bg-blue-500 text-white py-2 rounded-full transition cursor-pointer"
+          className="
+            flex-1 bg-[#0E2839] text-white py-2 rounded-lg
+            hover:bg-[#0B1F2C] transition font-medium
+          "
         >
           Apply
         </button>
 
         <button
           onClick={handleReset}
-          className="flex-1 bg-gray-200 text-gray-800 py-2 rounded-full hover:bg-gray-300 transition cursor-pointer"
+          className="
+            flex-1 bg-[#F2F2F2] text-[#0E2839] py-2 rounded-lg 
+            hover:bg-[#E6E6E6] transition font-medium
+          "
         >
           Reset
         </button>
