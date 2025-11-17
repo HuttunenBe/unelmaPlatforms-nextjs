@@ -6,6 +6,7 @@ export interface NavLink {
 export interface NavProps {
   navLinks: NavLink[];
   isUserLoggedIn: boolean;
+  mobileView?: boolean;
 }
 
 export interface HeaderProps {
