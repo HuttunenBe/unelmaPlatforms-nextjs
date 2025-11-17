@@ -58,7 +58,7 @@ export default function BlogSearchAndList({
   const hasFilters = !!(searchQuery || selectedCategory || selectedTag);
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8">
+    <div className="mx-auto px-4 py-8">
       {selectedTag && (
         <BlogTagHeader
           selectedTag={selectedTag}
@@ -72,7 +72,6 @@ export default function BlogSearchAndList({
         onClear={handleClear}
         hasFilters={hasFilters}
         placeholder="Search blogs..."
-        entityLabel="blogs"
       />
 
       {!selectedTag && (
