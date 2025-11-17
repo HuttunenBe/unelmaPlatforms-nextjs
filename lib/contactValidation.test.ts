@@ -46,6 +46,44 @@ describe('validateContact function', () => {
   });
 
   // Test phone fields + dropdown
+
+  test('should return null for empty phone', () => {
+    const input = { ...contactInput, phone: '' };
+    expect(validateContact(input)).toBeNull();
+  });
+
+  test('should return error if phone is too short', () => {
+    const input = { ...contactInput, phone: '123456' };
+    expect(validateContact(input)).toBe(
+      'Please enter a valid phone number. Only numbers and + are allowed.',
+    );
+  });
+
+  test('should return error if phone is too long', () => {
+    const input = { ...contactInput, phone: '1234567890123456' };
+    expect(validateContact(input)).toBe(
+      'Please enter a valid phone number. Only numbers and + are allowed.',
+    );
+  });
+
+  test('should return error for invalid phone', () => {
+    const input = { ...contactInput, phone: '+121212' };
+    expect(validateContact(input)).toBe(
+      'Please enter a valid phone number. Only numbers and + are allowed.',
+    );
+  });
+
+  test('should return error for invalid phone', () => {
+    const input = { ...contactInput, phone: 'asajsa' };
+    expect(validateContact(input)).toBe(
+      'Please enter a valid phone number. Only numbers and + are allowed.',
+    );
+  });
+
+  test('should return null for valid phone', () => {
+    expect(validateContact(contactInput)).toBeNull();
+  });
+
   // Message tests
 });
 
