@@ -1,52 +1,68 @@
 'use client';
-import Image from 'next/image';
 
+import Image from 'next/image';
 import React, { useState } from 'react';
 
-//Mock data here:
-
-interface Slide {
+interface Testimonial {
   id: number;
-  title: string;
-  subtitle: string;
-  buttonText: string;
+  name: string;
+  role: string;
+  company: string;
+  quote: string; // text inside the dark card
+  highlight: string; // bottom large quote
   image: string;
 }
 
-const mockSlides: Slide[] = [
+const testimonials: Testimonial[] = [
   {
     id: 1,
-    title: 'Welcome to Our Blog!',
-    subtitle: 'Read our latest posts and guides.',
-    buttonText: 'Explore Blogs',
-    image: '/spacefrog.png',
+    name: 'Maria de Almeida',
+    role: 'Senior Product Manager',
+    company: 'EDP Comercial',
+    quote:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deserunt excepturi voluptatem, omnis nihil hic quae nam. Iure officiis explicabo id natus quos ab molestiae. Maxime alias nesciunt at delectus a.',
+    highlight:
+      'Your feedback means a lot to us — it helps us make our services even better.',
+    image: '/testimonials/1.jpg',
   },
   {
     id: 2,
-    title: 'New Product Launch',
-    subtitle: 'Check out the features of our new platform.',
-    buttonText: 'See Features',
-    image: '/spacefrog.png',
+    name: 'James Carter',
+    role: 'CTO',
+    company: 'Northwind Systems',
+    quote:
+      'Working with Unelma has been incredibly smooth. Their team understood our needs quickly and delivered a secure, scalable solution that our customers love.',
+    highlight: 'We finally have a platform we can rely on every single day.',
+    image: '/testimonials/2.jpg',
   },
   {
     id: 3,
-    title: 'Join Our Community',
-    subtitle: 'Start contributing and share your knowledge.',
-    buttonText: 'Get Started',
-    image: '/spacefrog.png',
+    name: 'Aiko Tanaka',
+    role: 'Head of Operations',
+    company: 'Kairo Labs',
+    quote:
+      'From kick-off to launch, communication was clear and deadlines were always met. The attention to detail and reliability really stood out.',
+    highlight:
+      'Unelma feels less like a vendor and more like part of our own team.',
+    image: '/testimonials/3.jpg',
   },
   {
     id: 4,
-    title: 'Go to work!',
-    subtitle: 'Get your shit together and start working!.',
-    buttonText: 'Get to work!',
-    image: '/spacefrog.png',
+    name: 'Liam O’Connor',
+    role: 'Founder',
+    company: 'Brightline Studio',
+    quote:
+      'We needed a cloud-native solution that could grow with us. Unelma delivered exactly that and supported us at every step of the journey.',
+    highlight:
+      'Their mix of creativity and engineering discipline is hard to find.',
+    image: '/testimonials/4.jpg',
   },
 ];
 
 export default function HeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const totalSlides = mockSlides.length;
+  const totalSlides = testimonials.length;
+  const active = testimonials[activeIndex];
 
   const goToPrev = () => {
     setActiveIndex(prevIndex =>
@@ -61,50 +77,108 @@ export default function HeroSlider() {
   };
 
   return (
-    <div className="slider-container">
-      <div
-        className="slider-track"
-        style={{
-          transform: `translateX(-${activeIndex * 100}%)`,
-        }}
-      >
-        {mockSlides.map(slide => (
-          <div key={slide.id} className="slide-item">
+    <div className="w-full flex flex-col items-center">
+      {/* CARD + ARROWS */}
+      <div className="relative w-full max-w-5xl">
+        {/* Dark card */}
+        <div className="bg-[#062133] text-white rounded-[2rem] flex items-stretch overflow-hidden pt-10 pb-10 pr-10 pl-10 md:pl-52 h-[260px] md:h-[280px]">
+          {/* Image */}
+          <div className="absolute left-6 md:left-10 top-1/2 -translate-y-1/2 w-52 h-64 md:w-72 md:h-80 rounded-[2rem] overflow-hidden shadow-xl">
             <Image
-              src={slide.image}
-              alt={slide.title}
-              width={200}
-              height={100}
-              className="rounded-lg mb-4"
+              src={active.image}
+              alt={active.name}
+              width={400}
+              height={400}
+              className="w-full h-full object-cover"
             />
-
-            <h2>{slide.title}</h2>
-            <p>{slide.subtitle}</p>
-
-            <a href="#" className="slider-button">
-              {slide.buttonText}
-            </a>
           </div>
-        ))}
+
+          {/* Text content */}
+          <div className="ml-0 mt-72 md:mt-0 md:ml-40 flex flex-col justify-center">
+            <p className="text-sm md:text-base leading-relaxed mb-6">
+              {active.quote}
+            </p>
+            <div className="mt-4">
+              <p className="font-semibold">{active.name}</p>
+              <p className="text-xs md:text-sm opacity-80">
+                {active.role} at {active.company}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Left arrow */}
+        <button
+          onClick={goToPrev}
+          aria-label="Previous testimonial"
+          className="
+    absolute 
+    top-1/2 left-0
+    -translate-x-1/2 -translate-y-1/2
+    w-10 h-10
+    rounded-full bg-white shadow-xl
+    flex items-center justify-center
+    hover:bg-gray-100 transition
+  "
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="w-5 h-5 text-gray-700"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        {/* Right arrow */}
+        <button
+          onClick={goToNext}
+          aria-label="Next testimonial"
+          className="
+    absolute 
+    top-1/2 right-0
+    translate-x-1/2 -translate-y-1/2
+    w-10 h-10
+    rounded-full bg-white shadow-xl
+    flex items-center justify-center
+    hover:bg-gray-100 transition
+  "
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="w-5 h-5 text-gray-700"
+          >
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
       </div>
 
-      <button onClick={goToPrev} className="slider-control prev">
-        &#10094; {/* Left arrow */}
-      </button>
-      <button onClick={goToNext} className="slider-control next">
-        &#10095; {/* Right arrow */}
-      </button>
-
-      {/* Slide Indicators */}
-      <div className="slider-indicators">
-        {mockSlides.map((_, index) => (
-          <span
+      {/* Indicators */}
+      <div className="flex items-center gap-2 mt-6">
+        {testimonials.map((_, index) => (
+          <button
             key={index}
-            className={`indicator ${index === activeIndex ? 'active' : ''}`}
             onClick={() => setActiveIndex(index)}
-          ></span>
+            aria-label={`Go to testimonial ${index + 1}`}
+            className={`h-2.5 w-2.5 rounded-full border border-gray-400 transition ${
+              index === activeIndex ? 'bg-gray-800' : 'bg-white'
+            }`}
+          />
         ))}
       </div>
+
+      {/* Bottom quote */}
+      <p className="mt-10 text-lg md:text-xl text-gray-800 text-center max-w-3xl">
+        “{active.highlight}”
+      </p>
+      <p className="mt-3 text-sm text-gray-500">– Unelma team</p>
     </div>
   );
 }
