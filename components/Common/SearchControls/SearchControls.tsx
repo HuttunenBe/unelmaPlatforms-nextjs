@@ -19,18 +19,24 @@ export default function SearchControls({
   placeholder = "Search...",
 }: SearchControlsProps) {
   return (
-    <div className="flex items-center gap-2 mb-6">
+    <div className="flex items-center gap-3 mb-6">
+
       <SearchBar
         onSearch={onSearch}
         placeholder={placeholder}
         value={searchQuery}
       />
+
       {hasFilters && (
         <button
           onClick={onClear}
-          className="text-sm underline cursor-pointer text-gray-700 hover:text-blue-600 transition"
+          className="
+            text-sm font-medium 
+            text-white
+            cursor-pointer
+          "
         >
-          Reser filters
+          Reset filters
         </button>
       )}
     </div>
