@@ -40,13 +40,14 @@ export async function getProducts(
       params.append("filters[product_category][slug][$eq]", category);
     }
 
+
     if (minPrice != null) {
-      params.append("filters[price][$gte]", String(minPrice));
-    }
-    if (maxPrice != null) {
-      params.append("filters[price][$lte]", String(maxPrice));
+      params.append("filters[price][$gte]", String(minPrice / 1000));
     }
 
+    if (maxPrice != null) {
+      params.append("filters[price][$lte]", String(maxPrice / 1000));
+    }
     if (minRating != null) {
       params.append("filters[rating][$gte]", String(minRating));
     }
@@ -88,5 +89,23 @@ export async function getProductBySlug(slug?: string) {
   } catch (err) {
     console.error("Error fetching product:", err);
     return null;
+  }
+}
+
+export async function getCurrentMaxPrice() {
+  try {
+    const maxPriceRes = await fetch(
+      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/products?fields=price&sort=price:desc&pagination[limit]=1`,
+      { cache: "no-store" }
+    );
+
+    const maxPriceData = await maxPriceRes.json();
+
+    const rawMaxPrice = maxPriceData.data?.[0]?.price ?? 0;
+    const maxProductPrice = Math.round(rawMaxPrice * 1000);
+    return maxProductPrice;
+  } catch (err) {
+    console.error("Error fetching max price:", err);
+    return 0;
   }
 }

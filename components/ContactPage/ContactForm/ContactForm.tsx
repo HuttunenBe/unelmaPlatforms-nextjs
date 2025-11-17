@@ -35,14 +35,15 @@ export default function ContactForm() {
     const cleanedContactValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
-      phone: (formValues.phone || '').trim() || null,
+      phone: formValues.phone ? phoneCode + formValues.phone.trim().replace(/\D/g, '') : null,
       message: (formValues.message || '').trim(),
     };
 
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if (formEntries['url']) return;
+    if ((formEntries['url'] || '').toString().trim()) return;
+
 
     const errorMessage = validateContact(cleanedContactValues);
     if (errorMessage) {

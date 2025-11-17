@@ -34,7 +34,7 @@ export default function NewsletterForm() {
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if (formEntries['homepage']) return;
+    if ((formEntries['homepage'] || '').toString().trim()) return;
 
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
     if (errorMessage) {
@@ -103,8 +103,10 @@ export default function NewsletterForm() {
                 htmlFor="newsletterName"
                 className="font-semibold text-blue-800"
               >
-                Full Name
+                Full Name{' '}
+                <span className="text-gray-400 text-xs ml-1">(optional)</span>
               </label>
+
               <input
                 type="text"
                 name="name"

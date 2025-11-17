@@ -26,10 +26,11 @@ export default function Unsubscribe() {
     const cleanedEmail = {
       email: formValues.email.trim().toLowerCase(),
     };
+
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if (formEntries['website']) return;
+    if ((formEntries['website'] || '').toString().trim()) return;
 
     const errorMessage = validateUnSubscribe(cleanedEmail);
     if (errorMessage) {
