@@ -31,7 +31,7 @@ export default function CategoryButtons({
         </h2>
       )}
 
-      <div className="flex flex-wrap items-center gap-3 text-sm justify-between">
+      <div className="flex flex-wrap items-center gap-3 text-sm">
         <span
           onClick={() => onSelect(null)}
           className={`
