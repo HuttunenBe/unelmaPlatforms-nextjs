@@ -11,7 +11,6 @@ interface Testimonial {
   quote: string; // text inside the dark card
   highlight: string; // bottom large quote
   image: string;
-  href: string;
 }
 
 const testimonials: Testimonial[] = [
