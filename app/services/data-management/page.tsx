@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 const DataManagementPage = () => {
     const router = useRouter();
     return (
-      <main className="min-h-screen flex flex-col items-center pt-12">
+      <main className="min-h-screen flex flex-col items-center pt-36 bg-gray-900 text-white">
       
 
       <div className="w-[500px] h-80 bg-blue-200 mb-10 
