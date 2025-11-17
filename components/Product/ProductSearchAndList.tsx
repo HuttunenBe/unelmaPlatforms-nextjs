@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+
 import SearchControls from "@/components/Common/SearchControls/SearchControls";
 import CategoryButtons from "@/components/Common/CategoryButtons/CategoryButtons";
 import ProductList from "@/components/Product/ProductList";
-import PriceFilter from "./PriceFilter/PriceFilter";
-import RatingFilter from "./RatingFilter";
+
+import PriceDropdown from "./PriceDropdown";
 import { ProductCategory, Product } from "@/types/product.types";
 
 interface ProductSearchAndListProps {
@@ -35,9 +36,8 @@ export default function ProductSearchAndList({
   const router = useRouter();
 
   const [searchQuery, setSearchQuery] = useState(initialSearch);
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(
-    initialCategory || null
-  );
+  const [selectedCategory, setSelectedCategory] =
+    useState<string | null>(initialCategory || null);
 
   const [minPrice, setMinPrice] = useState(initialMinPrice ?? 0);
   const [maxPrice, setMaxPrice] = useState(
@@ -103,48 +103,46 @@ export default function ProductSearchAndList({
     selectedRating > 0;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 sm:py-10 md:py-12">
-      <div
-        className="
-          mb-8
-          px-4 py-4 sm:px-6 sm:py-5
-        "
-      >
-        <div className="space-y-4 sm:space-y-5">
-          <SearchControls
-            searchQuery={searchQuery}
-            onSearch={handleSearch}
-            onClear={handleClear}
-            hasFilters={hasFilters}
-            placeholder="Search products..."
-            entityLabel="products"
-          />
+    <div className="max-w-6xl mx-auto px-4 py-8 sm:py-10 md:py-12">
 
-          <CategoryButtons
-            title="Shop by Category"
-            categories={categories}
-            selectedCategory={selectedCategory}
-            onSelect={handleCategorySelect}
-            allLabel="All Products"
-          />
+      <div className="mb-8 p-4 sm:p-5 space-y-4">
 
-          <PriceFilter
-            defaultMin={minPrice}
-            defaultMax={maxPrice}
+        <div
+          className="
+            flex flex-wrap items-center 
+            justify-between gap-3 sm:gap-4
+          "
+        >
+          <div className="flex-1 min-w-[220px]">
+            <SearchControls
+              searchQuery={searchQuery}
+              onSearch={handleSearch}
+              onClear={handleClear}
+              hasFilters={hasFilters}
+              placeholder="Search products..."
+              rating={selectedRating}
+              onRatingChange={handleRatingSelect}
+            />
+          </div>
+
+          <PriceDropdown
+            minPrice={minPrice}
+            maxPrice={maxPrice}
             sliderMax={maxValue}
-            onApply={handlePriceApply}
-          />
-
-          <RatingFilter
-            initialRating={selectedRating}
-            onSelect={handleRatingSelect}
+            onApplyPrice={handlePriceApply}
+            onClearAll={handleClear}
           />
         </div>
-      </div>
 
-      <h1 className="text-xl sm:text-2xl font-semibold mb-4 sm:mb-6 text-white drop-shadow-md">
-        Products
-      </h1>
+        <CategoryButtons
+          title="Shop by Category"
+          categories={categories}
+          selectedCategory={selectedCategory}
+          onSelect={handleCategorySelect}
+          allLabel="All Products"
+          showTitle={false}
+        />
+      </div>
 
       {initialProducts.length > 0 ? (
         <ProductList
