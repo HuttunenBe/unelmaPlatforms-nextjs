@@ -12,6 +12,7 @@ interface CategoryButtonsProps {
   selectedCategory: string | null;
   onSelect: (category: string | null) => void;
   allLabel?: string;
+  showTitle?: boolean;
 }
 
 export default function CategoryButtons({
@@ -19,43 +20,51 @@ export default function CategoryButtons({
   categories,
   selectedCategory,
   onSelect,
-  allLabel = "Show All",
+  allLabel = "All Products",
+  showTitle = true,
 }: CategoryButtonsProps) {
-  const baseClasses =
-    "px-4 py-[6px] rounded-lg border text-sm font-medium transition-colors cursor-pointer";
-
   return (
-    <section className="mb-4">
-      <h2 className="text-lg font-medium mb-3 text-white">{title}</h2>
+    <section className="mb-2">
+      {showTitle && (
+        <h2 className="text-lg font-medium mb-3 text-white drop-shadow-sm">
+          {title}
+        </h2>
+      )}
 
-      <div className="flex flex-wrap gap-2">
-        {categories.map((cat) => {
-          const isSelected = selectedCategory === cat.slug;
-          return (
-            <button
-              key={cat.id}
-              onClick={() => onSelect(cat.slug)}
-              className={
-                isSelected
-                  ? `${baseClasses} bg-[#0E2839] text-white border-[#0E2839]`
-                  : `${baseClasses} bg-white text-[#8E8B8B] border-gray-300 hover:bg-[#0E2839]/10`
-              }
-            >
-              {cat.name}
-            </button>
-          );
-        })}
-
-        <button
+      <div className="flex flex-wrap items-center gap-3 text-sm justify-between">
+        <span
           onClick={() => onSelect(null)}
-          className={
-            selectedCategory === null
-              ? `${baseClasses} bg-[#0E2839] text-white border-[#0E2839]`
-              : `${baseClasses} bg-white text-[#8E8B8B] border-gray-300 hover:bg-[#0E2839]/10`
-          }
+          className={`
+            cursor-pointer transition 
+            ${
+              selectedCategory === null
+                ? "text-white font-semibold"
+                : "text-gray-300 hover:text-white"
+            }
+          `}
         >
           {allLabel}
-        </button>
+        </span>
+
+        {categories.map((cat) => {
+          const isActive = selectedCategory === cat.slug;
+          return (
+            <span
+              key={cat.id}
+              onClick={() => onSelect(cat.slug)}
+              className={`
+                cursor-pointer transition 
+                ${
+                  isActive
+                    ? "text-white font-semibold"
+                    : "text-gray-300 hover:text-white"
+                }
+              `}
+            >
+              {cat.name}
+            </span>
+          );
+        })}
       </div>
     </section>
   );
