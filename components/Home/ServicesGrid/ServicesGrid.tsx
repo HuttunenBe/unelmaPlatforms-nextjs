@@ -168,9 +168,9 @@ export default function ServicesGrid() {
           {services.map((s, i) => (
             <article
               key={s.title}
-              className="flex flex-col items-center text-center p-6"
+              className="flex flex-col items-center text-center p-6 h-full"
             >
-              <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center">
+              <div className="mb-5 h-20 w-20 flex items-center justify-center">
                 <Image
                   src={s.icon}
                   alt={`${s.title} icon`}
@@ -180,14 +180,16 @@ export default function ServicesGrid() {
                   priority={i < 3}
                 />
               </div>
+
               <h3 className="mb-3 text-2xl font-semibold text-white">
                 {s.title}
               </h3>
-              <p className="mb-6 max-w-md leading-relaxed text-white/90">
+
+              <p className="mb-6 max-w-md leading-relaxed text-white/90 flex-grow">
                 {s.description}
               </p>
-              <Link href={s.href} 
-               className="rounded-lg bg-[#2e6f92] px-5 py-2 text-white hover:bg-[#265f7c] transition">
+
+              <button className="rounded-lg bg-[#2e6f92] px-5 py-2 text-white hover:bg-[#265f7c] transition">
                 See details
               </Link>
             </article>
