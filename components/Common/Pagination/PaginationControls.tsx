@@ -27,35 +27,42 @@ export default function PaginationControls({ pagination }: PaginationControlsPro
   };
 
   return (
-    <div className="flex items-center justify-between gap-4 m-8">
+    <div className="flex items-center justify-center gap-6 p-10">
       <button
         onClick={() => handlePageChange(currentPage - 1)}
         disabled={!hasPrevPage}
-        className={`px-4 py-2 rounded-md border text-sm transition-colors duration-200 ${
-          hasPrevPage
-            ? "bg-gray-100 hover:bg-gray-200 text-gray-800 border-gray-300"
-            : "bg-gray-50 text-gray-400 border-gray-200 cursor-not-allowed"
-        }`}
+        className={`
+          px-4 py-2 rounded-md text-sm font-medium border
+          transition-all duration-200
+          ${
+            hasPrevPage
+              ? "bg-white text-[#0E2839] border-gray-300 hover:bg-[#0E2839] hover:text-white"
+              : "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed"
+          }
+        `}
       >
-        ← Previous
+        ← Prev
       </button>
 
-      <span className="text-sm text-gray-600">
-        Page {pagination.page} of {pagination.pageCount}
+      <span className="text-sm text-gray-600 font-medium">
+        Page {pagination.page} / {pagination.pageCount}
       </span>
 
       <button
         onClick={() => handlePageChange(currentPage + 1)}
         disabled={!hasNextPage}
-        className={`px-4 py-2 rounded-md border text-sm transition-colors duration-200 ${
-          hasNextPage
-            ? "bg-gray-100 hover:bg-gray-200 text-gray-800 border-gray-300"
-            : "bg-gray-50 text-gray-400 border-gray-200 cursor-not-allowed"
-        }`}
+        className={`
+          px-4 py-2 rounded-md text-sm font-medium border
+          transition-all duration-200
+          ${
+            hasNextPage
+              ? "bg-white text-[#0E2839] border-gray-300 hover:bg-[#0E2839] hover:text-white"
+              : "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed"
+          }
+        `}
       >
         Next →
       </button>
     </div>
   );
 }
-
