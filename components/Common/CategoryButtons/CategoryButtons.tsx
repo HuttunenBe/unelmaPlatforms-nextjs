@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 interface Category {
   id: number;
@@ -21,31 +21,38 @@ export default function CategoryButtons({
   onSelect,
   allLabel = "Show All",
 }: CategoryButtonsProps) {
+  const baseClasses =
+    "px-4 py-[6px] rounded-lg border text-sm font-medium transition-colors cursor-pointer";
+
   return (
     <section className="mb-4">
-      <h2 className="text-lg font-medium mb-2 text-gray-800">{title}</h2>
+      <h2 className="text-lg font-medium mb-3 text-white">{title}</h2>
+
       <div className="flex flex-wrap gap-2">
-        {categories.map((cat) => (
-          <button
-            key={cat.id}
-            onClick={() => onSelect(cat.slug)}
-            className={`px-3 py-1 border transition-colors cursor-pointer rounded-full ${
-              selectedCategory === cat.slug
-                ? "bg-blue-500 text-white border-blue-500"
-                : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
-            }`}
-          >
-            {cat.name}
-          </button>
-        ))}
+        {categories.map((cat) => {
+          const isSelected = selectedCategory === cat.slug;
+          return (
+            <button
+              key={cat.id}
+              onClick={() => onSelect(cat.slug)}
+              className={
+                isSelected
+                  ? `${baseClasses} bg-[#0E2839] text-white border-[#0E2839]`
+                  : `${baseClasses} bg-white text-[#8E8B8B] border-gray-300 hover:bg-[#0E2839]/10`
+              }
+            >
+              {cat.name}
+            </button>
+          );
+        })}
 
         <button
           onClick={() => onSelect(null)}
-          className={`px-3 py-1 border transition-colors cursor-pointer rounded-full ${
+          className={
             selectedCategory === null
-              ? "bg-blue-500 text-white border-blue-500"
-              : "bg-white text-gray-700 border-gray-300 hover:bg-gray-100"
-          }`}
+              ? `${baseClasses} bg-[#0E2839] text-white border-[#0E2839]`
+              : `${baseClasses} bg-white text-[#8E8B8B] border-gray-300 hover:bg-[#0E2839]/10`
+          }
         >
           {allLabel}
         </button>

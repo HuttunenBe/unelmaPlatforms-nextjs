@@ -50,41 +50,52 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
 
   return (
     <footer className="w-full bg-white text-gray-600 border-t border-gray-300">
-      <div className="w-full max-w-6xl mx-auto px-10 py-14">
-        <div className="grid gap-y-12 md:grid-cols-5">
-          <div className="flex flex-col items-start">
+      <div className="w-full max-w-6xl mx-auto px-6 py-10 md:px-10 md:py-14">
+        {/* Mobile: 3 cols, Desktop: 5 cols (same layout as before) */}
+        <div className="grid gap-y-10 gap-x-8 grid-cols-3 md:grid-cols-5">
+          {/* Logo + socials + copyright 
+              Mobile: 2nd row, spans 2 cols
+              Desktop: 1st column (same as before)
+          */}
+          <div className="order-4 col-span-2 md:col-span-1 md:order-1 flex flex-col items-start">
             <Image
               src="/footer/unelma.png"
               width={140}
               height={50}
               alt="Unelma Platforms logo"
-              className="mb-4"
+              className="mb-4 h-auto w-auto"
             />
 
-            <div className="flex items-center gap-4 mb-6">
+            <div className="flex items-center gap-3 mb-4">
               {socialLinks.map(social => (
                 <Link key={social.name} href={social.href}>
                   <Image
                     src={social.src}
                     alt={social.name}
-                    width={25}
-                    height={25}
+                    width={22}
+                    height={22}
                     className="opacity-90 hover:opacity-100 transition"
                   />
                 </Link>
               ))}
             </div>
 
-            <p className="text-sm leading-relaxed">
-              Copyright © {year} by {copyrightHolder}.
+            <p className="text-xs md:text-[11px] leading-relaxed">
+              Copyright &copy; {year} by {copyrightHolder}.
               <br />
               All rights reserved.
             </p>
           </div>
 
-          <div>
-            <h4 className="font-semibold mb-4 text-gray-700">Address</h4>
-            <p className="text-sm leading-relaxed">
+          {/* Address 
+              Mobile: 1st row, 1st col
+              Desktop: 2nd column (same as before)
+          */}
+          <div className="order-1 md:order-2 text-left">
+            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+              Address
+            </h4>
+            <p className="text-xs md:text-[11px] leading-relaxed">
               Unelma Platforms OÜ,
               <br />
               Tallinn, Estonia region 10111,
@@ -95,9 +106,15 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
             </p>
           </div>
 
-          <div>
-            <h4 className="font-semibold mb-4 text-gray-700">Contact us</h4>
-            <nav className="flex flex-col gap-2 text-sm">
+          {/* Contact us 
+              Mobile: 1st row, 2nd col
+              Desktop: 3rd column (same as before)
+          */}
+          <div className="order-2 md:order-3 text-left">
+            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+              Contact us
+            </h4>
+            <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
               {accountLinks.map(link => (
                 <Link
                   key={link.name}
@@ -110,9 +127,15 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
             </nav>
           </div>
 
-          <div>
-            <h4 className="font-semibold mb-4 text-gray-700">Company</h4>
-            <nav className="flex flex-col gap-2 text-sm">
+          {/* Company 
+              Mobile: 1st row, 3rd col
+              Desktop: 4th column (same as before)
+          */}
+          <div className="order-3 md:order-4 text-left">
+            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+              Company
+            </h4>
+            <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
               {contactLinks.map(link => (
                 <Link
                   key={link.name}
@@ -125,9 +148,15 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
             </nav>
           </div>
 
-          <div>
-            <h4 className="font-semibold mb-4 text-gray-700">Resources</h4>
-            <nav className="flex flex-col gap-2 text-sm">
+          {/* Resources 
+              Mobile: 2nd row, last col (after logo block)
+              Desktop: 5th column (same as before)
+          */}
+          <div className="order-5 md:order-5 text-left">
+            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+              Resources
+            </h4>
+            <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
               {resourceLinks.map(link => (
                 <Link
                   key={link.name}

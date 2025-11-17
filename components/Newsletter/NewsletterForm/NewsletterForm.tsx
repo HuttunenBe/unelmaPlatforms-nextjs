@@ -74,57 +74,39 @@ export default function NewsletterForm() {
       setLoading(false);
     }
   };
-
   return (
-    <section className="mt-20 mb-2">
-      <div className="w-full max-w-6xl mx-auto px-10 grid md:grid-cols-2 gap-12 items-stretch">
-        <div className="flex flex-col items-center text-center md:text-left bg-white shadow-lg rounded-2xl p-10 md:p-12 gap-6 h-full">
-          <p className="text-m text-gray-400 mb-2 font-semibold self-center">
-            Let&apos;s fill it down
-          </p>
-          <h2 className="text-3xl font-extrabold text-blue-900 mb-6 text-left">
-            First off, what are your name and email?
-          </h2>
+    <section className="w-full bg-white py-20">
+      <h3 className="text-black text-3xl md:text-4xl font-normal text-center mb-16">
+        Subscribe now
+      </h3>
+      <div className="w-full max-w-5xl mx-auto px-4">
+        <div className="grid md:grid-cols-2 bg-[#0e2839] rounded-xl overflow-hidden shadow-lg">
+          <div className="flex flex-col items-center text-center md:items-start md:text-left px-6 py-8 md:px-10 md:py-10">
+            <p className="text-lg text-white mb-5">Let's fill it down</p>
 
-          <form
-            onSubmit={onSubmit}
-            aria-busy={loading}
-            noValidate
-            className="w-full flex flex-col gap-5"
-          >
-            <fieldset disabled={loading} className="flex flex-col gap-4">
-              <input
-                type="text"
-                name="homepage"
-                style={{ display: 'none' }}
-                autoComplete="off"
-              />
-              <label
-                htmlFor="newsletterName"
-                className="font-semibold text-blue-800"
-              >
-                Full Name{' '}
-                <span className="text-gray-400 text-xs ml-1">(optional)</span>
+            <h2 className="text-3xl font-bold text-white mb-6">
+              First off, what are your name and email?
+            </h2>
+
+            <form
+              onSubmit={onSubmit}
+              aria-busy={loading}
+              noValidate
+              className="w-full flex flex-col gap-4"
+            >
+              <label htmlFor="newsletterName" className="text-white text-sm">
+                Full Name
               </label>
-
               <input
                 type="text"
                 name="name"
                 id="newsletterName"
                 placeholder="John Wick"
-                value={formValues.name}
-                onChange={e =>
-                  setFormValues({
-                    ...formValues,
-                    name: e.target.value,
-                  })
-                }
-                className="w-full p-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm text-gray-800"
+                className="w-full p-3 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
+                required
               />
-              <label
-                htmlFor="newsletterEmail"
-                className="font-semibold text-blue-800"
-              >
+
+              <label htmlFor="newsletterEmail" className="text-white text-sm">
                 Email
               </label>
               <input
@@ -132,33 +114,17 @@ export default function NewsletterForm() {
                 name="email"
                 id="newsletterEmail"
                 placeholder="me@email.com"
-                value={formValues.email}
-                onChange={e =>
-                  setFormValues({
-                    ...formValues,
-                    email: e.target.value,
-                  })
-                }
-                className="w-full p-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm text-gray-800"
+                className="w-full p-3 md:p-4 border bg-white border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
+                required
               />
-              <label
-                htmlFor="newsletterSource"
-                className="font-semibold text-blue-800"
-              >
+
+              <label htmlFor="newsletterSource" className="text-white text-sm">
                 Where did you hear from us?
-                <span className="text-gray-400 text-xs ml-1">(optional)</span>
               </label>
               <select
                 name="source"
                 id="newsletterSource"
-                value={formValues.source || ''}
-                onChange={e =>
-                  setFormValues({
-                    ...formValues,
-                    source: e.target.value,
-                  })
-                }
-                className="w-full p-4 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-sm text-gray-800"
+                className="w-full p-3 md:p-4 bg-white border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
               >
                 <option value="">Please choose an option</option>
                 <option value="Social media">Social media</option>
@@ -169,43 +135,42 @@ export default function NewsletterForm() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition duration-300 w-full md:w-auto"
+                  className="py-2 px-5 mt-2 mb-4 bg-[#2a7db1] text-white font-bold rounded-md text-sm"
                 >
                   {loading ? (
-                    <LoadingSpinner size="small" color="#ffffff" />
+                    <LoadingSpinner size="small" color="#ab1ff1ff" />
                   ) : (
                     'Send Message'
                   )}
                 </button>
 
                 <Image
-                  src="/unelma.png"
+                  src="/newscard/unelma.png"
                   alt="Unelma Platforms Logo"
-                  width={40}
-                  height={40}
-                  className="flex flex-col items-center mt-2"
+                  width={90}
+                  height={90}
+                  className="mt-2"
                 />
               </div>
-            </fieldset>
-          </form>
-        </div>
+            </form>
+          </div>
 
-        <div className="relative rounded-2xl overflow-hidden shadow-lg">
-          <Image
-            src="/mockupImage2.jpg"
-            alt="Woman"
-            width={600}
-            height={600}
-            className="rounded-2xl"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/100 via-blue/10 to-blue/0"></div>
-          <div className="absolute inset-0 flex items-end">
-            <p className="text-white text-[0.95rem] p-6 text-center mb-2 max-w-md mx-auto leading-relaxed">
-              &quot; Every project we create is built on trust, innovation and
-              love for our clients. In cloud computing and cybersecurity,
-              we&apos;re not just solving problems &mdash; we&apos;re making the
-              world better! &quot;
-            </p>
+          <div className="relative h-full min-h-[320px] md:min-h-[420px]">
+            <Image
+              src="/newscard/woman.jpg"
+              alt="Woman"
+              width={800}
+              height={800}
+              className="w-full h-full object-cover opacity-50"
+            />
+            <div className="absolute inset-0 flex items-end">
+              <p className="text-white text-xs md:text-sm p-6 mb-6">
+                "Every project we create is built on trust, innovation and love
+                for our clients. In cloud computing and cybersecurity, we're not
+                just solving problems — we're making the world better!" <br />
+                <br />- Unelma
+              </p>
+            </div>
           </div>
         </div>
       </div>

@@ -18,7 +18,7 @@ const NAV_LINKS = [
 
 const IS_USER_LOGGED_IN = false; // Placeholder: This will be managed by AuthContext later
 
-const COPYRIGHT_HOLDER = 'Space Frogs Inc. UNELMA PLATFORMS';
+const COPYRIGHT_HOLDER = 'Unelma';
 
 // --- Root Layout Component ---
 
