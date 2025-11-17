@@ -187,7 +187,7 @@ export default function ServicesGrid() {
                 {s.title}
               </h3>
 
-              <p className="mb-6 max-w-md leading-relaxed text-white/90 flex-grow">
+              <p className="mb-6 max-w-md leading-relaxed text-white/90 grow">
                 {s.description}
               </p>
 
