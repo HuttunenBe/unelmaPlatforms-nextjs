@@ -1,66 +1,68 @@
 'use client';
-// Removed import Image from 'next/image';
-// Removed import Link from 'next/link';
 
+import Image from 'next/image';
 import React, { useState } from 'react';
 
-// --- Helper for conditional background colors ---
-const slideColors = [
-  'bg-[#e0bfa5]', // 1st child
-  'bg-[#81aa8e]', // 2nd child
-  'bg-[#8d6f96]', // 3rd child
-  'bg-[#81575c]', // 4th child
-];
-
-//Mock data here:
-
-interface Slide {
+interface Testimonial {
   id: number;
-  title: string;
-  subtitle: string;
-  buttonText: string;
+  name: string;
+  role: string;
+  company: string;
+  quote: string; // text inside the dark card
+  highlight: string; // bottom large quote
   image: string;
-  href: string;
 }
 
-const mockSlides: Slide[] = [
+const testimonials: Testimonial[] = [
   {
     id: 1,
-    title: 'Welcome to Our Blog!',
-    subtitle: 'Read our latest posts and guides.',
-    buttonText: 'Explore Blogs',
-    image: 'https://placehold.co/200x100/A0C4FF/ffffff?text=Image+1',
-    href: '/blog',
+    name: 'Maria de Almeida',
+    role: 'Senior Product Manager',
+    company: 'EDP Comercial',
+    quote:
+      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deserunt excepturi voluptatem, omnis nihil hic quae nam. Iure officiis explicabo id natus quos ab molestiae. Maxime alias nesciunt at delectus a.',
+    highlight:
+      'Your feedback means a lot to us — it helps us make our services even better.',
+    image: '/testimonials/1.jpg',
   },
   {
     id: 2,
-    title: 'New Product Launch',
-    subtitle: 'Check out the features of our new platform.',
-    buttonText: 'See Features',
-    image: 'https://placehold.co/200x100/BDB2FF/ffffff?text=Image+2',
-    href: '/features'
+    name: 'James Carter',
+    role: 'CTO',
+    company: 'Northwind Systems',
+    quote:
+      'Working with Unelma has been incredibly smooth. Their team understood our needs quickly and delivered a secure, scalable solution that our customers love.',
+    highlight: 'We finally have a platform we can rely on every single day.',
+    image: '/testimonials/2.jpg',
   },
   {
     id: 3,
-    title: 'Join Our Community',
-    subtitle: 'Start contributing and share your knowledge.',
-    buttonText: 'Get Started',
-    image: 'https://placehold.co/200x100/FFC6FF/ffffff?text=Image+3',
-    href: '/community'
+    name: 'Aiko Tanaka',
+    role: 'Head of Operations',
+    company: 'Kairo Labs',
+    quote:
+      'From kick-off to launch, communication was clear and deadlines were always met. The attention to detail and reliability really stood out.',
+    highlight:
+      'Unelma feels less like a vendor and more like part of our own team.',
+    image: '/testimonials/3.jpg',
   },
   {
     id: 4,
-    title: 'Go to work!',
-    subtitle: 'Get your shit together and start working!.',
-    buttonText: 'Get to work!',
-    image: 'https://placehold.co/200x100/FFD8BE/ffffff?text=Image+4',
-    href: '/work'
+    name: 'Liam O’Connor',
+    role: 'Founder',
+    company: 'Brightline Studio',
+    quote:
+      'We needed a cloud-native solution that could grow with us. Unelma delivered exactly that and supported us at every step of the journey.',
+    highlight:
+      'Their mix of creativity and engineering discipline is hard to find.',
+    image: '/testimonials/4.jpg',
   },
 ];
 
 export default function HeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const totalSlides = mockSlides.length;
+  const totalSlides = testimonials.length;
+  const active = testimonials[activeIndex];
 
   const goToPrev = () => {
     setActiveIndex(prevIndex =>
@@ -75,76 +77,108 @@ export default function HeroSlider() {
   };
 
   return (
-    
-    <div className="relative w-full max-w-[900px] h-[500px] mx-auto mb-10 overflow-hidden pb-[30px] shadow-xl rounded-lg">
-      
-   
-      <div
-        className="flex h-full transition-transform duration-500 ease-in-out"
-        style={{
-          transform: `translateX(-${activeIndex * 100}%)`,
-        }}
-      >
-        {mockSlides.map((slide, index) => (
-         
-          <div 
-            key={slide.id} 
-            className={`min-w-full flex flex-col justify-center items-center text-center p-5 pb-10 ${slideColors[index % slideColors.length]} rounded-lg`}
-          >
-            {/* Using a standard img tag for robust placeholder display */}
-            <img
-              src={slide.image}
-              alt={slide.title}
-              width={200}
-              height={100}
-              className="rounded-lg mb-4 w-auto h-auto"
-              loading="lazy"
+    <div className="w-full flex flex-col items-center">
+      {/* CARD + ARROWS */}
+      <div className="relative w-full max-w-5xl">
+        {/* Dark card */}
+        <div className="bg-[#062133] text-white rounded-[2rem] flex items-stretch overflow-hidden pt-10 pb-10 pr-10 pl-10 md:pl-52 h-[260px] md:h-[280px]">
+          {/* Image */}
+          <div className="absolute left-6 md:left-10 top-1/2 -translate-y-1/2 w-52 h-64 md:w-72 md:h-80 rounded-[2rem] overflow-hidden shadow-xl">
+            <Image
+              src={active.image}
+              alt={active.name}
+              width={400}
+              height={400}
+              className="w-full h-full object-cover"
             />
-
-            <h2 className='text-3xl font-bold mb-2'>{slide.title}</h2>
-            <p className='text-lg mb-6'>{slide.subtitle}</p>
-
-            
-            <a 
-              href={slide.href} 
-              className="mt-5 px-5 py-2 bg-blue-500 text-white no-underline rounded hover:bg-blue-600 transition"
-            >
-              {slide.buttonText}
-            </a>
           </div>
-        ))}
+
+          {/* Text content */}
+          <div className="ml-0 mt-72 md:mt-0 md:ml-40 flex flex-col justify-center">
+            <p className="text-sm md:text-base leading-relaxed mb-6">
+              {active.quote}
+            </p>
+            <div className="mt-4">
+              <p className="font-semibold">{active.name}</p>
+              <p className="text-xs md:text-sm opacity-80">
+                {active.role} at {active.company}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Left arrow */}
+        <button
+          onClick={goToPrev}
+          aria-label="Previous testimonial"
+          className="
+    absolute 
+    top-1/2 left-0
+    -translate-x-1/2 -translate-y-1/2
+    w-10 h-10
+    rounded-full bg-white shadow-xl
+    flex items-center justify-center
+    hover:bg-gray-100 transition
+  "
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="w-5 h-5 text-gray-700"
+          >
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        {/* Right arrow */}
+        <button
+          onClick={goToNext}
+          aria-label="Next testimonial"
+          className="
+    absolute 
+    top-1/2 right-0
+    translate-x-1/2 -translate-y-1/2
+    w-10 h-10
+    rounded-full bg-white shadow-xl
+    flex items-center justify-center
+    hover:bg-gray-100 transition
+  "
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="w-5 h-5 text-gray-700"
+          >
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
       </div>
 
-     
-      <button 
-        onClick={goToPrev} 
-        className="absolute top-1/2 -translate-y-1/2 bg-[#4183ae]/50 hover:bg-[#4183ae]/80 text-white border-none p-2.5 px-4 cursor-pointer z-10 text-xl left-2.5 rounded-full transition"
-        aria-label="Previous Slide"
-      >
-        &#10094; {/* Left arrow */}
-      </button>
-      <button 
-        onClick={goToNext} 
-        className="absolute top-1/2 -translate-y-1/2 bg-[#4183ae]/50 hover:bg-[#4183ae]/80 text-white border-none p-2.5 px-4 cursor-pointer z-10 text-xl right-2.5 rounded-full transition"
-        aria-label="Next Slide"
-      >
-        &#10095; {/* Right arrow */}
-      </button>
-
-      
-      <div className="absolute bottom-0 w-full text-center z-50 py-2">
-        {mockSlides.map((_, index) => (
-          
-          <span
+      {/* Indicators */}
+      <div className="flex items-center gap-2 mt-6">
+        {testimonials.map((_, index) => (
+          <button
             key={index}
-            className={`inline-block w-2.5 h-2.5 mx-1.5 rounded-full cursor-pointer transition ${
-              index === activeIndex ? 'bg-blue-500 w-3 h-3' : 'bg-black/30'
-            }`}
             onClick={() => setActiveIndex(index)}
-            aria-label={`Go to slide ${index + 1}`}
-          ></span>
+            aria-label={`Go to testimonial ${index + 1}`}
+            className={`h-2.5 w-2.5 rounded-full border border-gray-400 transition ${
+              index === activeIndex ? 'bg-gray-800' : 'bg-white'
+            }`}
+          />
         ))}
       </div>
+
+      {/* Bottom quote */}
+      <p className="mt-10 text-lg md:text-xl text-gray-800 text-center max-w-3xl">
+        “{active.highlight}”
+      </p>
+      <p className="mt-3 text-sm text-gray-500">– Unelma team</p>
     </div>
   );
 }
