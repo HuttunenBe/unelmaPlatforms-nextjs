@@ -82,7 +82,7 @@ export default function NewsletterForm() {
       <div className="w-full max-w-5xl mx-auto px-4">
         <div className="grid md:grid-cols-2 bg-[#0e2839] rounded-xl overflow-hidden shadow-lg">
           <div className="flex flex-col items-center text-center md:items-start md:text-left px-6 py-8 md:px-10 md:py-10">
-            <p className="text-lg text-white mb-5">Let's fill it down</p>
+            <p className="text-lg text-white mb-5">Let&apos;s fill it down</p>
 
             <h2 className="text-3xl font-bold text-white mb-6">
               First off, what are your name and email?
@@ -155,7 +155,7 @@ export default function NewsletterForm() {
             </form>
           </div>
 
-          <div className="relative h-full min-h-[320px] md:min-h-[420px]">
+          <div className="relative h-full min-h-80 md:min-h-[420px]">
             <Image
               src="/newscard/woman.jpg"
               alt="Woman"
@@ -165,9 +165,9 @@ export default function NewsletterForm() {
             />
             <div className="absolute inset-0 flex items-end">
               <p className="text-white text-xs md:text-sm p-6 mb-6">
-                "Every project we create is built on trust, innovation and love
-                for our clients. In cloud computing and cybersecurity, we're not
-                just solving problems — we're making the world better!" <br />
+                &quot;Every project we create is built on trust, innovation and love
+                for our clients. In cloud computing and cybersecurity, we&apos;re not
+                just solving problems — we&apos;re making the world better!&quot; <br />
                 <br />- Unelma
               </p>
             </div>

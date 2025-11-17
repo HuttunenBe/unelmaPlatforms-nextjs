@@ -191,9 +191,10 @@ export default function ServicesGrid() {
                 {s.description}
               </p>
 
-              <button className="rounded-lg bg-[#2e6f92] px-5 py-2 text-white hover:bg-[#265f7c] transition">
+              <Link href={s.href}
+               className="rounded-lg bg-[#2e6f92] px-5 py-2 text-white hover:bg-[#265f7c] transition">
                 See details
-              </button>
+              </Link>
             </article>
           ))}
         </div>
