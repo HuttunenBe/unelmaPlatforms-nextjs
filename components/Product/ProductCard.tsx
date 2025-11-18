@@ -4,6 +4,9 @@ import { Product } from "@/types/product.types";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { ShoppingCartIcon } from "@heroicons/react/24/outline";
+import { addToCart } from "@/lib/features/cart/cartSlice";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/lib/store";
 
 interface ProductCardProps {
   product: Product;
@@ -11,10 +14,21 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const dispatch = useDispatch<AppDispatch>();
 
   const handleAddToCart = () => {
-    console.log("Add to cart:", product);
-    // will be replaced later
+    const imageUrl = product?.image?.url
+      ? `${process.env.NEXT_PUBLIC_STRAPI_URL}/${product.image.url}`
+      : "/product_placeholder.jpg";
+
+    dispatch(
+      addToCart({
+        id: product.id,
+        title: product.title,
+        price: product.price,
+        image: imageUrl,
+      })
+    );
   };
 
   const imageUrl = product?.image?.url ? `${process.env.NEXT_PUBLIC_STRAPI_URL}/${product?.image?.url}` : "/product_placeholder.jpg"

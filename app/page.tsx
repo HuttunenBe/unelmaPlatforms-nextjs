@@ -15,22 +15,19 @@ import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton
 const Home: FC = () => {
   return (
     <>
-    <main>
-      
-<HeroSection/>
-<PartnersSection/>
-<ServicesGrid/>
+      <HeroSection/>
+      <PartnersSection/>
+      <ServicesGrid/>
 
-<MissionSection/>
+      <MissionSection/>
 
-<TestimonialSection/>
+      <TestimonialSection/>
 
-<UserSliderSection/>
+      <UserSliderSection/>
 
-<WorkflowSection/>
-<NewsletterSection />
-    </main>
-    <BackToTopButton />
+      <WorkflowSection/>
+      <NewsletterSection />
+      <BackToTopButton />
     </>
   );
 };
