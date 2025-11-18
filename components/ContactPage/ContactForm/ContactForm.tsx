@@ -13,12 +13,12 @@ import CountryCodeDropdown from './CountryCodeDropdown';
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
   const [phoneCode, setPhoneCode] = useState('+358');
+  const [error, setError] = useState<ErrorMessage>(null);
 
   const handleCodeChange = (code: string) => {
     setPhoneCode(code);
   };
 
-  const [error, setError] = useState<ErrorMessage>(null);
   const [formValues, setFormValues] = useState<ContactFormValues>({
     name: '',
     email: '',
@@ -74,6 +74,7 @@ export default function ContactForm() {
       await new Promise(resolve => setTimeout(resolve, 700));
 
       showSuccessMessage(data.message || 'Message sent succesfully!');
+      setError(null); //is this needed?
       setFormValues({ name: '', email: '', phone: '', message: '' });
     } catch {
       showErrorMessage('Something went wrong. Try again!');
@@ -96,7 +97,7 @@ export default function ContactForm() {
             type="text"
             name="url"
             style={{ display: 'none' }}
-            // tabIndex={-1}
+            // tabIndex={-1} might be useful with honeypot
             autoComplete="off"
           />
 
