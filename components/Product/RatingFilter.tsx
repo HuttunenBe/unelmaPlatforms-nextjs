@@ -1,56 +1,76 @@
 "use client";
 
-interface RatingFilterProps {
+import { StarIcon } from "@heroicons/react/24/solid";
+
+interface RatingChipProps {
   initialRating?: number;
   onSelect: (rating: number | null) => void;
 }
 
-export default function RatingFilter({
+export default function RatingChipFilter({
   initialRating = 0,
   onSelect,
-}: RatingFilterProps) {
+}: RatingChipProps) {
   const ratings = [4, 3, 2, 1];
 
   const baseClasses =
-    "rounded-lg border text-sm font-medium transition-colors cursor-pointer px-3 sm:px-4 py-1.5 sm:py-[6px]";
+    "rounded-md border text-xs sm:text-sm transition cursor-pointer flex items-center gap-1";
 
   return (
-    <div className="bg-white rounded-xl p-4 sm:p-5 mb-6 border border-gray-200">
-      <h2 className="text-base sm:text-lg font-medium mb-3 text-[#0E2839]">
-        Rating Filter
-      </h2>
-
-      <div className="flex flex-wrap gap-2">
-        {/* SHOW ALL */}
-        <button
-          onClick={() => onSelect(null)}
-          className={
+    <div
+      className="
+        flex flex-wrap 
+        gap-2 sm:gap-2 
+        items-center
+      "
+    >
+      <button
+        onClick={() => onSelect(null)}
+        className={`
+          px-3 py-1 
+          ${baseClasses}
+          ${
             initialRating === 0
-              ? `${baseClasses} bg-[#0E2839] text-white border-[#0E2839]`
-              : `${baseClasses} bg-white text-[#8E8B8B] border-gray-300 hover:bg-[#0E2839]/10`
+              ? "bg-[#0E2839] text-white border-[#0E2839]"
+              : "bg-white text-[#8E8B8B] border-gray-300 hover:bg-[#0E2839]/10"
           }
-        >
-          Show All
-        </button>
+        `}
+      >
+        Any rating
+      </button>
 
-        {/* RATING BUTTONS */}
-        {ratings.map((r) => {
-          const isSelected = initialRating === r;
-          return (
-            <button
-              key={r}
-              onClick={() => onSelect(r)}
-              className={
-                isSelected
-                  ? `${baseClasses} bg-[#0E2839] text-white border-[#0E2839]`
-                  : `${baseClasses} bg-white text-[#8E8B8B] border-gray-300 hover:bg-[#0E2839]/10`
+      {ratings.map((r) => {
+        const isActive = initialRating === r;
+
+        return (
+          <button
+            key={r}
+            onClick={() => onSelect(r)}
+            className={`
+              px-3 py-1
+              ${baseClasses}
+              ${
+                isActive
+                  ? "bg-[#0E2839] text-white border-[#0E2839]"
+                  : "bg-white text-[#8E8B8B] border-gray-300 hover:bg-[#0E2839]/10"
               }
-            >
-              Up to {r} ⭐️
-            </button>
-          );
-        })}
-      </div>
+            `}
+          >
+            <span className="flex">
+              {Array.from({ length: r }).map((_, i) => (
+                <StarIcon
+                  key={i}
+                  className={`w-3.5 h-3.5 ${
+                    isActive ? "text-white" : "text-yellow-500"
+                  }`}
+                />
+              ))}
+            </span>
+
+            <span>& up</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

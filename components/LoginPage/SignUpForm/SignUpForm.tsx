@@ -19,7 +19,7 @@ export default function SignUpForm() {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-md bg-blue-600 text-white p-4 hover:bg-blue-700 transition disabled:opacity-50 flex justify-center"
+        className="rounded-md bg-[#2e6f92] text-white p-4 hover:bg-[#265f7c] transition disabled:opacity-50 flex justify-center"
       >
         {pending ? <LoadingSpinner size="small" color="#fff" /> : 'Sign Up'}
       </button>
@@ -27,13 +27,15 @@ export default function SignUpForm() {
   };
 
   return (
+    <main className="min-h-screen flex flex-col items-center pt-36 bg-gray-900 text-white">
+
     <div className="max-w-md mx-auto m-8">
-      <h2 className="text-center text-3xl mb-10 text-gray-800">Register New Account</h2>
+      <h2 className="text-center text-3xl mb-10 text-white-800">Register New Account</h2>
 
       <form
         action={formAction}
-        className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
-      >
+        className="flex flex-col rounded-md bg-blue-100 text-black p-11 gap-4"
+        >
         <label htmlFor="name">Name</label>
         <input
           type="text"
@@ -42,7 +44,7 @@ export default function SignUpForm() {
           placeholder="Your full name"
           className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
-        />
+          />
 
         <label htmlFor="username">Username</label>
         <input
@@ -52,7 +54,7 @@ export default function SignUpForm() {
           placeholder="Choose a username"
           className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
-        />
+          />
 
         <label htmlFor="email">Email</label>
         <input
@@ -62,7 +64,7 @@ export default function SignUpForm() {
           placeholder="your@email.com"
           className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
-        />
+          />
 
         <CountrySelect />
 
@@ -74,7 +76,7 @@ export default function SignUpForm() {
           placeholder="••••••••"
           className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
-        />
+          />
 
         <label htmlFor="confirmPassword">Confirm Password</label>
         <input
@@ -84,12 +86,12 @@ export default function SignUpForm() {
           placeholder="••••••••"
           className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
-        />
+          />
 
         <SignUpButton />
       </form>
 
-      <div className="flex justify-center mt-4 text-blue-700 text-sm">
+      <div className="flex justify-center mt-4 text-white-500 text-sm">
         <Link href="/login" className="hover:underline">
           Already have an account?
         </Link>
@@ -97,13 +99,14 @@ export default function SignUpForm() {
 
       {state.message && (
         <p
-          className={`mt-3 text-center font-medium ${
-            state.success ? 'text-green-600' : 'text-red-500'
-          }`}
+        className={`mt-3 text-center font-medium ${
+          state.success ? 'text-green-600' : 'text-red-500'
+        }`}
         >
           {state.message}
         </p>
       )}
     </div>
+      </main>
   );
 }

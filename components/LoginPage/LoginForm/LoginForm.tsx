@@ -44,21 +44,23 @@ export default function LoginForm() {
   };
 
   return (
+    <main className="min-h-screen flex flex-col items-center pt-36 bg-gray-900 text-white">
+
     <div className="max-w-md mx-auto m-8">
-      <h2 className="text-center text-3xl mb-10 text-gray-800">Login to Your Account</h2>
+      <h2 className="text-center text-3xl mb-10 text-white-800">Login to Your Account</h2>
 
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
-      >
+        className="flex flex-col rounded-md bg-blue-100 text-black p-11 gap-4"
+        >
         <label htmlFor="username">Username</label>
         <input
           type="text"
           name="username"
           placeholder="Your username"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
+          className="border border-gray-300 p-3 text-gray-200 rounded-md"
           required
-        />
+          />
 
         <label htmlFor="password">Password</label>
         <input
@@ -67,7 +69,7 @@ export default function LoginForm() {
           placeholder="••••••••"
           className="border border-gray-300 p-3 text-gray-700 rounded-md"
           required
-        />
+          />
 
         <div className="flex items-center gap-2">
           <input type="checkbox" id="remember" className="h-4 w-4" />
@@ -79,8 +81,8 @@ export default function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="rounded-md bg-blue-600 text-white p-4 hover:bg-blue-700 transition flex justify-center"
-        >
+          className="rounded-md bg-[#2e6f92] text-white p-4 hover:bg-[#265f7c] transition flex justify-center"
+          >
           {loading ? <LoadingSpinner size="small" color="#fff" /> : 'Sign In'}
         </button>
 
@@ -89,7 +91,7 @@ export default function LoginForm() {
         )}
       </form>
 
-      <div className="flex flex-col items-center mt-4 text-blue-700 text-sm gap-1">
+      <div className="flex flex-col items-center mt-4 text-white-700 text-sm gap-1">
         <Link href="/register" className="hover:underline">
           Create New Account?
         </Link>
@@ -98,5 +100,6 @@ export default function LoginForm() {
         </Link>
       </div>
     </div>
+        </main>
   );
 }

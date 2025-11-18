@@ -13,6 +13,7 @@ import { ErrorMessage } from '@/types/contact.types';
 export default function NewsletterForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<ErrorMessage>(null);
+
   const [formValues, setFormValues] = useState<NewsletterFormValues>({
     name: '',
     email: '',
@@ -65,7 +66,7 @@ export default function NewsletterForm() {
 
       showSuccessMessage(data.message || 'Subscribed successfully!');
 
-      setError(null);
+      setError(null); //is this needed?
       setFormValues({ email: '', name: '', source: '' });
     } catch {
       setError('sSomething went wrong. Try again!');
@@ -74,6 +75,7 @@ export default function NewsletterForm() {
       setLoading(false);
     }
   };
+
   return (
     <section className="w-full bg-white py-20">
       <h3 className="text-black text-3xl md:text-4xl font-normal text-center mb-16">
@@ -85,7 +87,7 @@ export default function NewsletterForm() {
             <p className="text-lg text-white mb-5">Let&apos;s fill it down</p>
 
             <h2 className="text-3xl font-bold text-white mb-6">
-              First off, what are your name and email?
+              First off, what is your name and email?
             </h2>
 
             <form
@@ -94,64 +96,99 @@ export default function NewsletterForm() {
               noValidate
               className="w-full flex flex-col gap-4"
             >
-              <label htmlFor="newsletterName" className="text-white text-sm">
-                Full Name
-              </label>
-              <input
-                type="text"
-                name="name"
-                id="newsletterName"
-                placeholder="John Wick"
-                className="w-full p-3 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
-                required
-              />
-
-              <label htmlFor="newsletterEmail" className="text-white text-sm">
-                Email
-              </label>
-              <input
-                type="email"
-                name="email"
-                id="newsletterEmail"
-                placeholder="me@email.com"
-                className="w-full p-3 md:p-4 border bg-white border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
-                required
-              />
-
-              <label htmlFor="newsletterSource" className="text-white text-sm">
-                Where did you hear from us?
-              </label>
-              <select
-                name="source"
-                id="newsletterSource"
-                className="w-full p-3 md:p-4 bg-white border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
-              >
-                <option value="">Please choose an option</option>
-                <option value="Social media">Social media</option>
-                <option value="Friend">Friend</option>
-              </select>
-
-              <div className="flex flex-col items-center mt-4">
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="py-2 px-5 mt-2 mb-4 bg-[#2a7db1] text-white font-bold rounded-md text-sm"
-                >
-                  {loading ? (
-                    <LoadingSpinner size="small" color="#ab1ff1ff" />
-                  ) : (
-                    'Send Message'
-                  )}
-                </button>
-
-                <Image
-                  src="/newscard/unelma.png"
-                  alt="Unelma Platforms Logo"
-                  width={90}
-                  height={90}
-                  className="mt-2"
+              <fieldset disabled={loading} className="flex flex-col gap-4">
+                <input
+                  type="text"
+                  name="homepage"
+                  style={{ display: 'none' }}
+                  // tabIndex={-1} might be useful with honeypot
+                  autoComplete="off"
                 />
-              </div>
+                <label htmlFor="newsletterName" className="text-white text-sm">
+                  Full Name{' '}
+                  <span className="text-gray-400 text-sm">(optional)</span>
+                </label>
+
+                <input
+                  type="text"
+                  name="name"
+                  id="newsletterName"
+                  placeholder="John Wick"
+                  value={formValues.name}
+                  onChange={e =>
+                    setFormValues({
+                      ...formValues,
+                      name: e.target.value,
+                    })
+                  }
+                  className="w-full p-3 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
+                />
+
+                <label htmlFor="newsletterEmail" className="text-white text-sm">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  id="newsletterEmail"
+                  placeholder="me@email.com"
+                  value={formValues.email}
+                  onChange={e =>
+                    setFormValues({
+                      ...formValues,
+                      email: e.target.value,
+                    })
+                  }
+                  className="w-full p-3 md:p-4 border bg-white border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
+                  required
+                />
+
+                <label
+                  htmlFor="newsletterSource"
+                  className="text-white text-sm"
+                >
+                  Where did you hear from us?{' '}
+                  <span className="text-gray-400 text-sm">(optional)</span>
+                </label>
+                <select
+                  name="source"
+                  id="newsletterSource"
+                  value={formValues.source || ''}
+                  onChange={e =>
+                    setFormValues({
+                      ...formValues,
+                      source: e.target.value,
+                    })
+                  }
+                  className="w-full p-3 md:p-4 bg-white border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
+                >
+                  <option value="">Please choose an option</option>
+                  <option value="Social media">Social media</option>
+                  <option value="Friend">Friend</option>
+                </select>
+
+                <div className="flex flex-col items-center mt-4">
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="py-2 px-5 mt-2 mb-4 bg-[#2a7db1] text-white font-bold rounded-md text-sm"
+                  >
+                    {loading ? (
+                      <LoadingSpinner size="small" color="#ab1ff1ff" />
+                    ) : (
+                      'Send Message'
+                    )}
+                  </button>
+
+                  <Image
+                    src="/newscard/unelma.png"
+                    alt="Unelma Platforms Logo"
+                    width={90}
+                    height={90}
+                    className="mt-2"
+                  />
+                </div>
+              </fieldset>
             </form>
           </div>
 
@@ -165,9 +202,10 @@ export default function NewsletterForm() {
             />
             <div className="absolute inset-0 flex items-end">
               <p className="text-white text-xs md:text-sm p-6 mb-6">
-                &quot;Every project we create is built on trust, innovation and love
-                for our clients. In cloud computing and cybersecurity, we&apos;re not
-                just solving problems — we&apos;re making the world better!&quot; <br />
+                &quot;Every project we create is built on trust, innovation and
+                love for our clients. In cloud computing and cybersecurity,
+                we&apos;re not just solving problems — we&apos;re making the
+                world better!&quot; <br />
                 <br />- Unelma
               </p>
             </div>

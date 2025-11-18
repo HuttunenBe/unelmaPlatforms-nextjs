@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 const DataSciencePage = () => {
     const router = useRouter();
     return (
-      <main className="min-h-screen flex flex-col items-center pt-12">
+      <main className="min-h-screen flex flex-col items-center pt-36 bg-gray-900 text-white">
 
 
       <div className="w-[500px] h-80 bg-red-200 mb-10 
@@ -25,12 +25,7 @@ const DataSciencePage = () => {
         >
           &larr; Back to Services
         </button>{/*This button can be removed */}
-        <button 
-          onClick={() => router.back()} 
-          className="mt-8 mb-8 p-3 text-blue-600 border border-blue-600 rounded-lg hover:bg-blue-600 hover:text-white transition-colors"
-        >
-          &larr; Back to Services
-        </button>
+       
 
 
       </main>
