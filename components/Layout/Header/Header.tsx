@@ -11,10 +11,6 @@ import { usePathname } from 'next/navigation';
 const Header: FC<HeaderProps> = ({ navLinks }) => {
   const { data: session } = useSession();
   const isUserLoggedIn = !!session;
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const closeMenu = () => setIsMenuOpen(false);
   const pathname = usePathname();
   const isHome = pathname === '/';
 
@@ -110,62 +106,6 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
           </div>
         </div>
       </div>
-
-      {/* MOBILE MENU PANEL */}
-
-      {isMenuOpen && (
-        <div className="md:hidden border-t border-gray-200 bg-white shadow-lg pb-4">
-          <nav className="flex flex-col items-start px-4 pt-4 space-y-3">
-            {/* Re-use Navigation with mobileView prop for vertical links */}
-            <Navigation
-              navLinks={navLinks.map(link => ({ ...link, onClick: closeMenu }))}
-              isUserLoggedIn={isUserLoggedIn}
-              mobileView={true}
-            />
-
-            {/* Mobile Auth Buttons (styled for column layout) */}
-            <div className="flex flex-col space-y-2 pt-4 w-full">
-              {isUserLoggedIn ? (
-                <>
-                  <Link
-                    href="/profile"
-                    onClick={closeMenu}
-                    className="w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-100 rounded border border-gray-300"
-                  >
-                    Profile
-                  </Link>
-                  <button
-                    className="w-full text-left px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-                    onClick={() => {
-                      signOut({ callbackUrl: '/' });
-                      closeMenu();
-                    }}
-                  >
-                    Logout
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/register"
-                    onClick={closeMenu}
-                    className="w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-100 rounded border border-gray-300"
-                  >
-                    Register
-                  </Link>
-                  <Link
-                    href="/login"
-                    onClick={closeMenu}
-                    className="w-full text-left px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-                  >
-                    Login
-                  </Link>
-                </>
-              )}
-            </div>
-          </nav>
-        </div>
-      )}
     </header>
   );
 };
