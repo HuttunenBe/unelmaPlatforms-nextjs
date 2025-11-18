@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { FC, useState } from 'react'; 
+import { FC, useState } from 'react';
 import Navigation from './Navigation';
 import { HeaderProps } from '@/types/navigation.types';
 import Image from 'next/image';
 import { signOut, useSession } from 'next-auth/react';
+import { usePathname } from 'next/navigation';
 import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/lib/store';
@@ -13,16 +14,19 @@ import { RootState } from '@/lib/store';
 const Header: FC<HeaderProps> = ({ navLinks }) => {
   const { data: session } = useSession();
   const isUserLoggedIn = !!session;
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
   const totalItems = useSelector((state: RootState) =>
     state.cart.items.reduce((sum, item) => sum + item.quantity, 0)
-  );
-
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const closeMenu = () => setIsMenuOpen(false);
+  );  const isHome = pathname === '/';
 
   return (
-    <header className="absolute inset-x-0 top-0 z-1">
+    <header
+      className={
+        isHome
+          ? 'absolute inset-x-0 top-0 z-20'
+          : 'sticky top-0 inset-x-0 z-20 bg-black text-white shadow-md'
+      } // temporary solution
+    >
       {/* Top bar, desktop only */}
       <div className="p-2 hidden md:block bg-black text-white text-xs md:border-b md:border-white/90">
         <div className="mx-auto max-w-4xl px-4 py-2 flex items-center justify-center gap-3">
@@ -92,9 +96,9 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                 <li>
                   <Link
                     href="/register"
-                    className="bg-sky-600 px-4 py-1 text-white hover:bg-sky-500 transition rounded-lg"
+                    className="bg-[#2e6f92] px-4 py-1 text-white hover:bg-[#265f7c] transition rounded-lg"
                   >
-                    Sign In
+                    Sign Up
                   </Link>
                 </li>
               </>
@@ -125,45 +129,6 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
           </div>
         </div>
       </div>
-
-      {/* MOBILE MENU PANEL */}
-     
-      {isMenuOpen && (
-          
-          <div className="md:hidden border-t border-gray-200 bg-white shadow-lg pb-4">
-              <nav className="flex flex-col items-start px-4 pt-4 space-y-3">
-                
-                {/* Re-use Navigation with mobileView prop for vertical links */}
-                <Navigation navLinks={navLinks.map(link => ({...link, onClick: closeMenu}))} isUserLoggedIn={isUserLoggedIn} mobileView={true} />
-                
-                {/* Mobile Auth Buttons (styled for column layout) */}
-                <div className="flex flex-col space-y-2 pt-4 w-full">
-                    {isUserLoggedIn ? (
-                        <>
-                            <Link href="/profile" onClick={closeMenu} className="w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-100 rounded border border-gray-300">
-                                Profile
-                            </Link>
-                            <button
-                                className="w-full text-left px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
-                                onClick={() => { signOut({ callbackUrl: '/' }); closeMenu(); }}
-                            >
-                                Logout
-                            </button>
-                        </>
-                    ) : (
-                        <>
-                            <Link href="/register" onClick={closeMenu} className="w-full text-left px-4 py-2 text-gray-800 hover:bg-gray-100 rounded border border-gray-300">
-                                Register
-                            </Link>
-                            <Link href="/login" onClick={closeMenu} className="w-full text-left px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
-                                Login
-                            </Link>
-                        </>
-                    )}
-                </div>
-              </nav>
-          </div>
-      )}
     </header>
   );
 };
