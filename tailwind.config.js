@@ -16,8 +16,8 @@ module.exports = {
       colors: {
         primary: {
           DEFAULT: 'var(--primary)',
-          'shade-20': 'var(--primary-shade-20',
-          'shade-70': 'var(--primary-shade-70',
+          'shade-20': 'var(--primary-shade-20)',
+          'shade-70': 'var(--primary-shade-70)',
         },
         white: {
           DEFAULT: 'var(--white-default)',
