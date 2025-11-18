@@ -32,39 +32,40 @@ export default function CategoryButtons({
       )}
 
       <div className="flex flex-wrap items-center gap-3 text-sm">
-        <span
+      <span
           onClick={() => onSelect(null)}
           className={`
             cursor-pointer transition 
             ${
               selectedCategory === null
-                ? "text-white font-semibold"
-                : "text-gray-300 hover:text-white"
+                ? "font-semibold text-(--primary)"
+                : "text-(--primary-shade-70) hover:text-(--primary-shade-20)"
             }
           `}
         >
-          {allLabel}
-        </span>
+        {allLabel}
+      </span>
 
-        {categories.map((cat) => {
-          const isActive = selectedCategory === cat.slug;
-          return (
-            <span
-              key={cat.id}
-              onClick={() => onSelect(cat.slug)}
-              className={`
-                cursor-pointer transition 
-                ${
-                  isActive
-                    ? "text-white font-semibold"
-                    : "text-gray-300 hover:text-white"
-                }
-              `}
-            >
-              {cat.name}
-            </span>
-          );
-        })}
+      {categories.map((cat) => {
+        const isActive = selectedCategory === cat.slug;
+        return (
+          <span
+            key={cat.id}
+            onClick={() => onSelect(cat.slug)}
+            className={`
+              cursor-pointer transition 
+              ${
+                isActive
+                  ? "font-semibold text-(--primary)"
+                  : "text-(--primary-shade-70) hover:text-(--primary-shade-20)"
+              }
+            `}
+          >
+            {cat.name}
+          </span>
+        );
+      })}
+
       </div>
     </section>
   );

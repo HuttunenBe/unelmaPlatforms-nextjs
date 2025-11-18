@@ -1,10 +1,10 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export type CartItem = {
-  id: number | string;
+  id: number;
   title: string;
   price: number;
-  image?: string | null;
+  image: string;
   quantity: number;
 }
 
