@@ -84,7 +84,6 @@ export default function ContactForm() {
   return (
     <div className="max-w-md mx-auto m-8">
       <h2 className="text-center text-3xl mb-10">Keep In Touch</h2>
-
       <form
         onSubmit={onSubmit}
         aria-busy={loading}
