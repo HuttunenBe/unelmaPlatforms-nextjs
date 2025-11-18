@@ -87,9 +87,9 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                 <li>
                   <Link
                     href="/register"
-                    className="bg-sky-600 px-4 py-1 text-white hover:bg-sky-500 transition rounded-lg"
+                    className="bg-[#2e6f92] px-4 py-1 text-white hover:bg-[#265f7c] transition rounded-lg"
                   >
-                    Sign In
+                    Sign Up
                   </Link>
                 </li>
               </>
