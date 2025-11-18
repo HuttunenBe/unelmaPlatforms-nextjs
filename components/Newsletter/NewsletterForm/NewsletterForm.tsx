@@ -85,7 +85,7 @@ export default function NewsletterForm() {
             <p className="text-lg text-white mb-5">Let&apos;s fill it down</p>
 
             <h2 className="text-3xl font-bold text-white mb-6">
-              First off, what are your name and email?
+              First off, what is your name and email?
             </h2>
 
             <form
