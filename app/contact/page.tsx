@@ -1,18 +1,21 @@
 'use client';
-import ContactForm from '@/components/ContactForm/ContactForm';
-import NewsletterForm from '@/components/NewsletterForm/NewsletterForm';
-import SocialmediaLinks from '@/components/SocialmediaLinks/SocialmediaLinks';
-import ContactInfo from '@/components/ContactInfo/ContactInfo';
+import ContactForm from '@/components/ContactPage/ContactForm/ContactForm';
+import NewsletterForm from '@/components/Newsletter/NewsletterForm/NewsletterForm';
+import SocialmediaLinks from '@/components/Common/SocialmediaLinks/SocialmediaLinks';
+import ContactInfo from '@/components/ContactPage/ContactInfo/ContactInfo';
+/*import { MapProvider } from '@/providers/mapProvider';
+import { MapWrapper} from '@/components/Map/map';*/
+import { MapDisplay } from '@/components/MapDisplay/MapDisplay';
 
 export default function Contact() {
   return (
-    <div>
-      <p>This is contact page</p>
-      <ContactInfo/>
-      <h2>Contact Unelma</h2>
+    <div className="pt-[140px] md:pt-40 min-h-screen bg-[#0A1A27]">
+      <h2 className="text-4xl text-center m-8 mt-20 text-white">
+        We would like to hear from you!
+      </h2>
+      <ContactInfo />
       <ContactForm />
-      <NewsletterForm />
-      <SocialmediaLinks style={{ height: 100 }} />
+      <MapDisplay />
     </div>
   );
 }
