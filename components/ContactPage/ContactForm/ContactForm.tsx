@@ -121,6 +121,7 @@ export default function ContactForm() {
           <label htmlFor="contactEmail" className=" text-gray-900">
             Your Email
           </label>
+          
           <input
             type="email"
             name="email"
@@ -188,7 +189,7 @@ export default function ContactForm() {
             )}
           </button>
         </fieldset>
-        {/*{error && <p className="text-red-500">{error}</p>} if we wanna use inlien errors + also add required fields*/}
+        {error && <p className="text-red-300 text-sm">{error}</p>}
       </form>
     </div>
   );
