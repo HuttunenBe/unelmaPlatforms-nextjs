@@ -82,10 +82,10 @@ export default function Unsubscribe() {
   };
 
   return (
-    <section className="bg-gray-100 py-20">
+    <section className=" bg-[#0A1A27] py-20 pt-50">
       <div className="max-w-xl w-full mx-auto bg-white rounded-xl shadow-lg p-10 flex flex-col gap-6">
         <h2 className="text-center text-3xl font-bold text-gray-800">
-          We’re sorry to see you go
+          We’re sorry to see you go!
         </h2>
         <p className="text-center text-gray-600">
           Enter your email below to unsubscribe from our mailing list.
@@ -126,7 +126,7 @@ export default function Unsubscribe() {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-md bg-blue-800 text-white p-4"
+              className="rounded-md bg-blue-800 text-white p-4 font-bold text-m"
             >
               {' '}
               Unsubscribe
