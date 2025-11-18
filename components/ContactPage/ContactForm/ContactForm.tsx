@@ -35,7 +35,9 @@ export default function ContactForm() {
     const cleanedContactValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
-      phone: formValues.phone ? phoneCode + formValues.phone.trim().replace(/\D/g, '') : null,
+      phone: formValues.phone
+        ? phoneCode + formValues.phone.trim().replace(/\D/g, '')
+        : null,
       message: (formValues.message || '').trim(),
     };
 
@@ -43,7 +45,6 @@ export default function ContactForm() {
       new FormData(e.currentTarget).entries(),
     );
     if ((formEntries['url'] || '').toString().trim()) return;
-
 
     const errorMessage = validateContact(cleanedContactValues);
     if (errorMessage) {
@@ -83,12 +84,12 @@ export default function ContactForm() {
 
   return (
     <div className="max-w-md mx-auto m-8">
-      <h2 className="text-center text-3xl mb-10">Keep In Touch</h2>
+      <h2 className="text-center text-3xl mb-10 font-black">Keep In Touch</h2>
       <form
         onSubmit={onSubmit}
         aria-busy={loading}
         noValidate
-        className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
+        className="flex flex-col rounded-md bg-gray-100 p-11 gap-4"
       >
         <fieldset disabled={loading} className="flex flex-col gap-4">
           <input
@@ -99,7 +100,9 @@ export default function ContactForm() {
             autoComplete="off"
           />
 
-          <label htmlFor="contactName">Your Name</label>
+          <label htmlFor="contactName" className=" text-gray-900">
+            Your Name
+          </label>
           <input
             type="text"
             name="name"
@@ -112,9 +115,11 @@ export default function ContactForm() {
                 name: e.target.value,
               })
             }
-            className="border border-gray-300 p-3 text-gray-700 rounded-md"
+            className="border border-gray-300 p-3 text-gray-900 rounded-md"
           />
-          <label htmlFor="contactEmail">Your Email</label>
+          <label htmlFor="contactEmail" className=" text-gray-900">
+            Your Email
+          </label>
           <input
             type="email"
             name="email"
@@ -129,9 +134,9 @@ export default function ContactForm() {
             }
             className="border border-gray-300 p-3 text-gray-700 rounded-md"
           />
-          <label htmlFor="contactPhone">
+          <label htmlFor="contactPhone" className=" text-gray-900">
             Phone Number{' '}
-            <span className="text-gray-400 text-sm ml-2">(optional)</span>
+            <span className="text-gray-400 text-sm ">(optional)</span>
           </label>
 
           <div className="flex">
@@ -153,7 +158,9 @@ export default function ContactForm() {
               className="border border-gray-300 p-3 text-gray-700 rounded-md"
             />
           </div>
-          <label htmlFor="contactMessage">Message</label>
+          <label htmlFor="contactMessage" className=" text-gray-900">
+            Message
+          </label>
           <textarea
             name="message"
             placeholder="How can we help?"
@@ -170,7 +177,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-md bg-blue-600 text-white p-4"
+            className="rounded-md bg-blue-600 text-white p-4 font-bold"
           >
             {' '}
             {loading ? (
