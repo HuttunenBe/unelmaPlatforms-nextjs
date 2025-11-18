@@ -24,7 +24,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   const pagination = meta?.pagination;
 
   return (
-    <div className="pt-[140px] md:pt-40 min-h-screen bg-[#0A1A27]">
+    <div className="min-h-screen">
       <BlogSearchAndList
         initialBlogs={blogs}
         strapiUrl={process.env.NEXT_PUBLIC_STRAPI_URL || ""}
