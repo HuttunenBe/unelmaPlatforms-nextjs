@@ -23,13 +23,18 @@ export default function ProductReviewForm({ productId }: ProductReviewFormProps)
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-gray-50 p-6 rounded-2xl border border-gray-200 shadow-sm"
+      className="
+        bg-white/70 backdrop-blur 
+        p-6 rounded-2xl
+        border border-[rgba(13,37,53,0.06)]
+        shadow-[0_10px_32px_rgba(0,0,0,0.08)]
+      "
     >
-      <h3 className="text-lg font-semibold mb-4 text-gray-800">
+      <h3 className="text-xl font-semibold mb-4 text-(--primary-shade-70)">
         Leave a review
       </h3>
 
-      <div className="flex items-center gap-2 mb-4">
+      <div className="flex items-center gap-2 mb-5">
         {[1, 2, 3, 4, 5].map((star) => (
           <button
             type="button"
@@ -40,29 +45,48 @@ export default function ProductReviewForm({ productId }: ProductReviewFormProps)
             className="focus:outline-none"
           >
             <BiStar
-              size={28}
-              className={`transition-colors ${
-                (hoverRating || rating) >= star
-                  ? "text-yellow-400 fill-yellow-400"
-                  : "text-gray-300"
-              }`}
+              size={30}
+              className={`
+                transition-colors
+                ${
+                  (hoverRating || rating) >= star
+                    ? "text-[gold] fill-[gold]"
+                    : "text-(--primary-shade-20)/40"
+                }
+              `}
             />
           </button>
         ))}
       </div>
 
       <textarea
-        className="w-full p-3 border border-gray-300 rounded-lg mb-4 focus:ring-2 focus:ring-blue-500"
+        className="
+          w-full p-3.5 text-sm
+          bg-gray-50 rounded-xl
+          border border-[rgba(13,37,53,0.10)]
+          text-(--primary-shade-70)
+          placeholder-(--primary-shade-20)/60
+          focus:outline-none focus:ring-2 focus:ring-(--primary)
+          transition
+          mb-5
+        "
         rows={4}
-        placeholder="Write your thoughts..."
+        placeholder="Share your thoughts about this product..."
         value={reviewText}
         onChange={(e) => setReviewText(e.target.value)}
         required
-      ></textarea>
+      />
 
       <button
         type="submit"
-        className="px-6 py-2 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-colors"
+        className="
+          px-7 py-3 w-full sm:w-auto
+          rounded-xl text-white font-semibold text-sm sm:text-base
+          bg-(--primary) hover:bg-(--primary-shade-20)
+          transition-transform duration-200
+          hover:scale-[1.02] active:scale-[0.97]
+          shadow-[0_14px_28px_rgba(42,125,177,0.30)]
+        "
       >
         Submit Review
       </button>

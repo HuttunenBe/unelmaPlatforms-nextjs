@@ -1,16 +1,14 @@
-
 import { configureStore } from '@reduxjs/toolkit';
-
-
 import userReducer from './features/user/userSlice'; 
-import contentReducer from './features/content/contentSlice'; 
+import contentReducer from './features/content/contentSlice';
+import cartReducer from "./features/cart/cartSlice"
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
-     
       user: userReducer, 
       content: contentReducer,
+      cart: cartReducer
     },
   });
 };

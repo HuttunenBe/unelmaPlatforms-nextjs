@@ -1,16 +1,38 @@
+"use client";
+
 import { Product } from "@/types/product.types";
 import Image from "next/image";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/lib/store";
+import { addToCart } from "@/lib/features/cart/cartSlice";
 
 export default function ProductHeader({ product }: { product: Product }) {
+  const dispatch = useDispatch<AppDispatch>();
+
   const imageUrl = product.image?.url
     ? `${process.env.NEXT_PUBLIC_STRAPI_URL}${product.image.url}`
-    : "/product_placeholder.jpg";
+    : "/product_placeholder.png";
 
   const imageAlt =
     product.image?.alternativeText || product.title || "Product image";
 
+  const handleAddToCart = () => {
+    const imageUrl = product?.image?.url
+      ? `${process.env.NEXT_PUBLIC_STRAPI_URL}${product.image.url}`
+      : "/product_placeholder.png";
+
+    dispatch(
+      addToCart({
+        id: product.id,
+        title: product.title,
+        price: product.price,
+        image: imageUrl,
+      })
+    );
+  };
+
   return (
-    <section className="flex flex-col md:flex-row gap-10 mb-16">
+    <section className="flex flex-col md:flex-row gap-10 mb-20">
       <div className="md:w-1/2">
         <Image
           src={imageUrl}
@@ -18,33 +40,62 @@ export default function ProductHeader({ product }: { product: Product }) {
           width={800}
           height={800}
           unoptimized
-          className="rounded-2xl shadow-lg w-full h-auto object-cover"
+          className="
+            rounded-3xl shadow-[0_18px_45px_rgba(0,0,0,0.12)]
+            w-full h-auto object-cover
+          "
         />
       </div>
 
       <div className="md:w-1/2 flex flex-col justify-center">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
+
+        <h1
+          className="
+            text-3xl sm:text-4xl font-bold 
+            text-(--primary-shade-70) 
+            leading-tight mb-4
+          "
+        >
           {product.title}
         </h1>
 
         {product.shortDescription && (
-          <p className="text-gray-600 leading-relaxed mb-6 text-lg">
+          <p
+            className="
+              text-(--primary-shade-20) 
+              leading-relaxed text-base sm:text-lg 
+              mb-6
+            "
+          >
             {product.shortDescription}
           </p>
         )}
 
-        <p className="text-3xl font-semibold text-blue-700 mb-6">
+        <p
+          className="
+            text-2xl sm:text-3xl 
+            font-semibold 
+            text-(--primary)
+            mb-8
+          "
+        >
           {product.price ? `$${product.price}` : "Price not available"}
         </p>
 
-        <form action="#" method="POST">
-          <button
-            type="submit"
-            className="px-8 py-4 rounded-full bg-blue-600 text-white font-semibold text-lg shadow-md hover:shadow-lg hover:scale-105 transition-transform"
-          >
-            Add to Cart
-          </button>
-        </form>
+        <button
+          onClick={handleAddToCart}
+          className="
+            w-full sm:w-auto
+            px-8 py-4 rounded-xl 
+            text-white font-semibold text-lg
+            bg-(--primary) hover:bg-(--primary-shade-20)
+            transition-transform duration-200
+            hover:scale-[1.02] active:scale-[0.97]
+            shadow-[0_12px_32px_rgba(42,125,177,0.30)]
+          "
+        >
+          Add to Cart →
+        </button>
       </div>
     </section>
   );

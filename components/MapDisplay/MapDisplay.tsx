@@ -11,32 +11,71 @@ export const MapDisplay = () => {
   const [selectedLocations, setSelectedLocations] =
     useState<keyof typeof locations>('Estonia');
 
+  const [mapType, setMapType] = useState('m');
+
+  const map = `https://www.google.com/maps?q=${encodeURIComponent(
+    locations[selectedLocations],
+  )}&t=${mapType}&z=15&ie=UTF8&iwloc=&output=embed`;
+
   return (
     <div>
-      <select
-        value={selectedLocations}
-        onChange={e =>
-          setSelectedLocations(e.target.value as keyof typeof locations)
-        }
-      >
-        {Object.keys(locations).map(key => (
-          <option key={key} value={key}>
-            {key}
-          </option>
-        ))}
-      </select>
+      <div className="flex gap-2 mb-3 ml-2">
+        <div className="flex flex-col">
+          <label className="text-m mb-1  text-gray-100 font-bold">
+            Location
+          </label>
+          <select
+            value={selectedLocations}
+            onChange={e =>
+              setSelectedLocations(e.target.value as keyof typeof locations)
+            }
+            className="p-2 border rounded text-sm bg-white text-black"
+          >
+            {Object.keys(locations).map(key => (
+              <option key={key} value={key}>
+                {key}
+              </option>
+            ))}
+          </select>
+        </div>
 
+        <div className="flex flex-col">
+          <label className="text-m mb-1 text-gray-100 font-bold">
+            Map Type
+          </label>
+          <select
+            value={mapType}
+            onChange={e => setMapType(e.target.value)}
+            className="border rounded p-2  text-sm bg-white text-black"
+          >
+            <option value="m">Roadmap</option>
+            <option value="k">Satellite</option>
+            <option value="h">Hybrid</option>
+            <option value="p">Terrain</option>
+          </select>
+        </div>
+      </div>
+      <div className="flex flex-wrap gap-2 mt-3 mb-3 ml-2">
+        {Object.keys(locations).map(key => (
+          <button
+            key={key}
+            value={key}
+            onClick={() => setSelectedLocations(key as keyof typeof locations)}
+            className="px-3 py-1 border rounded text-sm font-medium "
+          >
+            {key}
+          </button>
+        ))}
+      </div>
       <iframe
         title={`Map ${selectedLocations}`}
         width="100%"
         height="400"
         loading="lazy"
-        style={{ border: 0 }}
+        className="transition-opacity duration-500 opacity-100"
         allowFullScreen
         referrerPolicy="no-referrer-when-downgrade"
-        src={`https://www.google.com/maps?q=${encodeURIComponent(
-          locations[selectedLocations]
-        )}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+        src={map}
       />
     </div>
   );

@@ -7,12 +7,17 @@ import { HeaderProps } from '@/types/navigation.types';
 import Image from 'next/image';
 import { signOut, useSession } from 'next-auth/react';
 import { usePathname } from 'next/navigation';
+import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
+import { useSelector } from 'react-redux';
+import { RootState } from '@/lib/store';
 
 const Header: FC<HeaderProps> = ({ navLinks }) => {
   const { data: session } = useSession();
   const isUserLoggedIn = !!session;
   const pathname = usePathname();
-  const isHome = pathname === '/';
+  const totalItems = useSelector((state: RootState) =>
+    state.cart.items.reduce((sum, item) => sum + item.quantity, 0)
+  );  const isHome = pathname === '/';
 
   return (
     <header
@@ -98,7 +103,25 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                 </li>
               </>
             )}
+            {/* Cart Icon */}
+            <li>
+              <Link href="/cart" className="relative flex items-center hover:opacity-80">
+                <ShoppingCartIcon className="h-6 w-6 text-white" />
+
+                {totalItems > 0 && (
+                  <span className="
+                    absolute -top-2 -right-2 
+                    bg-pink-500 text-white 
+                    text-xs font-semibold 
+                    px-1.5 py-0.5 rounded-full
+                  ">
+                    {totalItems}
+                  </span>
+                )}
+              </Link>
+            </li>
           </ul>
+          
 
           {/* Mobile hamburger, works on mobile only */}
           <div className="md:hidden">
