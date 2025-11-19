@@ -2,7 +2,7 @@ import { ContactFormValues, ResponseMessage } from '@/types/contact.types';
 import { validateContact } from '@/lib/contactValidation';
 import ratelimit from '@/lib/security/rateLimit';
 
-import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
+// import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
 
 
 const routeHandler = async (req: Request) => {
@@ -64,7 +64,7 @@ const routeHandler = async (req: Request) => {
       );
     }
 
-    await sendContactConfirmation(email, name); // this line is for the confirm email
+    // await sendContactConfirmation(email, name); // this line is for the confirm email
 
     return new Response(
       JSON.stringify({
