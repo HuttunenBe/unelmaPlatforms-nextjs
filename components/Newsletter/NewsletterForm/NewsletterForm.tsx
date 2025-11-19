@@ -35,7 +35,7 @@ export default function NewsletterForm() {
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if ((formEntries['homepage'] || '').toString().trim()) return;
+    if ((formEntries['unelma'] || '').toString().trim()) return;
 
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
     if (errorMessage) {
@@ -66,10 +66,10 @@ export default function NewsletterForm() {
 
       showSuccessMessage(data.message || 'Subscribed successfully!');
 
-      setError(null); //is this needed?
+      //setError(null); //is this needed?
       setFormValues({ email: '', name: '', source: '' });
     } catch {
-      setError('sSomething went wrong. Try again!');
+      //setError('sSomething went wrong. Try again!');
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
@@ -90,6 +90,8 @@ export default function NewsletterForm() {
               First off, what is your name and email?
             </h2>
 
+            {error && <p className="text-red-300 text-sm">{error}</p>}
+
             <form
               onSubmit={onSubmit}
               aria-busy={loading}
@@ -98,12 +100,19 @@ export default function NewsletterForm() {
             >
               <fieldset disabled={loading} className="flex flex-col gap-4">
                 <input
-                  type="text"
-                  name="homepage"
+                  type="hidden"
+                  name="unelma"
                   style={{ display: 'none' }}
-                  // tabIndex={-1} might be useful with honeypot
+                   tabIndex={-1} 
                   autoComplete="off"
                 />
+                <input
+                  type="hidden"
+                  name="ts"
+                  value={Date.now()}
+                  autoComplete="off"
+                  tabIndex={-1}
+                ></input>
                 <label htmlFor="newsletterName" className="text-white text-sm">
                   Full Name{' '}
                   <span className="text-gray-400 text-sm">(optional)</span>
@@ -115,6 +124,7 @@ export default function NewsletterForm() {
                   id="newsletterName"
                   placeholder="John Wick"
                   value={formValues.name}
+                  // autoComplete="off" do we want this?
                   onChange={e =>
                     setFormValues({
                       ...formValues,
@@ -123,7 +133,6 @@ export default function NewsletterForm() {
                   }
                   className="w-full p-3 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                 />
-
                 <label htmlFor="newsletterEmail" className="text-white text-sm">
                   Email
                 </label>
@@ -133,6 +142,7 @@ export default function NewsletterForm() {
                   id="newsletterEmail"
                   placeholder="me@email.com"
                   value={formValues.email}
+                  // autoComplete="off" ??
                   onChange={e =>
                     setFormValues({
                       ...formValues,
@@ -142,6 +152,8 @@ export default function NewsletterForm() {
                   className="w-full p-3 md:p-4 border bg-white border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                   required
                 />
+
+                {error && <p className="text-red-300 text-sm">{error}</p>}
 
                 <label
                   htmlFor="newsletterSource"
@@ -166,7 +178,6 @@ export default function NewsletterForm() {
                   <option value="Social media">Social media</option>
                   <option value="Friend">Friend</option>
                 </select>
-
                 <div className="flex flex-col items-center mt-4">
                   <button
                     type="submit"

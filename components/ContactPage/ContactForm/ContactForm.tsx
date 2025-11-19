@@ -44,7 +44,7 @@ export default function ContactForm() {
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if ((formEntries['url'] || '').toString().trim()) return;
+    if ((formEntries['unelma'] || '').toString().trim()) return;
 
     const errorMessage = validateContact(cleanedContactValues);
     if (errorMessage) {
@@ -94,12 +94,19 @@ export default function ContactForm() {
       >
         <fieldset disabled={loading} className="flex flex-col gap-4">
           <input
-            type="text"
-            name="url"
+            type="hidden"
+            name="unelma"
             style={{ display: 'none' }}
-            // tabIndex={-1} might be useful with honeypot
+            tabIndex={-1} 
             autoComplete="off"
           />
+          <input
+            type="hidden"
+            name="ts"
+            value={Date.now()}
+            autoComplete="off"
+            tabIndex={-1}
+          ></input>
 
           <label htmlFor="contactName" className=" text-gray-900">
             Your Name
@@ -110,6 +117,7 @@ export default function ContactForm() {
             placeholder="Name"
             id="contactName"
             value={formValues.name}
+            // autoComplete="off" ??
             onChange={e =>
               setFormValues({
                 ...formValues,
@@ -121,12 +129,14 @@ export default function ContactForm() {
           <label htmlFor="contactEmail" className=" text-gray-900">
             Your Email
           </label>
+
           <input
             type="email"
             name="email"
             placeholder="your@email.com"
             id="contactEmail"
             value={formValues.email}
+            // autoComplete="off" ??
             onChange={e =>
               setFormValues({
                 ...formValues,
@@ -149,6 +159,7 @@ export default function ContactForm() {
               name="phone"
               placeholder="+1234567890"
               value={formValues.phone || ''}
+              // autoComplete="off" ??
               onChange={e =>
                 setFormValues({
                   ...formValues,
@@ -188,7 +199,7 @@ export default function ContactForm() {
             )}
           </button>
         </fieldset>
-        {/*{error && <p className="text-red-500">{error}</p>} if we wanna use inlien errors + also add required fields*/}
+        {error && <p className="text-red-300 text-sm">{error}</p>}
       </form>
     </div>
   );
