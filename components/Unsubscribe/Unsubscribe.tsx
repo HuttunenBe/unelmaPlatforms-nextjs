@@ -30,7 +30,7 @@ export default function Unsubscribe() {
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if ((formEntries['website'] || '').toString().trim()) return;
+    if ((formEntries['unelma'] || '').toString().trim()) return;
 
     const errorMessage = validateUnSubscribe(cleanedEmail);
     if (errorMessage) {
@@ -101,7 +101,7 @@ export default function Unsubscribe() {
             {' '}
             <input
               type="text"
-              name="website"
+              name="unelma"
               style={{ display: 'none' }}
               autoComplete="off"
               // tabIndex={-1}

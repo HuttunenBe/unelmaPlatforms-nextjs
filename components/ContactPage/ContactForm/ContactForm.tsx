@@ -44,7 +44,7 @@ export default function ContactForm() {
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if ((formEntries['url'] || '').toString().trim()) return;
+    if ((formEntries['unelma'] || '').toString().trim()) return;
 
     const errorMessage = validateContact(cleanedContactValues);
     if (errorMessage) {
@@ -95,7 +95,7 @@ export default function ContactForm() {
         <fieldset disabled={loading} className="flex flex-col gap-4">
           <input
             type="text"
-            name="url"
+            name="unelma"
             style={{ display: 'none' }}
             // tabIndex={-1} might be useful with honeypot
             autoComplete="off"

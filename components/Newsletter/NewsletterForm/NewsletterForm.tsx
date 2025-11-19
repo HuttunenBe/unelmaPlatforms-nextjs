@@ -35,7 +35,7 @@ export default function NewsletterForm() {
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if ((formEntries['homepage'] || '').toString().trim()) return;
+    if ((formEntries['unelma'] || '').toString().trim()) return;
 
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
     if (errorMessage) {
@@ -101,7 +101,7 @@ export default function NewsletterForm() {
               <fieldset disabled={loading} className="flex flex-col gap-4">
                 <input
                   type="text"
-                  name="homepage"
+                  name="unelma"
                   style={{ display: 'none' }}
                   // tabIndex={-1} might be useful with honeypot
                   autoComplete="off"
