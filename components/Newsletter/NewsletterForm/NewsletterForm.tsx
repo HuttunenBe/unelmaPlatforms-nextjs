@@ -100,12 +100,19 @@ export default function NewsletterForm() {
             >
               <fieldset disabled={loading} className="flex flex-col gap-4">
                 <input
-                  type="text"
+                  type="hidden"
                   name="unelma"
                   style={{ display: 'none' }}
-                  // tabIndex={-1} might be useful with honeypot
+                   tabIndex={-1} 
                   autoComplete="off"
                 />
+                <input
+                  type="hidden"
+                  name="ts"
+                  value={Date.now()}
+                  autoComplete="off"
+                  tabIndex={-1}
+                ></input>
                 <label htmlFor="newsletterName" className="text-white text-sm">
                   Full Name{' '}
                   <span className="text-gray-400 text-sm">(optional)</span>

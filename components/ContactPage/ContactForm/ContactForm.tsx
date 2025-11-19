@@ -94,12 +94,19 @@ export default function ContactForm() {
       >
         <fieldset disabled={loading} className="flex flex-col gap-4">
           <input
-            type="text"
+            type="hidden"
             name="unelma"
             style={{ display: 'none' }}
-            // tabIndex={-1} might be useful with honeypot
+            tabIndex={-1} 
             autoComplete="off"
           />
+          <input
+            type="hidden"
+            name="ts"
+            value={Date.now()}
+            autoComplete="off"
+            tabIndex={-1}
+          ></input>
 
           <label htmlFor="contactName" className=" text-gray-900">
             Your Name
@@ -122,7 +129,7 @@ export default function ContactForm() {
           <label htmlFor="contactEmail" className=" text-gray-900">
             Your Email
           </label>
-          
+
           <input
             type="email"
             name="email"
