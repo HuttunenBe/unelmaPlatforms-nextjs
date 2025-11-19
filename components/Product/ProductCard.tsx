@@ -7,6 +7,8 @@ import { ShoppingCartIcon } from "@heroicons/react/24/outline";
 import { addToCart } from "@/lib/features/cart/cartSlice";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/lib/store";
+import { StarIcon } from "@heroicons/react/24/solid";
+import { showErrorMessage, showSuccessMessage } from "../Common/SweetAlert/SweetAlert";
 
 interface ProductCardProps {
   product: Product;
@@ -17,18 +19,23 @@ export default function ProductCard({ product }: ProductCardProps) {
   const dispatch = useDispatch<AppDispatch>();
 
   const handleAddToCart = () => {
-    const imageUrl = product?.image?.url
+    try {
+      const imageUrl = product?.image?.url
       ? `${process.env.NEXT_PUBLIC_STRAPI_URL}/${product.image.url}`
       : "/product_placeholder.png";
 
-    dispatch(
-      addToCart({
-        id: product.id,
-        title: product.title,
-        price: product.price,
-        image: imageUrl,
-      })
-    );
+      dispatch(
+        addToCart({
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          image: imageUrl,
+        })
+      );
+      showSuccessMessage("Item added to cart!", "", '<a style="color: #2a7db1; font-size: 1.2rem" href="/cart">View cart</a>')
+    } catch {
+      showErrorMessage("Something went wrong!")
+    }
   };
 
   const imageUrl = product?.image?.url ? `${process.env.NEXT_PUBLIC_STRAPI_URL}/${product?.image?.url}` : "/product_placeholder.png"
@@ -61,8 +68,8 @@ export default function ProductCard({ product }: ProductCardProps) {
         ${product.price}
       </p>
 
-      <p className="text-sm text-gray-600">
-        ⭐ {product.rating ?? "No rating"}
+      <p className="text-sm text-gray-600 flex gap-1">
+        <StarIcon className="w-5 h-5 text-yellow-500"/> {product.rating ?? "No rating"}
       </p>
 
       {product.product_category && (

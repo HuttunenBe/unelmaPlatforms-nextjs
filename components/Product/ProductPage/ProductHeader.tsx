@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/lib/store";
 import { addToCart } from "@/lib/features/cart/cartSlice";
+import { showErrorMessage, showSuccessMessage } from "@/components/Common/SweetAlert/SweetAlert";
 
 export default function ProductHeader({ product }: { product: Product }) {
   const dispatch = useDispatch<AppDispatch>();
@@ -17,18 +18,23 @@ export default function ProductHeader({ product }: { product: Product }) {
     product.image?.alternativeText || product.title || "Product image";
 
   const handleAddToCart = () => {
-    const imageUrl = product?.image?.url
-      ? `${process.env.NEXT_PUBLIC_STRAPI_URL}${product.image.url}`
+    try {
+      const imageUrl = product?.image?.url
+      ? `${process.env.NEXT_PUBLIC_STRAPI_URL}/${product.image.url}`
       : "/product_placeholder.png";
 
-    dispatch(
-      addToCart({
-        id: product.id,
-        title: product.title,
-        price: product.price,
-        image: imageUrl,
-      })
-    );
+      dispatch(
+        addToCart({
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          image: imageUrl,
+        })
+      );
+      showSuccessMessage("Item added to cart!", "", '<a style="color: #2a7db1; font-size: 1.2rem" href="/cart">View cart</a>')
+    } catch {
+      showErrorMessage("Something went wrong!")
+    }
   };
 
   return (
