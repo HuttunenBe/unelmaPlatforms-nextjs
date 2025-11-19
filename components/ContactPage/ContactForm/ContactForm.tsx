@@ -110,6 +110,7 @@ export default function ContactForm() {
             placeholder="Name"
             id="contactName"
             value={formValues.name}
+            // autoComplete="off" ??
             onChange={e =>
               setFormValues({
                 ...formValues,
@@ -128,6 +129,7 @@ export default function ContactForm() {
             placeholder="your@email.com"
             id="contactEmail"
             value={formValues.email}
+            // autoComplete="off" ??
             onChange={e =>
               setFormValues({
                 ...formValues,
@@ -150,6 +152,7 @@ export default function ContactForm() {
               name="phone"
               placeholder="+1234567890"
               value={formValues.phone || ''}
+              // autoComplete="off" ??
               onChange={e =>
                 setFormValues({
                   ...formValues,

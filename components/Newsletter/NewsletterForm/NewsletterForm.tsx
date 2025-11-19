@@ -117,6 +117,7 @@ export default function NewsletterForm() {
                   id="newsletterName"
                   placeholder="John Wick"
                   value={formValues.name}
+                  // autoComplete="off" do we want this?
                   onChange={e =>
                     setFormValues({
                       ...formValues,
@@ -134,6 +135,7 @@ export default function NewsletterForm() {
                   id="newsletterEmail"
                   placeholder="me@email.com"
                   value={formValues.email}
+                  // autoComplete="off" ??
                   onChange={e =>
                     setFormValues({
                       ...formValues,
