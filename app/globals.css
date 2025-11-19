@@ -1,28 +1,14 @@
 @import 'tailwindcss';
 
-/* @import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities'; */
+@theme {
+  --color-primary: #2a7db1;
+  --color-primary-shade-20: #22648e;
+  --color-primary-shade-70: #0d2535;
 
-:root {
-  --primary: #2a7db1;
-  --primary-shade-20: #22648e;
-  --primary-shade-70: #0d2535;
-  --white-default: #ffffff;
-  --black-default: #000000;
+  --color-white: #ffffff;
+  --color-black: #000000;
 }
 
-/* html,
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-main {
-  flex-grow: 1;
-}
- */
 @layer components {
   .loading-spinner {
     --loading-spinner-size: 50px;
