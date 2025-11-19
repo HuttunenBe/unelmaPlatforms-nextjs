@@ -30,7 +30,7 @@ export default function Unsubscribe() {
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if ((formEntries['website'] || '').toString().trim()) return;
+    if ((formEntries['unelma'] || '').toString().trim()) return;
 
     const errorMessage = validateUnSubscribe(cleanedEmail);
     if (errorMessage) {
@@ -100,11 +100,18 @@ export default function Unsubscribe() {
           <fieldset disabled={loading} className="flex flex-col gap-4">
             {' '}
             <input
-              type="text"
-              name="website"
+              type="hidden"
+              name="unelma"
               style={{ display: 'none' }}
               autoComplete="off"
-              // tabIndex={-1}
+             tabIndex={-1}
+            ></input>
+            <input
+              type="hidden"
+              name="ts"
+              value={Date.now()}
+              autoComplete="off"
+              tabIndex={-1}
             ></input>
             <label
               htmlFor="unsubscribeEmail"
@@ -118,6 +125,7 @@ export default function Unsubscribe() {
               id="unsubscribeEmail"
               placeholder="Enter your email"
               value={formValues.email}
+              // autoComplete="off" ??
               onChange={e =>
                 setFormValues({ ...formValues, email: e.target.value })
               }
@@ -131,6 +139,7 @@ export default function Unsubscribe() {
               {' '}
               Unsubscribe
             </button>
+            {error && <p className="text-red-300 text-sm">{error}</p>}
             {loading && (
               <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-51">
                 <LoadingSpinner size="large" color="#ff4d4f" />

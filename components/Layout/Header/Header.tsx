@@ -16,8 +16,9 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
   const isUserLoggedIn = !!session;
   const pathname = usePathname();
   const totalItems = useSelector((state: RootState) =>
-    state.cart.items.reduce((sum, item) => sum + item.quantity, 0)
-  );  const isHome = pathname === '/';
+    state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
+  );
+  const isHome = pathname === '/';
 
   return (
     <header
@@ -35,7 +36,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
           </p>
           <Link
             href="/newsletter"
-            className="text-black px-6 py-2 bg-white rounded-xl transition easy-in-out hover:bg-gray-400 duration-300"
+            className="text-black px-6 py-2 bg-white rounded-xl transition easy-in-out hover:bg-primary-shade-20 duration-300"
           >
             <strong className="tracking-wider font-bold">Subscribe</strong>
           </Link>
@@ -105,23 +106,27 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             )}
             {/* Cart Icon */}
             <li>
-              <Link href="/cart" className="relative flex items-center hover:opacity-80">
+              <Link
+                href="/cart"
+                className="relative flex items-center hover:opacity-80"
+              >
                 <ShoppingCartIcon className="h-6 w-6 text-white" />
 
                 {totalItems > 0 && (
-                  <span className="
+                  <span
+                    className="
                     absolute -top-2 -right-2 
                     bg-pink-500 text-white 
                     text-xs font-semibold 
                     px-1.5 py-0.5 rounded-full
-                  ">
+                  "
+                  >
                     {totalItems}
                   </span>
                 )}
               </Link>
             </li>
           </ul>
-          
 
           {/* Mobile hamburger, works on mobile only */}
           <div className="md:hidden">
