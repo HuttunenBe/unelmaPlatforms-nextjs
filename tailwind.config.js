@@ -9,7 +9,7 @@ module.exports = {
     './components/**/*.{js,ts,jsx,tsx}',
     './src/**/*.{js,ts,jsx,tsx}', // Add this if you use a 'src' directory
   ],
-  theme: {
+  /* theme: {
     extend: {
       // 2. EXTENSIONS: This is where you add custom colors, fonts, etc.
       // Example: Adding a custom shade for your brand
@@ -30,6 +30,6 @@ module.exports = {
         sans: ['var(--font-rubik)', 'sans-serif'],
       },
     },
-  },
+  }, */
   plugins: [],
 };
