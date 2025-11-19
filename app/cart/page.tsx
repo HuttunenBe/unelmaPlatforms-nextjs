@@ -18,6 +18,8 @@ export default function CartPage() {
   const items = useSelector((state: RootState) => state.cart.items);
   const dispatch = useDispatch<AppDispatch>();
 
+  console.log(items)
+
   const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0

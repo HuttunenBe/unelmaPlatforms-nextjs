@@ -7,14 +7,15 @@ const Theme = {
     cancelButtonColor: '#aaa'
 };
 
-export const showSuccessMessage = (title: string, text = '') => {
+export const showSuccessMessage = (title: string, text = '', footer = '') => {
   return Swal.fire({
     icon: 'success',
     title,
     text,
+    footer,
     ...Theme,
   });
-}; // currently on contact form
+}; // currently on contact form and add to cart
 
 export const showErrorMessage = (title: string, text = '') => {
   return Swal.fire({
@@ -23,7 +24,7 @@ export const showErrorMessage = (title: string, text = '') => {
     text,
     ...Theme,
   });
-}; // currently on contact form
+}; // currently on contact form and add to cart
 
 
 //Do we need this: 
