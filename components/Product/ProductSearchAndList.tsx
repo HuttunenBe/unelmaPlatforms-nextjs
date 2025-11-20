@@ -152,7 +152,7 @@ export default function ProductSearchAndList({
           initialCategory={initialCategory}
         />
       ) : (
-        <p className="text-center text-gray-200 mt-10">
+        <p className="text-center text-color-primary-shade-70 mt-10">
           No products found for current filters.
         </p>
       )}
