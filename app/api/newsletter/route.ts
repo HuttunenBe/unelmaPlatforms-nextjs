@@ -5,7 +5,7 @@ import {
   ResponseMessage,
 } from '@/types/contact.types';
 import ratelimit from '@/lib/security/rateLimit';
-import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
+//import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
 
 
 
@@ -15,9 +15,9 @@ const subscribeHandler = async (req: Request) => {
     const { name = '', email = '', source = '' } = body;
     if (body.homepage) return new Response(null, { status: 204 });
 
-        if (!checkHoneypotTimestamp(body.timeStamp)) {
-      return new Response(null, { status: 204 });
-    }
+       // if (!checkHoneypotTimestamp(body.timeStamp)) {
+     // return new Response(null, { status: 204 });
+  //  }
 
     const error = validateNewsletter(body);
     if (error) {

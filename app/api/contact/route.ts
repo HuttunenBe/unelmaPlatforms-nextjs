@@ -1,7 +1,7 @@
 import { ContactFormValues, ResponseMessage } from '@/types/contact.types';
 import { validateContact } from '@/lib/contactValidation';
 import ratelimit from '@/lib/security/rateLimit';
-import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
+//import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
 
 const routeHandler = async (req: Request) => {
   try {
@@ -10,9 +10,9 @@ const routeHandler = async (req: Request) => {
 
     if (body.url) return new Response(null, { status: 204 });
 
-    if (!checkHoneypotTimestamp(body.timeStamp)) {
+    /*if (!checkHoneypotTimestamp(body.timeStamp)) {
       return new Response(null, { status: 204 });
-    }
+    }*/
 
     const error = validateContact(body);
     if (error) {
