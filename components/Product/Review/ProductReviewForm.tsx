@@ -34,18 +34,17 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
 
     const cleanedReview = {
       // productId: product.id,
-
-      productTitle: product.title,
-      rating,
-      reviewText: reviewValues.reviewText?.trim(),
+      productTitle: (product.title || '').trim(),
+      rating: Number(rating),
+      reviewText: reviewValues.reviewText || ''.trim(),
       date: new Date().toISOString(),
     };
 
-    /*const formEntries = Object.fromEntries(
+    const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
     if ((formEntries['unelma'] || '').toString().trim()) return;
-*/
+
     const errorMessage = validateProductReview(cleanedReview);
     if (errorMessage) {
       setError(errorMessage);
@@ -106,6 +105,7 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
       <h3 className="text-xl font-semibold mb-4 text-(--primary-shade-70)">
         Leave a review
       </h3>
+      {error && <p className="text-red-300 text-sm">{error}</p>}
 
       <input
         type="hidden"
