@@ -123,13 +123,13 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
                 {!isUserLoggedIn ? (
                   <>
                     <Link
-                      href="/login"
+                      href="/register"
                       className="mt-1 text-lg hover:opacity-70"
                     >
-                      Log In
-                    </Link>
-                    <Link href="/register" className="text-lg hover:opacity-70">
                       Sign Up
+                    </Link>
+                    <Link href="/login" className="text-lg hover:opacity-70">
+                      Log In
                     </Link>
                   </>
                 ) : (
