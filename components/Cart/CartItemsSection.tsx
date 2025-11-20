@@ -28,7 +28,7 @@ export default function CartItemsSection({
     <div className="flex flex-col gap-10">
 
       <div className="flex flex-col gap-2 sm:gap-3">
-        <p className="text-[10px] sm:text-xs font-medium uppercase tracking-[0.18em] text-(--primary-shade-20) opacity-80">
+        <p className="text-[10px] sm:text-xs font-medium uppercase tracking-[0.18em] text-primary-shade-20 opacity-80">
           Your bag
         </p>
 
@@ -39,9 +39,9 @@ export default function CartItemsSection({
           Shopping Cart
         </h1>
 
-        <p className="text-sm text-(--primary-shade-20) opacity-90">
+        <p className="text-sm text-primary-shade-20 opacity-90">
           {items.length} item{items.length > 1 ? "s" : ""} • Subtotal{" "}
-          <span className="font-semibold text-(--primary-shade-70)">
+          <span className="font-semibold text-primary-shade-70">
             ${subtotal.toFixed(2)}
           </span>
         </p>

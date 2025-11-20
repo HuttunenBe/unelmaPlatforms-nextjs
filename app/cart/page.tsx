@@ -18,8 +18,6 @@ export default function CartPage() {
   const items = useSelector((state: RootState) => state.cart.items);
   const dispatch = useDispatch<AppDispatch>();
 
-  console.log(items)
-
   const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -47,9 +45,8 @@ export default function CartPage() {
             href="/products"
             className="
               inline-block px-8 py-4 rounded-xl text-white font-semibold
-              bg-(--primary) hover:bg-(--primary-shade-20)
+              bg-primary hover:bg-primary-shade-20
               transition-transform duration-200 hover:scale-[1.03]
-              shadow-[0_18px_40px_rgba(42,125,177,0.35)]
             "
           >
             Browse Products →

@@ -61,7 +61,7 @@ export default function CartItemCard({ item, onIncrease, onDecrease, onRemove }:
             className="
               text-base xs:text-lg md:text-xl 
               font-semibold 
-              text-(--primary-shade-70)
+              text-primary-shade-70
               leading-snug
               wrap-break-word
               max-w-full
@@ -72,7 +72,7 @@ export default function CartItemCard({ item, onIncrease, onDecrease, onRemove }:
 
           <p
             className="
-              text-(--primary-shade-70) font-semibold
+              text-primary-shade-70 font-semibold
               text-base md:text-lg
               whitespace-nowrap
               self-start xs:self-auto
