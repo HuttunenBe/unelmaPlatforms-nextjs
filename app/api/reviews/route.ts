@@ -18,10 +18,10 @@ const reviewHandler = async (req: Request) => {
     if (error) return new Response(JSON.stringify({ error }), { status: 400 });
 
     const {
-      productTitle = '',
+      title = '',
       productId = null,
       rating = 0,
-      reviewText = '',
+      review = '',
       date = new Date().toISOString(),
     } = body;
     const apiEndpoint = process.env.NEXT_PUBLIC_STRAPI_URL;
@@ -36,9 +36,9 @@ const reviewHandler = async (req: Request) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         data: {
-          productTitle,
+          title,
           rating,
-          reviewText,
+          review,
           date,
           product: { connect: productId },
         },

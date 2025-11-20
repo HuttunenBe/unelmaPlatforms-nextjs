@@ -6,10 +6,10 @@ export function validateProductReview(
   //const productId = reviewData.productId
   //const productTitle = (reviewData.productTitle || '').trim();
   const rating = reviewData.rating;
-  const reviewText = (reviewData.reviewText || '').trim();
+  const review = (reviewData.review || '').trim();
 
   if (!rating || rating < 1 || rating > 5) return 'Rating nessessary';
-  if (!reviewText) return 'Please write a review.';
+  if (!review) return 'Please write a review.';
 
   return null;
 }
