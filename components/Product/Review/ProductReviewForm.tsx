@@ -13,17 +13,16 @@ import {
   showErrorMessage,
 } from '../../Common/SweetAlert/SweetAlert';
 
-export default function ProductReviewForm({
-  productId,
-}: ProductReviewFormProps) {
+export default function ProductReviewForm({ product }: ProductReviewFormProps) {
   const [rating, setRating] = useState<number>(0);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<ErrorMessage>(null);
 
   const [reviewValues, setReviewValues] = useState<ProductReviewValues>({
-    productId: { id: productId },
-    rating: 0,
+    //productId: product.id,
+    productTitle: product.title,
+    rating,
     reviewText: '',
   });
 
@@ -33,9 +32,11 @@ export default function ProductReviewForm({
 
     setError(null);
 
-    const cleanedReview: ProductReviewValues = {
-      productId: reviewValues.productId,
-      rating: reviewValues.rating,
+    const cleanedReview = {
+      // productId: product.id,
+
+      productTitle: product.title,
+      rating,
       reviewText: reviewValues.reviewText?.trim(),
       date: new Date().toISOString(),
     };
@@ -58,7 +59,7 @@ export default function ProductReviewForm({
       const response = await fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(cleanedReview)
+        body: JSON.stringify(cleanedReview),
       });
 
       const data = await response.json();
@@ -69,7 +70,7 @@ export default function ProductReviewForm({
       }
 
       console.log('Review submitted:', {
-        productId,
+        productId: { id: product.id },
         rating: reviewValues.rating,
         reviewText: reviewValues.reviewText,
       });
@@ -78,8 +79,8 @@ export default function ProductReviewForm({
 
       //setError(null); //is this needed?
       setReviewValues({
-        productId: { id: productId },
-        rating: 0,
+        //productId: product.id,
+        rating,
         reviewText: '',
       });
       // setRating(0);
@@ -127,10 +128,8 @@ export default function ProductReviewForm({
             type="button"
             key={star}
             onClick={() => {
-  setRating(star);
-  setReviewValues(prev => ({ ...prev, rating: star }));
-}}
-
+              setRating(star);
+            }}
             onMouseEnter={() => setHoverRating(star)}
             onMouseLeave={() => setHoverRating(0)}
             className="focus:outline-none"

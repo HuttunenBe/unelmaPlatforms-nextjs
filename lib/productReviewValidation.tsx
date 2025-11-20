@@ -4,7 +4,7 @@ export function validateProductReview(
   reviewData: ProductReviewValues,
 ): string | null {
  
-  const productId = reviewData.productId
+  //const productId = reviewData.productId
   const rating = reviewData.rating;
   const reviewText = (reviewData.reviewText || '').trim();
 

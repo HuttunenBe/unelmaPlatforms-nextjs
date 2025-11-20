@@ -10,38 +10,41 @@ const reviewHandler = async (req: Request) => {
       timeStamp?: string;
     };
 
-    const {
-      productId,
-      rating = 0,
-      reviewText = '',
-      date = new Date().toISOString(),
-    } = body;
-
-   /* if (body.unelma) return new Response(null, { status: 204 });
+    /* if (body.unelma) return new Response(null, { status: 204 });
     if (!checkHoneypotTimestamp(body.timeStamp))
       return new Response(null, { status: 204 });
 */
     const error = validateProductReview(body);
     if (error) return new Response(JSON.stringify({ error }), { status: 400 });
 
+    const {
+      //productId,
+      productTitle,
+      rating,
+      reviewText = '',
+      date = new Date().toISOString(),
+    } = body;
+
     const apiEndpoint = process.env.NEXT_PUBLIC_STRAPI_URL;
+
     if (!apiEndpoint)
       return new Response(JSON.stringify({ error: 'Server error.' }), {
         status: 500,
       });
 
-    const response = await fetch(`${apiEndpoint}/api/reviews`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        data: {
-          productId,
-          rating,
-          reviewText,
-          date,
-        },
-      }),
-    });
+   const response = await fetch(`${apiEndpoint}/api/reviews`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    data: {
+      productTitle: productTitle,
+      rating: rating,
+      reviewText: reviewText,
+      date: date,
+    },
+  }),
+});
+
 
     const data = await response.json();
 
