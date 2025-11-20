@@ -9,7 +9,7 @@ export async function sendContactConfirmation(
   try {
     await resend.emails.send({
       from: "Unelma Contact <onboarding@resend.dev>",
-      to: email,
+      to: ["delivered@resend.dev"], 
       subject: "We received your message — Unelma",
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.6;">
