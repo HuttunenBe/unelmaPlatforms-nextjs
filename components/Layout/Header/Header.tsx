@@ -74,13 +74,13 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             {isUserLoggedIn ? (
               <>
                 <li>
-                  <Link href="/profile" className="">
+                  <Link href="/profile" className="text-white hover:opacity-80">
                     Profile
                   </Link>
                 </li>
                 <li>
                   <button
-                    className=""
+                    className="inline-flex rounded-lg bg-primary px-3 text-white py-0.5 border-2 border-transparent transition ease-in-out hover:border-white hover:bg-transparent hover:text-white duration-300"
                     onClick={() => signOut({ callbackUrl: '/' })}
                   >
                     Logout
