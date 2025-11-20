@@ -5,7 +5,7 @@ import CountrySelect from '../CountrySelect/CountrySelect';
 import { signUserUp } from '@/lib/actions/user.actions';
 import { useFormStatus } from 'react-dom';
 import { useActionState } from 'react';
-import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner'; // если есть
+import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 
 export default function SignUpForm() {
   const [state, formAction] = useActionState(signUserUp, {
@@ -19,7 +19,13 @@ export default function SignUpForm() {
       <button
         type="submit"
         disabled={pending}
-        className="rounded-md bg-[#2e6f92] text-white p-4 hover:bg-[#265f7c] transition disabled:opacity-50 flex justify-center"
+        className="
+          w-full py-3 px-5 
+          bg-primary text-white font-semibold 
+          rounded-lg hover:bg-[#256c9d] 
+          transition disabled:opacity-50 
+          flex justify-center
+        "
       >
         {pending ? <LoadingSpinner size="small" color="#fff" /> : 'Sign Up'}
       </button>
@@ -27,86 +33,121 @@ export default function SignUpForm() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col items-center pt-36 bg-gray-900 text-white">
+    <div
+      className="
+        w-full max-w-md 
+        bg-[#0e2839] text-white 
+        rounded-xl shadow-lg
+        p-6 sm:p-8 md:p-10
+      "
+    >
+      <form action={formAction} className="flex flex-col gap-4 sm:gap-5">
 
-    <div className="max-w-md mx-auto m-8">
-      <h2 className="text-center text-3xl mb-10 text-white-800">Register New Account</h2>
-
-      <form
-        action={formAction}
-        className="flex flex-col rounded-md bg-blue-100 text-black p-11 gap-4"
-        >
-        <label htmlFor="name">Name</label>
-        <input
-          type="text"
-          id="name"
-          name="name"
-          placeholder="Your full name"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-          required
+        <div>
+          <label htmlFor="name" className="text-sm text-gray-200">Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="John Doe"
+            className="
+              w-full mt-1 p-3 
+              rounded-lg border border-gray-300
+              bg-white text-gray-800 
+              focus:ring-2 focus:ring-primary
+            "
+            required
           />
-
-        <label htmlFor="username">Username</label>
-        <input
-          type="text"
-          id="username"
-          name="username"
-          placeholder="Choose a username"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-          required
+        </div>
+        
+        <div>
+          <label htmlFor="username" className="text-sm text-gray-200">Username</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="Choose a username"
+            className="
+              w-full mt-1 p-3 
+              rounded-lg border border-gray-300
+              bg-white text-gray-800 
+              focus:ring-2 focus:ring-primary
+            "
+            required
           />
+        </div>
 
-        <label htmlFor="email">Email</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="your@email.com"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-          required
+        <div>
+          <label htmlFor="email" className="text-sm text-gray-200">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@email.com"
+            className="
+              w-full mt-1 p-3 
+              rounded-lg border border-gray-300
+              bg-white text-gray-800 
+              focus:ring-2 focus:ring-primary
+            "
+            required
           />
+        </div>
 
         <CountrySelect />
 
-        <label htmlFor="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          name="password"
-          placeholder="••••••••"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-          required
+        <div>
+          <label htmlFor="password" className="text-sm text-gray-200">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="••••••••"
+            className="
+              w-full mt-1 p-3 
+              rounded-lg border border-gray-300
+              bg-white text-gray-800 
+              focus:ring-2 focus:ring-primary
+            "
+            required
           />
+        </div>
 
-        <label htmlFor="confirmPassword">Confirm Password</label>
-        <input
-          type="password"
-          id="confirmPassword"
-          name="confirmPassword"
-          placeholder="••••••••"
-          className="border border-gray-300 p-3 text-gray-700 rounded-md"
-          required
+        <div>
+          <label htmlFor="confirmPassword" className="text-sm text-gray-200">Confirm Password</label>
+          <input
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="••••••••"
+            className="
+              w-full mt-1 p-3 
+              rounded-lg border border-gray-300
+              bg-white text-gray-800 
+              focus:ring-2 focus:ring-primary
+            "
+            required
           />
+        </div>
 
         <SignUpButton />
       </form>
 
-      <div className="flex justify-center mt-4 text-white-500 text-sm">
-        <Link href="/login" className="hover:underline">
-          Already have an account?
-        </Link>
-      </div>
-
       {state.message && (
         <p
-        className={`mt-3 text-center font-medium ${
-          state.success ? 'text-green-600' : 'text-red-500'
-        }`}
+          className={`mt-4 text-center font-medium ${
+            state.success ? 'text-green-400' : 'text-red-400'
+          }`}
         >
           {state.message}
         </p>
       )}
+
+      <div className="mt-6 text-center text-sm text-gray-300">
+        <Link href="/login" className="hover:underline">
+          Already have an account?
+        </Link>
+      </div>
     </div>
-      </main>
   );
 }

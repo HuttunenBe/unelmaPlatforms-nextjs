@@ -1,6 +1,24 @@
 export default function CountrySelect() {
   return (
-     <select style={{padding: '0.2rem'}} id="country" name="country">
+    <div className="flex flex-col">
+      <label htmlFor="country" className="text-sm text-gray-200 mb-1">
+        Country
+      </label>
+
+      <select
+        id="country"
+        name="country"
+        className="
+          w-full 
+          p-3 mt-1 
+          rounded-lg 
+          border border-gray-300
+          bg-white text-gray-800
+          focus:outline-none 
+          focus:ring-2 focus:ring-primary
+          appearance-none
+        "
+      >
           <option value="AF">Afghanistan</option>
           <option value="AX">Åland Islands</option>
           <option value="AL">Albania</option>
@@ -253,6 +271,7 @@ export default function CountrySelect() {
           <option value="YE">Yemen</option>
           <option value="ZM">Zambia</option>
           <option value="ZW">Zimbabwe</option>
-      </select>
+       </select>
+    </div>
   )
 }
