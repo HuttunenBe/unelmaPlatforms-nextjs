@@ -90,16 +90,19 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             ) : (
               <>
                 <li>
-                  <Link href="/login" className="text-white hover:opacity-80">
-                    Log In
+                  <Link
+                    href="/register"
+                    className="text-white hover:opacity-80"
+                  >
+                    Sign Up
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/register"
+                    href="/login"
                     className="inline-flex rounded-lg bg-primary px-3 text-white py-0.5 border-2 border-transparent transition ease-in-out hover:border-white hover:bg-transparent hover:text-white duration-300"
                   >
-                    Sign Up
+                    Log In
                   </Link>
                 </li>
               </>
