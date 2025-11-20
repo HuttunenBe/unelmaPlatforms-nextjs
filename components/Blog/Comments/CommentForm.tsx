@@ -27,14 +27,15 @@ export default function CommentForm({ blogId }: CommentFormProps) {
   };
 
   return (
-    <div className="max-w-lg mt-6">
-      <form
-        action={handleSubmit}
-        className="flex flex-col gap-3"
-      >
-        <label htmlFor="content" className="text-sm font-medium text-gray-700">
-          Your comment
+    <div className="max-w-xl mt-10 bg-white shadow-md rounded-2xl p-6 sm:p-8">
+      <form action={handleSubmit} className="flex flex-col gap-4">
+        <label
+          htmlFor="content"
+          className="text-sm font-semibold text-primary-shade-70"
+        >
+          Your Comment
         </label>
+
         <textarea
           id="content"
           name="content"
@@ -42,8 +43,17 @@ export default function CommentForm({ blogId }: CommentFormProps) {
           value={content}
           onChange={(e) => setContent(e.target.value)}
           required
-          className="min-h-20 p-3 border border-gray-300 rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="
+            min-h-28 p-3 
+            rounded-xl 
+            bg-white-shade-20/20
+            text-primary-shade-70
+            placeholder:text-white-shade-30
+            focus:outline-none focus:ring-2 focus:ring-primary/60
+            resize-none
+          "
         />
+
         <input type="hidden" name="blogId" value={blogId} />
 
         <SubmitButton />
@@ -64,15 +74,19 @@ export default function CommentForm({ blogId }: CommentFormProps) {
 
 function SubmitButton() {
   const { pending } = useFormStatus();
+
   return (
     <button
       type="submit"
       disabled={pending}
-      className={`px-4 py-2 rounded-md text-white text-sm transition-colors ${
-        pending
-          ? "bg-gray-400 cursor-not-allowed"
-          : "bg-blue-600 hover:bg-blue-700"
-      }`}
+      className={`
+        w-full py-3 rounded-xl 
+        text-white font-semibold text-base 
+        transition-all duration-200
+        ${pending
+          ? "bg-white-shade-30 cursor-not-allowed"
+          : "bg-primary hover:bg-primary-shade-20 hover:scale-[1.015] active:scale-[0.985]"}
+      `}
     >
       {pending ? "Sending..." : "Send Comment"}
     </button>
