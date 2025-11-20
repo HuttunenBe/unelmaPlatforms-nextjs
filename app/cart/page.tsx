@@ -31,13 +31,13 @@ export default function CartPage() {
     return (
       <div className="max-w-4xl mx-auto px-6 py-24 text-center pt-40">
         <div className="inline-flex flex-col items-center gap-4">
-              <ShoppingBagIcon className="text-(--primary-shade-20) w-20 h-20"/>
+              <ShoppingBagIcon className="text-primary-shade-20 w-20 h-20"/>
 
-          <h1 className="text-4xl font-bold text-(--primary-shade-70)">
+          <h1 className="text-4xl font-bold text-primary-shade-70">
             Your Cart is Empty
           </h1>
 
-          <p className="text-(--primary-shade-20) mb-6 text-lg max-w-md">
+          <p className="text-primary-shade-20 mb-6 text-lg max-w-md">
             Looks like you haven’t added anything yet.
           </p>
 
