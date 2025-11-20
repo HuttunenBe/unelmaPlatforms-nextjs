@@ -21,12 +21,11 @@ export default function ProductReviewForm({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<ErrorMessage>(null);
 
-const [reviewValues, setReviewValues] = useState<ProductReviewValues>({
-  productId: { id: productId }, // ✅ correct
-  rating: 0,
-  reviewText: '',
-});
-
+  const [reviewValues, setReviewValues] = useState<ProductReviewValues>({
+    productId: { id: productId },
+    rating: 0,
+    reviewText: '',
+  });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -34,12 +33,12 @@ const [reviewValues, setReviewValues] = useState<ProductReviewValues>({
 
     setError(null);
 
-const cleanedReview: ProductReviewValues = {
-  productId: reviewValues.productId, // { id: number }
-  rating: reviewValues.rating,
-  reviewText: reviewValues.reviewText?.trim(),
-  date: new Date().toISOString(),
-};
+    const cleanedReview: ProductReviewValues = {
+      productId: reviewValues.productId,
+      rating: reviewValues.rating,
+      reviewText: reviewValues.reviewText?.trim(),
+      date: new Date().toISOString(),
+    };
 
     /*const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
@@ -56,11 +55,11 @@ const cleanedReview: ProductReviewValues = {
     setLoading(true);
 
     try {
-  const response = await fetch('/api/reviews', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ data: cleanedReview }), // ✅ wrap in data
-});
+      const response = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanedReview)
+      });
 
       const data = await response.json();
 
@@ -78,7 +77,11 @@ const cleanedReview: ProductReviewValues = {
       showSuccessMessage(data.message || 'Subscribed successfully!');
 
       //setError(null); //is this needed?
-setReviewValues({ productId: { id: productId }, rating: 0, reviewText: '' });
+      setReviewValues({
+        productId: { id: productId },
+        rating: 0,
+        reviewText: '',
+      });
       // setRating(0);
       //setReviewText('');
     } catch {
@@ -123,7 +126,11 @@ setReviewValues({ productId: { id: productId }, rating: 0, reviewText: '' });
           <button
             type="button"
             key={star}
-            onClick={() => setRating(star)}
+            onClick={() => {
+  setRating(star);
+  setReviewValues(prev => ({ ...prev, rating: star }));
+}}
+
             onMouseEnter={() => setHoverRating(star)}
             onMouseLeave={() => setHoverRating(0)}
             className="focus:outline-none"

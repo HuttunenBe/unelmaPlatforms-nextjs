@@ -1,5 +1,5 @@
 export interface ProductReviewValues {
-  productId?: { id: number }; // relation object
+  productId?: { id: number }; 
   rating?: number;
   reviewText?: string;
   date?: string;
