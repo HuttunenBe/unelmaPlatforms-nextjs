@@ -26,7 +26,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
         isHome
           ? 'absolute inset-x-0 top-0 z-20'
           : 'sticky top-0 inset-x-0 z-20 bg-black text-white shadow-md'
-      } // temporary solution
+      } // temporary solution for header
     >
       {/* Top bar, desktop only */}
       <div className="p-2 hidden md:block bg-black text-white text-xs md:border-b md:border-white/90">
@@ -36,7 +36,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
           </p>
           <Link
             href="/newsletter"
-            className="text-black px-6 py-2 bg-white rounded-xl transition easy-in-out hover:bg-primary-shade-20 duration-300"
+            className="text-black px-4 py-1.5 bg-white rounded-xl border-2 border-transparent transition ease-in-out hover:border-white hover:bg-black hover:text-white duration-300"
           >
             <strong className="tracking-wider font-bold">Subscribe</strong>
           </Link>
@@ -64,12 +64,12 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             />
           </Link>
 
-          {/* Navigation, works on desktop only*/}
+          {/* Navigation*/}
           <nav className="hidden md:block md:justify-self-center">
             <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
           </nav>
 
-          {/* Authentication links, works on desktop only */}
+          {/* Authentication links */}
           <ul className="hidden md:flex md:justify-self-end items-center gap-4">
             {isUserLoggedIn ? (
               <>
@@ -97,7 +97,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                 <li>
                   <Link
                     href="/register"
-                    className="bg-[#2e6f92] px-4 py-1 text-white hover:bg-[#265f7c] transition rounded-lg"
+                    className="inline-flex rounded-lg bg-primary px-3 text-white py-0.5 border-2 border-transparent transition ease-in-out hover:border-white hover:bg-transparent hover:text-white duration-300"
                   >
                     Sign Up
                   </Link>
@@ -128,7 +128,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             </li>
           </ul>
 
-          {/* Mobile hamburger, works on mobile only */}
+          {/* Mobile hamburger */}
           <div className="md:hidden">
             <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
           </div>
