@@ -20,6 +20,7 @@ const reviewHandler = async (req: Request) => {
     const {
       //productId,
       productTitle,
+      productId,
       rating,
       reviewText = '',
       date = new Date().toISOString(),
@@ -32,19 +33,19 @@ const reviewHandler = async (req: Request) => {
         status: 500,
       });
 
-   const response = await fetch(`${apiEndpoint}/api/reviews`, {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    data: {
-      productTitle: productTitle,
-      rating: rating,
-      reviewText: reviewText,
-      date: date,
-    },
-  }),
-});
-
+    const response = await fetch(`${apiEndpoint}/api/reviews`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        data: {
+          productTitle: productTitle,
+          rating: rating,
+          reviewText: reviewText,
+          date: date,
+          product: { connect: productId }, 
+        },
+      }),
+    });
 
     const data = await response.json();
 
