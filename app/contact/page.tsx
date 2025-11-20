@@ -6,9 +6,9 @@ import { MapDisplay } from '@/components/MapDisplay/MapDisplay';
 
 export default function Contact() {
   return (
-    <div className=" pt-40 text-white">
-      <div className="relative w-full h-96 mb-12">
-        <h1 className="absolute inset-0 flex items-center justify-center text-5xl font-bold bg-[#0A1A27]">
+    <div className="  text-white ">
+      <div className="relative w-full h-96 mb-12 ">
+        <h1 className="absolute inset-0 flex items-center justify-center text-5xl font-bold bg-[#0e2839]">
           We would love to hear from you!
         </h1>
       </div>
