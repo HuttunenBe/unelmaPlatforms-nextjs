@@ -33,7 +33,7 @@ export default function MissionSection() {
             </p>
 
             {/* Learn More Button - self-start aligns it to the left */}
-            <button className="self-center py-2 px-4 text-white bg-[#2e6f92] rounded-lg hover:bg-[#265f7c] transition">
+            <button className="self-center py-2 px-4 text-white bg-primary rounded-lg hover:bg-[#265f7c] transition cursor-pointer">
               Learn More
             </button>
           </div>

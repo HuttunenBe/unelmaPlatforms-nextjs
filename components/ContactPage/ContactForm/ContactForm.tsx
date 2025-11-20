@@ -189,7 +189,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-md bg-blue-600 text-white p-4 font-bold"
+            className="rounded-md bg-primary hover:bg-[#1d6184] text-white p-4 font-bold cursor-pointer"
           >
             {' '}
             {loading ? (

@@ -71,7 +71,7 @@ export default function HeroSection() {
             />
             <button
               type="submit"
-              className="px-4 py-2 sm:px-6 sm:py-3 text-white bg-[#1f6d94] hover:bg-[#1d6184] transition rounded-r-lg border-r-2 border-t-2 border-b-2 text-sm sm:text-base"
+              className="px-4 py-2 sm:px-6 sm:py-3 text-white bg-primary hover:bg-[#1d6184] transition rounded-r-lg border-r-2 border-t-2 border-b-2 text-sm sm:text-base cursor-pointer"
               aria-label="Search"
             >
               Search
@@ -80,7 +80,7 @@ export default function HeroSection() {
         </form>
 
         {/* Get Started Button */}
-        <button className="mt-4 px-6 py-2 bg-white text-black text-base sm:text-lg md:text-xl rounded-lg hover:bg-black hover:text-white transition ease-in-out duration-300">
+        <button className="mt-4 px-6 py-2 bg-primary hover:bg-[#265f7c] text-white text-base sm:text-lg md:text-xl rounded-lg hover:text-white transition ease-in-out duration-300 cursor-pointer">
           Get Started
         </button>
       </div>

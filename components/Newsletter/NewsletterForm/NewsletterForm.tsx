@@ -182,7 +182,7 @@ export default function NewsletterForm() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="py-2 px-5 mt-2 mb-4 bg-[#2a7db1] text-white font-bold rounded-md text-sm"
+                    className="py-2 px-5 mt-2 mb-4 bg-primary hover:bg-[#265f7c] text-white font-bold rounded-md text-sm cursor-pointer"
                   >
                     {loading ? (
                       <LoadingSpinner size="small" color="#ab1ff1ff" />

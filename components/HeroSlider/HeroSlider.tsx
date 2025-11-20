@@ -116,9 +116,9 @@ export default function HeroSlider() {
     top-1/2 left-0
     -translate-x-1/2 -translate-y-1/2
     w-10 h-10
-    rounded-full bg-white shadow-xl
+    rounded-full bg-primary
     flex items-center justify-center
-    hover:bg-gray-100 transition
+    hover:bg-[#265f7c] transition cursor-pointer
   "
         >
           <svg
@@ -127,7 +127,7 @@ export default function HeroSlider() {
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
-            className="w-5 h-5 text-gray-700"
+            className="w-5 h-5 text-white"
           >
             <path d="M15 18l-6-6 6-6" />
           </svg>
@@ -142,9 +142,9 @@ export default function HeroSlider() {
     top-1/2 right-0
     translate-x-1/2 -translate-y-1/2
     w-10 h-10
-    rounded-full bg-white shadow-xl
+    rounded-full bg-primary shadow-xl
     flex items-center justify-center
-    hover:bg-gray-100 transition
+    hover:bg-[#265f7c] transition cursor-pointer
   "
         >
           <svg
@@ -153,7 +153,7 @@ export default function HeroSlider() {
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
-            className="w-5 h-5 text-gray-700"
+            className="w-5 h-5 text-white"
           >
             <path d="M9 6l6 6-6 6" />
           </svg>
@@ -168,7 +168,7 @@ export default function HeroSlider() {
             onClick={() => setActiveIndex(index)}
             aria-label={`Go to testimonial ${index + 1}`}
             className={`h-2.5 w-2.5 rounded-full border border-gray-400 transition ${
-              index === activeIndex ? 'bg-gray-800' : 'bg-white'
+              index === activeIndex ? 'bg-primary' : 'bg-white'
             }`}
           />
         ))}

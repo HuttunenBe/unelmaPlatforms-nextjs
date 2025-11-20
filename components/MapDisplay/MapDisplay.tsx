@@ -21,7 +21,7 @@ export const MapDisplay = () => {
     <div>
       <div className="flex gap-2 mb-3 ml-2">
         <div className="flex flex-col">
-          <label className="text-m mb-1  text-gray-100 font-bold">
+          <label className="text-m mb-1  text-gray-100 font-bold ">
             Location
           </label>
           <select
@@ -29,7 +29,7 @@ export const MapDisplay = () => {
             onChange={e =>
               setSelectedLocations(e.target.value as keyof typeof locations)
             }
-            className="p-2 border rounded text-sm bg-white text-black"
+            className="p-2 border rounded text-sm bg-white text-black "
           >
             {Object.keys(locations).map(key => (
               <option key={key} value={key}>
@@ -55,13 +55,13 @@ export const MapDisplay = () => {
           </select>
         </div>
       </div>
-      <div className="flex flex-wrap gap-2 mt-3 mb-3 ml-2">
+      <div className="flex flex-wrap gap-2 mt-3 mb-3 ml-2 ">
         {Object.keys(locations).map(key => (
           <button
             key={key}
             value={key}
             onClick={() => setSelectedLocations(key as keyof typeof locations)}
-            className="px-3 py-1 border rounded text-sm font-medium "
+            className="px-3 py-1 border rounded text-sm font-medium cursor-pointer"
           >
             {key}
           </button>
