@@ -48,7 +48,7 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
             className="
               flex justify-between 
               text-lg sm:text-xl 
-              font-semibold text-(--primary-shade-70)
+              font-semibold text-primary-shade-70
             "
           >
             <span>Total (incl. VAT)</span>
@@ -68,11 +68,11 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
       >
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-(--primary)" />
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
             Secure checkout guaranteed
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-(--primary)" />
+            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
             Instant digital delivery
           </div>
         </div>

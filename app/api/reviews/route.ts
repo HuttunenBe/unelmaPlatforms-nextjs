@@ -19,7 +19,7 @@ const reviewHandler = async (req: Request) => {
 
     const {
       title = '',
-      productId = null,
+      //productId = null,
       rating = 0,
       review = '',
       date = new Date().toISOString(),
@@ -40,7 +40,7 @@ const reviewHandler = async (req: Request) => {
           rating,
           review,
           date,
-          product: { connect: productId },
+        //  product: { connect: productId },
         },
       }),
     });

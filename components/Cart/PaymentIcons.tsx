@@ -30,7 +30,7 @@ export default function PaymentIcons() {
             transition-all duration-200
           "
         >
-          <Icon.type className="text-[22px] sm:text-[26px] text-(--primary-shade-70)" />
+          <Icon.type className="text-[22px] sm:text-[26px] text-primary-shade-70" />
         </div>
       ))}
     </div>

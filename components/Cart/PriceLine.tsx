@@ -16,7 +16,7 @@ export default function PriceLine({ label, value }: PriceLineProps) {
     >
       <span
         className="
-          text-(--primary-shade-20)
+          text-primary-shade-20
           truncate
         "
       >
@@ -25,7 +25,7 @@ export default function PriceLine({ label, value }: PriceLineProps) {
 
       <span
         className="
-          text-(--primary-shade-70) 
+          text-primary-shade-70)
           font-semibold 
           whitespace-nowrap
         "
