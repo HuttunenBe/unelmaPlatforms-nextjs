@@ -16,7 +16,7 @@ export default function ProductReviewSection({ product }: { product: Product }) 
         <p className="text-gray-500 mb-6">No reviews yet.</p>
       )}
 
-      <ProductReviewForm productId={product.id} />
+      <ProductReviewForm product={product} />
     </section>
   );
 }

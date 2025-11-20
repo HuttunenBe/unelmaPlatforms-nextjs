@@ -1,10 +1,15 @@
+import { Product } from "@/types/product.types";
+
 export interface ProductReviewValues {
-  productId?: { id: number }; 
+  productId?: number ; 
+  title?: string; 
   rating?: number;
-  reviewText?: string;
+  review?: string;
   date?: string;
 }
 
 export interface ProductReviewFormProps {
-  productId: number;
+  product: Product;
 }
+
+
