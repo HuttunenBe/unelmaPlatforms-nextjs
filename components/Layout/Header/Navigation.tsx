@@ -47,7 +47,7 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
           <Link
             key={link.path}
             href={link.path}
-            className="text-white-shade-30 hover:text-white hover:font-bold transition ease-in-out duration-250"
+            className="text-white-shade-30 font-semibold hover:text-white hover:[text-shadow:0_0_1px_white] transition ease-in-out duration-250"
           >
             {link.name}
           </Link>

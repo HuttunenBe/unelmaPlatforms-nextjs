@@ -118,7 +118,7 @@ export default function HeroSlider() {
     w-10 h-10
     rounded-full bg-white shadow-xl
     flex items-center justify-center
-    hover:bg-gray-100 transition
+    hover:bg-white-shade-20 transition
   "
         >
           <svg

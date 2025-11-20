@@ -191,9 +191,48 @@ export default function ServicesGrid() {
                 {s.description}
               </p>
 
-              <Link href={s.href}
-               className="rounded-lg bg-[#2e6f92] px-5 py-2 text-white hover:bg-[#265f7c] transition">
-                See details
+              <Link
+                href={s.href}
+                className="relative inline-flex items-center justify-center overflow-hidden
+             rounded-lg bg-primary px-5 py-2 text-white
+             border-2 border-transparent
+             transition-colors duration-300 ease-out
+             hover:border-transparent group"
+              >
+                {/* Sliding SVG layer */}
+                <span
+                  className="absolute inset-0 flex items-center justify-center w-full h-full
+               text-white bg-primary
+               transform -translate-x-full
+               transition-transform duration-300 ease-out
+               group-hover:translate-x-0"
+                >
+                  <svg
+                    className="w-5 h-5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M14 5l7 7m0 0l-7 7m7-7H3"
+                    />
+                  </svg>
+                </span>
+
+                {/* Text sliding out */}
+                <span
+                  className="absolute flex items-center justify-center w-full h-full
+               text-white transition-transform duration-300 ease-out
+               transform group-hover:translate-x-full"
+                >
+                  See details
+                </span>
+
+                {/* Spacer to maintain size */}
+                <span className="relative invisible">See details</span>
               </Link>
             </article>
           ))}

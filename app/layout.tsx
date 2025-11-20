@@ -9,10 +9,10 @@ import { NextAuthProvider } from '@/components/NextAuthProvider/NextAuthProvider
 
 const NAV_LINKS = [
   { name: 'Home', path: '/' },
+  { name: 'Products', path: '/products' },
   { name: 'Blog', path: '/blog' },
   { name: 'About Us', path: '/about' },
   { name: 'Contact', path: '/contact' },
-  { name: 'Products', path: '/products'}
 ];
 
 const IS_USER_LOGGED_IN = false; // Placeholder: This will be managed by AuthContext later
@@ -66,9 +66,8 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr">
       <body className={`${rubik.variable} font-sans antialiased`}>
-      <NextAuthProvider>
-        <StoreProvider>
-          
+        <NextAuthProvider>
+          <StoreProvider>
             {/* Pass the static data into the Header */}
             <Header navLinks={NAV_LINKS} isUserLoggedIn={IS_USER_LOGGED_IN} />
 
@@ -78,9 +77,8 @@ export default function RootLayout({
             {/* Pass the static data into the Footer */}
             <Footer copyrightHolder={COPYRIGHT_HOLDER} />
             <BackToTopButton />
-        
-        </StoreProvider>
-      </NextAuthProvider>
+          </StoreProvider>
+        </NextAuthProvider>
       </body>
     </html>
   );
