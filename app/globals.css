@@ -31,16 +31,6 @@
   .loading-spinner--large {
     --loading-spinner-size: 75px;
   }
-
-  .slide-item:nth-child(2) {
-    background-color: #81aa8e;
-  }
-  .slide-item:nth-child(3) {
-    background-color: #8d6f96;
-  }
-  .slide-item:nth-child(4) {
-    background-color: #81575c;
-  }
 }
 
 /* --- KEYFRAMES --- */
