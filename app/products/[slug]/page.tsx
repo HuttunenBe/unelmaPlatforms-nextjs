@@ -20,7 +20,8 @@ export default async function ProductPage({
       <ProductHeader product={product} />
       <ProductDetails product={product} />
       <ProductReviewSection product={product} />
-      <RelatedProducts currentProductId={product.id} />
+      {/* commented out for sprint review, because is not properly implemented yet */}
+      {/* <RelatedProducts currentProductId={product.id} /> */}
     </div>
   );
 }

@@ -110,7 +110,7 @@ export default function BlogSearchAndList({
           ))}
         </div>
       ) : (
-        <p className="text-center text-gray-200 mt-12">
+        <p className="text-center text-color-primary-shade-70 mt-12">
           No blog posts found for current filters.
         </p>
       )}
