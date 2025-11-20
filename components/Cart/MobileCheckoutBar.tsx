@@ -27,10 +27,10 @@ export default function MobileCheckoutBar({ total }: Props) {
         "
       >
         <div className="flex flex-col">
-          <span className="text-[10px] uppercase tracking-[0.16em] text-(--primary-shade-20)">
+          <span className="text-[10px] uppercase tracking-[0.16em] text-primary-shade-20">
             Total
           </span>
-          <span className="text-lg font-semibold text-(--primary-shade-70)">
+          <span className="text-lg font-semibold text-primary-shade-70">
             ${total.toFixed(2)}
           </span>
         </div>
@@ -39,7 +39,7 @@ export default function MobileCheckoutBar({ total }: Props) {
           className="
             flex-1 ml-2 py-2.5 
             rounded-xl 
-            bg-(--primary) hover:bg-(--primary-shade-20)
+            bg-primary hover:bg-primary-shade-20
             text-white font-semibold text-sm
             transition-transform duration-150
             hover:scale-[1.02] active:scale-[0.97]

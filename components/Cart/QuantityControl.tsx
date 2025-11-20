@@ -28,8 +28,8 @@ export default function QuantityControl({ quantity, onDecrease, onIncrease }: Pr
           rounded-full
           text-base sm:text-sm 
           font-semibold
-          text-(--primary-shade-70)
-          hover:bg-(--primary)/10
+          text-primary-shade-70
+          hover:bg-primary/10
           active:scale-95
           transition-all duration-150
         "
@@ -43,7 +43,7 @@ export default function QuantityControl({ quantity, onDecrease, onIncrease }: Pr
           text-center
           text-sm sm:text-base 
           font-medium
-          text-(--primary-shade-70)
+          text-primary-shade-70
         "
       >
         {quantity}
@@ -57,8 +57,8 @@ export default function QuantityControl({ quantity, onDecrease, onIncrease }: Pr
           rounded-full
           text-base sm:text-sm 
           font-semibold
-          text-(--primary-shade-70)
-          hover:bg-(--primary)/10
+          text-primary-shade-70
+          hover:bg-primary/10
           active:scale-95
           transition-all duration-150
         "
