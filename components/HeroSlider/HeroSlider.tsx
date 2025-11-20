@@ -168,7 +168,7 @@ export default function HeroSlider() {
             onClick={() => setActiveIndex(index)}
             aria-label={`Go to testimonial ${index + 1}`}
             className={`h-2.5 w-2.5 rounded-full border border-gray-400 transition ${
-              index === activeIndex ? 'bg-primary' : 'bg-white'
+              index === activeIndex ? 'bg-' : 'bg-white'
             }`}
           />
         ))}
