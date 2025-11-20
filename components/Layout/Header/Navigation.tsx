@@ -47,7 +47,7 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
           <Link
             key={link.path}
             href={link.path}
-            className="text-white/90 hover:text-white transition"
+            className="text-white-shade-30 hover:text-white transition ease-in-out duration-250"
           >
             {link.name}
           </Link>
@@ -61,7 +61,7 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
         aria-expanded={mobileMenuOpen}
         aria-controls="mobileMenuPanel"
         onClick={() => setMobileMenuOpen(s => !s)}
-        className="inline-flex md:hidden items-center justify-center h-10 w-10 rounded-md text-white hover:bg-white/30 transition"
+        className="inline-flex md:hidden items-center justify-center h-10 w-10 rounded-md text-white hover:bg-white transition"
       >
         {mobileMenuOpen ? (
           <XMarkIcon className="h-7 w-7" />
@@ -119,17 +119,17 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
                   Subscribe
                 </Link>
 
-                {/* Auth actions under Subscribe */}
+                {/* Authentification */}
                 {!isUserLoggedIn ? (
                   <>
                     <Link
-                      href="/login"
-                      className="mt-3 text-lg hover:opacity-70"
+                      href="/register"
+                      className="mt-1 text-lg hover:opacity-70"
                     >
-                      Log In
+                      Sign Up
                     </Link>
-                    <Link href="/register" className="text-lg hover:opacity-70">
-                      Sign In
+                    <Link href="/login" className="text-lg hover:opacity-70">
+                      Log In
                     </Link>
                   </>
                 ) : (

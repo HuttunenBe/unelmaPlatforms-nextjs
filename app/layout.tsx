@@ -5,7 +5,6 @@ import Header from '@/components/Layout/Header/Header';
 import Footer from '@/components/Layout/Footer/Footer';
 import StoreProvider from '@/components/StoreProvider/StoreProvider';
 import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
-
 import { NextAuthProvider } from '@/components/NextAuthProvider/NextAuthProvider';
 
 const NAV_LINKS = [
@@ -66,9 +65,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" dir="ltr">
+      <body className={`${rubik.variable} font-sans antialiased`}>
       <NextAuthProvider>
         <StoreProvider>
-          <body className={`${rubik.variable} font-sans antialiased`}>
+          
             {/* Pass the static data into the Header */}
             <Header navLinks={NAV_LINKS} isUserLoggedIn={IS_USER_LOGGED_IN} />
 
@@ -78,9 +78,10 @@ export default function RootLayout({
             {/* Pass the static data into the Footer */}
             <Footer copyrightHolder={COPYRIGHT_HOLDER} />
             <BackToTopButton />
-          </body>
+        
         </StoreProvider>
       </NextAuthProvider>
+      </body>
     </html>
   );
 }

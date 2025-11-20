@@ -42,9 +42,9 @@ export default function HeroSection() {
         />
         {/* Headline  */}
         <h1 className="text-white text-2xl md:text-4xl font leading-snug md:leading-tight uppercase">
-          <span className="inline md:block md:mr-1">We are a</span>
+          <span className="inline md:block md:mr-1">We are</span>
           <span className="inline md:block md:mr-1">
-            software platform development
+            a software platform development
           </span>
           <span className="">company</span>
         </h1>

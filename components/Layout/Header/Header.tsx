@@ -16,8 +16,9 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
   const isUserLoggedIn = !!session;
   const pathname = usePathname();
   const totalItems = useSelector((state: RootState) =>
-    state.cart.items.reduce((sum, item) => sum + item.quantity, 0)
-  );  const isHome = pathname === '/';
+    state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
+  );
+  const isHome = pathname === '/';
 
   return (
     <header
@@ -25,7 +26,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
         isHome
           ? 'absolute inset-x-0 top-0 z-20'
           : 'sticky top-0 inset-x-0 z-20 bg-black text-white shadow-md'
-      } // temporary solution
+      } // temporary solution for header
     >
       {/* Top bar, desktop only */}
       <div className="p-2 hidden md:block bg-black text-white text-xs md:border-b md:border-white/90">
@@ -35,7 +36,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
           </p>
           <Link
             href="/newsletter"
-            className="text-black px-6 py-2 bg-white rounded-xl transition easy-in-out hover:bg-gray-400 duration-300"
+            className="text-black px-4 py-1.5 bg-white rounded-xl border-2 border-transparent transition ease-in-out hover:border-white hover:bg-black hover:text-white duration-300"
           >
             <strong className="tracking-wider font-bold">Subscribe</strong>
           </Link>
@@ -63,12 +64,12 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             />
           </Link>
 
-          {/* Navigation, works on desktop only*/}
+          {/* Navigation*/}
           <nav className="hidden md:block md:justify-self-center">
             <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
           </nav>
 
-          {/* Authentication links, works on desktop only */}
+          {/* Authentication links */}
           <ul className="hidden md:flex md:justify-self-end items-center gap-4">
             {isUserLoggedIn ? (
               <>
@@ -89,41 +90,48 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             ) : (
               <>
                 <li>
-                  <Link href="/login" className="text-white hover:opacity-80">
-                    Log In
+                  <Link
+                    href="/register"
+                    className="text-white hover:opacity-80"
+                  >
+                    Sign Up
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/register"
-                    className="bg-[#2e6f92] px-4 py-1 text-white hover:bg-[#265f7c] transition rounded-lg"
+                    href="/login"
+                    className="inline-flex rounded-lg bg-primary px-3 text-white py-0.5 border-2 border-transparent transition ease-in-out hover:border-white hover:bg-transparent hover:text-white duration-300"
                   >
-                    Sign Up
+                    Log In
                   </Link>
                 </li>
               </>
             )}
             {/* Cart Icon */}
             <li>
-              <Link href="/cart" className="relative flex items-center hover:opacity-80">
+              <Link
+                href="/cart"
+                className="relative flex items-center hover:opacity-80"
+              >
                 <ShoppingCartIcon className="h-6 w-6 text-white" />
 
                 {totalItems > 0 && (
-                  <span className="
+                  <span
+                    className="
                     absolute -top-2 -right-2 
                     bg-pink-500 text-white 
                     text-xs font-semibold 
                     px-1.5 py-0.5 rounded-full
-                  ">
+                  "
+                  >
                     {totalItems}
                   </span>
                 )}
               </Link>
             </li>
           </ul>
-          
 
-          {/* Mobile hamburger, works on mobile only */}
+          {/* Mobile hamburger */}
           <div className="md:hidden">
             <Navigation navLinks={navLinks} isUserLoggedIn={isUserLoggedIn} />
           </div>

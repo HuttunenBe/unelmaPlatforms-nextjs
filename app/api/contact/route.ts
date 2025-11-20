@@ -3,6 +3,9 @@ import { validateContact } from '@/lib/contactValidation';
 import ratelimit from '@/lib/security/rateLimit';
 //import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
 
+// import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
+
+
 const routeHandler = async (req: Request) => {
   try {
     const body: ContactFormValues & { url?: string; timeStamp?: string } =
@@ -66,6 +69,8 @@ const routeHandler = async (req: Request) => {
         { status: response.status },
       );
     }
+
+    // await sendContactConfirmation(email, name); // this line is for the confirm email
 
     return new Response(
       JSON.stringify({
