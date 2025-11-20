@@ -23,9 +23,9 @@ export default function CouponForm() {
             rounded-xl
             bg-gray-50
             border border-[rgba(13,37,53,0.06)]
-            text-sm text-(--primary-shade-70)
-            placeholder-(--primary-shade-20)/70
-            focus:outline-none focus:ring-2 focus:ring-(--primary)
+            text-sm text-primary-shade-70
+            placeholder-primary-shade-20/70
+            focus:outline-none focus:ring-2 focus:ring-primary
             transition
           "
         />
@@ -36,19 +36,19 @@ export default function CouponForm() {
             px-5 py-2.5
             rounded-xl 
             text-white font-semibold text-sm
-            bg-(--primary) hover:bg-(--primary-shade-20)
+            bg-primary hover:bg-primary-shade-20
             transition-transform duration-200
             hover:scale-[1.02]
             active:scale-[0.97]
-            shadow-[0_12px_28px_rgba(42,125,177,0.25)]
             whitespace-nowrap
+            cursor-pointer
           "
         >
           Apply
         </button>
       </div>
 
-      <p className="text-xs text-(--primary-shade-20) leading-relaxed">
+      <p className="text-xs text-primary-shade-20 leading-relaxed">
         Discounts will appear here before checkout.
       </p>
     </div>

@@ -21,6 +21,7 @@ export default function RemoveItemButton({ onRemove }: Props) {
         active:scale-[0.96]
         transition-all duration-200
         select-none
+        cursor-pointer
       "
     >
       <TrashIcon className="w-4 h-4 sm:w-4 sm:h-4" />

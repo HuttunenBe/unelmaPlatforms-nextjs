@@ -18,8 +18,6 @@ export default function CartPage() {
   const items = useSelector((state: RootState) => state.cart.items);
   const dispatch = useDispatch<AppDispatch>();
 
-  console.log(items)
-
   const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
@@ -33,13 +31,13 @@ export default function CartPage() {
     return (
       <div className="max-w-4xl mx-auto px-6 py-24 text-center pt-40">
         <div className="inline-flex flex-col items-center gap-4">
-              <ShoppingBagIcon className="text-(--primary-shade-20) w-20 h-20"/>
+              <ShoppingBagIcon className="text-primary-shade-20 w-20 h-20"/>
 
-          <h1 className="text-4xl font-bold text-(--primary-shade-70)">
+          <h1 className="text-4xl font-bold text-primary-shade-70">
             Your Cart is Empty
           </h1>
 
-          <p className="text-(--primary-shade-20) mb-6 text-lg max-w-md">
+          <p className="text-primary-shade-20 mb-6 text-lg max-w-md">
             Looks like you haven’t added anything yet.
           </p>
 
@@ -47,9 +45,8 @@ export default function CartPage() {
             href="/products"
             className="
               inline-block px-8 py-4 rounded-xl text-white font-semibold
-              bg-(--primary) hover:bg-(--primary-shade-20)
+              bg-primary hover:bg-primary-shade-20
               transition-transform duration-200 hover:scale-[1.03]
-              shadow-[0_18px_40px_rgba(42,125,177,0.35)]
             "
           >
             Browse Products →
