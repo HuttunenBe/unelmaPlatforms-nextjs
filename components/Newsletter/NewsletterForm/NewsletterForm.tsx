@@ -32,11 +32,11 @@ export default function NewsletterForm() {
       source: (formValues.source || '').trim() || null,
     };
 
-    const formEntries = Object.fromEntries(
+    /*const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
     if ((formEntries['unelma'] || '').toString().trim()) return;
-
+*/
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
     if (errorMessage) {
       setError(errorMessage);

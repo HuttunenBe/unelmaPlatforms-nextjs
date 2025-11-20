@@ -1,4 +1,4 @@
-export const MIN_HUMAN_TIME = 1000; //check this
+export const MIN_HUMAN_TIME = 3000; //check this
 
 export function checkHoneypotTimestamp(tsValue: string | undefined) {
   if (!tsValue) return false;

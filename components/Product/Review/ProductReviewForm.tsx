@@ -1,23 +1,95 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { BiStar } from "react-icons/bi";
+import { useState } from 'react';
+import { BiStar } from 'react-icons/bi';
+import {
+  ProductReviewValues,
+  ProductReviewFormProps,
+} from '@/types/review.types';
+import { validateProductReview } from '@/lib/productReviewValidation';
+import { ErrorMessage } from '@/types/contact.types';
+import {
+  showSuccessMessage,
+  showErrorMessage,
+} from '../../Common/SweetAlert/SweetAlert';
 
-interface ProductReviewFormProps {
-  productId: number;
-}
-
-export default function ProductReviewForm({ productId }: ProductReviewFormProps) {
+export default function ProductReviewForm({ product }: ProductReviewFormProps) {
   const [rating, setRating] = useState<number>(0);
   const [hoverRating, setHoverRating] = useState<number>(0);
-  const [reviewText, setReviewText] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<ErrorMessage>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [reviewValues, setReviewValues] = useState<ProductReviewValues>({
+    productId: product.id,
+    title: product.title,
+    rating,
+    review: '',
+  });
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    console.log("Review submitted:", { productId, rating, reviewText });
-    alert("Thank you for your review!");
-    setRating(0);
-    setReviewText("");
+    if (loading) return;
+
+    setError(null);
+
+    const cleanedReview = {
+      // productId: product.id,
+      title: (product.title || '').trim(),
+      rating: Number(rating),
+      review: reviewValues.review || ''.trim(),
+      date: new Date().toISOString(),
+    };
+
+    const formEntries = Object.fromEntries(
+      new FormData(e.currentTarget).entries(),
+    );
+    if ((formEntries['unelma'] || '').toString().trim()) return;
+
+    const errorMessage = validateProductReview(cleanedReview);
+    if (errorMessage) {
+      setError(errorMessage);
+      showErrorMessage(errorMessage);
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const response = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanedReview),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        showErrorMessage(data.error || 'Something went wrong.');
+        return;
+      }
+
+      console.log('Review submitted:', {
+        productId: { id: product.id },
+        rating: reviewValues.rating,
+        review: reviewValues.review,
+      });
+
+      showSuccessMessage(data.message || 'Subscribed successfully!');
+
+      //setError(null); //is this needed?
+      setReviewValues({
+        //productId: product.id,
+        rating,
+        review: '',
+      });
+      // setRating(0);
+      //setReviewText('');
+    } catch {
+      //setError('sSomething went wrong. Try again!');
+      showErrorMessage('Something went wrong. Try again!');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -33,13 +105,31 @@ export default function ProductReviewForm({ productId }: ProductReviewFormProps)
       <h3 className="text-xl font-semibold mb-4 text-(--primary-shade-70)">
         Leave a review
       </h3>
+      {error && <p className="text-red-300 text-sm">{error}</p>}
+
+      <input
+        type="hidden"
+        name="unelma"
+        style={{ display: 'none' }}
+        tabIndex={-1}
+        autoComplete="off"
+      />
+      <input
+        type="hidden"
+        name="ts"
+        value={Date.now()}
+        autoComplete="off"
+        tabIndex={-1}
+      ></input>
 
       <div className="flex items-center gap-2 mb-5">
-        {[1, 2, 3, 4, 5].map((star) => (
+        {[1, 2, 3, 4, 5].map(star => (
           <button
             type="button"
             key={star}
-            onClick={() => setRating(star)}
+            onClick={() => {
+              setRating(star);
+            }}
             onMouseEnter={() => setHoverRating(star)}
             onMouseLeave={() => setHoverRating(0)}
             className="focus:outline-none"
@@ -50,8 +140,8 @@ export default function ProductReviewForm({ productId }: ProductReviewFormProps)
                 transition-colors
                 ${
                   (hoverRating || rating) >= star
-                    ? "text-[gold] fill-[gold]"
-                    : "text-(--primary-shade-20)/40"
+                    ? 'text-[gold] fill-[gold]'
+                    : 'text-(--primary-shade-20)/40'
                 }
               `}
             />
@@ -72,8 +162,13 @@ export default function ProductReviewForm({ productId }: ProductReviewFormProps)
         "
         rows={4}
         placeholder="Share your thoughts about this product..."
-        value={reviewText}
-        onChange={(e) => setReviewText(e.target.value)}
+        value={reviewValues.review}
+        onChange={e =>
+          setReviewValues({
+            ...reviewValues,
+            review: e.target.value,
+          })
+        }
         required
       />
 

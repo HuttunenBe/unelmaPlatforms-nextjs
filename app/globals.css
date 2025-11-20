@@ -1,5 +1,13 @@
 @import 'tailwindcss';
 
+body{
+  background-color: black;
+}
+
+main {
+  background-color: white;
+}
+
 @theme {
   --color-primary: #2a7db1;
   --color-primary-shade-20: #22648e;
