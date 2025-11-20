@@ -2,9 +2,9 @@ import { Product } from "@/types/product.types";
 
 export interface ProductReviewValues {
   productId?: number ; 
-  productTitle?: string; 
+  title?: string; 
   rating?: number;
-  reviewText?: string;
+  review?: string;
   date?: string;
 }
 

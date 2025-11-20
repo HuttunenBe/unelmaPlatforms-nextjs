@@ -21,9 +21,9 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
 
   const [reviewValues, setReviewValues] = useState<ProductReviewValues>({
     productId: product.id,
-    productTitle: product.title,
+    title: product.title,
     rating,
-    reviewText: '',
+    review: '',
   });
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -34,9 +34,9 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
 
     const cleanedReview = {
       // productId: product.id,
-      productTitle: (product.title || '').trim(),
+      title: (product.title || '').trim(),
       rating: Number(rating),
-      reviewText: reviewValues.reviewText || ''.trim(),
+      review: reviewValues.review || ''.trim(),
       date: new Date().toISOString(),
     };
 
@@ -71,7 +71,7 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
       console.log('Review submitted:', {
         productId: { id: product.id },
         rating: reviewValues.rating,
-        reviewText: reviewValues.reviewText,
+        review: reviewValues.review,
       });
 
       showSuccessMessage(data.message || 'Subscribed successfully!');
@@ -80,7 +80,7 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
       setReviewValues({
         //productId: product.id,
         rating,
-        reviewText: '',
+        review: '',
       });
       // setRating(0);
       //setReviewText('');
@@ -162,11 +162,11 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
         "
         rows={4}
         placeholder="Share your thoughts about this product..."
-        value={reviewValues.reviewText}
+        value={reviewValues.review}
         onChange={e =>
           setReviewValues({
             ...reviewValues,
-            reviewText: e.target.value,
+            review: e.target.value,
           })
         }
         required
