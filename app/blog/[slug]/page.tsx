@@ -27,15 +27,7 @@ export default async function BlogPostPage({
     );
 
   return (
-    <div
-      className="
-        bg-white 
-        pt-[140px] md:pt-40 
-        min-h-screen 
-        text-[#0E2839]
-      "
-    >
-      <div className="max-w-3xl mx-auto px-4 pb-16">
+      <div className="max-w-3xl pb-16 mx-auto px-4 py-8 sm:py-12">
 
         {blog.image?.url && (
           <div className="mb-6 overflow-hidden rounded-2xl shadow-sm">
@@ -95,7 +87,6 @@ export default async function BlogPostPage({
         </section>
 
       </div>
-    </div>
   );
 }
 
