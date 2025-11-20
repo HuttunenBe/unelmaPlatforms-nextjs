@@ -103,7 +103,7 @@ export default function NewsletterForm() {
                   type="hidden"
                   name="unelma"
                   style={{ display: 'none' }}
-                   tabIndex={-1} 
+                  tabIndex={-1}
                   autoComplete="off"
                 />
                 <input
