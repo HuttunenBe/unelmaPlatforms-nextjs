@@ -10,21 +10,22 @@ const reviewHandler = async (req: Request) => {
       timeStamp?: string;
     };
 
+    if (body.unelma) return new Response(null, { status: 204 });
+    /*if (!checkHoneypotTimestamp(body.timeStamp))
+      return new Response(null, { status: 204 });*/
+
+    const error = validateProductReview(body);
+    if (error) return new Response(JSON.stringify({ error }), { status: 400 });
+
     const {
-      productId,
+      productTitle = '',
+      productId = null,
       rating = 0,
       reviewText = '',
       date = new Date().toISOString(),
     } = body;
-
-   /* if (body.unelma) return new Response(null, { status: 204 });
-    if (!checkHoneypotTimestamp(body.timeStamp))
-      return new Response(null, { status: 204 });
-*/
-    const error = validateProductReview(body);
-    if (error) return new Response(JSON.stringify({ error }), { status: 400 });
-
     const apiEndpoint = process.env.NEXT_PUBLIC_STRAPI_URL;
+
     if (!apiEndpoint)
       return new Response(JSON.stringify({ error: 'Server error.' }), {
         status: 500,
@@ -35,10 +36,11 @@ const reviewHandler = async (req: Request) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         data: {
-          productId,
+          productTitle,
           rating,
           reviewText,
           date,
+          product: { connect: productId },
         },
       }),
     });

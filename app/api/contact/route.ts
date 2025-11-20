@@ -8,10 +8,10 @@ import ratelimit from '@/lib/security/rateLimit';
 
 const routeHandler = async (req: Request) => {
   try {
-    const body: ContactFormValues & { url?: string; timeStamp?: string } =
+    const body: ContactFormValues & { unelma?: string; timeStamp?: string } =
       await req.json();
 
-    if (body.url) return new Response(null, { status: 204 });
+    if (body.unelma) return new Response(null, { status: 204 });
 
     /*if (!checkHoneypotTimestamp(body.timeStamp)) {
       return new Response(null, { status: 204 });
