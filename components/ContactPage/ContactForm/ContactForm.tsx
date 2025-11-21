@@ -85,7 +85,7 @@ export default function ContactForm() {
 
   return (
     <div className="max-w-md mx-auto m-8">
-      <h2 className="text-center text-3xl mb-10 font-black">Keep In Touch</h2>
+      <h2 className="text-center text-3xl mb-10 text-black">Keep In Touch</h2>
       <form
         onSubmit={onSubmit}
         aria-busy={loading}
@@ -97,7 +97,7 @@ export default function ContactForm() {
             type="hidden"
             name="unelma"
             style={{ display: 'none' }}
-            tabIndex={-1} 
+            tabIndex={-1}
             autoComplete="off"
           />
           <input

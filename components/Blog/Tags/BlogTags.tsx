@@ -9,10 +9,18 @@ export default function BlogTags({ tags = [], className = "" }: BlogTagsProps) {
   return (
     <div className={`flex flex-wrap gap-2 ${className}`}>
       {tags.map((tag) => (
-        <Link
+       <Link
           key={tag.id}
           href={`/blog?tag=${encodeURIComponent(tag.slug)}`}
-          className="px-3 py-1 text-sm rounded-full bg-linear-to-r from-blue-100 to-purple-100 text-blue-700 hover:from-blue-200 hover:to-purple-200 transition"
+          className="
+            px-3 py-1 text-sm rounded-xl 
+            bg-linear-to-r from-primary/20 to-primary-shade-20/20
+            text-primary-shade-70
+            font-medium
+            hover:from-primary/30 hover:to-primary-shade-20/30
+            shadow-sm
+            transition-all duration-200
+          "
         >
           #{tag.name}
         </Link>

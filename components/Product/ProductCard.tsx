@@ -32,7 +32,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           image: imageUrl,
         })
       );
-      showSuccessMessage("Item added to cart!", "", '<a style="color: #2a7db1; font-size: 1.2rem" href="/cart">View cart</a>')
+      showSuccessMessage("Item added to cart!", "", '<a style="color: #0d2535; font-size: 1.2rem" href="/cart">View cart</a>')
     } catch {
       showErrorMessage("Something went wrong!")
     }
@@ -83,9 +83,9 @@ export default function ProductCard({ product }: ProductCardProps) {
             onClick={handleAddToCart}
             className="
               w-full flex items-center justify-center gap-2
-              rounded-lg bg-(--primary-shade-20) text-white font-medium
+              rounded-lg bg-primary-shade-20 text-white font-medium
               px-4 py-2 transition 
-              hover:bg-(--primary-shade-20)/90
+              hover:bg-primary-shade-20/90
               cursor-pointer
             "
           >
@@ -99,7 +99,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             size="sm"
             className="
               w-full text-center
-              text-(--primary-shade-70) hover:text-(--primary)
+              text-primary-shade-7) hover:text-primary
             "
           >
             View Details →

@@ -13,7 +13,7 @@ export default function MissionSection() {
             {/* Image Boxes Stacked Here - Use w-full to make them stretch horizontally */}
             <Image
               src="/mission/mission.png"
-              width={857}
+              width={857} 
               height={949}
               alt="Mission image"
             />
@@ -33,8 +33,49 @@ export default function MissionSection() {
             </p>
 
             {/* Learn More Button - self-start aligns it to the left */}
-            <button className="self-center py-2 px-4 text-white bg-primary rounded-lg hover:bg-[#265f7c] transition cursor-pointer">
-              Learn More
+            <button
+              className="relative inline-flex items-center justify-center overflow-hidden
+             py-2 px-4 rounded-lg
+             bg-primary text-white
+             border-2 border-transparent
+             transition-colors duration-300 ease-out
+             hover:border-transparent group"
+            >
+              {/* Sliding SVG layer */}
+              <span
+                className="absolute inset-0 flex items-center justify-center w-full h-full
+               text-white bg-primary
+               transform -translate-x-full
+               transition-transform duration-300 ease-out
+               group-hover:translate-x-0"
+              >
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  />
+                </svg>
+              </span>
+
+              {/* Text sliding out */}
+              <span
+                className="absolute flex items-center justify-center w-full h-full
+               text-white
+               transition-transform duration-300 ease-out
+               transform group-hover:translate-x-full"
+              >
+                Learn More
+              </span>
+
+              {/* Spacer to keep button size stable */}
+              <span className="relative invisible">Learn More</span>
             </button>
           </div>
         </div>

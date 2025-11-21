@@ -118,7 +118,11 @@ export default function HeroSlider() {
     w-10 h-10
     rounded-full bg-primary
     flex items-center justify-center
+<<<<<<< HEAD
     hover:bg-[#265f7c] transition cursor-pointer
+=======
+    hover:bg-white-shade-20 transition
+>>>>>>> 7b1ec0d9e6dcd5e7d9b2280d9a97d1dc2972921d
   "
         >
           <svg

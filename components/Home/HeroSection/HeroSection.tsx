@@ -71,17 +71,70 @@ export default function HeroSection() {
             />
             <button
               type="submit"
-              className="px-4 py-2 sm:px-6 sm:py-3 text-white bg-primary hover:bg-[#1d6184] transition rounded-r-lg border-r-2 border-t-2 border-b-2 text-sm sm:text-base cursor-pointer"
               aria-label="Search"
+              className="relative inline-flex items-center justify-center overflow-hidden
+             px-4 py-2 sm:px-6 sm:py-3
+             text-white bg-primary hover:bg-primary
+             rounded-r-lg border-r-2 border-t-2 border-b-2
+             transition duration-300 ease-out group
+             text-sm sm:text-base"
             >
-              Search
+              {/* Sliding overlay with search icon */}
+              <span className="absolute inset-0 flex items-center justify-center w-full h-full text-white duration-300 -translate-x-full bg-primary group-hover:translate-x-0 ease-out">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth={1.5}
+                  stroke="currentColor"
+                  className="w-6 h-6"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+                  />
+                </svg>
+              </span>
+
+              {/* Text layer that slides out */}
+              <span className="absolute flex items-center justify-center w-full h-full text-white transition-all duration-300 transform group-hover:translate-x-full ease-out">
+                Search
+              </span>
+
+              {/* Invisible copy to preserve button size */}
+              <span className="relative invisible">Search</span>
             </button>
           </div>
         </form>
 
         {/* Get Started Button */}
-        <button className="mt-4 px-6 py-2 bg-primary hover:bg-[#265f7c] text-white text-base sm:text-lg md:text-xl rounded-lg hover:text-white transition ease-in-out duration-300 cursor-pointer">
-          Get Started
+        <button
+          className="relative inline-flex items-center justify-start overflow-hidden
+             mt-10 px-6 py-2 rounded-lg
+             bg-white text-black border-2 border-transparent
+             transition-colors duration-500 ease-in-out group
+             hover:bg-transparent hover:text-white hover:border-white
+             text-base sm:text-lg md:text-xl"
+        >
+          {/* Subtle highlight */}
+          <span
+            className="pointer-events-none w-32 h-32 rotate-45 translate-x-12 -translate-y-2
+               absolute left-0 top-0 bg-white opacity-[3%]"
+          />
+
+          {/* Main animated square – reverse animation */}
+          <span
+            className="pointer-events-none absolute top-0 left-0 w-48 h-48 -mt-1
+               rotate-45 -translate-x-8 -translate-y-24 bg-white opacity-100
+               transition-transform duration-500 ease-in-out
+               group-hover:-translate-x-56"
+          />
+
+          {/* Text */}
+          <span className="relative w-full text-center font-semibold tracking-wide">
+            Get Started
+          </span>
         </button>
       </div>
     </section>
