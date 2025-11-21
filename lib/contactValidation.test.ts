@@ -84,7 +84,27 @@ describe('validateContact function', () => {
     expect(validateContact(contactInput)).toBeNull();
   });
 
-  // Message tests
+  test('should return error if message is missing', () => {
+    const input = { ...contactInput, message: '' };
+    expect(validateContact(input)).toBe('Message is required.');
+  });
+
+  test('should return error if message < 5 characters', () => {
+    const input = { ...contactInput, message: 'John' };
+    expect(validateContact(input)).toBe(
+      'Message must be at least 5 characters.',
+    );
+  });
+
+  test('should return error if message > 20000 characters', () => {
+    const input = { ...contactInput, message: 'G'.repeat(20001) };
+    expect(validateContact(input)).toBe(
+      'Message cannot exceed 20000 characters.',
+    );
+  });
+  test('should return null for all valid input', () => {
+    expect(validateContact(contactInput)).toBeNull();
+  });
 });
 
 // Ratelimiting
