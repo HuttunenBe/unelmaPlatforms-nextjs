@@ -7,18 +7,30 @@ export default function CheckoutButton() {
   const router = useRouter();
   const { data: session } = useSession();
 
-  const handleClick = () => {
-    if (!session) {
-      signIn(undefined, { callbackUrl: "/checkout" });
+  const handleCheckout = async () => {
+
+     if (!session) {
+      signIn(undefined, { callbackUrl: "/cart" });
       return;
     }
 
-    router.push("/checkout");
-  };
+    try {
+      const response = await fetch("/api/checkout-sessions", {
+        method: "POST",
+      })
+      const data = await response.json()
+
+      router.push(data.url)
+    } catch (error) {
+      console.error(error)
+      alert("something went wrong :(")
+    }
+    
+  }
 
   return (
     <button
-      onClick={handleClick}
+      onClick={handleCheckout}
       className="
         w-full 
         py-4 
