@@ -1,3 +1,6 @@
 export default function PaymentSuccess() {
-  return <h1>Payment successful! 🩷</h1>
+  return (
+    // should i clear the cart here...? 
+    <h1>Payment successful! 🩷</h1>
+  )
 }

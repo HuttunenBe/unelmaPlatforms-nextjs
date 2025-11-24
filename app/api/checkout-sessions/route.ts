@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
           product_data: {
             name: item.title
           },
-          unit_amount: item.price * 100
+          unit_amount: Number(item.price.toFixed(2)) * 100
         },
         quantity: item.quantity
       }
