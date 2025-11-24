@@ -2,10 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useSession, signIn } from "next-auth/react";
+import { useSelector } from "react-redux";
+import { RootState } from "@/lib/store";
 
 export default function CheckoutButton() {
   const router = useRouter();
   const { data: session } = useSession();
+  const items = useSelector((state: RootState) => state.cart.items);
+
+  console.log(items)
 
   const handleCheckout = async () => {
 
@@ -14,10 +19,17 @@ export default function CheckoutButton() {
       return;
     }
 
+
     try {
       const response = await fetch("/api/checkout-sessions", {
         method: "POST",
+        headers: { "Content-type": "application/json" },
+        body: JSON.stringify({
+          cartItems: items,
+          email: session.user?.email
+        })
       })
+      
       const data = await response.json()
 
       router.push(data.url)
