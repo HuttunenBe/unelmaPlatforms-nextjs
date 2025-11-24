@@ -57,7 +57,7 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
         </div>
       </div>
 
-      <CheckoutButton />
+      <CheckoutButton/>
 
       <div
         className="
