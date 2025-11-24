@@ -34,7 +34,7 @@ export default function CartItemsSection({
 
         <h1 className="
           text-3xl sm:text-4xl font-bold 
-          text-(--primary-shade-70) leading-tight
+          text-primary-shade-70 leading-tight
         ">
           Shopping Cart
         </h1>
