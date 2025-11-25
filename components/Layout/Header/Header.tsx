@@ -25,8 +25,8 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
       className={
         isHome
           ? 'absolute inset-x-0 top-0 z-20'
-          : 'sticky top-0 inset-x-0 z-20 bg-black text-white shadow-md'
-      } // temporary solution for header
+          : 'inset-x-0 z-20 text-white shadow-md bg-black'
+      }
     >
       {/* Top bar, desktop only */}
       <div className="p-2 hidden md:block bg-black text-white text-xs md:border-b md:border-white">
@@ -79,7 +79,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
               src="/home-page/unelma-logo-white.png"
               alt="Unelma logotype"
               width={120}
-              height={41}
+              height={40}
               className=""
               priority
             />

@@ -17,7 +17,7 @@ export default function PartnersSection() {
             alt="Winner logotype"
             width={100}
             height={40}
-            className="h-8 sm:h-10 md:h-12 lg:h-16 xl:h-18 w-auto object-contain"
+            className="h-5 sm:h-7 md:h-10 lg:h-14 xl:h-16 w-auto object-contain"
             priority
           />
           <Image
@@ -25,28 +25,28 @@ export default function PartnersSection() {
             alt="Estonia e-Residency"
             width={100}
             height={40}
-            className="h-8 sm:h-10 md:h-12 lg:h-14 xl:h-16 w-auto object-contain"
+            className="h-5 sm:h-7 md:h-10 lg:h-14 xl:h-16 w-auto object-contain"
           />
           <Image
             src="/partners/drupal.png"
             alt="Drupal Association"
             width={100}
             height={40}
-            className="h-8 sm:h-10 md:h-12 lg:h-14 xl:h-16 w-auto object-contain"
+            className="h-5 sm:h-7 md:h-10 lg:h-14 xl:h-16 w-auto object-contain"
           />
           <Image
             src="/partners/finland.png"
             alt="Business Finland"
             width={100}
             height={40}
-            className="h-8 sm:h-10 md:h-8 lg:h-10 xl:h-13 w-auto object-contain"
+            className="h-5 sm:h-7 md:h-10 lg:h-14 xl:h-16 w-auto object-contain"
           />
           <Image
             src="/partners/sortlist.png"
             alt="Sortlist Best in Class"
             width={100}
             height={40}
-            className="h-8 sm:h-10 md:h-12 lg:h-14 xl:h-16 w-auto object-contain"
+            className="h-5 sm:h-7 md:h-10 lg:h-14 xl:h-16 w-auto object-contain"
           />
         </div>
       </div>

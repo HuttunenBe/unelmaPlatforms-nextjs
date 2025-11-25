@@ -4,6 +4,7 @@ export type ContactFormValues = {
   phone?: string | null;
   message: string;
   date?: string;
+  captchaToken?: string;
 };
 
 export type ContactFormValuesWithHoneypot = ContactFormValues & {
