@@ -25,7 +25,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
       className={
         isHome
           ? 'absolute inset-x-0 top-0 z-20'
-          : 'sticky top-0 inset-x-0 z-20 bg-black text-white shadow-md'
+          : 'inset-x-0 z-20 bg-black text-white shadow-md'
       } // temporary solution for header
     >
       {/* Top bar, desktop only */}
