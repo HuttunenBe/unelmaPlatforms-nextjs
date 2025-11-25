@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { ContactFormValues } from '@/types/contact.types';
 import {
   showSuccessMessage,
@@ -9,11 +9,14 @@ import { validateContact } from '../../../lib/contactValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
 import { ErrorMessage } from '@/types/contact.types';
 import CountryCodeDropdown from './CountryCodeDropdown';
+import ReCAPTCHA from 'react-google-recaptcha';
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
   const [phoneCode, setPhoneCode] = useState('+358');
   const [error, setError] = useState<ErrorMessage>(null);
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const handleCodeChange = (code: string) => {
     setPhoneCode(code);
@@ -32,6 +35,12 @@ export default function ContactForm() {
 
     setError(null);
 
+    const captchaToken = recaptchaRef.current?.getValue();
+    if (!captchaToken) {
+      setError('Please complete the CAPTCHA');
+      return;
+    }
+
     const cleanedContactValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
@@ -39,6 +48,7 @@ export default function ContactForm() {
         ? phoneCode + formValues.phone.trim().replace(/\D/g, '')
         : null,
       message: (formValues.message || '').trim(),
+      captchaToken: captchaToken,
     };
 
     const formEntries = Object.fromEntries(
@@ -67,6 +77,7 @@ export default function ContactForm() {
       const data = await response.json();
 
       if (!response.ok) {
+        recaptchaRef.current?.reset();
         showErrorMessage(data.error || 'Something went wrong.');
         return;
       }
@@ -76,6 +87,7 @@ export default function ContactForm() {
       showSuccessMessage(data.message || 'Message sent succesfully!');
       setError(null); //is this needed?
       setFormValues({ name: '', email: '', phone: '', message: '' });
+      recaptchaRef.current?.reset();
     } catch {
       showErrorMessage('Something went wrong. Try again!');
     } finally {
@@ -164,8 +176,8 @@ export default function ContactForm() {
               <span className="text-gray-400 text-sm ">(optional)</span>
             </label>
 
-            <div className="flex">
-              <div className="w-2/5 sm:w-1/3 shrink-0">
+            <div className="flex gap-2 w-full">
+              <div className="w-1/3 sm:w-1/2">
                 <CountryCodeDropdown onCodeChange={handleCodeChange} />
               </div>
               <input
@@ -181,7 +193,7 @@ export default function ContactForm() {
                   })
                 }
                 id="contactPhone"
-                className="border border-gray-300 p-3 text-gray-700 rounded-md"
+                className="w-full border border-gray-300 p-3 text-gray-700 rounded-md"
               />
             </div>
             <label htmlFor="contactMessage" className=" text-gray-900">
@@ -200,6 +212,15 @@ export default function ContactForm() {
               id="contactMessage"
               className="border border-gray-300 p-3 text-gray-700 rounded-md"
             />
+            {formValues.message ? (
+              <div className="w-full flex justify-center mt-4">
+                <ReCAPTCHA
+                  sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}
+                  ref={recaptchaRef}
+                  onChange={token => setCaptchaToken(token)}
+                />
+              </div>
+            ) : null}
             <button
               type="submit"
               disabled={loading}
