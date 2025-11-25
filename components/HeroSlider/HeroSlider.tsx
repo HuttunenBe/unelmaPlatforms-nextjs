@@ -81,20 +81,36 @@ export default function HeroSlider() {
       {/* CARD + ARROWS */}
       <div className="relative w-full max-w-5xl">
         {/* Dark card */}
-        <div className="bg-[#062133] text-white rounded-[2rem] flex items-stretch overflow-hidden pt-10 pb-10 pr-10 pl-10 md:pl-52 h-[260px] md:h-[280px]">
+        <div
+          className="
+    relative bg-primary-shade-70 text-white rounded-4xl
+    md:max-w-none mx-auto
+    flex flex-col md:flex-row
+    items-center md:items-stretch
+    pt-10 pb-10 px-6 md:pr-10 md:pl-52
+    w-[800px] h-auto md:h-[260px]
+  "
+        >
           {/* Image */}
-          <div className="absolute left-6 md:left-10 top-1/2 -translate-y-1/2 w-52 h-64 md:w-72 md:h-80 rounded-[2rem] overflow-hidden shadow-xl">
+          <div
+            className="
+    w-48 h-48 mx-auto mb-6
+    rounded-[2rem] overflow-hidden shadow-xl
+    md:absolute md:left-10 md:top-1/2 md:-translate-y-1/2
+    md:w-72 md:h-80
+  "
+          >
             <Image
               src={active.image}
               alt={active.name}
               width={400}
               height={400}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transform scale-[1.5]"
             />
           </div>
 
           {/* Text content */}
-          <div className="ml-0 mt-72 md:mt-0 md:ml-40 flex flex-col justify-center">
+          <div className="ml-0 mt-6 md:mt-0 md:ml-40 flex flex-col justify-center">
             <p className="text-sm md:text-base leading-relaxed mb-6">
               {active.quote}
             </p>

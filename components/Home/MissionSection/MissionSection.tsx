@@ -20,7 +20,7 @@ export default function MissionSection() {
           </div>
 
           {/* 2. Text Content (Right Column on Desktop) */}
-          <div className="flex flex-col items-start ">
+          <div className="flex flex-col items-center md:items-start">
             <h2 className="text-3xl text-gray-900 mb-6">
               With a bland of creativity, innovation and strategy
             </h2>
