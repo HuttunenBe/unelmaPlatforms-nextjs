@@ -13,21 +13,8 @@ module.exports = {
     extend: {
       // 2. EXTENSIONS: This is where you add custom colors, fonts, etc.
       // Example: Adding a custom shade for your brand
-      colors: {
-        primary: {
-          DEFAULT: 'var(--primary)',
-          'shade-20': 'var(--primary-shade-20)',
-          'shade-70': 'var(--primary-shade-70)',
-        },
-        white: {
-          DEFAULT: 'var(--white-default)',
-        },
-        black: {
-          DEFAULT: 'var(--black-default)',
-        },
-      },
-      fontFamily: {
-        sans: ['var(--font-rubik)', 'sans-serif'],
+      backgroundImage: {
+        'nav-bg': "url('/home-page/navigation-bg.jpg')",
       },
     },
   }, */
