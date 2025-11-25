@@ -5,10 +5,12 @@ export function validateContact(formData: ContactFormValues): string | null {
   const name = (formData.name || '').trim();
   const message = (formData.message || '').trim();
   const phone = (formData.phone || '').trim();
+  const captchaToken = formData.captchaToken;
 
   if (!name) return 'Name is required.';
   if (!email) return 'Email is required.';
   if (!message) return 'Message is required.';
+  if (!captchaToken) return 'Please complete the CAPTCHA.';
 
   if (name.length < 2) return 'Name must be over 2 characters.';
   if (name.length > 60) return 'Name must be under 60 characters.';
