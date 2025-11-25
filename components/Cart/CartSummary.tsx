@@ -41,7 +41,7 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
 
         <PriceLine label="Tax (24%)" value={`$${tax.toFixed(2)}`} />
 
-        <PriceLine label="Delivery" value="🤔🤔🤔" />
+        {/* <PriceLine label="Delivery" value="🤔🤔🤔" /> */}
 
         <div className="border-t pt-4 border-[rgba(13,37,53,0.08)]">
           <div
@@ -57,7 +57,7 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
         </div>
       </div>
 
-      <CheckoutButton />
+      <CheckoutButton/>
 
       <div
         className="

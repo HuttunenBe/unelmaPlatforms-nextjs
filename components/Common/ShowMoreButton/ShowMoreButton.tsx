@@ -20,9 +20,10 @@ export default function ShowMoreButton({ data }: ShowMoreButtonProps) {
           <p>{blog.author?.name}</p>
           <p>
             Date:{' '}
-            {blog.publishedDate
-              ? blog.publishedDate.toLocaleDateString()
-              : 'No date found'}
+            {blog.publishedAt
+  ? new Date(blog.publishedAt).toLocaleDateString()   
+  : 'No date found'}
+
           </p>
         </div>
       ))}{' '}

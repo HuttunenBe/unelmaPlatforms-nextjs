@@ -31,7 +31,7 @@ export default function ProductHeader({ product }: { product: Product }) {
           image: imageUrl,
         })
       );
-      showSuccessMessage("Item added to cart!", "", '<a style="color: #2a7db1; font-size: 1.2rem" href="/cart">View cart</a>')
+      showSuccessMessage("Item added to cart!", "", '<a style="color: #0d2535; font-size: 1.2rem" href="/cart">View cart</a>')
     } catch {
       showErrorMessage("Something went wrong!")
     }
@@ -58,7 +58,7 @@ export default function ProductHeader({ product }: { product: Product }) {
         <h1
           className="
             text-3xl sm:text-4xl font-bold 
-            text-(--primary-shade-70) 
+            text-primary-shade-70
             leading-tight mb-4
           "
         >
@@ -68,7 +68,7 @@ export default function ProductHeader({ product }: { product: Product }) {
         {product.shortDescription && (
           <p
             className="
-              text-(--primary-shade-20) 
+              text-primary-shade-20
               leading-relaxed text-base sm:text-lg 
               mb-6
             "
@@ -81,7 +81,7 @@ export default function ProductHeader({ product }: { product: Product }) {
           className="
             text-2xl sm:text-3xl 
             font-semibold 
-            text-(--primary)
+            text-primary
             mb-8
           "
         >
@@ -94,10 +94,9 @@ export default function ProductHeader({ product }: { product: Product }) {
             w-full sm:w-auto
             px-8 py-4 rounded-xl 
             text-white font-semibold text-lg
-            bg-(--primary) hover:bg-(--primary-shade-20)
+            bg-primary hover:bg-primary-shade-20
             transition-transform duration-200
             hover:scale-[1.02] active:scale-[0.97]
-            shadow-[0_12px_32px_rgba(42,125,177,0.30)]
           "
         >
           Add to Cart →

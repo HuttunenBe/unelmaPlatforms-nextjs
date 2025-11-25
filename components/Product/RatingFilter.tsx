@@ -31,7 +31,7 @@ export default function RatingChipFilter({
           ${baseClasses}
           ${
             initialRating === 0
-              ? "bg-[#0E2839] text-white border-[#0E2839]"
+              ? "bg-primary text-white border-[#0E2839]"
               : "bg-white text-[#8E8B8B] border-gray-300 hover:bg-[#0E2839]/10"
           }
         `}
@@ -51,7 +51,7 @@ export default function RatingChipFilter({
               ${baseClasses}
               ${
                 isActive
-                  ? "bg-[#0E2839] text-white border-[#0E2839]"
+                  ? "bg-primary text-white border-[#0E2839]"
                   : "bg-white text-[#8E8B8B] border-gray-300 hover:bg-[#0E2839]/10"
               }
             `}

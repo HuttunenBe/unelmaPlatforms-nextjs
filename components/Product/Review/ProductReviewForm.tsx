@@ -141,7 +141,7 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
                 ${
                   (hoverRating || rating) >= star
                     ? 'text-[gold] fill-[gold]'
-                    : 'text-(--primary-shade-20)/40'
+                    : 'text-primary-shade-20/40'
                 }
               `}
             />
@@ -154,9 +154,9 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
           w-full p-3.5 text-sm
           bg-gray-50 rounded-xl
           border border-[rgba(13,37,53,0.10)]
-          text-(--primary-shade-70)
-          placeholder-(--primary-shade-20)/60
-          focus:outline-none focus:ring-2 focus:ring-(--primary)
+          text-primary-shade-70
+          placeholder-primary-shade-20/60
+          focus:outline-none focus:ring-2 focus:ring-primary
           transition
           mb-5
         "
@@ -177,10 +177,9 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
         className="
           px-7 py-3 w-full sm:w-auto
           rounded-xl text-white font-semibold text-sm sm:text-base
-          bg-(--primary) hover:bg-(--primary-shade-20)
+          bg-primary hover:bg-primary-shade-20
           transition-transform duration-200
           hover:scale-[1.02] active:scale-[0.97]
-          shadow-[0_14px_28px_rgba(42,125,177,0.30)]
         "
       >
         Submit Review

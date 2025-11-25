@@ -57,7 +57,7 @@ export default function SearchBar({
         type="submit"
         className="
           w-10 sm:w-auto px-3 sm:px-4 py-2 
-          bg-[#0E2839] text-white flex items-center justify-center
+          bg-primary text-white flex items-center justify-center
           hover:bg-[#0B1F2C] transition cursor-pointer
         "
         aria-label="Search"

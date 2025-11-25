@@ -12,15 +12,22 @@ export default function BlogTagHeader({
   if (!selectedTag) return null;
 
   return (
-    <div className="text-center mb-8">
-      <h1 className="text-3xl font-bold mb-3 text-gray-800">
+    <div className="text-center mb-10">
+      <h1 className="text-3xl font-bold mb-3 text-primary-shade-70">
         Showing blogs for tag:{" "}
-        <span className="text-blue-600">#{selectedTag}</span>
+        <span className="text-primary">#{selectedTag}</span>
       </h1>
 
       <button
         onClick={onBackToAll}
-        className="text-blue-700 underline hover:text-blue-800 transition text-sm cursor-pointer"
+        className="
+          text-primary-shade-20 
+          hover:text-primary
+          underline 
+          underline-offset-4
+          transition-colors
+          text-sm
+        "
       >
         ← Back to all blogs
       </button>

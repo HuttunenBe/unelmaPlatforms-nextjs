@@ -13,7 +13,7 @@ export default function MissionSection() {
             {/* Image Boxes Stacked Here - Use w-full to make them stretch horizontally */}
             <Image
               src="/mission/mission.png"
-              width={857}
+              width={857} 
               height={949}
               alt="Mission image"
             />
