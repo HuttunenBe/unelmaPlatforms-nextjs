@@ -47,14 +47,12 @@ export default function LoginForm() {
     <div
       className="
         w-full max-w-md 
-        bg-[#0e2839] text-white 
+        bg-primary-shade-70 text-white 
         rounded-xl shadow-lg
         p-6 sm:p-8 md:p-10 
       "
     >
-
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-5">
-
         <div>
           <label htmlFor="username" className="text-sm text-gray-200">
             Username
@@ -102,18 +100,62 @@ export default function LoginForm() {
           type="submit"
           disabled={loading}
           className="
-            w-full py-3 px-5 
-            bg-primary text-white font-semibold 
-            rounded-lg hover:bg-[#256c9d] 
-            transition flex justify-center
-          "
+    relative w-full py-3 px-5 
+    bg-primary text-white font-semibold rounded-lg 
+    border-2 border-transparent 
+    overflow-hidden 
+    transition-colors duration-300 ease-out 
+    hover:border-transparent 
+    group
+    disabled:opacity-60 disabled:cursor-not-allowed
+  "
         >
-          {loading ? <LoadingSpinner size="small" color="#fff" /> : 'Sign In'}
+          {loading && (
+            <span className="flex justify-center items-center">
+              <LoadingSpinner size="small" color="#fff" />
+            </span>
+          )}
+          {!loading && (
+            <>
+              <span
+                className="
+          absolute inset-0 flex items-center justify-center 
+          w-full h-full text-white bg-primary 
+          transform -translate-x-full 
+          transition-transform duration-300 ease-out 
+          group-hover:translate-x-0
+        "
+              >
+                <svg
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  />
+                </svg>
+              </span>
+              <span
+                className="
+          absolute inset-0 flex items-center justify-center 
+          text-white 
+          transition-transform duration-300 ease-out 
+          transform group-hover:translate-x-full
+        "
+              >
+                Sign In
+              </span>
+              <span className="invisible">Sign In</span>
+            </>
+          )}
         </button>
 
-        {error && (
-          <p className="text-red-400 text-center text-sm">{error}</p>
-        )}
+        {error && <p className="text-red-400 text-center text-sm">{error}</p>}
       </form>
 
       <div className="mt-6 flex flex-col items-center text-sm text-gray-300 gap-1">
