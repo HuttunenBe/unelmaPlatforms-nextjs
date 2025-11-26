@@ -33,9 +33,10 @@ const AiMachineLearningPage = () => {
       >
         &larr; Back to Services
       </button>{' '}
-      {/*This button can be removed */}
-      <h2 className="text-black">Have Query ?</h2>
-      <ContactForm />
+      <h2 className="text-2xl font-semibold text-black mb-4">Have a Query?</h2>
+      <div className="mb-10">
+        <ContactForm />
+      </div>
     </main>
   );
 };

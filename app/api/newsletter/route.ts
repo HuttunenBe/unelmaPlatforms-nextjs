@@ -8,11 +8,12 @@ import ratelimit from '@/lib/security/rateLimit';
 
 const subscribeHandler = async (req: Request) => {
   try {
-    const body: NewsletterFormValues & { unelma?: string; timeStamp?: string } =
-      await req.json();
-    const { name = '', email = '', source = '' } = body;
-
-    if (body.unelma) return new Response(null, { status: 204 });
+    const body: NewsletterFormValues & {
+      homepage?: string;
+      timeStamp?: string;
+    } = await req.json();
+    const { name = '', email, source = '', preferences = [] } = body;
+    if (body.homepage) return new Response(null, { status: 204 });
 
     const error = validateNewsletter(body);
     if (error) {
@@ -84,10 +85,11 @@ const subscribeHandler = async (req: Request) => {
           body: JSON.stringify({
             EMAIL: email,
             NAME: name,
-            SOURCE: source, // check
+            FIND: source, // check
             //FIND: source
             list_uid: listUid,
             status: 'subscribed',
+            PREFERENCE: preferences,
           }),
         },
       );

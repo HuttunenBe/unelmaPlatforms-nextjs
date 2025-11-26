@@ -108,6 +108,7 @@ export default function ContactForm() {
           rounded-2xl shadow-sm 
           p-8 sm:p-10 
           space-y-6
+          mb-10
         "
         >
           <fieldset disabled={loading} className="flex flex-col gap-4">
