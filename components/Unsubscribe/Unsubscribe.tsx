@@ -27,10 +27,10 @@ export default function Unsubscribe() {
       email: formValues.email.trim().toLowerCase(),
     };
 
-    /*const formEntries = Object.fromEntries(
+    const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
-    if ((formEntries['unelma'] || '').toString().trim()) return;*/
+    if ((formEntries['unelma'] || '').toString().trim()) return;
 
     const errorMessage = validateUnSubscribe(cleanedEmail);
     if (errorMessage) {
@@ -103,13 +103,6 @@ export default function Unsubscribe() {
               type="hidden"
               name="unelma"
               style={{ display: 'none' }}
-              autoComplete="off"
-             tabIndex={-1}
-            ></input>
-            <input
-              type="hidden"
-              name="ts"
-              value={Date.now()}
               autoComplete="off"
               tabIndex={-1}
             ></input>
