@@ -1,50 +1,63 @@
-import { headers } from 'next/headers'
-import { NextResponse } from 'next/server'
 import { STRIPE_API_VERSION } from "@/lib/constants";
-import { Stripe } from 'stripe';
+import { headers } from "next/headers";
+import { NextResponse } from "next/server";
+import Stripe from "stripe";
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  throw new Error("Missing STRIPE_SECRET_KEY");
-}
-
-if (!process.env.STRIPE_WEBHOOK_SECRET) {
-  throw new Error("Missing STRIPE_WEBHOOK_SECRET");
-}
-
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
   apiVersion: STRIPE_API_VERSION,
 });
 
-const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
+const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET!;
 
+export async function POST(req: Request) {
+  const body = await req.text();
+  const sig = (await headers()).get("stripe-signature");
 
-export async function POST(request: Request) {
-  const body = await request.text()
-  const signature = (await headers()).get('stripe-signature')
-
-  if (!signature) {
-    throw new Error("Missing or invalid signature.")
-  }
-  
   let event;
+
   try {
-    event = stripe.webhooks.constructEvent(body, signature, endpointSecret);
-  } catch (error) {
-    console.error(error)
+    event = stripe.webhooks.constructEvent(body, sig!, endpointSecret);
+  } catch (err) {
+    console.error("Webhook signature verification failed:", err);
+    return new NextResponse(
+      `Webhook Error: ${err instanceof Error ? err.message : String(err)}`,
+      { status: 400 }
+    );
   }
 
-  if (!event) {
-    throw new Error("Error constructing Stripe event.")
+  if (event.type === "checkout.session.completed") {
+    try {
+      const session = event.data.object as Stripe.Checkout.Session;
+
+      const lineItems = await stripe.checkout.sessions.listLineItems(session.id);
+
+      const response = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/orders`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          data: {
+            stripeId: session.id,
+            amountTotal: session.amount_total,
+            currency: session.currency,
+           orderStatus: session.payment_status,
+            customerEmail: session.customer_details?.email,
+            items: lineItems.data,
+          },
+        }),
+      });
+
+      if (!response.ok) {
+        console.error("Failed to save order to Strapi:", await response.text());
+      } else {
+        console.log("Order saved to Strapi");
+      }
+    } catch (error) {
+      console.error("Webhook processing failed:", error);
+    }
   }
-  switch (event.type) {
-    case "checkout.session.completed":
-      console.log("We are sending email with some info!")
-      break;
-    default:
-      console.log(`Unhandled event type: ${event.type}`);
-    
-  }
-  return new NextResponse(JSON.stringify({ received: true }), {
-    status: 200,
-  })
+
+  return NextResponse.json({ received: true });
 }
