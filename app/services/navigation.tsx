@@ -11,7 +11,7 @@ const Navigation: FC = () => {
     { name: 'Web Design', path: '/products' },
   ];
 
-  return (
+  return ( 
     <nav className="bg-gray-100 px-6 py-4 shadow-md mb-5">
       <ul className="flex justify-center space-x-8">
         {navLinks.map(link => (
