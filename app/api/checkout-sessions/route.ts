@@ -20,21 +20,25 @@ export async function POST(request: NextRequest) {
 
     // mapping items from cart to what stripe expects
     const lineItems = cartItems.map((item: CartItem) => {
+      const basePrice = item.price; // eur
+      const finalPrice = basePrice * 1.24;
+      const unitAmount = Math.round(finalPrice * 100);
+
       return {
         price_data: {
-          currency: "usd",
+          currency: "eur",
           product_data: {
-            name: item.title
+            name: item.title,
           },
-          unit_amount: Number((item.price * 0.24).toFixed(2)) * 100 + Number((item.price).toFixed(2)) * 100
+          unit_amount: unitAmount,
         },
-        quantity: item.quantity
-      }
-    })
+        quantity: item.quantity,
+      };
+    });
 
     // creating stripe session
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ["card"],
+      payment_method_types: ["card", "paypal", "mobilepay"],
       line_items: lineItems,
       mode: "payment",
       success_url: `${request.nextUrl.origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
