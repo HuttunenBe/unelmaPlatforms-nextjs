@@ -11,7 +11,6 @@ export async function POST(request: NextRequest) {
   try {
     // getting items and email from request body
     const body = await request.json()
-    console.log("body is", body)
 
     const {email, cartItems} = body
 
@@ -23,7 +22,7 @@ export async function POST(request: NextRequest) {
           product_data: {
             name: item.title
           },
-          unit_amount: Number(item.price.toFixed(2)) * 100
+          unit_amount: Number((item.price * 0.24).toFixed(2)) * 100 + Number((item.price).toFixed(2)) * 100
         },
         quantity: item.quantity
       }
@@ -36,9 +35,8 @@ export async function POST(request: NextRequest) {
       mode: "payment",
       success_url: `${request.nextUrl.origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${request.nextUrl.origin}/cancel-payment`,
-      customer_email: email
+      customer_email: email,
     })
-    console.log("session is", session)
     if (!session.url) {
       return
     }

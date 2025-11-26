@@ -14,13 +14,7 @@ export default function CheckoutButton() {
   const items = useSelector((state: RootState) => state.cart.items);
   const [loading, setLoading] = useState(false)
 
-  console.log(items)
-
   const handleCheckout = async () => {
-     if (!session) {
-      signIn(undefined, { callbackUrl: "/cart" });
-      return;
-    }
     try {
       setLoading(true)
       const response = await fetch("/api/checkout-sessions", {
@@ -28,11 +22,13 @@ export default function CheckoutButton() {
         headers: { "Content-type": "application/json" },
         body: JSON.stringify({
           cartItems: items,
-          email: session.user?.email
+          email: session?.user?.email
         })
       })
       const data = await response.json()
-      router.push(data.url)
+      if (!session) {
+        signIn(undefined, { callbackUrl: data.url });
+      } else router.push(data.url)
     } catch (error) {
       console.error(error)
       showErrorMessage("Something went wrong")
