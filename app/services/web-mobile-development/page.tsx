@@ -1,5 +1,6 @@
 'use client';
 import { useRouter } from 'next/navigation';
+import ContactForm from '@/components/ContactPage/ContactForm/ContactForm';
 
 const WebMobileDevelopmentPage = () => {
   const router = useRouter();
@@ -33,7 +34,7 @@ const WebMobileDevelopmentPage = () => {
       >
         &larr; Back to Services
       </button>
-      {/*This button can be removed */}
+      <ContactForm />
     </main>
   );
 };
