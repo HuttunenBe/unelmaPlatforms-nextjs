@@ -21,6 +21,14 @@ const routeHandler = async (req: Request) => {
       });
     }
 
+    const captchaResult = await verifyCaptcha(body.captchaToken);
+
+    if (!captchaResult.success) {
+      return new Response(JSON.stringify({ error: captchaResult.error }), {
+        status: 400,
+      });
+    }
+
     const error = validateContact(body);
     if (error) {
       return new Response(JSON.stringify({ error }), { status: 400 });
