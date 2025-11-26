@@ -85,7 +85,7 @@ export default function ProductHeader({ product }: { product: Product }) {
             mb-8
           "
         >
-          {product.price ? `$${product.price}` : "Price not available"}
+          {product.price ? `€${product.price}` : "Price not available"}
         </p>
 
         <button
