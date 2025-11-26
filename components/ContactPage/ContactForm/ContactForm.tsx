@@ -49,6 +49,7 @@ export default function ContactForm() {
         : null,
       message: (formValues.message || '').trim(),
       captchaToken: captchaToken,
+      unelma: '',
     };
 
     const formEntries = Object.fromEntries(
@@ -98,9 +99,6 @@ export default function ContactForm() {
   return (
     <section className="  pt-2">
       <div className="max-w-md mx-auto ">
-        <h2 className=" text-center text-3xl font-semibold text-gray-800 mb-10 mt-10">
-          Keep In Touch
-        </h2>
         <form
           onSubmit={onSubmit}
           aria-busy={loading}
@@ -120,13 +118,6 @@ export default function ContactForm() {
               tabIndex={-1}
               autoComplete="off"
             />
-            <input
-              type="hidden"
-              name="ts"
-              value={Date.now()}
-              autoComplete="off"
-              tabIndex={-1}
-            ></input>
 
             <label htmlFor="contactName" className=" text-gray-900">
               Your Name

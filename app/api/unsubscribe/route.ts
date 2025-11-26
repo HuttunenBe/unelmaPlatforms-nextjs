@@ -1,17 +1,14 @@
 import { validateUnSubscribe } from '@/lib/unsubscribeValidation';
 import { NewsletterFormValues, UserResponse } from '@/types/contact.types';
 import ratelimit from '@/lib/security/rateLimit';
-//import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
 
 const unsubscribeHandler = async (req: Request) => {
   try {
-    const body: NewsletterFormValues & { website?: string, timeStamp?: string } = await req.json();
+    const body: NewsletterFormValues & { unelma?: string; timeStamp?: string } =
+      await req.json();
     const { email = '' } = body;
-    if (body.website) return new Response(null, { status: 204 });
 
-     /*   if (!checkHoneypotTimestamp(body.timeStamp)) {
-      return new Response(null, { status: 204 });
-    }*/
+    if (body.unelma) return new Response(null, { status: 204 });
 
     const error = validateUnSubscribe(body);
     if (error) {
