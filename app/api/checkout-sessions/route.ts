@@ -1,11 +1,11 @@
 import Stripe from "stripe";
 import { NextRequest } from 'next/server'
 import { CartItem } from "@/lib/features/cart/cartSlice";
+import { STRIPE_API_VERSION } from "@/lib/constants";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", {
-  apiVersion: "2025-11-17.clover",
+  apiVersion: STRIPE_API_VERSION,
 });
-
 
 export async function POST(request: NextRequest) {
   try {
@@ -34,10 +34,11 @@ export async function POST(request: NextRequest) {
       payment_method_types: ["card"],
       line_items: lineItems,
       mode: "payment",
-      success_url: `${request.nextUrl.origin}/payment-success`,
+      success_url: `${request.nextUrl.origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${request.nextUrl.origin}/cancel-payment`,
       customer_email: email
     })
+    console.log("session is", session)
     if (!session.url) {
       return
     }

@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 export default function MissionSection() {
   return (
-    <section className="w-full h-screen bg-white flex flex-col items center">
+    <section className="w-full bg-white flex flex-col items center">
       <div className="w-full max-w-6xl mx-auto my-auto py-10 px-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="flex flex-col gap-4 items-start">
