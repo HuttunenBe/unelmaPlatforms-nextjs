@@ -30,13 +30,14 @@ export default function NewsletterForm() {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
       source: (formValues.source || '').trim() || null,
+      unelma: '',
     };
 
-    /*const formEntries = Object.fromEntries(
+    const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
     if ((formEntries['unelma'] || '').toString().trim()) return;
-*/
+
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
     if (errorMessage) {
       setError(errorMessage);
@@ -106,13 +107,6 @@ export default function NewsletterForm() {
                   tabIndex={-1}
                   autoComplete="off"
                 />
-                <input
-                  type="hidden"
-                  name="ts"
-                  value={Date.now()}
-                  autoComplete="off"
-                  tabIndex={-1}
-                ></input>
                 <label htmlFor="newsletterName" className="text-white text-sm">
                   Full Name{' '}
                   <span className="text-gray-400 text-sm">(optional)</span>
