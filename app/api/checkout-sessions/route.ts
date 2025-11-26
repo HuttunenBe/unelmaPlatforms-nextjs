@@ -3,7 +3,11 @@ import { NextRequest } from 'next/server'
 import { CartItem } from "@/lib/features/cart/cartSlice";
 import { STRIPE_API_VERSION } from "@/lib/constants";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", {
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error("Missing STRIPE_SECRET_KEY");
+}
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
   apiVersion: STRIPE_API_VERSION,
 });
 

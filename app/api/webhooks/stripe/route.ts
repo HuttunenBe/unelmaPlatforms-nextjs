@@ -3,11 +3,19 @@ import { NextResponse } from 'next/server'
 import { STRIPE_API_VERSION } from "@/lib/constants";
 import { Stripe } from 'stripe';
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", {
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error("Missing STRIPE_SECRET_KEY");
+}
+
+if (!process.env.STRIPE_WEBHOOK_SECRET) {
+  throw new Error("Missing STRIPE_WEBHOOK_SECRET");
+}
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
   apiVersion: STRIPE_API_VERSION,
 });
 
-const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET ?? "";
+const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
 
 export async function POST(request: Request) {
