@@ -27,7 +27,7 @@ export default function OrderSummary({
 
         <p>
           <span className="font-semibold">Total Amount:</span>{" "}
-          ${(session.amount_total! / 100).toFixed(2)}
+          €{(session.amount_total! / 100).toFixed(2)}
         </p>
       </div>
 
@@ -50,7 +50,7 @@ export default function OrderSummary({
                 Quantity: {item.quantity}
               </p>
               <p className="text-primary-shade-20 text-sm sm:text-base">
-                Price: ${(item.amount_total / 100).toFixed(2)}
+                Price: €{(item.amount_total / 100).toFixed(2)}
               </p>
             </div>
           ))}
