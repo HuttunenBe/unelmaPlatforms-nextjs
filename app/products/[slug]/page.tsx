@@ -1,8 +1,9 @@
-import { getProductBySlug } from "@/lib/strapi/products";
+import { getProductBySlug, getPurchaseStatus } from "@/lib/strapi/products";
 import ProductReviewSection from "@/components/Product/Review/ProductReviewSection";
 import ProductHeader from "@/components/Product/ProductPage/ProductHeader";
 import ProductDetails from "@/components/Product/ProductPage/ProductDetails";
 import RelatedProducts from "@/components/Product/ProductPage/RelatedProducts";
+
 
 export default async function ProductPage({
   params,
@@ -11,6 +12,8 @@ export default async function ProductPage({
 }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
+  const purchaseInfo = await getPurchaseStatus(product.id);
+
 
   if (!product)
     return <p className="text-center text-gray-600 m-10">Product not found</p>;
@@ -19,7 +22,10 @@ export default async function ProductPage({
     <div className="max-w-6xl mx-auto px-6 py-12">
       <ProductHeader product={product} />
       <ProductDetails product={product} />
-      <ProductReviewSection product={product} />
+      <ProductReviewSection 
+        product={product} 
+        purchaseInfo={purchaseInfo} 
+      />
       {/* commented out for sprint review, because is not properly implemented yet */}
       {/* <RelatedProducts currentProductId={product.id} /> */}
     </div>
