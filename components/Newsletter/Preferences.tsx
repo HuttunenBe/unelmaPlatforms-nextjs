@@ -116,4 +116,4 @@ export default function Preferences({ email, currentPreferences = [] }: Preferen
     </section>
   );
 }
-*/
+*/ 

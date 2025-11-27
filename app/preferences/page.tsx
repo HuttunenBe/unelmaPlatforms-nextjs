@@ -20,4 +20,4 @@ export default function PreferencesPage() {
       {email && <Preferences email={email} />}
     </div>
   );
-}*/
+}*/ 
