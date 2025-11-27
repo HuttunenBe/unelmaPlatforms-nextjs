@@ -42,7 +42,7 @@ export default function CartItemsSection({
         <p className="text-sm text-primary-shade-20 opacity-90">
           {items.length} item{items.length > 1 ? "s" : ""} • Subtotal{" "}
           <span className="font-semibold text-primary-shade-70">
-            ${subtotal.toFixed(2)}
+            €{subtotal.toFixed(2)}
           </span>
         </p>
       </div>

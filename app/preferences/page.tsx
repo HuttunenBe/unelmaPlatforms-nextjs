@@ -1,4 +1,4 @@
-'use client';
+/*'use client';
 import { useState } from 'react';
 import Preferences from '@/components/Newsletter/Preferences';
 
@@ -20,4 +20,4 @@ export default function PreferencesPage() {
       {email && <Preferences email={email} />}
     </div>
   );
-}
+}*/

@@ -1,4 +1,4 @@
-import {
+/*import {
   NewsletterFormValues,
   UserResponse,
   ResponseMessage,
@@ -89,3 +89,4 @@ export const PATCH: (req: Request) => Promise<Response> = ratelimit(
   10,
   60_000,
 )(updatePreferencesHandler);
+*/

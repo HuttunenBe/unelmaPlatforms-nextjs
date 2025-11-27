@@ -31,7 +31,7 @@ export default function MobileCheckoutBar({ total }: Props) {
             Total
           </span>
           <span className="text-lg font-semibold text-primary-shade-70">
-            ${total.toFixed(2)}
+            €{total.toFixed(2)}
           </span>
         </div>
 

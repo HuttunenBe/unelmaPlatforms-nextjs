@@ -1,4 +1,4 @@
-'use client';
+/*'use client';
 import { useState } from 'react';
 import LoadingSpinner from '../Common/LoadingSpinner/LoadingSpinner';
 import { showSuccessMessage, showErrorMessage } from '../Common/SweetAlert/SweetAlert';
@@ -116,3 +116,4 @@ export default function Preferences({ email, currentPreferences = [] }: Preferen
     </section>
   );
 }
+*/

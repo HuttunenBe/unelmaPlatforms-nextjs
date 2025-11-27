@@ -65,7 +65,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
     <div className="mt-auto space-y-2">
       <p className="text-base font-bold text-(--primary-shade-70)">
-        ${product.price}
+        €{product.price}
       </p>
 
       <p className="text-sm text-gray-600 flex gap-1">

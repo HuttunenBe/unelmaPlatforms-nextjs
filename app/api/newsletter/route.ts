@@ -89,7 +89,8 @@ const subscribeHandler = async (req: Request) => {
             FIND: source, // check
             //FIND: source
             list_uid: listUid,
-            status: 'unconfirmed',
+            //status: 'unconfirmed',
+            status: 'subscribed',
             //PREFERENCE: preferences,
           }),
         },
