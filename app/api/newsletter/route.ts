@@ -12,7 +12,7 @@ const subscribeHandler = async (req: Request) => {
       homepage?: string;
       timeStamp?: string;
     } = await req.json();
-    const { name = '', email, source = '', preferences = [] } = body;
+    const { name = '', email, source = '', /*preferences = [] */} = body;
     if (body.homepage) return new Response(null, { status: 204 });
 
     const error = validateNewsletter(body);
@@ -89,7 +89,7 @@ const subscribeHandler = async (req: Request) => {
             //FIND: source
             list_uid: listUid,
             status: 'subscribed',
-            PREFERENCE: preferences,
+            //PREFERENCE: preferences,
           }),
         },
       );

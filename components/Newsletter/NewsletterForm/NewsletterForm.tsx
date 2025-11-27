@@ -9,7 +9,7 @@ import { NewsletterFormValues } from '@/types/contact.types';
 import { validateNewsletter } from '@/lib/newsletterValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
 import { ErrorMessage } from '@/types/contact.types';
-import Swal from 'sweetalert2';
+// import Swal from 'sweetalert2';
 
 export default function NewsletterForm() {
   const [loading, setLoading] = useState(false);
@@ -32,9 +32,9 @@ export default function NewsletterForm() {
       email: (formValues.email || '').trim().toLowerCase(),
       source: (formValues.source || '').trim() || null,
       unelma: '',
-      preferences: (formValues.preferences ?? []).length
+      /*preferences: (formValues.preferences ?? []).length
         ? formValues.preferences
-        : ['All'],
+        : ['All'],*/
     };
 
     const formEntries = Object.fromEntries(
@@ -49,7 +49,7 @@ export default function NewsletterForm() {
       return;
     }
 
-    const { value: selected } = await Swal.fire({
+  /*  const { value: selected } = await Swal.fire({
       title: 'Choose your newsletter topics',
       html: `
     <div class="flex flex-col gap-4 text-left text-gray-800">
@@ -93,7 +93,7 @@ export default function NewsletterForm() {
 
     if (!selected) return;
 
-    cleanedNewsletterValues.preferences = selected;
+    cleanedNewsletterValues.preferences = selected;*/
 
     setLoading(true);
 
