@@ -31,23 +31,43 @@ export async function POST(req: Request) {
 
       const lineItems = await stripe.checkout.sessions.listLineItems(session.id);
 
-      const response = await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/orders`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          data: {
-            stripeId: session.id,
-            amountTotal: session.amount_total,
-            currency: session.currency,
-           orderStatus: session.payment_status,
-            customerEmail: session.customer_details?.email,
-            items: lineItems.data,
+      const userId = session.metadata?.userId;
+      const productIds = session.metadata?.productIds;
+
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/orders`,
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+            "Content-Type": "application/json",
           },
-        }),
-      });
+          body: JSON.stringify({
+            data: {
+              stripeId: session.id,
+              amountTotal: session.amount_total ? session.amount_total / 100 : 0,
+              currency: session.currency,
+              orderStatus: session.payment_status,
+              customerEmail: session.customer_details?.email,
+              items: lineItems.data,
+
+              ...(userId && {
+                users_permissions_user: {
+                  connect: [{ id: Number(userId) }],
+                },
+              }),
+
+              ...(productIds && {
+                products: {
+                  connect: productIds
+                    .split(",")
+                    .map((id) => ({ id: Number(id) })),
+                },
+              }),
+            },
+          }),
+        }
+      );
 
       if (!response.ok) {
         console.error("Failed to save order to Strapi:", await response.text());
