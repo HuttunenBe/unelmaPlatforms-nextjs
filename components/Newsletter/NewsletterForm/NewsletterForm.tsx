@@ -90,8 +90,8 @@ export default function NewsletterForm() {
         ).map(checkbox => checkbox.value);
       },
     });
-
-    if (!selected) return;
+*/
+  /*  if (!selected) return;
 
     cleanedNewsletterValues.preferences = selected;*/
 
