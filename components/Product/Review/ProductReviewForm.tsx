@@ -20,7 +20,7 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
   const [error, setError] = useState<ErrorMessage>(null);
 
   const [reviewValues, setReviewValues] = useState<ProductReviewValues>({
-    //productId: product.id,
+    productId: product.id,
     title: product.title,
     rating,
     review: '',
@@ -33,7 +33,7 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
     setError(null);
 
     const cleanedReview = {
-      // productId: product.id,
+      productId: product.id,
       title: (product.title || '').trim(),
       rating: rating,
       review: reviewValues.review || ''.trim(),
