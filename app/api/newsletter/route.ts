@@ -4,7 +4,7 @@ import {
   UserResponse,
   ResponseMessage,
 } from '@/types/contact.types';
-//import ratelimit from '@/lib/security/rateLimit';
+import ratelimit from '@/lib/security/rateLimit';
 
 const subscribeHandler = async (req: Request) => {
   try {
@@ -126,10 +126,10 @@ const subscribeHandler = async (req: Request) => {
   }
 };
 
-/*export const POST: (req: Request) => Promise<Response> = ratelimit(
+export const POST: (req: Request) => Promise<Response> = ratelimit(
   10,
   60_000,
-)(subscribeHandler);*/
+)(subscribeHandler);
 
-export const POST = subscribeHandler;
+//export const POST = subscribeHandler;
 
