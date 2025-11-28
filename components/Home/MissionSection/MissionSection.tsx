@@ -2,18 +2,23 @@ import Image from 'next/image';
 
 export default function MissionSection() {
   return (
-    <section className="w-full bg-white flex flex-col items center">
-      <div className="w-full max-w-6xl mx-auto my-auto py-10 px-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+    <section className="w-full bg-white flex flex-col items-center">
+      <div className="w-full mx-auto max-w-screen-2xl px-4 md:px-8 lg:px-12 py-16">
+        <h2 className="mb-12 text-center text-black text-3xl sm:text-4xl font-semibold">
+          Our Mission
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-16 items-center">
           <div className="flex flex-col gap-4 items-start">
             <Image
               src="/mission/mission.png"
               width={857}
               height={949}
               alt="Mission image"
+              className="w-full h-auto"
             />
           </div>
-          <div className="flex flex-col items-center md:items-start">
+
+          <div className="flex flex-col items-center md:items-start md:pl-6 lg:pl-8">
             <h2 className="text-3xl text-gray-900 mb-6">
               With a bland of creativity, innovation and strategy
             </h2>

@@ -6,7 +6,7 @@ export default function UserSliderSection() {
     <section className="w-full bg-white flex flex-col items-center py-20">
       {/* Centering Wrapper: Max-Width, Centering, Padding */}
       <div className="w-full max-w-6xl mx-auto px-10 flex flex-col items-center text-center">
-        <h2 className="text-4xl font-normal text-gray-900 mb-20">
+        <h2 className="text-4xl font-semibold text-gray-900 mb-20">
           Our happy clients
         </h2>
 
