@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { FC } from 'react';
 
-
 const Navigation: FC = () => {
   const navLinks = [
     { name: 'Mobile Apps', path: '/home' },
@@ -11,15 +10,16 @@ const Navigation: FC = () => {
     { name: 'Web Developer', path: '/career' },
     { name: 'Web Design', path: '/products' },
   ];
- return (
+
+  return (
     <div>
-      <nav className="bg-gray-100/80 backdrop-blur-md px-8 py-4 rounded-xl shadow-lg mb-10">
-        <ul className="flex justify-center space-x-10">
+      <nav className="bg-blue-100/90 rounded-xl px-6 py-6  shadow-lg mb-10 max-w-md mx-auto">
+        <ul className="flex flex-col gap-4 md:flex-row md:space-x-10 md:justify-center  ">
           {navLinks.map(link => (
             <li key={link.path}>
               <Link
                 href={link.path}
-                className="text-gray-800 font-medium hover:text-blue-600 transition-colors"
+                className=" text-black block md:text-left font-medium text-center "
               >
                 {link.name}
               </Link>
@@ -27,7 +27,6 @@ const Navigation: FC = () => {
           ))}
         </ul>
       </nav>
-   
     </div>
   );
 };
