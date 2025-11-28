@@ -5,7 +5,7 @@ declare module "next-auth" {
     jwt?: string;
     provider?: string;
     user?: {
-      id?: string | number;
+      id?: number;
       role?: string;
     } & DefaultSession["user"];
   }

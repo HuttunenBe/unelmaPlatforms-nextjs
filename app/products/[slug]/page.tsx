@@ -12,7 +12,7 @@ export default async function ProductPage({
 }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
-  const purchaseInfo = await getPurchaseStatus(product.id);
+  const purchaseInfo = await getPurchaseStatus(product.documentId);
 
 
   if (!product)

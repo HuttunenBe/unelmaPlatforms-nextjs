@@ -38,6 +38,7 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
       rating: rating,
       review: reviewValues.review || ''.trim(),
       date: new Date().toISOString(),
+      productDocumentId: product.documentId
     };
 
     const formEntries = Object.fromEntries(
@@ -67,25 +68,13 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
         showErrorMessage(data.error || 'Something went wrong.');
         return;
       }
-
-      console.log('Review submitted:', {
-       // productId: { id: product.id },
-        rating: reviewValues.rating,
-        review: reviewValues.review,
-      });
-
       showSuccessMessage(data.message || 'Subscribed successfully!');
 
-      //setError(null); //is this needed?
       setReviewValues({
-        //productId: product.id,
         rating,
         review: '',
       });
-      // setRating(0);
-      //setReviewText('');
     } catch {
-      //setError('sSomething went wrong. Try again!');
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);

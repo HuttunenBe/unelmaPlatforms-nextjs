@@ -25,7 +25,7 @@ export default function ProductHeader({ product }: { product: Product }) {
 
       dispatch(
         addToCart({
-          id: product.id,
+          id: product.documentId,
           title: product.title,
           price: product.price,
           image: imageUrl,

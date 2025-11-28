@@ -25,12 +25,12 @@ export default function ProductCard({ product }: ProductCardProps) {
       : "/product_placeholder.png";
 
       dispatch(
-        addToCart({
-          id: product.id,
-          title: product.title,
-          price: product.price,
-          image: imageUrl,
-        })
+       addToCart({
+        id: product.documentId,
+        title: product.title,
+        price: product.price,
+        image: imageUrl,
+      })
       );
       showSuccessMessage("Item added to cart!", "", '<a style="color: #0d2535; font-size: 1.2rem" href="/cart">View cart</a>')
     } catch {
