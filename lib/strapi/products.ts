@@ -1,3 +1,6 @@
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/auth";
+
 export async function getProductCategories() {
   try {
     const res = await fetch(
@@ -108,4 +111,34 @@ export async function getCurrentMaxPrice() {
     console.error("Error fetching max price:", err);
     return 0;
   }
+}
+
+
+export async function getPurchaseStatus(productId: number) {
+  const session = await getServerSession(authOptions);
+
+  if (!session || !session.jwt) return { hasPurchased: false };
+
+  const ordersRes = await fetch(
+    `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/orders?populate=products&filters[users_permissions_user][id][$eq]=${session.user?.id}&filters[products][id][$eq]=${productId}`,
+    {
+      headers: {
+        Authorization: `Bearer ${session.jwt}`,
+      },
+    }
+  );
+
+  const ordersData = await ordersRes.json();
+
+  if (!ordersData.data || ordersData.data.length === 0) {
+    return { hasPurchased: false };
+  }
+
+  const earliestOrder = ordersData.data[0];
+  const purchaseDate = new Date(earliestOrder.createdAt);
+
+  return {
+    hasPurchased: true,
+    purchaseDate,
+  };
 }

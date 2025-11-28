@@ -1,50 +1,68 @@
 import Stripe from "stripe";
-import { NextRequest } from 'next/server'
+import { NextRequest } from "next/server";
 import { CartItem } from "@/lib/features/cart/cartSlice";
+import { STRIPE_API_VERSION } from "@/lib/constants";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/auth";
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", {
-  apiVersion: "2025-11-17.clover",
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error("Missing STRIPE_SECRET_KEY");
+}
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  apiVersion: STRIPE_API_VERSION,
 });
-
 
 export async function POST(request: NextRequest) {
   try {
-    // getting items and email from request body
-    const body = await request.json()
-    console.log("body is", body)
+    const session = await getServerSession(authOptions);
 
-    const {email, cartItems} = body
+    if (!session || !session.user?.email) {
+      return new Response(
+        JSON.stringify({ error: "You must be logged in to checkout." }),
+        { status: 401 }
+      );
+    }
 
-    // mapping items from cart to what stripe expects
-    const lineItems = cartItems.map((item: CartItem) => {
+    const { cartItems }: { cartItems: CartItem[] } = await request.json();
+
+    const lineItems = cartItems.map((item) => {
+      const basePrice = item.price;
+      const finalPrice = basePrice * 1.24;
+      const unitAmount = Math.round(finalPrice * 100);
+
       return {
         price_data: {
-          currency: "usd",
+          currency: "eur",
           product_data: {
-            name: item.title
+            name: item.title,
           },
-          unit_amount: Number(item.price.toFixed(2)) * 100
+          unit_amount: unitAmount,
         },
-        quantity: item.quantity
-      }
-    })
+        quantity: item.quantity,
+      };
+    });
 
-    // creating stripe session
-    const session = await stripe.checkout.sessions.create({
-      payment_method_types: ["card"],
+    const stripeSession = await stripe.checkout.sessions.create({
+      payment_method_types: ["card", "paypal", "mobilepay"],
       line_items: lineItems,
       mode: "payment",
-      success_url: `${request.nextUrl.origin}/payment-success`,
+
+      success_url: `${request.nextUrl.origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${request.nextUrl.origin}/cancel-payment`,
-      customer_email: email
-    })
-    if (!session.url) {
-      return
-    }
-    return Response.json({ url: session.url })
+
+      customer_email: session.user.email,
+
+      metadata: {
+        userId: String(session.user.id),
+        productIds: cartItems.map((i) => i.id).join(","),
+      },
+    });
+
+    return Response.json({ url: stripeSession.url });
 
   } catch (error) {
-   console.error("error is: ", error)
-   return Response.error()
+    console.error("Checkout error:", error);
+    return Response.error();
   }
 }

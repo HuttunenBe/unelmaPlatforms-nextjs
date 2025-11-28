@@ -78,7 +78,7 @@ export default function CartItemCard({ item, onIncrease, onDecrease, onRemove }:
               self-start xs:self-auto
             "
           >
-            ${(item.price * item.quantity).toFixed(2)}
+            €{(item.price * item.quantity).toFixed(2)}
           </p>
         </div>
 
