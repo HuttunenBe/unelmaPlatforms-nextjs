@@ -19,6 +19,8 @@ main {
   --color-white-shade-70: #4c4c4c;
 
   --color-black: #000000;
+
+  --color-grey: #adb5bd;
 }
 
 @layer components {
