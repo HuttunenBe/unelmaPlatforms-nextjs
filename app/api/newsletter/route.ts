@@ -9,12 +9,11 @@ import {
 const subscribeHandler = async (req: Request) => {
   try {
     const body: NewsletterFormValues & {
-      unelma?: string;
-      // timeStamp?: string;
+      homepage?: string;
+      timeStamp?: string;
     } = await req.json();
-
-    const { name = '', email, source = '' /* preferences = []*/ } = body;
-    if (body.unelma) return new Response(null, { status: 204 });
+    const { name = '', email, source = '' /*preferences = [] */ } = body;
+    if (body.homepage) return new Response(null, { status: 204 });
 
     const error = validateNewsletter(body);
     if (error) {
@@ -85,11 +84,10 @@ const subscribeHandler = async (req: Request) => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             EMAIL: email,
-            NAME: name || undefined,
+            NAME: name,
             FIND: source, // check
             //FIND: source
             list_uid: listUid,
-            //status: 'unconfirmed',
             status: 'subscribed',
             //PREFERENCE: preferences,
           }),
@@ -131,7 +129,7 @@ const subscribeHandler = async (req: Request) => {
 /*export const POST: (req: Request) => Promise<Response> = ratelimit(
   10,
   60_000,
-)(subscribeHandler);
-*/
+)(subscribeHandler);*/
 
 export const POST = subscribeHandler;
+

@@ -1,10 +1,19 @@
+'use client';
 import Swal from 'sweetalert2';
 
 const Theme = {
-  background: '#ffffffff',
-    color: '#0d2535',
-    confirmButtonColor: '#2a7db1',
-    cancelButtonColor: '#aaa'
+  background: '#ffffff',
+  color: '#0e2839',
+  confirmButtonColor: '#2a7db1',
+  cancelButtonColor: '#aaa',
+  customClass: {
+    popup: 'shadow-lg',
+    title: 'font-bold text-lg text-white',
+    content: 'text-sm md:text-base text-white',
+    confirmButton: 'uppercase font-semibold w-20 py-3',
+    cancelButton: 'uppercase font-semibold w-20 py-3',
+  },
+  buttonsStyling: true,
 };
 
 export const showSuccessMessage = (title: string, text = '', footer = '') => {
@@ -15,7 +24,7 @@ export const showSuccessMessage = (title: string, text = '', footer = '') => {
     footer,
     ...Theme,
   });
-}; // currently on contact form and add to cart
+};
 
 export const showErrorMessage = (title: string, text = '') => {
   return Swal.fire({
@@ -24,19 +33,4 @@ export const showErrorMessage = (title: string, text = '') => {
     text,
     ...Theme,
   });
-}; // currently on contact form and add to cart
-
-
-//Do we need this: 
-
-/*export const showWarningConfirm = async (title: string, text = "") => {
-  return Swal.fire({
-    icon: "warning",
-    title,
-    text,
-    showCancelButton: true,
-    confirmButtonText: "Yes",
-    cancelButtonText: "Cancel",
-    ...Theme,
-  });
-};*/
+};
