@@ -4,6 +4,9 @@ import ContactForm from '@/components/ContactPage/ContactForm/ContactForm';
 import ContactInfo from '@/components/ContactPage/ContactInfo/ContactInfo';
 import { MapDisplay } from '@/components/MapDisplay/MapDisplay';
 
+//throw new Error("Test 500 page"); test error page
+
+
 export default function Contact() {
   return (
     <div>
