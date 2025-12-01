@@ -26,6 +26,8 @@ export async function POST(request: NextRequest) {
 
     const { cartItems }: { cartItems: CartItem[] } = await request.json();
 
+    console.log("CART ITEMS ARE", cartItems)
+
     const lineItems = cartItems.map((item) => {
       const basePrice = item.price;
       const finalPrice = basePrice * 1.24;
