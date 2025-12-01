@@ -4,6 +4,7 @@ import ratelimit from '@/lib/security/rateLimit';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/auth';
 //import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
+import { revalidatePath } from 'next/cache';
 
 
 const reviewHandler = async (req: Request) => {
@@ -31,7 +32,8 @@ const reviewHandler = async (req: Request) => {
       rating = 0,
       review = '',
       date = new Date().toISOString(),
-      productDocumentId = null
+      productDocumentId = null,
+      slug = ''
     } = body;
 
     const apiEndpoint = process.env.NEXT_PUBLIC_STRAPI_URL;
@@ -62,6 +64,29 @@ const reviewHandler = async (req: Request) => {
       );
     }
 
+    const existingReviewRes = await fetch(
+      `${apiEndpoint}/api/reviews?filters[users_permissions_user][id][$eq]=${session.user.id}&filters[product][documentId][$eq]=${productDocumentId}`,
+      {
+        headers: {
+          Authorization: `Bearer ${session.jwt}`,
+        },
+      }
+    );
+
+    const existingReviewData = await existingReviewRes.json();
+    const existingReview = existingReviewData.data?.[0];
+
+    if (existingReview) {
+      return new Response(
+        JSON.stringify({
+          error: "You have already reviewed this product. Use the edit option instead.",
+          reviewId: existingReview.documentId,
+        }),
+        { status: 409 }
+      );
+    }
+
+
     const response = await fetch(`${apiEndpoint}/api/reviews`, {
       method: 'POST',
       headers: {
@@ -75,11 +100,13 @@ const reviewHandler = async (req: Request) => {
           review,
           date,
           product: { connect: [{ documentId: productDocumentId }] },
+          users_permissions_user: { connect: [{ id: session.user.id }] }
         },
       }),
     });
 
     const data = await response.json();
+
 
     if (!response.ok)
       return new Response(
@@ -87,45 +114,39 @@ const reviewHandler = async (req: Request) => {
         { status: response.status },
       );
 
-        const reviewsResponse = await fetch(`${apiEndpoint}/api/reviews?populate=product&filters[product][documentId][$eq]=${productDocumentId}`, {
-          method: 'GET',
-          headers: {
-          'Content-Type': 'application/json',
-            Authorization: `Bearer ${session.jwt}`,
-          },
-        })
+    const reviewsResponse = await fetch(`${apiEndpoint}/api/reviews?populate=product&filters[product][documentId][$eq]=${productDocumentId}`, {
+      method: 'GET',
+      headers: {
+      'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.jwt}`,
+      },
+    })
 
-        const reviewsData = await reviewsResponse.json()
-
-        console.log("REVIEWS DATA IS", reviewsData)
-
-        const ratingSum = reviewsData.data.reduce(
-          (acc: number, curr: Review) => acc + curr.rating, 0
-        )
-
-        const amountOfReviews = reviewsData.data.length
+    const reviewsData = await reviewsResponse.json()
 
 
-        console.log("rating Sum is", ratingSum)
-        console.log("amount of reviews", amountOfReviews)
+    const ratingSum = reviewsData.data.reduce(
+      (acc: number, curr: Review) => acc + curr.rating, 0
+    )
 
-        const newRating = ratingSum / amountOfReviews
+    const amountOfReviews = reviewsData.data.length
 
-        console.log("NEW RATING IS", newRating)
+    const newRating = ratingSum / amountOfReviews
 
+    await fetch(`${apiEndpoint}/api/products/${productDocumentId}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${session.jwt}`,
+      },
+      body: JSON.stringify({
+        data: {
+          rating: newRating.toFixed(1)
+        }
+      })
+    })
 
-        const ratingResponse = await fetch(`${apiEndpoint}/api/products/${productDocumentId}`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${session.jwt}`,
-          },
-          body: JSON.stringify({
-            data: {
-              rating: newRating.toFixed(1)
-            }
-          })
-        })
+    revalidatePath(`/products/${slug}`);
 
     return new Response(
       JSON.stringify({
@@ -133,7 +154,8 @@ const reviewHandler = async (req: Request) => {
       }),
       { status: 200 },
     );
-  } catch {
+  } catch (error) {
+    console.log(error)
     return new Response(
       JSON.stringify({
         error: 'Sorry, we encountered an unexpected error. Please try again.',
@@ -148,3 +170,75 @@ export const POST: (req: Request) => Promise<Response> = ratelimit(
   10,
   600_000,
 )(reviewHandler);
+
+export async function PUT(req: Request) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session || !session.jwt || !session.user?.id) {
+      return new Response(JSON.stringify({ error: "You must be logged in." }), { status: 401 });
+    }
+
+    const body = await req.json();
+    const { reviewId, title, rating, review, date, productDocumentId, slug } = body;
+
+    if (!reviewId) {
+      return new Response(JSON.stringify({ error: "Missing review ID." }), { status: 400 });
+    }
+
+    const api = process.env.NEXT_PUBLIC_STRAPI_URL;
+
+    const updateRes = await fetch(`${api}/api/reviews/${reviewId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.jwt}`,
+      },
+      body: JSON.stringify({
+        data: {
+          title,
+          rating,
+          review,
+          date,
+        },
+      }),
+    });
+
+    const updateData = await updateRes.json();
+
+    if (!updateRes.ok) {
+      return new Response(
+        JSON.stringify({ error: updateData.error || "Could not update review." }),
+        { status: updateRes.status }
+      );
+    }
+
+    const reviewsResponse = await fetch(
+      `${api}/api/reviews?filters[product][documentId][$eq]=${productDocumentId}`,
+      {
+        headers: { Authorization: `Bearer ${session.jwt}` },
+      }
+    );
+
+    const reviewsData = await reviewsResponse.json();
+    const ratingSum = reviewsData.data.reduce((acc: number, curr: Review) => acc + curr.rating, 0);
+    const newRating = ratingSum / reviewsData.data.length;
+
+    await fetch(`${api}/api/products/${productDocumentId}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${session.jwt}`,
+      },
+      body: JSON.stringify({ data: { rating: newRating.toFixed(1) } }),
+    });
+
+    revalidatePath(`/products/${slug}`);
+
+    return new Response(JSON.stringify({ message: "Review updated successfully!" }), { status: 200 });
+
+  } catch (err) {
+    console.log(err)
+    return new Response(JSON.stringify({ error: "Server error." }), { status: 500 });
+  }
+}
+

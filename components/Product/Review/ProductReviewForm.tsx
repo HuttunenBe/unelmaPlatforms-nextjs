@@ -12,6 +12,7 @@ import {
   showSuccessMessage,
   showErrorMessage,
 } from '../../Common/SweetAlert/SweetAlert';
+import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 
 export default function ProductReviewForm({ product }: ProductReviewFormProps) {
   const [rating, setRating] = useState<number>(0);
@@ -38,7 +39,8 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
       rating: rating,
       review: reviewValues.review || ''.trim(),
       date: new Date().toISOString(),
-      productDocumentId: product.documentId
+      productDocumentId: product.documentId,
+      slug: product.slug
     };
 
     const formEntries = Object.fromEntries(
@@ -162,6 +164,7 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
       />
 
       <button
+        disabled={loading}
         type="submit"
         className="
           px-7 py-3 w-full sm:w-auto
@@ -171,7 +174,7 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
           hover:scale-[1.02] active:scale-[0.97]
         "
       >
-        Submit Review
+        {loading ? <LoadingSpinner size="small"/> : "Submit Review"}
       </button>
     </form>
   );

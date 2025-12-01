@@ -7,6 +7,7 @@ export interface ProductReviewValues {
   review?: string;
   date?: string;
   productDocumentId?: string;
+  slug?: string;
 }
 
 export interface ProductReviewFormProps {

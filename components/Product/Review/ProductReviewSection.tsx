@@ -1,5 +1,6 @@
 import { Product } from "@/types/product.types";
 import ProductReviewForm from "./ProductReviewForm";
+import ReviewList from "./ReviewList";
 
 export default function ProductReviewSection({
   product,
@@ -23,6 +24,9 @@ export default function ProductReviewSection({
       ) : (
         <p className="text-gray-500 mb-6">No reviews yet.</p>
       )}
+
+      <ReviewList reviews={product.reviews} />
+
 
       {hasPurchased ? (
         <>
