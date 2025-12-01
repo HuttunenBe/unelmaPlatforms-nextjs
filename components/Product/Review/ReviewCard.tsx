@@ -2,19 +2,20 @@
 
 import { Review } from "@/types/review.types";
 import { StarIcon, CheckBadgeIcon } from "@heroicons/react/24/solid";
+import Avatar from "./Avatar";
+
 
 export default function ReviewCard({ review }: { review: Review }) {
-  console.log(review)
+  const user = review.users_permissions_user;
+
   const username =
-    review.user?.username ||
-    (review.user?.email
-      ? review.user.email.split("@")[0]
-      : "Anonymous User");
+    user?.username ||
+    (user?.email ? user.email.split("@")[0] : "Anonymous User");
 
   return (
     <div
       className="
-        w-full p-5 
+        w-full p-5 my-5
         rounded-2xl 
         bg-white/70 
         backdrop-blur 
@@ -24,20 +25,25 @@ export default function ReviewCard({ review }: { review: Review }) {
         transition hover:shadow-lg
       "
     >
-      <div className="flex items-center gap-2">
-        <p className="font-semibold text-primary-shade-70 text-sm">
-          {username}
-        </p>
+      <div className="flex items-center gap-3">
+        <Avatar name={username} />
 
-        <div className="flex items-center gap-1">
-          <CheckBadgeIcon className="w-4 h-4 text-primary" />
-          <span className="text-xs text-primary-shade-20">
-            Verified Buyer
-          </span>
+        <div className="flex flex-col">
+          <p className="font-semibold text-primary-shade-70 text-sm">
+            {username}
+          </p>
+
+          <div className="flex items-center gap-1">
+            <CheckBadgeIcon className="w-4 h-4 text-primary" />
+            <span className="text-xs text-primary-shade-20">
+              Verified Buyer
+            </span>
+          </div>
         </div>
       </div>
 
-      <div className="flex items-center gap-1">
+
+      <div className="flex items-center gap-1 mt-2">
         {Array.from({ length: 5 }).map((_, idx) => (
           <StarIcon
             key={idx}

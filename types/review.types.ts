@@ -1,13 +1,10 @@
 import { Product } from "@/types/product.types";
 
 export interface ProductReviewValues {
-  productId?: number ; 
-  title?: string; 
+  productId?: string
   rating?: number;
   review?: string;
   date?: string;
-  productDocumentId?: string;
-  slug?: string;
 }
 
 export interface ProductReviewFormProps {
@@ -26,5 +23,10 @@ export type Review = {
   publishedAt: string,
   product: {
     id: number
+  },
+  users_permissions_user: {
+    id: number,
+    email: string,
+    username: string
   }
 }

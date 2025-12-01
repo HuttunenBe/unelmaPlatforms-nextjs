@@ -28,12 +28,10 @@ const reviewHandler = async (req: Request) => {
     if (error) return new Response(JSON.stringify({ error }), { status: 400 });
 
     const {
-      title = '',
       rating = 0,
       review = '',
       date = new Date().toISOString(),
-      productDocumentId = null,
-      slug = ''
+      productId = null
     } = body;
 
     const apiEndpoint = process.env.NEXT_PUBLIC_STRAPI_URL;
@@ -45,7 +43,7 @@ const reviewHandler = async (req: Request) => {
 
 
     const ordersRes = await fetch(
-      `${apiEndpoint}/api/orders?populate=products&filters[users_permissions_user][id][$eq]=${session.user.id}&filters[products][documentId][$eq]=${productDocumentId}`,
+      `${apiEndpoint}/api/orders?populate=products&filters[users_permissions_user][id][$eq]=${session.user.id}&filters[products][documentId][$eq]=${productId}`,
       {
         headers: {
           Authorization: `Bearer ${session.jwt}`,
@@ -65,7 +63,7 @@ const reviewHandler = async (req: Request) => {
     }
 
     const existingReviewRes = await fetch(
-      `${apiEndpoint}/api/reviews?filters[users_permissions_user][id][$eq]=${session.user.id}&filters[product][documentId][$eq]=${productDocumentId}`,
+      `${apiEndpoint}/api/reviews?filters[users_permissions_user][id][$eq]=${session.user.id}&filters[product][documentId][$eq]=${productId}`,
       {
         headers: {
           Authorization: `Bearer ${session.jwt}`,
@@ -95,11 +93,10 @@ const reviewHandler = async (req: Request) => {
       },
       body: JSON.stringify({
         data: {
-          title,
           rating,
           review,
           date,
-          product: { connect: [{ documentId: productDocumentId }] },
+          product: { connect: [{ documentId: productId }] },
           users_permissions_user: { connect: [{ id: session.user.id }] }
         },
       }),
@@ -114,7 +111,7 @@ const reviewHandler = async (req: Request) => {
         { status: response.status },
       );
 
-    const reviewsResponse = await fetch(`${apiEndpoint}/api/reviews?populate=product&filters[product][documentId][$eq]=${productDocumentId}`, {
+    const reviewsResponse = await fetch(`${apiEndpoint}/api/reviews?populate=product&filters[product][documentId][$eq]=${productId}`, {
       method: 'GET',
       headers: {
       'Content-Type': 'application/json',
@@ -133,7 +130,7 @@ const reviewHandler = async (req: Request) => {
 
     const newRating = ratingSum / amountOfReviews
 
-    await fetch(`${apiEndpoint}/api/products/${productDocumentId}`, {
+    await fetch(`${apiEndpoint}/api/products/${productId}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -146,7 +143,6 @@ const reviewHandler = async (req: Request) => {
       })
     })
 
-    revalidatePath(`/products/${slug}`);
 
     return new Response(
       JSON.stringify({

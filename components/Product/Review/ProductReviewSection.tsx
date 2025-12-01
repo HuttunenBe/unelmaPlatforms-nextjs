@@ -1,11 +1,14 @@
 import { Product } from "@/types/product.types";
 import ProductReviewForm from "./ProductReviewForm";
 import ReviewList from "./ReviewList";
+import { Review } from "@/types/review.types";
 
 export default function ProductReviewSection({
+  reviews,
   product,
   purchaseInfo,
 }: {
+  reviews: Review[],
   product: Product;
   purchaseInfo: { hasPurchased: boolean; purchaseDate?: Date };
 }) {
@@ -18,14 +21,14 @@ export default function ProductReviewSection({
       </h2>
 
       {product.rating ? (
-        <p className="text-yellow-500 mb-6 text-lg font-medium">
+        <p className="text-yellow-500 text-lg font-medium">
           ⭐ {product.rating}/5
         </p>
       ) : (
-        <p className="text-gray-500 mb-6">No reviews yet.</p>
+        <p className="text-gray-500">No reviews yet.</p>
       )}
 
-      <ReviewList reviews={product.reviews} />
+      <ReviewList reviews={reviews} />
 
 
       {hasPurchased ? (
@@ -48,7 +51,7 @@ export default function ProductReviewSection({
             )}
           </div>
 
-          <ProductReviewForm product={product} />
+          <ProductReviewForm productId={product.documentId} />
         </>
       ) : (
         <p className="text-gray-500 mb-6">

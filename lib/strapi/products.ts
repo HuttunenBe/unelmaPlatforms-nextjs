@@ -78,7 +78,7 @@ export async function getProductBySlug(slug?: string) {
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/products?filters[slug][$eq]=${encodeURIComponent(
         slug
-      )}&populate=*`,
+      )}`,
       { cache: "no-store" }
     );
 

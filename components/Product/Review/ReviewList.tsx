@@ -7,7 +7,7 @@ export default function ReviewList({ reviews }: { reviews: Review[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-6 mt-8">
+    <div className="flex flex-col gap-6 ">
       {reviews.map((review) => (
         <ReviewCard key={review.id} review={review} />
       ))}

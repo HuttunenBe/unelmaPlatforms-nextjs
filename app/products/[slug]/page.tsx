@@ -3,6 +3,7 @@ import ProductReviewSection from "@/components/Product/Review/ProductReviewSecti
 import ProductHeader from "@/components/Product/ProductPage/ProductHeader";
 import ProductDetails from "@/components/Product/ProductPage/ProductDetails";
 import RelatedProducts from "@/components/Product/ProductPage/RelatedProducts";
+import { getReviewsByProductId } from "@/lib/strapi/reviews";
 
 
 export default async function ProductPage({
@@ -14,6 +15,8 @@ export default async function ProductPage({
   const product = await getProductBySlug(slug);
   const purchaseInfo = await getPurchaseStatus(product.documentId);
 
+  const reviews = await getReviewsByProductId(product.documentId)
+
 
   if (!product)
     return <p className="text-center text-gray-600 m-10">Product not found</p>;
@@ -23,6 +26,7 @@ export default async function ProductPage({
       <ProductHeader product={product} />
       <ProductDetails product={product} />
       <ProductReviewSection 
+        reviews={reviews}
         product={product} 
         purchaseInfo={purchaseInfo} 
       />

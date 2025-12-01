@@ -3,8 +3,7 @@
 import { useState } from 'react';
 import { BiStar } from 'react-icons/bi';
 import {
-  ProductReviewValues,
-  ProductReviewFormProps,
+  ProductReviewValues
 } from '@/types/review.types';
 import { validateProductReview } from '@/lib/productReviewValidation';
 import { ErrorMessage } from '@/types/contact.types';
@@ -14,15 +13,14 @@ import {
 } from '../../Common/SweetAlert/SweetAlert';
 import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 
-export default function ProductReviewForm({ product }: ProductReviewFormProps) {
+export default function ProductReviewForm({ productId }: {productId: string} ) {
   const [rating, setRating] = useState<number>(0);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<ErrorMessage>(null);
 
   const [reviewValues, setReviewValues] = useState<ProductReviewValues>({
-    productId: product.id,
-    title: product.title,
+    productId,
     rating,
     review: '',
   });
@@ -34,13 +32,10 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
     setError(null);
 
     const cleanedReview = {
-      productId: product.id,
-      title: (product.title || '').trim(),
       rating: rating,
       review: reviewValues.review || ''.trim(),
       date: new Date().toISOString(),
-      productDocumentId: product.documentId,
-      slug: product.slug
+      productId,
     };
 
     const formEntries = Object.fromEntries(
