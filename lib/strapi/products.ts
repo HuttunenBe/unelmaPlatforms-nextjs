@@ -78,7 +78,7 @@ export async function getProductBySlug(slug?: string) {
     const res = await fetch(
       `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/products?filters[slug][$eq]=${encodeURIComponent(
         slug
-      )}&populate=*`,
+      )}`,
       { cache: "no-store" }
     );
 
@@ -114,13 +114,13 @@ export async function getCurrentMaxPrice() {
 }
 
 
-export async function getPurchaseStatus(productId: number) {
+export async function getPurchaseStatus(productDocumentId: string) {
   const session = await getServerSession(authOptions);
 
   if (!session || !session.jwt) return { hasPurchased: false };
 
   const ordersRes = await fetch(
-    `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/orders?populate=products&filters[users_permissions_user][id][$eq]=${session.user?.id}&filters[products][id][$eq]=${productId}`,
+    `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/orders?populate=products&filters[users_permissions_user][id][$eq]=${session.user?.id}&filters[products][documentId][$eq]=${productDocumentId}`,
     {
       headers: {
         Authorization: `Bearer ${session.jwt}`,

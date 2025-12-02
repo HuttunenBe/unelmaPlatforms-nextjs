@@ -1,3 +1,5 @@
+import { Review } from "./review.types";
+
 export interface ProductCategory {
   id: number;
   documentId: string;
@@ -25,5 +27,6 @@ export interface Product {
   createdAt: string;
   updatedAt: string;
   publishedAt: string;
+  reviews: Review[]
 }
 
