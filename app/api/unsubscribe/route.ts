@@ -13,7 +13,7 @@ const unsubscribeHandler = async (req: Request) => {
     const error = validateUnSubscribe(body);
     if (error) {
       return new Response(JSON.stringify({ error }), { status: 400 });
-    } //
+    }
 
     const apiEndpoint = process.env.UNELMA_API_ENDPOINT;
     const apiToken = process.env.YOUR_API_TOKEN;
