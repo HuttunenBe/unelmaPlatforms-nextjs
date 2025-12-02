@@ -52,7 +52,7 @@ export default function LoginForm() {
         p-6 sm:p-8 md:p-10 
       "
     >
-      <h2 className="text-center sm:text-4xl font-bold text-primary-shade-70 mb-4 sm:mb-6">
+      <h2 className="text-center text-3xl font-bold text-primary-shade-70 mb-4 sm:mb-6">
         Welcome Back
       </h2>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-5">

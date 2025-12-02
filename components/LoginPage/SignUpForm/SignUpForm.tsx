@@ -41,7 +41,7 @@ export default function SignUpForm() {
         p-6 sm:p-8 md:p-10
       "
     >
-      <h2 className="text-center sm:text-4xl font-bold text-primary-shade-70 mb-4 sm:mb-6">
+      <h2 className="text-center text-3xl font-bold text-primary-shade-70 mb-4 sm:mb-6">
         Create Your Account
       </h2>
       <form action={formAction} className="flex flex-col gap-4 sm:gap-5">
