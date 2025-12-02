@@ -6,7 +6,7 @@ import RemoveItemButton from "./RemoveItemButton";
 
 interface Props {
   item: {
-    id: number;
+    id: string;
     title: string;
     price: number;
     quantity: number;

@@ -4,15 +4,15 @@ import CartItemCard from "./CartItemCard";
 
 interface Props {
   items: {
-    id: number;
+    id: string;
     title: string;
     price: number;
     quantity: number;
     image: string;
   }[];
-  onIncrease: (id: number) => void;
-  onDecrease: (id: number) => void;
-  onRemove: (id: number) => void;
+  onIncrease: (id: string) => void;
+  onDecrease: (id: string) => void;
+  onRemove: (id: string) => void;
   onClear: () => void;
   subtotal: number;
 }

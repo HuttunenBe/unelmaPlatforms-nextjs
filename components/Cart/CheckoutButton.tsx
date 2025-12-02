@@ -22,13 +22,15 @@ export default function CheckoutButton() {
         headers: { "Content-type": "application/json" },
         body: JSON.stringify({
           cartItems: items,
-          email: session?.user?.email
         })
       })
+
       const data = await response.json()
       if (!session) {
-        signIn(undefined, { callbackUrl: data.url });
-      } else router.push(data.url)
+        return signIn(undefined, { callbackUrl: "/cart" });
+      }
+
+      router.push(data.url);
     } catch (error) {
       console.error(error)
       showErrorMessage("Something went wrong")

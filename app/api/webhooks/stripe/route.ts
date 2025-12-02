@@ -32,7 +32,7 @@ export async function POST(req: Request) {
       const lineItems = await stripe.checkout.sessions.listLineItems(session.id);
 
       const userId = session.metadata?.userId;
-      const productIds = session.metadata?.productIds;
+      const productDocumentIds = session.metadata?.productIds;
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/orders`,
@@ -57,11 +57,11 @@ export async function POST(req: Request) {
                 },
               }),
 
-              ...(productIds && {
+              ...(productDocumentIds && {
                 products: {
-                  connect: productIds
+                  connect: productDocumentIds
                     .split(",")
-                    .map((id) => ({ id: Number(id) })),
+                    .map((documentId) => ({ documentId })),
                 },
               }),
             },
