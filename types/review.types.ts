@@ -1,8 +1,8 @@
-import { Product } from "@/types/product.types";
+import { Product } from '@/types/product.types';
 
 export interface ProductReviewValues {
-  productId?: number ; 
-  title?: string; 
+  productId?: number;
+  title?: string;
   rating?: number;
   review?: string;
   date?: string;
@@ -11,5 +11,3 @@ export interface ProductReviewValues {
 export interface ProductReviewFormProps {
   product: Product;
 }
-
-
