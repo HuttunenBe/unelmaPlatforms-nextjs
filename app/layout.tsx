@@ -65,7 +65,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" dir="ltr">
-      <body className={`${rubik.variable} font-sans antialiased`}>
+      <body className={rubik.className}>
         <NextAuthProvider>
           <StoreProvider>
             {/* Pass the static data into the Header */}
