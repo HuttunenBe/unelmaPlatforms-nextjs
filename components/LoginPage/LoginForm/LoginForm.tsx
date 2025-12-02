@@ -47,14 +47,17 @@ export default function LoginForm() {
     <div
       className="
         w-full max-w-md 
-        bg-primary-shade-70 text-white 
+        bg-white text-primary-shade-70
         rounded-xl shadow-lg
         p-6 sm:p-8 md:p-10 
       "
     >
+      <h2 className="text-center sm:text-4xl font-bold text-primary-shade-70 mb-4 sm:mb-6">
+        Welcome Back
+      </h2>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-5">
         <div>
-          <label htmlFor="username" className="text-sm text-gray-200">
+          <label htmlFor="username" className="text-sm text-primary-shade-70">
             Username
           </label>
           <input
@@ -72,7 +75,7 @@ export default function LoginForm() {
         </div>
 
         <div>
-          <label htmlFor="password" className="text-sm text-gray-200">
+          <label htmlFor="password" className="text-sm text-primary-shade-70">
             Password
           </label>
           <input
@@ -91,7 +94,7 @@ export default function LoginForm() {
 
         <div className="flex items-center gap-2">
           <input type="checkbox" id="remember" className="h-4 w-4" />
-          <label htmlFor="remember" className="text-sm text-gray-300">
+          <label htmlFor="remember" className="text-sm text-primary-shade-70">
             Remember Me
           </label>
         </div>
@@ -158,7 +161,7 @@ export default function LoginForm() {
         {error && <p className="text-red-400 text-center text-sm">{error}</p>}
       </form>
 
-      <div className="mt-6 flex flex-col items-center text-sm text-gray-300 gap-1">
+      <div className="mt-6 flex flex-col items-center text-sm text-primary-shade-70 gap-1">
         <Link href="/register" className="hover:underline">
           Create New Account?
         </Link>
