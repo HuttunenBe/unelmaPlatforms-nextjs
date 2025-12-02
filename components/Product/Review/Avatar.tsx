@@ -1,4 +1,4 @@
-import { getColorClass, getInitials } from "@/lib/utils";
+import { getColorClass, getInitials } from '@/lib/utils';
 
 export default function Avatar({ name }: { name: string }) {
   const initials = getInitials(name);

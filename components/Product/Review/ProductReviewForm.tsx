@@ -2,9 +2,7 @@
 
 import { useState } from 'react';
 import { BiStar } from 'react-icons/bi';
-import {
-  ProductReviewValues
-} from '@/types/review.types';
+import { ProductReviewValues } from '@/types/review.types';
 import { validateProductReview } from '@/lib/productReviewValidation';
 import { ErrorMessage } from '@/types/contact.types';
 import {
@@ -13,7 +11,11 @@ import {
 } from '../../Common/SweetAlert/SweetAlert';
 import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 
-export default function ProductReviewForm({ productId }: {productId: string} ) {
+export default function ProductReviewForm({
+  productId,
+}: {
+  productId: string;
+}) {
   const [rating, setRating] = useState<number>(0);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [loading, setLoading] = useState(false);
@@ -83,7 +85,7 @@ export default function ProductReviewForm({ productId }: {productId: string} ) {
       onSubmit={handleSubmit}
       className="
         bg-white/70 backdrop-blur 
-        p-6 rounded-2xl
+        p-6 rounded-lg
         border border-[rgba(13,37,53,0.06)]
         shadow-[0_10px_32px_rgba(0,0,0,0.08)]
       "
@@ -138,7 +140,7 @@ export default function ProductReviewForm({ productId }: {productId: string} ) {
       <textarea
         className="
           w-full p-3.5 text-sm
-          bg-gray-50 rounded-xl
+          bg-gray-50 rounded-lg
           border border-[rgba(13,37,53,0.10)]
           text-primary-shade-70
           placeholder-primary-shade-20/60
@@ -163,13 +165,13 @@ export default function ProductReviewForm({ productId }: {productId: string} ) {
         type="submit"
         className="
           px-7 py-3 w-full sm:w-auto
-          rounded-xl text-white font-semibold text-sm sm:text-base
+          rounded-lg text-white font-semibold text-sm sm:text-base
           bg-primary hover:bg-primary-shade-20
           transition-transform duration-200
           hover:scale-[1.02] active:scale-[0.97]
         "
       >
-        {loading ? <LoadingSpinner size="small"/> : "Submit Review"}
+        {loading ? <LoadingSpinner size="small" /> : 'Submit Review'}
       </button>
     </form>
   );

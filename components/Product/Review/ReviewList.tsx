@@ -1,5 +1,5 @@
-import { Review } from "@/types/review.types";
-import ReviewCard from "./ReviewCard";
+import { Review } from '@/types/review.types';
+import ReviewCard from './ReviewCard';
 
 export default function ReviewList({ reviews }: { reviews: Review[] }) {
   if (!reviews || reviews.length === 0) {
@@ -8,7 +8,7 @@ export default function ReviewList({ reviews }: { reviews: Review[] }) {
 
   return (
     <div className="flex flex-col gap-6 ">
-      {reviews.map((review) => (
+      {reviews.map(review => (
         <ReviewCard key={review.id} review={review} />
       ))}
     </div>

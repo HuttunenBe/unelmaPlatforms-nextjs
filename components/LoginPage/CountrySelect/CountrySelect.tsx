@@ -1,7 +1,7 @@
 export default function CountrySelect() {
   return (
     <div className="flex flex-col">
-      <label htmlFor="country" className="text-sm text-gray-200 mb-1">
+      <label htmlFor="country" className="text-sm text-primary-shade-70 mb-1">
         Country
       </label>
 

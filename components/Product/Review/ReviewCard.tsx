@@ -1,22 +1,21 @@
-"use client";
+'use client';
 
-import { Review } from "@/types/review.types";
-import { StarIcon, CheckBadgeIcon } from "@heroicons/react/24/solid";
-import Avatar from "./Avatar";
-
+import { Review } from '@/types/review.types';
+import { StarIcon, CheckBadgeIcon } from '@heroicons/react/24/solid';
+import Avatar from './Avatar';
 
 export default function ReviewCard({ review }: { review: Review }) {
   const user = review.users_permissions_user;
 
   const username =
     user?.username ||
-    (user?.email ? user.email.split("@")[0] : "Anonymous User");
+    (user?.email ? user.email.split('@')[0] : 'Anonymous User');
 
   return (
     <div
       className="
         w-full p-5 my-5
-        rounded-2xl 
+        rounded-lg 
         bg-white/70 
         backdrop-blur 
         shadow-[0_8px_30px_rgba(0,0,0,0.06)]
@@ -42,15 +41,14 @@ export default function ReviewCard({ review }: { review: Review }) {
         </div>
       </div>
 
-
       <div className="flex items-center gap-1 mt-2">
         {Array.from({ length: 5 }).map((_, idx) => (
           <StarIcon
             key={idx}
             className={`w-5 h-5 ${
               idx < review.rating
-                ? "text-yellow-400"
-                : "text-primary-shade-20/30"
+                ? 'text-yellow-400'
+                : 'text-primary-shade-20/30'
             }`}
           />
         ))}
@@ -67,10 +65,10 @@ export default function ReviewCard({ review }: { review: Review }) {
       </p>
 
       <p className="text-xs text-primary-shade-20/70">
-        {new Date(review.date).toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
+        {new Date(review.date).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
         })}
       </p>
     </div>
