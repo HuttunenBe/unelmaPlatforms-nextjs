@@ -6,6 +6,8 @@ Organized checklist of everything that needs to be completed, verified, or impro
 
 ## 🎨 Styling & UI
 
+- [ ] Decide structure and features on pages 
+- [ ] See more & learn more pages
 - [ ] Add styling to all pages — _Anton need help?_
 - [ ] Mobile styling
 - [ ] Check consistency across all pages (fonts, spacing, components, buttons)
@@ -19,6 +21,7 @@ Organized checklist of everything that needs to be completed, verified, or impro
 - [ ] Add lazy loading?
 - [ ] Add alt, labels and aria-labels, meta-tags
 - [ ] Proper heading hierarchy
+
 
 ---
 
