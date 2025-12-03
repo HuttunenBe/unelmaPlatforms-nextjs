@@ -8,8 +8,10 @@ import { Review } from '@/types/review.types';
 import { CreateReviewModal } from './Modal/CreateReviewModal';
 import { EditReviewModal } from './Modal/EditReviewModal';
 import MessageOnlyModal from './Modal/MessageOnlyModal';
-import { useSession } from 'next-auth/react';
+import { signIn, useSession } from 'next-auth/react';
 import { formatDate } from '@/lib/utils';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function ProductReviewSection({
   reviews,
@@ -23,6 +25,7 @@ export default function ProductReviewSection({
   existingReviewInfo: { hasReviewed: boolean; existingReview?: Review };
 }) {
   const [modalOpen, setModalOpen] = useState(false);
+  const router = useRouter();
 
   const { hasPurchased, purchaseDate } = purchaseInfo;
   const { existingReview } = existingReviewInfo;
@@ -145,9 +148,16 @@ export default function ProductReviewSection({
                 trust that the reviews are genuine and useful.
               </p>
               <p className="mt-2">
-                If you’d like to share your experience, please sign up or log in
-                first. We’d love to hear your thoughts once you’ve purchased the
-                product!
+                If you’d like to share your experience, please{" "}
+                <button
+                  className="font-bold text-primary cursor-pointer"
+                  onClick={() =>
+                    signIn(undefined, { callbackUrl: window.location.href })
+                  }
+                >
+                  sign in
+                </button>{" "}
+                first.
               </p>
             </>
           }

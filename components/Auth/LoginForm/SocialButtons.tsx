@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
@@ -6,13 +6,17 @@ import { FcGoogle } from "react-icons/fc";
 import { FaFacebook, FaGithub } from "react-icons/fa";
 import LoadingSpinner from "@/components/Common/LoadingSpinner/LoadingSpinner";
 
-export default function SocialButtons() {
+interface SocialButtonsProps {
+  callbackUrl?: string;
+}
+
+export default function SocialButtons({ callbackUrl = "/" }: SocialButtonsProps) {
   const [loadingProvider, setLoadingProvider] = useState<string | null>(null);
 
   const handleSignIn = async (provider: string) => {
     setLoadingProvider(provider);
     try {
-      await signIn(provider, { callbackUrl: "/login" });
+      await signIn(provider, { callbackUrl });
     } finally {
       setTimeout(() => setLoadingProvider(null), 3000);
     }
