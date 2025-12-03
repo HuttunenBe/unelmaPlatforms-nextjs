@@ -2,6 +2,8 @@
 import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
+import { getMessages } from 'next-intl/server';
+import type { NavLink } from '@/types/navigation.types';
 
 import Header from '@/components/Layout/Header/Header';
 import Footer from '@/components/Layout/Footer/Footer';
@@ -14,19 +16,19 @@ type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 type LocaleLayoutProps = {
   children: ReactNode;
-  // ⬇️ NOTE: params is now a Promise in Next 15
+  // In Next 15, params is a Promise
   params: Promise<{ locale: string }>;
 };
 
 const COPYRIGHT_HOLDER = 'Unelma';
 
-function createNavLinks(locale: Locale) {
+function createNavLinks(locale: Locale): NavLink[] {
   return [
-    { name: 'Home', path: `/${locale}` },
-    { name: 'Products', path: `/${locale}/products` },
-    { name: 'Blog', path: `/${locale}/blog` },
-    { name: 'About Us', path: `/${locale}/about` },
-    { name: 'Contact', path: `/${locale}/contact` },
+    { id: 'home',     name: 'Home',      path: `/${locale}` },
+    { id: 'products', name: 'Products',  path: `/${locale}/products` },
+    { id: 'blog',     name: 'Blog',      path: `/${locale}/blog` },
+    { id: 'about',    name: 'About Us',  path: `/${locale}/about` },
+    { id: 'contact',  name: 'Contact',   path: `/${locale}/contact` },
   ];
 }
 
@@ -38,7 +40,6 @@ export default async function LocaleLayout({
   children,
   params,
 }: LocaleLayoutProps) {
-  // ⬇️ This is the important fix for the "params is a Promise" error
   const { locale: rawLocale } = await params;
   const locale = rawLocale as Locale;
 
@@ -46,14 +47,8 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  // Minimal inline messages so NextIntlClientProvider works
-  const messages = {
-    Common: {
-      hello: locale === 'en' ? 'Hello' : 'Hei',
-      welcome:
-        locale === 'en' ? 'Welcome to Unelma' : 'Tervetuloa Unelmaan',
-    },
-  };
+  // 👇 Pull messages from next-intl config (i18n/request.ts + messages/*.json)
+  const messages = await getMessages({ locale });
 
   const navLinks = createNavLinks(locale);
   const IS_USER_LOGGED_IN = false; // still placeholder

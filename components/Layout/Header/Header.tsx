@@ -11,6 +11,8 @@ import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/lib/store';
 
+const LOCALIZED_HOME_LOCALES = ['en', 'fi'] as const;
+
 const Header: FC<HeaderProps> = ({ navLinks }) => {
   const { data: session } = useSession();
   const isUserLoggedIn = !!session;
@@ -18,7 +20,15 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
   const totalItems = useSelector((state: RootState) =>
     state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
   );
-  const isHome = pathname === '/';
+
+  // "/"  -> old home
+  // "/en" or "/fi" -> localized home
+  const pathWithoutSlash = pathname === '/' ? '' : pathname.replace('/', '');
+  const isLocalizedHome =
+    pathname !== '/' &&
+    LOCALIZED_HOME_LOCALES.includes(pathWithoutSlash as (typeof LOCALIZED_HOME_LOCALES)[number]);
+
+  const isHome = pathname === '/' || isLocalizedHome;
 
   return (
     <header

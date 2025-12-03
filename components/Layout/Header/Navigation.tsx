@@ -6,11 +6,35 @@ import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
 import { NavProps } from '@/types/navigation.types';
 import { XMarkIcon, Bars3Icon } from '@heroicons/react/24/solid';
+import { useTranslations } from 'next-intl';
+
+const LOCALES = ['en', 'fi'] as const;
+type Locale = (typeof LOCALES)[number];
 
 const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
-  const pathname = usePathname();
+  const pathname = usePathname() || '/';
+  const tNav = useTranslations('Nav');
+
+  // Detect current locale from URL
+  const segments = pathname.split('/').filter(Boolean); // e.g. ['en', 'products', 'foo']
+  let currentLocale: Locale = 'en';
+
+  if (segments.length > 0 && LOCALES.includes(segments[0] as Locale)) {
+    currentLocale = segments[0] as Locale;
+  }
+
+  // Build href for a given locale, preserving the rest of the path
+  const buildLocaleHref = (locale: Locale) => {
+    const rest =
+      segments.length > 0 && LOCALES.includes(segments[0] as Locale)
+        ? segments.slice(1)
+        : segments;
+
+    const newSegments = [locale, ...rest];
+    return '/' + newSegments.join('/');
+  };
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -38,7 +62,7 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
 
   return (
     <>
-      {/* LINKS, DESKTOP */}
+      {/* LINKS + LANGUAGE SWITCHER, DESKTOP */}
       <div className="hidden md:flex items-center gap-10">
         {navLinks.map(link => (
           <Link
@@ -53,9 +77,40 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
               }
             `}
           >
-            {link.name}
+            {tNav(link.id)}
           </Link>
         ))}
+
+        {/* Language switcher (desktop) */}
+        <div className="flex items-center gap-3 ml-4">
+          {LOCALES.map(locale => {
+            const isActive = locale === currentLocale;
+            const flag = locale === 'en' ? '🇬🇧' : '🇫🇮';
+
+            return (
+              <Link
+                key={locale}
+                href={buildLocaleHref(locale)}
+                className={`
+                  flex items-center gap-1 text-xs font-semibold tracking-widest
+                  transition
+                  ${
+                    isHome
+                      ? isActive
+                        ? 'text-white'
+                        : 'text-white/70 hover:text-white'
+                      : isActive
+                        ? 'text-black'
+                        : 'text-black/60 hover:text-black'
+                  }
+                `}
+              >
+                <span className="text-base">{flag}</span>
+                <span>{locale.toUpperCase()}</span>
+              </Link>
+            );
+          })}
+        </div>
       </div>
 
       {/* MOBILE HAMBURGER */}
@@ -86,14 +141,14 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
           role="dialog"
           aria-modal="true"
         >
-          <button
-            type="button"
-            aria-label="Close menu"
-            onClick={() => setMobileMenuOpen(false)}
-            className="absolute right-4 top-6 text-3xl"
-          >
-            <XMarkIcon className="h-8 w-8 text-black" />
-          </button>
+            <button
+              type="button"
+              aria-label="Close menu"
+              onClick={() => setMobileMenuOpen(false)}
+              className="absolute right-4 top-6 text-3xl"
+            >
+              <XMarkIcon className="h-8 w-8 text-black" />
+            </button>
 
           <div
             ref={mobileMenuRef}
@@ -108,11 +163,38 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
                       href={link.path}
                       className="whitespace-nowrap text-black hover:opacity-70 transition"
                     >
-                      {link.name}
+                      {tNav(link.id)}
                     </Link>
                   </li>
                 ))}
               </ul>
+
+              {/* Language switcher (mobile) */}
+              <div className="mt-10 flex gap-6">
+                {LOCALES.map(locale => {
+                  const isActive = locale === currentLocale;
+                  const flag = locale === 'en' ? '🇬🇧' : '🇫🇮';
+
+                  return (
+                    <Link
+                      key={locale}
+                      href={buildLocaleHref(locale)}
+                      className={`
+                        flex items-center gap-2 text-sm font-semibold tracking-widest
+                        transition
+                        ${
+                          isActive
+                            ? 'text-black'
+                            : 'text-black/60 hover:text-black'
+                        }
+                      `}
+                    >
+                      <span className="text-2xl">{flag}</span>
+                      <span>{locale.toUpperCase()}</span>
+                    </Link>
+                  );
+                })}
+              </div>
 
               {/* NEWSLETTER */}
               <div className="mt-16 flex flex-col items-center gap-4">

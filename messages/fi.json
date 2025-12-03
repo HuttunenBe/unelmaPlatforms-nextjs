@@ -1,13 +1,13 @@
 {
-    "Nav": {
-      "home": "Etusivu",
-      "about": "Tietoa",
-      "services": "Palvelut",
-      "contact": "Yhteystiedot"
-    },
-    "Home": {
-      "title": "Tervetuloa sovellukseeni",
-      "subtitle": "Next.js + Strapi monikielisenä"
-    }
+  "Common": {
+    "hello": "Hei",
+    "welcome": "Tervetuloa Unelmaan"
+  },
+  "Nav": {
+    "home": "Etusivu",
+    "products": "Tuotteet",
+    "blog": "Blogi",
+    "about": "Tietoa meistä",
+    "contact": "Yhteystiedot"
   }
-  
+}
