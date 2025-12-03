@@ -1,4 +1,4 @@
-export const MIN_HUMAN_TIME = 1000;
+/*export const MIN_HUMAN_TIME = 1000;
 
 export function checkHoneypotTimestamp(tsValue: string | undefined) {
   if (!tsValue) return false;
@@ -8,3 +8,4 @@ export function checkHoneypotTimestamp(tsValue: string | undefined) {
 
   return Date.now() - ts >= MIN_HUMAN_TIME;
 }
+*/

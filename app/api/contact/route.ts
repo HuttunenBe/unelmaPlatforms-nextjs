@@ -1,9 +1,9 @@
 import { ContactFormValues, ResponseMessage } from '@/types/contact.types';
 import { validateContact } from '@/lib/contactValidation';
-import ratelimit from '@/lib/security/rateLimit';
+//import ratelimit from '@/lib/security/rateLimit';
 import { verifyCaptcha } from '@/lib/security/verifyCaptcha';
 // import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
-import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
+//import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
 import sanitizeHtml from 'sanitize-html';
 
 const routeHandler = async (req: Request) => {
@@ -16,9 +16,9 @@ const routeHandler = async (req: Request) => {
 
     if (body.unelma) return new Response(null, { status: 204 });
 
-    if (!checkHoneypotTimestamp(body.timeStamp)) {
+    /*if (!checkHoneypotTimestamp(body.timeStamp)) {
       return new Response(null, { status: 204 });
-    }
+    }*/
     const captchaResult = await verifyCaptcha(body.captchaToken);
 
     if (!captchaResult.success) {
@@ -99,7 +99,10 @@ const routeHandler = async (req: Request) => {
   }
 };
 
-export const POST: (req: Request) => Promise<Response> = ratelimit(
+export const POST = routeHandler;
+
+/*export const POST: (req: Request) => Promise<Response> = ratelimit(
   10,
   60_000,
 )(routeHandler);
+*/

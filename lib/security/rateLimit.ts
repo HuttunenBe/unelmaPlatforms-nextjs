@@ -1,4 +1,4 @@
-import type { RatelimitHandler, RequestData } from '@/types/ratelimit.types';
+/*import type { RatelimitHandler, RequestData } from '@/types/ratelimit.types';
 
 const ratelimit = (limit: number, interval: number) => {
   const requests = new Map<string, RequestData>();
@@ -33,3 +33,4 @@ const ratelimit = (limit: number, interval: number) => {
 };
 
 export default ratelimit;
+*/

@@ -41,11 +41,11 @@ export default function ContactForm() {
       return;
     }
 
-    const formEntries = Object.fromEntries(
+    /*const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
     if ((formEntries['unelma'] || '').toString().trim()) return;
-
+*/
     const cleanedContactValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),

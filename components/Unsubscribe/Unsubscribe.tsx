@@ -23,11 +23,11 @@ export default function Unsubscribe() {
 
     setError(null);
 
-    const formEntries = Object.fromEntries(
+    /*const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
     if ((formEntries['unelma'] || '').toString().trim()) return;
-
+*/
     const cleanedEmail = {
       email: formValues.email.trim().toLowerCase(),
       unelma: '',
