@@ -6,6 +6,7 @@ import {
 } from '@/types/contact.types';
 import ratelimit from '@/lib/security/rateLimit';
 import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
+import sanitizeHtml from 'sanitize-html';
 
 const subscribeHandler = async (req: Request) => {
   try {
@@ -14,7 +15,11 @@ const subscribeHandler = async (req: Request) => {
       timeStamp?: string;
     } = await req.json();
 
-    const { name = '', email, source = '' /*preferences = [] */ } = body;
+    const name = sanitizeHtml((body.name || '').trim());
+    const email = sanitizeHtml((body.email || '').trim().toLowerCase());
+    const source = sanitizeHtml((body.source || '').trim());
+    //const preferences = preferences = []
+
     if (body.unelma) return new Response(null, { status: 204 });
 
     if (!checkHoneypotTimestamp(body.timeStamp)) {

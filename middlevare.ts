@@ -4,7 +4,7 @@ export function middleware() {
   const res = NextResponse.next();
 
   res.headers.append('Access-Control-Allow-Credentials', 'true');
-  res.headers.append('Access-Control-Allow-Origin', '*'); // replace this your actual origin
+  res.headers.append('Access-Control-Allow-Origin', 'http://localhost:3000'); // replace this your actual origin
   res.headers.append(
     'Access-Control-Allow-Methods',
     'GET,DELETE,PATCH,POST,PUT',

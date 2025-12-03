@@ -2,13 +2,15 @@ import { validateUnSubscribe } from '@/lib/unsubscribeValidation';
 import { NewsletterFormValues, UserResponse } from '@/types/contact.types';
 import ratelimit from '@/lib/security/rateLimit';
 import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
+import sanitizeHtml from 'sanitize-html';
 
 const unsubscribeHandler = async (req: Request) => {
   try {
     const body: NewsletterFormValues & { unelma?: string; timeStamp?: string } =
       await req.json();
-    const { email = '' } = body;
-
+    
+    
+    const email = sanitizeHtml((body.email || '').trim().toLowerCase());
     if (body.unelma) return new Response(null, { status: 204 });
 
     if (!checkHoneypotTimestamp(body.timeStamp)) {
