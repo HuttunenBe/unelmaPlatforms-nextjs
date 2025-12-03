@@ -6,26 +6,30 @@ import { FcGoogle } from "react-icons/fc";
 import { FaFacebook, FaGithub } from "react-icons/fa";
 import LoadingSpinner from "@/components/Common/LoadingSpinner/LoadingSpinner";
 
-export default function SocialLoginPrompt() {
+export default function SocialButtons() {
   const [loadingProvider, setLoadingProvider] = useState<string | null>(null);
 
   const handleSignIn = async (provider: string) => {
     setLoadingProvider(provider);
     try {
-      await signIn(provider);
+      await signIn(provider, { callbackUrl: "/login" });
     } finally {
       setTimeout(() => setLoadingProvider(null), 3000);
     }
   };
 
+  const buttonBase =
+    "p-3 rounded-full cursor-pointer bg-white shadow-md hover:shadow-lg border border-white-shade-30 transition flex items-center justify-center w-12 h-12";
+
   return (
-    <div className="flex flex-col items-center text-center border border-gray-200 rounded-md p-6 bg-gray-50 mt-6">
-      <p className="text-gray-700 mb-3">Log in with</p>
+    <div className="flex flex-col items-center gap-4 mt-6">
+      <p className="text-sm text-primary-shade-70">Or continue with</p>
+
       <div className="flex gap-4">
         <button
           onClick={() => handleSignIn("google")}
           disabled={loadingProvider !== null}
-          className="p-2 rounded-full hover:bg-gray-200 transition-colors disabled:opacity-60 flex items-center justify-center w-10 h-10"
+          className={buttonBase}
         >
           {loadingProvider === "google" ? (
             <LoadingSpinner size="small" />
@@ -37,19 +41,19 @@ export default function SocialLoginPrompt() {
         <button
           onClick={() => handleSignIn("facebook")}
           disabled={loadingProvider !== null}
-          className="p-2 rounded-full hover:bg-gray-200 transition-colors disabled:opacity-60 flex items-center justify-center w-10 h-10"
+          className={buttonBase}
         >
           {loadingProvider === "facebook" ? (
             <LoadingSpinner size="small" />
           ) : (
-            <FaFacebook size={22} color="#4267B2" />
+            <FaFacebook size={22} className="text-[#4267B2]" />
           )}
         </button>
 
         <button
           onClick={() => handleSignIn("github")}
           disabled={loadingProvider !== null}
-          className="p-2 rounded-full hover:bg-gray-200 transition-colors disabled:opacity-60 flex items-center justify-center w-10 h-10"
+          className={buttonBase}
         >
           {loadingProvider === "github" ? (
             <LoadingSpinner size="small" />
@@ -61,4 +65,3 @@ export default function SocialLoginPrompt() {
     </div>
   );
 }
-

@@ -1,4 +1,4 @@
-import { getBlogBySlug, getCommentsByBlogId } from "@/lib/strapi/blogs";
+import { getBlogBySlug, getCommentsByBlogId, getNextBlog, getPrevBlog } from "@/lib/strapi/blogs";
 import Image from "next/image";
 import { BlocksRenderer } from "@strapi/blocks-react-renderer";
 import BlogTags from "@/components/Blog/Tags/BlogTags";
@@ -17,7 +17,11 @@ export default async function BlogPostPage({
 }) {
   const { slug } = await params;
   const blog = await getBlogBySlug(slug);
-  const comments = await getCommentsByBlogId(blog?.id);
+  const comments = await getCommentsByBlogId(blog?.documentId);
+
+  const prevBlog = await getPrevBlog(blog.publishedAt);
+  const nextBlog = await getNextBlog(blog.publishedAt);
+
 
   if (!blog)
     return (
@@ -78,6 +82,31 @@ export default async function BlogPostPage({
             <p>{blog.content || "No content available."}</p>
           )}
         </article>
+
+        <section className="flex justify-between my-20 pt-10 border-t border-gray-200">
+          <div className="flex-1">
+            {prevBlog && (
+              <a
+                href={`/blog/${prevBlog.slug}`}
+                className="hover:underline"
+              >
+                ← {prevBlog.title}
+              </a>
+            )}
+          </div>
+
+          <div className="flex-1 text-right">
+            {nextBlog && (
+              <a
+                href={`/blog/${nextBlog.slug}`}
+                className="hover:underline"
+              >
+                {nextBlog.title} →
+              </a>
+            )}
+          </div>
+        </section>
+
 
         <section>
           <h3 className="text-2xl font-semibold mb-6 flex items-center gap-2">

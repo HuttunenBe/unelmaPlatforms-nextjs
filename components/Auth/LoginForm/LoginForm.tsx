@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signInFormSchema } from '@/lib/schemas/user.schema';
 import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
+import SocialButtons from './SocialButtons';
 
 export default function LoginForm() {
   const [error, setError] = useState<string | null>(null);
@@ -52,7 +53,7 @@ export default function LoginForm() {
         p-6 sm:p-8 md:p-10 
       "
     >
-      <h2 className="text-center text-3xl font-bold text-primary-shade-70 mb-4 sm:mb-6">
+      <h2 className="text-center text-3xl text-primary-shade-70 mb-4 sm:mb-6">
         Welcome Back
       </h2>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-5">
@@ -160,6 +161,8 @@ export default function LoginForm() {
 
         {error && <p className="text-red-400 text-center text-sm">{error}</p>}
       </form>
+
+      <SocialButtons />
 
       <div className="mt-6 flex flex-col items-center text-sm text-primary-shade-70 gap-1">
         <Link href="/register" className="hover:underline">

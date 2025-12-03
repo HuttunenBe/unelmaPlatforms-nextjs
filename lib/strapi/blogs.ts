@@ -82,15 +82,15 @@ export async function getBlogBySlug(slug?: string) {
 }
 
 
-export async function getCommentsByBlogId(blogId?: number) {
-  if (!blogId) {
-    console.warn("getCommentsByBlogId called without blogId");
+export async function getCommentsByBlogId(blogDocumentId?: string) {
+  if (!blogDocumentId) {
+    console.warn("getCommentsByBlogDocumentId called without blogDocumentId");
     return [];
   }
 
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/comments?filters[blog][id][$eq]=${blogId}&populate=*`,
+      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/comments?filters[blog][documentId][$eq]=${blogDocumentId}&populate=*`,
       { cache: "no-store" }
     );
 
@@ -103,3 +103,20 @@ export async function getCommentsByBlogId(blogId?: number) {
     return [];
   }
 }
+
+export async function getNextBlog(publishedAt: string) {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?filters[publishedAt][$gt]=${publishedAt}&sort=publishedAt:asc&populate=*`
+  );
+  const { data } = await res.json();
+  return data?.[0] ?? null;
+}
+
+export async function getPrevBlog(publishedAt: string) {
+  const res = await fetch(
+    `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/blogs?filters[publishedAt][$lt]=${publishedAt}&sort=publishedAt:desc&populate=*`
+  );
+  const { data } = await res.json();
+  return data?.[0] ?? null;
+}
+
