@@ -27,20 +27,22 @@ export default function NewsletterForm() {
 
     setError(null);
 
+    const formEntries = Object.fromEntries(
+      new FormData(e.currentTarget).entries(),
+    );
+    if ((formEntries['unelma'] || '').toString().trim()) return;
+
     const cleanedNewsletterValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
       source: (formValues.source || '').trim() || null,
       unelma: '',
+      timeStamp: Date.now().toString(),
+      //timeStamp: formEntries['timeStamp']?.toString() || '',
       /*preferences: (formValues.preferences ?? []).length
         ? formValues.preferences
         : ['All'],*/
     };
-
-    const formEntries = Object.fromEntries(
-      new FormData(e.currentTarget).entries(),
-    );
-    if ((formEntries['unelma'] || '').toString().trim()) return;
 
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
     if (errorMessage) {
@@ -49,7 +51,7 @@ export default function NewsletterForm() {
       return;
     }
 
-  /*  const { value: selected } = await Swal.fire({
+    /*  const { value: selected } = await Swal.fire({
       title: 'Choose your newsletter topics',
       html: `
     <div class="flex flex-col gap-4 text-left text-gray-800">
@@ -157,13 +159,13 @@ export default function NewsletterForm() {
                   tabIndex={-1}
                   autoComplete="off"
                 />
-                <input
+                {/* <input
                   type="hidden"
-                  name="ts"
+                  name="timeStamp"
                   value={Date.now()}
                   autoComplete="off"
                   tabIndex={-1}
-                ></input>
+                ></input>*/}
                 <label htmlFor="newsletterName" className="text-white text-sm">
                   Full Name{' '}
                   <span className="text-gray-400 text-sm">(optional)</span>

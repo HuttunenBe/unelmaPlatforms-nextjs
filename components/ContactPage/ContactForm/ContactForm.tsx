@@ -41,6 +41,11 @@ export default function ContactForm() {
       return;
     }
 
+    const formEntries = Object.fromEntries(
+      new FormData(e.currentTarget).entries(),
+    );
+    if ((formEntries['unelma'] || '').toString().trim()) return;
+
     const cleanedContactValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
@@ -50,12 +55,9 @@ export default function ContactForm() {
       message: (formValues.message || '').trim(),
       captchaToken: captchaToken,
       unelma: '',
+      timeStamp: Date.now().toString(),
+      //timeStamp: formEntries['timeStamp']?.toString() || '',
     };
-
-    const formEntries = Object.fromEntries(
-      new FormData(e.currentTarget).entries(),
-    );
-    if ((formEntries['unelma'] || '').toString().trim()) return;
 
     const errorMessage = validateContact(cleanedContactValues);
     if (errorMessage) {
@@ -95,7 +97,6 @@ export default function ContactForm() {
       setLoading(false);
     }
   };
-  
 
   return (
     <section className="  pt-2">
@@ -120,6 +121,13 @@ export default function ContactForm() {
               tabIndex={-1}
               autoComplete="off"
             />
+            {/* <input
+              type="hidden"
+              name="timeStamp"
+              value={Date.now()}
+              autoComplete="off"
+              tabIndex={-1}
+            ></input>*/}
 
             <label htmlFor="contactName" className=" text-gray-900">
               Your Name
