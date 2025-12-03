@@ -70,9 +70,9 @@ export const MapDisplay = () => {
       <iframe
         title={`Map ${selectedLocations}`}
         width="100%"
-        height="400"
+        height="212%"
         loading="lazy"
-        className="transition-opacity duration-500 opacity-100"
+        className="transition-opacity duration-500 opacity-100 rounded-2xl"
         allowFullScreen
         referrerPolicy="no-referrer-when-downgrade"
         src={map}

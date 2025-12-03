@@ -3,9 +3,9 @@
 import { useSession } from "next-auth/react";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
-import SocialLoginPrompt from "./SocialLoginPrompt";
 import { useState } from "react";
 import { postCommentAction } from "@/lib/actions/comments.actions";
+import Link from "next/link";
 
 interface CommentFormProps {
   blogId: string;
@@ -19,7 +19,13 @@ export default function CommentForm({ blogId }: CommentFormProps) {
     message: "",
   });
 
-  if (!session) return <SocialLoginPrompt />;
+  if (!session)
+  return (
+    <div>
+      <p className="text-gray-600">Please <Link className="text-primary font-medium" href="/login">login</Link> to leave a comment.</p>
+    </div>
+  );
+
 
   const handleSubmit = (formData: FormData) => {
     formAction(formData);

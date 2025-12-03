@@ -5,19 +5,15 @@ import {
   ResponseMessage,
 } from '@/types/contact.types';
 import ratelimit from '@/lib/security/rateLimit';
-//import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
-
-
 
 const subscribeHandler = async (req: Request) => {
   try {
-    const body: NewsletterFormValues & { homepage?: string, timeStamp?: string } = await req.json();
-    const { name = '', email = '', source = '' } = body;
+    const body: NewsletterFormValues & {
+      homepage?: string;
+      timeStamp?: string;
+    } = await req.json();
+    const { name = '', email, source = '' /*preferences = [] */ } = body;
     if (body.homepage) return new Response(null, { status: 204 });
-
-       // if (!checkHoneypotTimestamp(body.timeStamp)) {
-     // return new Response(null, { status: 204 });
-  //  }
 
     const error = validateNewsletter(body);
     if (error) {
@@ -39,75 +35,122 @@ const subscribeHandler = async (req: Request) => {
       );
     }
 
+    // Fetch existing user
     const fetchUser = await fetch(
       `${apiEndpoint}/subscribers/email/${encodeURIComponent(email)}?api_token=${apiToken}`,
     );
 
-    let subscribe = true;
+    // Check if user already exists
+    let existingSubscriber: string | null = null;
+    let existingStatus: 'subscribed' | 'unsubscribed' | null = null;
 
     if (fetchUser.ok) {
       const userData = (await fetchUser.json()) as UserResponse;
 
-      if (userData.subscribers) {
-        const subscriber = userData.subscribers.find(
-          status => status.list_uid === listUid,
-        );
+      const subscriber = userData.subscribers?.find(
+        sub => sub.list_uid === listUid,
+      );
 
-        if (subscriber?.status === 'subscribed') {
-          subscribe = false;
-        } else if (subscriber?.status === 'unsubscribed') {
-          const response = await fetch(
-            `${apiEndpoint}/lists/${listUid}/subscribers/${subscriber.id}/subscribe?api_token=${apiToken}`,
-            {
-              method: 'PATCH',
-              headers: { 'Content-Type': 'application/json' },
-            },
-          );
-
-          const data = await response.json();
-
-          if (!response.ok) {
-            return new Response(
-              JSON.stringify({
-                error:
-                  data.message || 'Something went wrong. Please try again.',
-              }),
-              { status: response.status },
-            );
-          }
-          subscribe = false;
-        }
+      if (subscriber) {
+        existingSubscriber = subscriber.id;
+        existingStatus = subscriber.status ?? null;
       }
     }
+    // Update if needed
 
-    if (subscribe) {
-      const response = await fetch(
-        `${apiEndpoint}/subscribers?api_token=${apiToken}`,
+    if (existingSubscriber !== null) {
+      const updateRes = await fetch(
+        `${apiEndpoint}/subscribers/${existingSubscriber}?api_token=${apiToken}`,
         {
-          method: 'POST',
+          method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             EMAIL: email,
             NAME: name,
-            SOURCE: source, // check
-            //FIND: source
-            list_uid: listUid,
-            status: 'subscribed',
+            FIND: source,
           }),
         },
       );
 
-      const data = (await response.json()) as ResponseMessage;
+      const updateData = await updateRes.json();
 
-      if (!response.ok) {
+      if (!updateRes.ok) {
         return new Response(
           JSON.stringify({
             error:
-              data.message || 'Subscription failed. Please try again shortly.',
+              updateData.message || 'Unable to update subscription details.',
           }),
-          { status: response.status },
+          { status: updateRes.status },
         );
       }
+      // Resubscribe is unsub in system
+
+      if (existingStatus === 'unsubscribed') {
+        const reSubscribe = await fetch(
+          `${apiEndpoint}/lists/${listUid}/subscribers/${existingSubscriber}/subscribe?api_token=${apiToken}`,
+          {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+          },
+        );
+
+        const reSubscribeData = await reSubscribe.json();
+
+        if (!reSubscribe.ok) {
+          return new Response(
+            JSON.stringify({
+              error:
+                reSubscribeData.message ||
+                'Unable to resubscribe you. Please try again.',
+            }),
+            { status: reSubscribe.status },
+          );
+        }
+
+        return new Response(
+          JSON.stringify({
+            message:
+              'You were unsubscribed before, but your subscription has now been restored and updated!',
+          }),
+          { status: 200 },
+        );
+      }
+
+      return new Response(
+        JSON.stringify({
+          message: 'Your subscription details have been updated successfully.',
+        }),
+        { status: 200 },
+      );
+    }
+
+    // Create new subscriber
+    const response = await fetch(
+      `${apiEndpoint}/subscribers?api_token=${apiToken}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          EMAIL: email,
+          NAME: name,
+          FIND: source, // check
+          //FIND: source
+          list_uid: listUid,
+          status: 'subscribed',
+          //PREFERENCE: preferences,
+        }),
+      },
+    );
+    const data = (await response.json()) as ResponseMessage;
+
+    if (!response.ok) {
+      return new Response(
+        JSON.stringify({
+          error:
+            data.message || 'Subscription failed. Please try again shortly.',
+        }),
+        { status: response.status },
+      );
     }
 
     return new Response(
@@ -133,3 +176,5 @@ export const POST: (req: Request) => Promise<Response> = ratelimit(
   10,
   60_000,
 )(subscribeHandler);
+
+//export const POST = subscribeHandler;

@@ -10,7 +10,16 @@ const nextConfig: NextConfig = {
 
   // Allow images from localhost
   images: {
-    domains: ["localhost"],
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "localhost"
+      },
+      {
+        protocol: "https",
+        hostname: "api.dicebear.com"
+      }
+    ],
   },
 };
 

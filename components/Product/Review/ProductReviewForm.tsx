@@ -2,26 +2,27 @@
 
 import { useState } from 'react';
 import { BiStar } from 'react-icons/bi';
-import {
-  ProductReviewValues,
-  ProductReviewFormProps,
-} from '@/types/review.types';
+import { ProductReviewValues } from '@/types/review.types';
 import { validateProductReview } from '@/lib/productReviewValidation';
 import { ErrorMessage } from '@/types/contact.types';
 import {
   showSuccessMessage,
   showErrorMessage,
 } from '../../Common/SweetAlert/SweetAlert';
+import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 
-export default function ProductReviewForm({ product }: ProductReviewFormProps) {
+export default function ProductReviewForm({
+  productId,
+}: {
+  productId: string;
+}) {
   const [rating, setRating] = useState<number>(0);
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<ErrorMessage>(null);
 
   const [reviewValues, setReviewValues] = useState<ProductReviewValues>({
-    //productId: product.id,
-    title: product.title,
+    productId,
     rating,
     review: '',
   });
@@ -33,11 +34,10 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
     setError(null);
 
     const cleanedReview = {
-      // productId: product.id,
-      title: (product.title || '').trim(),
       rating: rating,
       review: reviewValues.review || ''.trim(),
       date: new Date().toISOString(),
+      productId,
     };
 
     const formEntries = Object.fromEntries(
@@ -67,25 +67,13 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
         showErrorMessage(data.error || 'Something went wrong.');
         return;
       }
-
-      console.log('Review submitted:', {
-       // productId: { id: product.id },
-        rating: reviewValues.rating,
-        review: reviewValues.review,
-      });
-
       showSuccessMessage(data.message || 'Subscribed successfully!');
 
-      //setError(null); //is this needed?
       setReviewValues({
-        //productId: product.id,
         rating,
         review: '',
       });
-      // setRating(0);
-      //setReviewText('');
     } catch {
-      //setError('sSomething went wrong. Try again!');
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
@@ -97,7 +85,7 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
       onSubmit={handleSubmit}
       className="
         bg-white/70 backdrop-blur 
-        p-6 rounded-2xl
+        p-6 rounded-lg
         border border-[rgba(13,37,53,0.06)]
         shadow-[0_10px_32px_rgba(0,0,0,0.08)]
       "
@@ -152,7 +140,7 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
       <textarea
         className="
           w-full p-3.5 text-sm
-          bg-gray-50 rounded-xl
+          bg-gray-50 rounded-lg
           border border-[rgba(13,37,53,0.10)]
           text-primary-shade-70
           placeholder-primary-shade-20/60
@@ -173,16 +161,17 @@ export default function ProductReviewForm({ product }: ProductReviewFormProps) {
       />
 
       <button
+        disabled={loading}
         type="submit"
         className="
           px-7 py-3 w-full sm:w-auto
-          rounded-xl text-white font-semibold text-sm sm:text-base
+          rounded-lg text-white font-semibold text-sm sm:text-base
           bg-primary hover:bg-primary-shade-20
           transition-transform duration-200
           hover:scale-[1.02] active:scale-[0.97]
         "
       >
-        Submit Review
+        {loading ? <LoadingSpinner size="small" /> : 'Submit Review'}
       </button>
     </form>
   );

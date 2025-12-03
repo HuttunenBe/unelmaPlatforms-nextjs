@@ -4,6 +4,7 @@ export type ContactFormValues = {
   phone?: string | null;
   message: string;
   date?: string;
+  captchaToken?: string;
 };
 
 export type ContactFormValuesWithHoneypot = ContactFormValues & {
@@ -23,7 +24,11 @@ export type NewsletterFormValues = {
   name?: string;
   email: string;
   source?: string | null;
+  preferences?: string[];
+  unelma?: string | null;
 };
+
+
 
 export type ErrorMessage = string | null;
 
@@ -41,3 +46,13 @@ export interface ResponseMessage {
   error?: string;
   message?: string;
 }
+
+export type Subscriber = {
+  id: string;
+  email: string;
+  list_uid: string;
+  [key: string]: unknown; 
+};
+
+
+

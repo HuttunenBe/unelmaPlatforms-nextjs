@@ -2,25 +2,23 @@ import Image from 'next/image';
 
 export default function MissionSection() {
   return (
-    <section className="w-full bg-white flex flex-col items-center py-20">
-      {/* Centering Wrapper: Max-Width, Centering, Padding */}
-      <div className="w-full max-w-6xl mx-auto px-10">
-        {/* Two-Column Grid: Images on LEFT, Text/Button on RIGHT */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          {/* 1. Images (Left Column on Desktop) - Stacked and Left-Aligned */}
-          {/* items-start forces alignment to the left edge of the column */}
+    <section className="w-full bg-white flex flex-col items-center">
+      <div className="w-full mx-auto max-w-screen-2xl px-4 md:px-8 lg:px-12 py-16">
+        <h2 className="mb-12 text-center text-black text-3xl sm:text-4xl font-semibold">
+          Our Mission
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-16 items-center">
           <div className="flex flex-col gap-4 items-start">
-            {/* Image Boxes Stacked Here - Use w-full to make them stretch horizontally */}
             <Image
               src="/mission/mission.png"
-              width={857} 
+              width={857}
               height={949}
               alt="Mission image"
+              className="w-full h-auto"
             />
           </div>
 
-          {/* 2. Text Content (Right Column on Desktop) */}
-          <div className="flex flex-col items-start ">
+          <div className="flex flex-col items-center md:items-start md:pl-6 lg:pl-8">
             <h2 className="text-3xl text-gray-900 mb-6">
               With a bland of creativity, innovation and strategy
             </h2>
@@ -31,8 +29,6 @@ export default function MissionSection() {
               software intended to develop business-specific software and offer
               IT consulting services.
             </p>
-
-            {/* Learn More Button - self-start aligns it to the left */}
             <button
               className="relative inline-flex items-center justify-center overflow-hidden
              py-2 px-4 rounded-lg
@@ -41,7 +37,6 @@ export default function MissionSection() {
              transition-colors duration-300 ease-out
              hover:border-transparent group"
             >
-              {/* Sliding SVG layer */}
               <span
                 className="absolute inset-0 flex items-center justify-center w-full h-full
                text-white bg-primary
@@ -64,7 +59,6 @@ export default function MissionSection() {
                 </svg>
               </span>
 
-              {/* Text sliding out */}
               <span
                 className="absolute flex items-center justify-center w-full h-full
                text-white
@@ -73,8 +67,6 @@ export default function MissionSection() {
               >
                 Learn More
               </span>
-
-              {/* Spacer to keep button size stable */}
               <span className="relative invisible">Learn More</span>
             </button>
           </div>

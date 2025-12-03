@@ -104,13 +104,6 @@ export default function Unsubscribe() {
               name="unelma"
               style={{ display: 'none' }}
               autoComplete="off"
-             tabIndex={-1}
-            ></input>
-            <input
-              type="hidden"
-              name="ts"
-              value={Date.now()}
-              autoComplete="off"
               tabIndex={-1}
             ></input>
             <label

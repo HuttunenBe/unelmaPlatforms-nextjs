@@ -4,15 +4,15 @@ import CartItemCard from "./CartItemCard";
 
 interface Props {
   items: {
-    id: number;
+    id: string;
     title: string;
     price: number;
     quantity: number;
     image: string;
   }[];
-  onIncrease: (id: number) => void;
-  onDecrease: (id: number) => void;
-  onRemove: (id: number) => void;
+  onIncrease: (id: string) => void;
+  onDecrease: (id: string) => void;
+  onRemove: (id: string) => void;
   onClear: () => void;
   subtotal: number;
 }
@@ -34,7 +34,7 @@ export default function CartItemsSection({
 
         <h1 className="
           text-3xl sm:text-4xl font-bold 
-          text-(--primary-shade-70) leading-tight
+          text-primary-shade-70 leading-tight
         ">
           Shopping Cart
         </h1>
@@ -42,7 +42,7 @@ export default function CartItemsSection({
         <p className="text-sm text-primary-shade-20 opacity-90">
           {items.length} item{items.length > 1 ? "s" : ""} • Subtotal{" "}
           <span className="font-semibold text-primary-shade-70">
-            ${subtotal.toFixed(2)}
+            €{subtotal.toFixed(2)}
           </span>
         </p>
       </div>

@@ -7,18 +7,16 @@ import { signOut } from 'next-auth/react';
 import { NavProps } from '@/types/navigation.types';
 import { XMarkIcon, Bars3Icon } from '@heroicons/react/24/solid';
 
-const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
+const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname();
 
-  // Close on route change
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  // Close on outside click
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
@@ -34,34 +32,44 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
     return () => document.removeEventListener('mousedown', handleClick);
   }, [mobileMenuOpen]);
 
-  // Lock scroll when open
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
   }, [mobileMenuOpen]);
 
   return (
     <>
-      {/* Desktop links */}
-      <div className="hidden md:flex items-center gap-8">
+      {/* LINKS, DESKTOP */}
+      <div className="hidden md:flex items-center gap-10">
         {navLinks.map(link => (
           <Link
             key={link.path}
             href={link.path}
-            className="text-white-shade-30 font-semibold hover:text-white hover:[text-shadow:0_0_1px_white] transition ease-in-out duration-250"
+            className={`
+              whitespace-nowrap font-normal transition ease-in-out duration-250
+              ${
+                isHome
+                  ? 'text-white hover:text-white/70'
+                  : 'text-black hover:text-black/70'
+              }
+            `}
           >
             {link.name}
           </Link>
         ))}
       </div>
 
-      {/* Mobile hamburger */}
+      {/* MOBILE HAMBURGER */}
       <button
         type="button"
         aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
         aria-expanded={mobileMenuOpen}
         aria-controls="mobileMenuPanel"
         onClick={() => setMobileMenuOpen(s => !s)}
-        className="inline-flex md:hidden items-center justify-center h-10 w-10 rounded-md text-white hover:bg-white transition"
+        className={`
+          mobileMenuButton inline-flex md:hidden items-center justify-center h-10 w-10 rounded-md
+          transition
+          ${isHome ? 'text-white hover:bg-white' : 'text-black hover:bg-black'}
+        `}
       >
         {mobileMenuOpen ? (
           <XMarkIcon className="h-7 w-7" />
@@ -74,7 +82,7 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
       {mobileMenuOpen && (
         <div
           id="mobileMenuPanel"
-          className="fixed inset-0 z-2 bg-white"
+          className="fixed inset-0 z-30 bg-white"
           role="dialog"
           aria-modal="true"
         >
@@ -92,13 +100,13 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
             className="mobileMenu flex h-full w-full items-center justify-center"
           >
             <div className="flex flex-col items-center w-full">
-              {/* Main links */}
+              {/* LINKS */}
               <ul className="flex flex-col items-center gap-8 text-2xl mt-8">
                 {navLinks.map(link => (
                   <li key={link.path}>
                     <Link
                       href={link.path}
-                      className="text-black hover:opacity-70 transition"
+                      className="whitespace-nowrap text-black hover:opacity-70 transition"
                     >
                       {link.name}
                     </Link>
@@ -106,7 +114,7 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
                 ))}
               </ul>
 
-              {/* Newsletter & auth block */}
+              {/* NEWSLETTER */}
               <div className="mt-16 flex flex-col items-center gap-4">
                 <div className="text-[11px] tracking-widest text-black/60 text-center leading-5">
                   <p>BE THE FIRST TO KNOW</p>
@@ -119,7 +127,6 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn }) => {
                   Subscribe
                 </Link>
 
-                {/* Authentification */}
                 {!isUserLoggedIn ? (
                   <>
                     <Link

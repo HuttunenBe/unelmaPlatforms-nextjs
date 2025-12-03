@@ -1,21 +1,25 @@
 import { ContactFormValues, ResponseMessage } from '@/types/contact.types';
 import { validateContact } from '@/lib/contactValidation';
 import ratelimit from '@/lib/security/rateLimit';
-//import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
-
+import { verifyCaptcha } from '@/lib/security/verifyCaptcha';
 // import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
-
 
 const routeHandler = async (req: Request) => {
   try {
-    const body: ContactFormValues & { unelma?: string; timeStamp?: string } =
-      await req.json();
+    const body: ContactFormValues & {
+      unelma?: string;
+      captchaToken?: string;
+    } = await req.json();
 
     if (body.unelma) return new Response(null, { status: 204 });
 
-    /*if (!checkHoneypotTimestamp(body.timeStamp)) {
-      return new Response(null, { status: 204 });
-    }*/
+    const captchaResult = await verifyCaptcha(body.captchaToken);
+
+    if (!captchaResult.success) {
+      return new Response(JSON.stringify({ error: captchaResult.error }), {
+        status: 400,
+      });
+    }
 
     const error = validateContact(body);
     if (error) {

@@ -25,14 +25,14 @@ export default function ProductCard({ product }: ProductCardProps) {
       : "/product_placeholder.png";
 
       dispatch(
-        addToCart({
-          id: product.id,
-          title: product.title,
-          price: product.price,
-          image: imageUrl,
-        })
+       addToCart({
+        id: product.documentId,
+        title: product.title,
+        price: product.price,
+        image: imageUrl,
+      })
       );
-      showSuccessMessage("Item added to cart!", "", '<a style="color: #0d2535; font-size: 1.2rem" href="/cart">View cart</a>')
+      showSuccessMessage("Item added to cart!", '<a style="color: #0d2535; font-size: 1.2rem" href="/cart">View cart</a>')
     } catch {
       showErrorMessage("Something went wrong!")
     }
@@ -65,7 +65,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
     <div className="mt-auto space-y-2">
       <p className="text-base font-bold text-(--primary-shade-70)">
-        ${product.price}
+        €{product.price}
       </p>
 
       <p className="text-sm text-gray-600 flex gap-1">

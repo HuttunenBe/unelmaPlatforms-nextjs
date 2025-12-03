@@ -37,9 +37,9 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
       </div>
 
       <div className="space-y-4 sm:space-y-5 text-sm sm:text-base">
-        <PriceLine label="Subtotal" value={`$${subtotal.toFixed(2)}`} />
+        <PriceLine label="Subtotal" value={`€${subtotal.toFixed(2)}`} />
 
-        <PriceLine label="Tax (24%)" value={`$${tax.toFixed(2)}`} />
+        <PriceLine label="Tax (24%)" value={`€${tax.toFixed(2)}`} />
 
         {/* <PriceLine label="Delivery" value="🤔🤔🤔" /> */}
 
@@ -52,12 +52,12 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
             "
           >
             <span>Total (incl. VAT)</span>
-            <span>${total.toFixed(2)}</span>
+            <span>€{total.toFixed(2)}</span>
           </div>
         </div>
       </div>
 
-      <CheckoutButton />
+      <CheckoutButton/>
 
       <div
         className="

@@ -35,7 +35,7 @@ export default function BackToTopButton() {
         className="w-5 h-5 stroke-current"
         fill="none"
         viewBox="0 0 24 24"
-        strokeWidth={5.2}       
+        strokeWidth={3}
       >
         <path
           strokeLinecap="round"

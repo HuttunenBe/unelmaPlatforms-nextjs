@@ -65,20 +65,31 @@ export const authOptions: NextAuthOptions = {
 
   callbacks: {
     async signIn({ user, account }) {
-      if (account?.provider === "google" || account?.provider === "facebook" || account?.provider == "github") {
-        try {
-          const checkRes = await fetch(
-            `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users?filters[email][$eq]=${user.email}`
-          );
-          const existingUsers = await checkRes.json();
+      if (!account) return true;
 
-          if (existingUsers.length === 0) {
+      if (["google", "facebook", "github"].includes(account.provider)) {
+        try {
+          const findRes = await fetch(
+            `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users?filters[email][$eq]=${user.email}`,
+            {
+              headers: {
+                Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
+              },
+            }
+          );
+
+          const existing = await findRes.json();
+
+          if (!existing || existing.length === 0) {
             console.log("Creating new Strapi user from", account.provider);
-            const createRes = await fetch(
+            await fetch(
               `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users`,
               {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
+                },
                 body: JSON.stringify({
                   username: user.name || user.email,
                   email: user.email,
@@ -88,38 +99,38 @@ export const authOptions: NextAuthOptions = {
                 }),
               }
             );
-
-            if (!createRes.ok) {
-              const err = await createRes.json();
-              console.error("Failed to create user in Strapi:", err);
-            }
-          } else {
-            console.log("User already exists in Strapi");
           }
 
           const callbackRes = await fetch(
             `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/auth/${account.provider}/callback?access_token=${account.access_token}`
           );
+
           const callbackData = await callbackRes.json();
 
-          if (callbackRes.ok) {
-            user.jwt = callbackData.jwt;
-            user.id = callbackData.user.id;
-          } else {
-            console.error("Error getting Strapi JWT from callback:", callbackData);
+          if (!callbackRes.ok) {
+            console.error("Error getting Strapi JWT:", callbackData);
+            return false;
           }
-        } catch (error) {
-          console.error("Error syncing social user:", error);
+
+          user.jwt = callbackData.jwt;
+          user.id = callbackData.user.id;
+          user.name = callbackData.user.username;
+          user.email = callbackData.user.email;
+
+        } catch (err) {
+          console.error("OAuth ↔ Strapi sync failed:", err);
+          return false;
         }
       }
 
       return true;
     },
 
+
     async jwt({ token, user, account }) {
       if (user) {
         token.jwt = user.jwt;
-        token.id = user.id;
+        token.id = Number(user.id); 
         token.name = user.name;
         token.email = user.email;
       }
@@ -132,13 +143,25 @@ export const authOptions: NextAuthOptions = {
     async session({ session, token }) {
       if (token?.jwt) session.jwt = token.jwt as string;
       if (token?.id && session.user) {
-        session.user.id = token.id as number;
+        session.user.id = Number(token.id);
       }
       if (token?.provider) {
         session.provider = token.provider as string;
       }
       return session;
     },
+
+    async redirect({ url, baseUrl }) {
+      // Allows relative callback URLs
+      if (url.startsWith("/")) return `${baseUrl}${url}`
+      // Allows callback URLs on the same origin
+      else if (new URL(url).origin === baseUrl) return url
+
+      // allow stripe redirects?
+      else if (new URL(url).origin === "https://checkout.stripe.com") return url
+
+      return baseUrl
+    }
   },
 };
 
