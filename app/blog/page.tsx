@@ -1,23 +1,30 @@
-import BlogSearchAndList from "@/components/Blog/BlogSearchAndList";
-import PaginationControls from "@/components/Common/Pagination/PaginationControls";
-import { getBlogCategories, getBlogPosts } from "@/lib/strapi/blogs";
+import BlogSearchAndList from '@/components/Blog/BlogSearchAndList';
+import PaginationControls from '@/components/Common/Pagination/PaginationControls';
+import { getBlogCategories, getBlogPosts } from '@/lib/strapi/blogs';
 
-interface BlogPageProps { searchParams: Promise<{ page?: string; search?: string; category?: string; tag?: string }>; }
+interface BlogPageProps {
+  searchParams: Promise<{
+    page?: string;
+    search?: string;
+    category?: string;
+    tag?: string;
+  }>;
+}
 
 export default async function BlogPage({ searchParams }: BlogPageProps) {
   const params = await searchParams;
 
   const page = Number(params.page) || 1;
-  const search = params.search || "";
-  const category = params.category || "";
-  const tag = params.tag || "";
+  const search = params.search || '';
+  const category = params.category || '';
+  const tag = params.tag || '';
 
   const { data: blogs, meta } = await getBlogPosts(
     page,
-    5,
+    6,
     search,
     category,
-    tag
+    tag,
   );
 
   const categories = await getBlogCategories();
@@ -27,7 +34,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     <div className="min-h-screen">
       <BlogSearchAndList
         initialBlogs={blogs}
-        strapiUrl={process.env.NEXT_PUBLIC_STRAPI_URL || ""}
+        strapiUrl={process.env.NEXT_PUBLIC_STRAPI_URL || ''}
         initialSearch={search}
         categories={categories}
         initialCategory={category}
@@ -38,5 +45,3 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     </div>
   );
 }
-
- 
