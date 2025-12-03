@@ -1,0 +1,13 @@
+{
+    "Nav": {
+      "home": "Home",
+      "about": "About",
+      "services": "Services",
+      "contact": "Contact"
+    },
+    "Home": {
+      "title": "Welcome to my app",
+      "subtitle": "Next.js + Strapi with i18n"
+    }
+  }
+  

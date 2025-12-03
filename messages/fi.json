@@ -1,0 +1,13 @@
+{
+    "Nav": {
+      "home": "Etusivu",
+      "about": "Tietoa",
+      "services": "Palvelut",
+      "contact": "Yhteystiedot"
+    },
+    "Home": {
+      "title": "Tervetuloa sovellukseeni",
+      "subtitle": "Next.js + Strapi monikielisenä"
+    }
+  }
+  
