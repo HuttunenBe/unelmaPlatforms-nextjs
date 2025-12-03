@@ -1,9 +1,13 @@
 'use client';
 import { useState } from 'react';
 import { BiStar } from 'react-icons/bi';
-import { showErrorMessage, showSuccessMessage } from '@/components/Common/SweetAlert/SweetAlert';
+import {
+  showErrorMessage,
+  showSuccessMessage,
+} from '@/components/Common/SweetAlert/SweetAlert';
 import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 import BaseModal from './BaseModal';
+import { useRouter } from 'next/navigation';
 
 export function CreateReviewModal({
   isOpen,
@@ -18,6 +22,7 @@ export function CreateReviewModal({
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [reviewText, setReviewText] = useState('');
+  const router = useRouter();
 
   const isInvalid = rating <= 0 || reviewText.trim().length === 0;
 
@@ -48,10 +53,13 @@ export function CreateReviewModal({
         return;
       }
 
-      showSuccessMessage(data.message || 'Your review was submitted successfully!');
+      showSuccessMessage(
+        data.message || 'Your review was submitted successfully!',
+      );
       setReviewText('');
       setRating(0);
       onClose();
+      router.refresh();
     } catch {
       showErrorMessage('Something went wrong. Try again!');
     } finally {

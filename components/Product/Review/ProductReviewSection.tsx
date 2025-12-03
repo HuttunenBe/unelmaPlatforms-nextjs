@@ -34,7 +34,7 @@ export default function ProductReviewSection({
   const handleLeaveReviewClick = () => setModalOpen(true);
 
   const starCounts = [5, 4, 3, 2, 1].map(
-    (star) => reviews.filter((r) => r.rating === star).length
+    star => reviews.filter(r => r.rating === star).length,
   );
 
   const hasReviews = totalReviews > 0;
@@ -47,12 +47,14 @@ export default function ProductReviewSection({
             Customer Rating
           </h2>
 
-          {hasReviews && <div className="flex items-center gap-3">
-            <StarIcon className="w-8 h-8 text-yellow-400" />
-            <span className="text-3xl font-bold text-gray-900">
-              {averageRating.toFixed(1)}
-            </span>
-          </div>}
+          {hasReviews && (
+            <div className="flex items-center gap-3">
+              <StarIcon className="w-8 h-8 text-yellow-400" />
+              <span className="text-3xl font-bold text-gray-900">
+                {averageRating.toFixed(1)}
+              </span>
+            </div>
+          )}
           <span className="text-gray-600">{totalReviews} reviews</span>
 
           {hasReviews && (
@@ -69,17 +71,19 @@ export default function ProductReviewSection({
                         style={{ width: `${percentage}%` }}
                       />
                     </div>
-                    <span className="w-8 text-sm text-gray-600 text-right">{count}</span>
+                    <span className="w-8 text-sm text-gray-600 text-right">
+                      {count}
+                    </span>
                   </div>
                 );
               })}
             </div>
           )}
 
-          <div className="mt-6 w-full flex flex-col gap-2">
+          <div className="mt-6 w-full flex flex-col gap-3">
             {session.data?.user ? (
               <>
-                {hasPurchased && !existingReview && (
+                {!existingReview && (
                   <>
                     {purchaseDate && (
                       <p className="text-gray-700 text-sm">
@@ -106,12 +110,6 @@ export default function ProductReviewSection({
                     </button>
                   </>
                 )}
-
-                {!hasPurchased && ! existingReview && (
-                  <p className="text-gray-700 text-sm">
-                    Only verified buyers can leave reviews, but you can still browse reviews from other customers.
-                  </p>
-                )}
               </>
             ) : (
               <button
@@ -130,25 +128,51 @@ export default function ProductReviewSection({
           ) : (
             <div className="flex flex-col items-center justify-center p-8 border border-dashed border-gray-300 rounded-lg text-gray-500 gap-4">
               <StarIcon className="w-12 h-12 text-gray-300" />
-              <p className="text-center text-gray-600">
-                No reviews yet.
-              </p>
-              {session.data?.user && hasPurchased && (
-                <button
-                  onClick={handleLeaveReviewClick}
-                  className="px-4 py-2 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer"
-                >
-                  Leave a review
-                </button>
-              )}
+              <p className="text-center text-gray-600">No reviews yet.</p>
             </div>
           )}
         </div>
       </div>
 
       {modalOpen && !session.data?.user && (
-        <MessageOnlyModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
+        <MessageOnlyModal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          message={
+            <>
+              <p>
+                Only verified buyers can leave reviews. This helps everyone
+                trust that the reviews are genuine and useful.
+              </p>
+              <p className="mt-2">
+                If you’d like to share your experience, please sign up or log in
+                first. We’d love to hear your thoughts once you’ve purchased the
+                product!
+              </p>
+            </>
+          }
+        />
       )}
+
+      {modalOpen && session.data?.user && !hasPurchased && !existingReview && (
+        <MessageOnlyModal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          message={
+            <>
+              <p>
+                Only verified buyers can leave reviews. This ensures feedback is
+                genuine.
+              </p>
+              <p className="mt-2">
+                Once you purchase this product, you’ll be able to leave your own
+                review and share your experience!
+              </p>
+            </>
+          }
+        />
+      )}
+
       {modalOpen && session.data?.user && hasPurchased && !existingReview && (
         <CreateReviewModal
           isOpen={modalOpen}
@@ -156,6 +180,7 @@ export default function ProductReviewSection({
           productId={product.documentId}
         />
       )}
+
       {modalOpen && existingReview && (
         <EditReviewModal
           isOpen={modalOpen}
@@ -167,4 +192,3 @@ export default function ProductReviewSection({
     </section>
   );
 }
-

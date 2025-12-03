@@ -1,40 +1,21 @@
 'use client';
 
 import BaseModal from './BaseModal';
-import Link from 'next/link';
 
 export default function MessageOnlyModal({
   isOpen,
   onClose,
+  message,
 }: {
   isOpen: boolean;
   onClose: () => void;
+  message: React.ReactNode;
 }) {
   if (!isOpen) return null;
 
   return (
     <BaseModal isOpen={isOpen} onClose={onClose}>
-      <p className="mb-4 text-gray-700">
-        Only verified buyers can leave reviews. This helps everyone trust that
-        the reviews are genuine and useful.
-      </p>
-      <p className="mb-6 text-gray-700">
-        If you’d like to share your experience, please{' '}
-        <Link
-          href="/register"
-          className="text-primary font-medium hover:text-primary-shade-20"
-        >
-          sign up
-        </Link>{' '}
-        or{' '}
-        <Link
-          href="/login"
-          className="text-primary font-medium hover:text-primary-shade-20"
-        >
-          log in
-        </Link>{' '}
-        first. We’d love to hear your thoughts once you’ve purchased the product!
-      </p>
+      <div className="text-gray-700 mb-6">{message}</div>
 
       <button
         onClick={onClose}
@@ -45,4 +26,3 @@ export default function MessageOnlyModal({
     </BaseModal>
   );
 }
-

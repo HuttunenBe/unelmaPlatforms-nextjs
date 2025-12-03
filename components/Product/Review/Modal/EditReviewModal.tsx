@@ -4,8 +4,12 @@ import { useState } from 'react';
 import { StarIcon } from '@heroicons/react/24/solid';
 import { Review } from '@/types/review.types';
 import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
-import { showErrorMessage, showSuccessMessage } from '@/components/Common/SweetAlert/SweetAlert';
+import {
+  showErrorMessage,
+  showSuccessMessage,
+} from '@/components/Common/SweetAlert/SweetAlert';
 import BaseModal from './BaseModal';
+import { useRouter } from 'next/navigation';
 
 export function EditReviewModal({
   review,
@@ -21,13 +25,13 @@ export function EditReviewModal({
   const [rating, setRating] = useState(review?.rating ?? 0);
   const [text, setText] = useState(review?.review ?? '');
   const [loading, setLoading] = useState(false);
+  const router = useRouter();
 
   const originalRating = review?.rating ?? 0;
   const originalText = review?.review ?? '';
 
   const isUnchanged =
-    rating === originalRating &&
-    text.trim() === originalText.trim()
+    rating === originalRating && text.trim() === originalText.trim();
 
   const isInvalid = rating <= 0 || text.trim().length === 0;
 
@@ -35,7 +39,9 @@ export function EditReviewModal({
     e.preventDefault();
     if (loading) return;
 
-    const formEntries = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const formEntries = Object.fromEntries(
+      new FormData(e.currentTarget).entries(),
+    );
     if ((formEntries['unelma'] || '').toString().trim()) return;
 
     const cleanedReview = {
@@ -62,8 +68,11 @@ export function EditReviewModal({
         return;
       }
 
-      showSuccessMessage(data.message || 'Your review was updated successfully!');
+      showSuccessMessage(
+        data.message || 'Your review was updated successfully!',
+      );
       onClose();
+      router.refresh();
     } catch {
       showErrorMessage('Something went wrong. Try again!');
     } finally {
@@ -74,7 +83,7 @@ export function EditReviewModal({
   return (
     <BaseModal isOpen={isOpen} onClose={onClose}>
       <h3 className="text-xl font-semibold text-primary-shade-70 mb-4">
-        Edit Your Review
+        Edit Review
       </h3>
 
       <form onSubmit={handleUpdate}>
