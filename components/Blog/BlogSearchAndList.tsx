@@ -79,7 +79,6 @@ export default function BlogSearchAndList({
               searchQuery={searchQuery}
               onSearch={handleSearch}
               onClear={handleClear}
-              hasFilters={hasFilters}
               placeholder="Search blog posts..."
               rating={0}
               onRatingChange={() => {}}

@@ -7,7 +7,7 @@ interface SearchControlsProps {
   searchQuery: string;
   onSearch: (query: string) => void;
   onClear: () => void;
-  hasFilters: boolean;
+  showRating?: boolean;
   placeholder?: string;
   rating: number;
   onRatingChange: (rating: number | null) => void;
@@ -16,8 +16,7 @@ interface SearchControlsProps {
 export default function SearchControls({
   searchQuery,
   onSearch,
-  onClear,
-  hasFilters,
+  showRating = false,
   placeholder = "Search...",
   rating,
   onRatingChange,
@@ -39,27 +38,12 @@ export default function SearchControls({
           />
         </div>
 
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+        {showRating && <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
           <RatingChipFilter
             initialRating={rating}
             onSelect={onRatingChange}
           />
-        </div>
-
-        {/* {hasFilters && (
-          <button
-            onClick={onClear}
-            className="
-              text-xs sm:text-sm 
-              text-[#8E8B8B] hover:text-[#0E2839]
-              underline underline-offset-4
-              transition
-              ml-auto
-            "
-          >
-            Reset
-          </button>
-        )} */}
+        </div>}
       </div>
     </div>
   );
