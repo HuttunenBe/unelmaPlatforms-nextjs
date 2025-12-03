@@ -3,7 +3,6 @@ import { ProductReviewValues, Review } from "@/types/review.types";
 import ratelimit from "@/lib/security/rateLimit";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/auth";
-import { revalidatePath } from "next/cache";
 
 const reviewHandler = async (req: Request) => {
   try {
@@ -150,8 +149,6 @@ const reviewHandler = async (req: Request) => {
         },
       }),
     });
-
-    revalidatePath(`/products/${productDocumentId}`);
 
     return new Response(
       JSON.stringify({
@@ -303,7 +300,6 @@ export async function PUT(req: Request) {
         }),
       });
 
-      revalidatePath(`/products/${productDocumentId}`);
     }
 
     return new Response(
