@@ -3,11 +3,15 @@
 import { useState } from 'react';
 import { StarIcon } from '@heroicons/react/24/solid';
 import { Product } from '@/types/product.types';
-import ProductReviewForm from './ProductReviewForm';
 import ReviewList from './ReviewList';
 import { Review } from '@/types/review.types';
-import ReviewModal from './ReviewModal';
-import { BiEdit } from 'react-icons/bi';
+import { CreateReviewModal } from './Modal/CreateReviewModal';
+import { EditReviewModal } from './Modal/EditReviewModal';
+import MessageOnlyModal from './Modal/MessageOnlyModal';
+import { signIn, useSession } from 'next-auth/react';
+import { formatDate } from '@/lib/utils';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function ProductReviewSection({
   reviews,
@@ -20,90 +24,180 @@ export default function ProductReviewSection({
   purchaseInfo: { hasPurchased: boolean; purchaseDate?: Date };
   existingReviewInfo: { hasReviewed: boolean; existingReview?: Review };
 }) {
-  const { hasPurchased, purchaseDate } = purchaseInfo;
-  const { hasReviewed, existingReview } = existingReviewInfo;
+  const [modalOpen, setModalOpen] = useState(false);
+  const router = useRouter();
 
-  const [editOpen, setEditOpen] = useState(false);
+  const { hasPurchased, purchaseDate } = purchaseInfo;
+  const { existingReview } = existingReviewInfo;
+
+  const totalReviews = reviews.length;
+  const averageRating = product.rating ?? 0;
+
+  const session = useSession();
+  const handleLeaveReviewClick = () => setModalOpen(true);
+
+  const starCounts = [5, 4, 3, 2, 1].map(
+    star => reviews.filter(r => r.rating === star).length,
+  );
+
+  const hasReviews = totalReviews > 0;
 
   return (
     <section className="mt-10 border-t border-gray-200 pt-12">
-      {hasReviewed && (
-        <div className="flex items-center gap-3 bg-primary/10 border border-primary/20 p-4 rounded-lg text-primary-shade-70 mb-6">
-          <p className="font-medium">You already reviewed this product.</p>
-          <button
-            onClick={() => setEditOpen(true)}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer"
-          >
-            <BiEdit className="w-5 h-5" />
-            Edit Review
-          </button>
-        </div>
-      )}
+      <div className="flex flex-col lg:flex-row lg:items-start lg:gap-12 mb-8">
+        <div className="flex flex-col items-start gap-3 lg:w-1/3">
+          <h2 className="text-2xl font-semibold text-gray-800">
+            Customer Rating
+          </h2>
 
-      <h2 className="text-2xl font-semibold text-gray-800 mb-6">
-        Customer Reviews
-      </h2>
+          {hasReviews && (
+            <div className="flex items-center gap-3">
+              <StarIcon className="w-8 h-8 text-yellow-400" />
+              <span className="text-3xl font-bold text-gray-900">
+                {averageRating.toFixed(1)}
+              </span>
+            </div>
+          )}
+          <span className="text-gray-600">{totalReviews} reviews</span>
 
-      {product.rating ? (
-        <div
-          className="
-            inline-flex items-center gap-2
-            px-4 py-2
-            rounded-lg
-            bg-white/70 
-            shadow-[0_8px_30px_rgba(0,0,0,0.06)]
-            border border-white-shade-30
-            text-primary-shade-70 font-semibold
-          "
-        >
-          <StarIcon className="w-6 h-6 text-yellow-400" />
-          <span>{product.rating}/5</span>
-        </div>
-      ) : (
-        <p className="text-gray-500">No reviews yet.</p>
-      )}
+          {hasReviews && (
+            <div className="mt-4 w-full">
+              {starCounts.map((count, idx) => {
+                const star = 5 - idx;
+                const percentage = (count / totalReviews) * 100;
+                return (
+                  <div key={star} className="flex items-center gap-2 mb-2">
+                    <span className="w-6 text-sm font-medium">{star}★</span>
+                    <div className="flex-1 h-3 bg-gray-200 rounded overflow-hidden">
+                      <div
+                        className="h-3 bg-yellow-400"
+                        style={{ width: `${percentage}%` }}
+                      />
+                    </div>
+                    <span className="w-8 text-sm text-gray-600 text-right">
+                      {count}
+                    </span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
 
-      <ReviewList reviews={reviews} />
-
-      {hasPurchased ? (
-        <>
-          {!hasReviewed && (
-            <>
-              <div className="my-6 bg-primary/10 border border-primary/20 p-4 rounded-xl text-primary-shade-70">
-                {purchaseDate ? (
-                  <p>
-                    You purchased this product on{" "}
-                    <strong>
-                      {purchaseDate.toLocaleDateString("en-US", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })}
-                    </strong>
-                    . We’d love to hear your thoughts!
-                  </p>
-                ) : (
-                  <p>You purchased this product. Please share your thoughts!</p>
+          <div className="mt-6 w-full flex flex-col gap-3">
+            {session.data?.user ? (
+              <>
+                {!existingReview && (
+                  <>
+                    {purchaseDate && (
+                      <p className="text-gray-700 text-sm">
+                        You purchased this product on{' '}
+                        <strong>{formatDate(purchaseDate)}</strong>
+                      </p>
+                    )}
+                    <button
+                      onClick={handleLeaveReviewClick}
+                      className="px-4 py-2 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer w-full"
+                    >
+                      Leave a review
+                    </button>
+                  </>
                 )}
-              </div>
 
-              <ProductReviewForm productId={product.documentId} />
+                {existingReview && (
+                  <>
+                    <button
+                      onClick={handleLeaveReviewClick}
+                      className="px-4 py-2 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer w-full"
+                    >
+                      Edit my review
+                    </button>
+                  </>
+                )}
+              </>
+            ) : (
+              <button
+                onClick={handleLeaveReviewClick}
+                className="px-4 py-2 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer w-full"
+              >
+                Leave a review
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="flex-1 mt-8 lg:mt-0">
+          {hasReviews ? (
+            <ReviewList reviews={reviews} />
+          ) : (
+            <div className="flex flex-col items-center justify-center p-8 border border-dashed border-gray-300 rounded-lg text-gray-500 gap-4">
+              <StarIcon className="w-12 h-12 text-gray-300" />
+              <p className="text-center text-gray-600">No reviews yet.</p>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {modalOpen && !session.data?.user && (
+        <MessageOnlyModal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          message={
+            <>
+              <p>
+                Only verified buyers can leave reviews. This helps everyone
+                trust that the reviews are genuine and useful.
+              </p>
+              <p className="mt-2">
+                If you’d like to share your experience, please{" "}
+                <button
+                  className="font-bold text-primary cursor-pointer"
+                  onClick={() =>
+                    signIn(undefined, { callbackUrl: window.location.href })
+                  }
+                >
+                  sign in
+                </button>{" "}
+                first.
+              </p>
             </>
-          )}
+          }
+        />
+      )}
 
-          {hasReviewed && (
-            <ReviewModal
-              review={existingReview}
-              isOpen={editOpen}
-              onClose={() => setEditOpen(false)}
-              productId={product.documentId}
-            />
-          )}
-        </>
-      ) : (
-        <p className="text-gray-500 my-6">
-          You need to purchase this product to leave a review.
-        </p>
+      {modalOpen && session.data?.user && !hasPurchased && !existingReview && (
+        <MessageOnlyModal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          message={
+            <>
+              <p>
+                Only verified buyers can leave reviews. This ensures feedback is
+                genuine.
+              </p>
+              <p className="mt-2">
+                Once you purchase this product, you’ll be able to leave your own
+                review and share your experience!
+              </p>
+            </>
+          }
+        />
+      )}
+
+      {modalOpen && session.data?.user && hasPurchased && !existingReview && (
+        <CreateReviewModal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          productId={product.documentId}
+        />
+      )}
+
+      {modalOpen && existingReview && (
+        <EditReviewModal
+          isOpen={modalOpen}
+          onClose={() => setModalOpen(false)}
+          review={existingReview}
+          productId={product.documentId}
+        />
       )}
     </section>
   );

@@ -118,10 +118,10 @@ export default function ProductSearchAndList({
               searchQuery={searchQuery}
               onSearch={handleSearch}
               onClear={handleClear}
-              hasFilters={hasFilters}
               placeholder="Search products..."
               rating={selectedRating}
               onRatingChange={handleRatingSelect}
+              showRating={true}
             />
           </div>
 

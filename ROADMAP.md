@@ -2,16 +2,16 @@
 
 An overview of pages and functionality included  in the project. Plese add here if something is missing!
 
-
-
 ## 🌐 Main Pages
 
 ### 🏠 Home Page
 
 - “See More” → _(What content should expand? What to have in service page? Add service page?)_
+    - Navigation bar & contact form?
 
 ### ℹ️ About Us
-- "Read more" buttons 
+- "Learn more" buttons 
+    - What to have in them?
 
 ### 📝 Blog
 
@@ -25,8 +25,12 @@ An overview of pages and functionality included  in the project. Plese add here 
 
 ### 🛍️ Products
 
-- View Product Details
-- Add Reviews - Form security for reviews?
+
+- Searchbar 
+- Price filter & rating filter?
+- Filter products
+- View Product Details - Add to cart
+    - Add Reviews, Display reviews - Form security for reviews?
 
 ### 🔐 Authentication
 

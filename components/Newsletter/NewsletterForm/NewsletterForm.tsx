@@ -28,17 +28,17 @@ export default function NewsletterForm() {
 
     setError(null);
 
+    /*const formEntries = Object.fromEntries(
+      new FormData(e.currentTarget).entries(),
+    );
+    if ((formEntries['unelma'] || '').toString().trim()) return;
+*/
     const cleanedNewsletterValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
       source: (formValues.source || '').trim() || null,
       unelma: '',
     };
-
-    const formEntries = Object.fromEntries(
-      new FormData(e.currentTarget).entries(),
-    );
-    if ((formEntries['unelma'] || '').toString().trim()) return;
 
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
     if (errorMessage) {
@@ -109,9 +109,9 @@ export default function NewsletterForm() {
                   tabIndex={-1}
                   autoComplete="off"
                 />
-                <input
+                {/* <input
                   type="hidden"
-                  name="ts"
+                  name="timeStamp"
                   value={Date.now()}
                   autoComplete="off"
                   tabIndex={-1}

@@ -1,9 +1,8 @@
 import { validateProductReview } from "@/lib/productReviewValidation";
 import { ProductReviewValues, Review } from "@/types/review.types";
-import ratelimit from "@/lib/security/rateLimit";
+//import ratelimit from "@/lib/security/rateLimit";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/auth";
-import { revalidatePath } from "next/cache";
 
 const reviewHandler = async (req: Request) => {
   try {
@@ -151,8 +150,6 @@ const reviewHandler = async (req: Request) => {
       }),
     });
 
-    revalidatePath(`/products/${productDocumentId}`);
-
     return new Response(
       JSON.stringify({
         message: "Review sent successfully!",
@@ -170,10 +167,12 @@ const reviewHandler = async (req: Request) => {
   }
 };
 
-export const POST: (req: Request) => Promise<Response> = ratelimit(
+export const POST = reviewHandler;
+
+/*export const POST: (req: Request) => Promise<Response> = ratelimit(
   10,
   600_000,
-)(reviewHandler);
+)(reviewHandler);*/
 
 export async function PUT(req: Request) {
   try {
@@ -303,7 +302,6 @@ export async function PUT(req: Request) {
         }),
       });
 
-      revalidatePath(`/products/${productDocumentId}`);
     }
 
     return new Response(

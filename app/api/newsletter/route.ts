@@ -4,16 +4,27 @@ import {
   UserResponse,
   ResponseMessage,
 } from '@/types/contact.types';
-import ratelimit from '@/lib/security/rateLimit';
+// import ratelimit from '@/lib/security/rateLimit';
+// import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
+import sanitizeHtml from 'sanitize-html';
 
 const subscribeHandler = async (req: Request) => {
   try {
     const body: NewsletterFormValues & {
-      homepage?: string;
+      unelma?: string;
       timeStamp?: string;
     } = await req.json();
-    const { name = '', email, source = '' /*preferences = [] */ } = body;
-    if (body.homepage) return new Response(null, { status: 204 });
+
+    const name = sanitizeHtml((body.name || '').trim());
+    const email = sanitizeHtml((body.email || '').trim().toLowerCase());
+    const source = sanitizeHtml((body.source || '').trim());
+    //const preferences = preferences = []
+
+    if (body.unelma) return new Response(null, { status: 204 });
+
+   /* if (!checkHoneypotTimestamp(body.timeStamp)) {
+      return new Response(null, { status: 204 });
+    }*/
 
     const error = validateNewsletter(body);
     if (error) {
@@ -172,9 +183,12 @@ const subscribeHandler = async (req: Request) => {
   }
 };
 
-export const POST: (req: Request) => Promise<Response> = ratelimit(
+export const POST = subscribeHandler;
+
+
+/*export const POST: (req: Request) => Promise<Response> = ratelimit(
   10,
   60_000,
-)(subscribeHandler);
+)(subscribeHandler);*/
 
 //export const POST = subscribeHandler;
