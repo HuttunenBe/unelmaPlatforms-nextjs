@@ -8,6 +8,7 @@ import { NavProps } from '@/types/navigation.types';
 import { XMarkIcon, Bars3Icon } from '@heroicons/react/24/solid';
 import { useTranslations } from 'next-intl';
 
+
 const LOCALES = ['en', 'fi'] as const;
 type Locale = (typeof LOCALES)[number];
 
@@ -16,6 +17,7 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname() || '/';
   const tNav = useTranslations('Nav');
+  const tHeader = useTranslations('Header');
 
   // Detect current locale from URL
   const segments = pathname.split('/').filter(Boolean); // e.g. ['en', 'products', 'foo']
@@ -199,14 +201,14 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
               {/* NEWSLETTER */}
               <div className="mt-16 flex flex-col items-center gap-4">
                 <div className="text-[11px] tracking-widest text-black/60 text-center leading-5">
-                  <p>BE THE FIRST TO KNOW</p>
-                  <p>SIGN UP FOR OUR NEWSLETTER TODAY</p>
+                <p>{tHeader('newsletterLine1')}</p>
+                <p>{tHeader('newsletterLine2')}</p>
                 </div>
                 <Link
                   href="/newsletter"
                   className="rounded-md bg-black px-5 py-2 text-white text-sm"
                 >
-                  Subscribe
+                  {tHeader('newsletterCta')}
                 </Link>
 
                 {!isUserLoggedIn ? (
@@ -215,10 +217,11 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
                       href="/register"
                       className="mt-1 text-lg hover:opacity-70"
                     >
-                      Sign Up
+                      {tHeader('signUp')}
                     </Link>
                     <Link href="/login" className="text-lg hover:opacity-70">
-                      Log In
+                    {tHeader('logIn')}
+
                     </Link>
                   </>
                 ) : (
@@ -227,13 +230,13 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
                       href="/profile"
                       className="mt-3 text-lg hover:opacity-70"
                     >
-                      Profile
+                     {tHeader('profile')}
                     </Link>
                     <button
                       onClick={() => signOut({ callbackUrl: '/' })}
                       className="text-lg hover:opacity-70"
                     >
-                      Logout
+                      {tHeader('logout')}
                     </button>
                   </>
                 )}

@@ -1,4 +1,8 @@
 {
+  "Common": {
+    "hello": "Hello",
+    "welcome": "Welcome to Unelma"
+  },
   "Nav": {
     "home": "Home",
     "products": "Products",
@@ -6,7 +10,15 @@
     "about": "About Us",
     "contact": "Contact"
   },
-  "Common": {
-    "learnMore": "Learn more"
+  "Header": {
+    "newsletterBarLine1": "BE THE FIRST TO KNOW!",
+    "newsletterBarLine2": "SIGN UP FOR OUR NEWSLETTER TODAY!",
+    "newsletterLine1": "BE THE FIRST TO KNOW",
+    "newsletterLine2": "SIGN UP FOR OUR NEWSLETTER TODAY",
+    "newsletterCta": "Subscribe",
+    "signUp": "Sign Up",
+    "logIn": "Log In",
+    "profile": "Profile",
+    "logout": "Logout"
   }
 }

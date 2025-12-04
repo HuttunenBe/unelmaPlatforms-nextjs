@@ -9,5 +9,16 @@
     "blog": "Blogi",
     "about": "Tietoa meistä",
     "contact": "Yhteystiedot"
+  },
+  "Header": {
+    "newsletterBarLine1": "OLE ENSIMMÄINEN JOKA KUULEE!",
+    "newsletterBarLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI!",
+    "newsletterLine1": "OLE ENSIMMÄINEN JOKA KUULEE",
+    "newsletterLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI",
+    "newsletterCta": "Tilaa",
+    "signUp": "Rekisteröidy",
+    "logIn": "Kirjaudu sisään",
+    "profile": "Profiili",
+    "logout": "Kirjaudu ulos"
   }
 }
