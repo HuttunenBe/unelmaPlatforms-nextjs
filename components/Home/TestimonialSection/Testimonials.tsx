@@ -2,17 +2,21 @@
 
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 
-const stats = [
-  { title: '30 days', desc: 'Average time for a project flow' },
-  { title: '15 years', desc: 'We are on the market' },
-  { title: '90 PB', desc: 'Data served annually' },
-  { title: '400 people', desc: 'Number of employees ready to create' },
-  { title: '3 million', desc: 'Total downloads' },
+type StatId = 'stat1' | 'stat2' | 'stat3' | 'stat4' | 'stat5';
+
+const stats: { id: StatId }[] = [
+  { id: 'stat1' },
+  { id: 'stat2' },
+  { id: 'stat3' },
+  { id: 'stat4' },
+  { id: 'stat5' },
 ];
 
 export default function TestimonialSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const t = useTranslations('Testimonials');
 
   useEffect(() => {
     const interval = setInterval(
@@ -28,10 +32,10 @@ export default function TestimonialSection() {
       style={{ backgroundImage: "url('/info/info.png')" }}
     >
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
-        <h2 className="text-3xl font-bold mb-4">1+ million happy users</h2>
+        <h2 className="text-3xl font-bold mb-4">{t('title')}</h2>
 
         <p className="text-xl font-light mb-8 max-w-3xl">
-          Discover mindfulness with millions around the world — with Unelma.
+          {t('subtitle')}
         </p>
 
         <div className="flex items-center mb-10">
@@ -53,11 +57,15 @@ export default function TestimonialSection() {
         <div className="hidden md:flex w-full justify-between gap-10">
           {stats.map(stat => (
             <div
-              key={stat.title}
+              key={stat.id}
               className="flex-1 flex flex-col text-left md:text-center"
             >
-              <h3 className="text-2xl font-bold opacity-80">{stat.title}</h3>
-              <p className="text-md opacity-80">{stat.desc}</p>
+              <h3 className="text-2xl font-bold opacity-80">
+                {t(`${stat.id}.title` as const)}
+              </h3>
+              <p className="text-md opacity-80">
+                {t(`${stat.id}.desc` as const)}
+              </p>
             </div>
           ))}
         </div>
@@ -66,7 +74,7 @@ export default function TestimonialSection() {
         <div className="relative flex md:hidden h-24 items-center justify-center overflow-hidden mt-4">
           {stats.map((stat, index) => (
             <div
-              key={stat.title}
+              key={stat.id}
               className={`
                 absolute flex flex-col items-center text-center transition-all
                 duration-500
@@ -77,8 +85,12 @@ export default function TestimonialSection() {
                 }
               `}
             >
-              <h3 className="text-2xl font-bold opacity-90">{stat.title}</h3>
-              <p className="text-sm opacity-80">{stat.desc}</p>
+              <h3 className="text-2xl font-bold opacity-90">
+                {t(`${stat.id}.title` as const)}
+              </h3>
+              <p className="text-sm opacity-80">
+                {t(`${stat.id}.desc` as const)}
+              </p>
             </div>
           ))}
         </div>

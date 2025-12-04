@@ -1,12 +1,17 @@
+'use client';
+
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
 export default function WorkflowSection() {
+  const t = useTranslations('Workflow');
+
   return (
     <section className="w-full bg-black text-white flex flex-col items-center overflow-x-hidden">
       <div className="w-full bg-[url('/path/bg-path.png')] bg-cover bg-center py-10 md:py-16">
         {/* Title */}
         <h2 className="text-xl md:text-3xl font-semibold mb-6 text-center">
-          The way we work
+          {t('title')}
         </h2>
 
         {/* Desktop / tablet timeline */}
@@ -15,12 +20,12 @@ export default function WorkflowSection() {
           <div className="flex flex-col items-center text-center translate-y-4">
             <Image
               src="/path/sign.svg"
-              alt="Sign In"
+              alt={t('signIn')}
               width={56}
               height={56}
               className="w-10 h-10"
             />
-            <span className="mt-2 text-sm">Sign In</span>
+            <span className="mt-2 text-sm">{t('signIn')}</span>
           </div>
 
           {/* Line 1 */}
@@ -36,12 +41,12 @@ export default function WorkflowSection() {
           <div className="flex flex-col items-center text-center -translate-y-20">
             <Image
               src="/path/sel.svg"
-              alt="Select a product"
+              alt={t('selectProduct')}
               width={56}
               height={56}
               className="w-10 h-10"
             />
-            <span className="mt-2 text-sm">Select a product</span>
+            <span className="mt-2 text-sm">{t('selectProduct')}</span>
           </div>
 
           {/* Line 2 */}
@@ -57,12 +62,12 @@ export default function WorkflowSection() {
           <div className="flex flex-col items-center text-center translate-y-3">
             <Image
               src="/path/sub.svg"
-              alt="Submit your order"
+              alt={t('submitOrder')}
               width={56}
               height={56}
               className="w-10 h-10"
             />
-            <span className="mt-2 text-sm">Submit your order</span>
+            <span className="mt-2 text-sm">{t('submitOrder')}</span>
           </div>
 
           {/* Line 3 */}
@@ -78,12 +83,12 @@ export default function WorkflowSection() {
           <div className="flex flex-col items-center text-center -translate-y-20">
             <Image
               src="/path/cont.svg"
-              alt="Provide contents"
+              alt={t('provideContents')}
               width={56}
               height={56}
               className="w-10 h-10"
             />
-            <span className="mt-2 text-sm">Provide contents</span>
+            <span className="mt-2 text-sm">{t('provideContents')}</span>
           </div>
 
           {/* Line 4 */}
@@ -99,12 +104,12 @@ export default function WorkflowSection() {
           <div className="flex flex-col items-center text-center translate-y-4">
             <Image
               src="/path/del.svg"
-              alt="Payment & Delivery"
+              alt={t('paymentDelivery')}
               width={56}
               height={56}
               className="w-10 h-10"
             />
-            <span className="mt-2 text-sm">Payment &amp; Delivery</span>
+            <span className="mt-2 text-sm">{t('paymentDelivery')}</span>
           </div>
         </div>
       </div>

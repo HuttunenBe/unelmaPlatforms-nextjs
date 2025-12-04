@@ -20,5 +20,186 @@
     "logIn": "Log In",
     "profile": "Profile",
     "logout": "Logout"
+  },
+  "Home": {
+    "heroLine1": "We are",
+    "heroLine2": "a software platform development",
+    "heroLine3": "company",
+    "heroDescription": "In other words, we are the operator of a software platform development company intended to develop business-specific software and offer IT consulting services.",
+    "searchPlaceholder": "Type to search for a blog...",
+    "searchButton": "Search",
+    "getStarted": "Get Started"
+},
+  "Partners": {
+    "title": "You are in a good company",
+    "subtitle": "Trusted by leaders of the world's most inspired organizations"
+},
+"Services": {
+  "sectionTitle": "Discover our services",
+  "seeDetails": "See details",
+
+  "cyber": {
+    "title": "Cyber security",
+    "description": "Cyber security is fundamental in today's day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company in security-related tasks efficiently and conveniently."
+  },
+  "dataManagement": {
+    "title": "Data management",
+    "description": "Data management is collecting, organizing, protecting, and storing an organization's data so it can be analyzed for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of the vast data."
+  },
+  "dataScience": {
+    "title": "Data science",
+    "description": "Our core expertise is in data science and artificial intelligence - using scientific methods and algorithms to extract insights from complex data and apply them across diverse domains."
+  },
+  "cloud": {
+    "title": "Cloud service",
+    "description": "We are masters of cloud services as we have developed one of the platforms called \"Unelma Cloud\". Cloud service may refer to a wide range of services delivered on demand to companies and customers over the internet."
+  },
+  "aiMl": {
+    "title": "AI and machine learning",
+    "description": "We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing, and machine learning. We have previously developed Unelma."
+  },
+  "webMobile": {
+    "title": "Web and mobile development",
+    "description": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science."
   }
+},
+"Mission": {
+  "sectionTitle": "Our Mission",
+  "heading": "With a blend of creativity, innovation and strategy",
+  "body": "Unelma Platforms is a private limited company in multiple jurisdictions (Asia, EU and North America). We are a software platform development agency specialising in state-of-the-art software intended to develop business-specific software and offer IT consulting services.",
+  "cta": "Learn More"
+},
+
+"Testimonials": {
+  "title": "1+ million happy users",
+  "subtitle": "Discover mindfulness with millions around the world — with Unelma.",
+  "stat1": {
+    "title": "30 days",
+    "desc": "Average time for a project flow"
+  },
+  "stat2": {
+    "title": "15 years",
+    "desc": "We are on the market"
+  },
+  "stat3": {
+    "title": "90 PB",
+    "desc": "Data served annually"
+  },
+  "stat4": {
+    "title": "400 people",
+    "desc": "Number of employees ready to create"
+  },
+  "stat5": {
+    "title": "3 million",
+    "desc": "Total downloads"
+  }
+},
+"UserSlider": {
+  "title": "Our happy clients"
+},
+
+"HeroSlider": {
+  "t1": {
+    "name": "Martin Almeida",
+    "role": "Senior Product Manager",
+    "company": "EDP",
+    "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deserunt excepturi voluptatem, omnis nihil hic quae nam. Iure officiis explicabo id natus quos",
+    "highlight": "Your feedback means a lot to us — it helps us make our services even better."
+  },
+  "t2": {
+    "name": "Jasmine Carter",
+    "role": "CTO",
+    "company": "Northwind Systems",
+    "quote": "Working with Unelma has been incredibly smooth. Their team understood our needs quickly and delivered a secure, scalable solution that our customers love.",
+    "highlight": "We finally have a platform we can rely on every single day."
+  },
+  "t3": {
+    "name": "Lilith Tanaka",
+    "role": "Head of Operations",
+    "company": "Kairo Labs",
+    "quote": "From kick-off to launch, communication was clear and deadlines were always met. The attention to detail and reliability really stood out.",
+    "highlight": "Unelma feels less like a vendor and more like part of our own team."
+  },
+  "t4": {
+    "name": "Liam O’Connor",
+    "role": "Founder",
+    "company": "Brightline Studio",
+    "quote": "We needed a cloud-native solution that could grow with us. Unelma delivered exactly that and supported us at every step of the journey.",
+    "highlight": "Their mix of creativity and engineering discipline is hard to find."
+  },
+  "signature": "Unelma team",
+  "ariaPrev": "Previous testimonial",
+  "ariaNext": "Next testimonial",
+  "dotLabel": "Go to testimonial {index}"
+},
+
+"Workflow": {
+  "title": "The way we work",
+  "signIn": "Sign In",
+  "selectProduct": "Select a product",
+  "submitOrder": "Submit your order",
+  "provideContents": "Provide contents",
+  "paymentDelivery": "Payment & Delivery"
+},
+
+"Newsletter": {
+  "sectionTitle": "Subscribe now",
+  "introSmall": "Let's fill this out",
+  "introHeading": "First off, what is your name and email?",
+  "optionalLabel": "(optional)",
+  "labelName": "Full Name",
+  "placeholderName": "John Wick",
+  "labelEmail": "Email",
+  "placeholderEmail": "me@email.com",
+  "labelSource": "Where did you hear from us?",
+  "sourcePlaceholder": "Please choose an option",
+  "sourceSocialMedia": "Social media",
+  "sourceFriend": "Friend",
+  "submit": "Send Message",
+  "quote": "Every project we create is built on trust, innovation and love for our clients. In cloud computing and cybersecurity, we're not just solving problems — we're making the world better!",
+  "signature": "Unelma"
+},
+
+"Footer": {
+  "addressHeading": "Address",
+  "addressLine1": "Unelma Platforms OÜ,",
+  "addressLine2": "Tallinn, Estonia region 10111,",
+  "addressLine3": "Estonia. Company",
+  "addressLine4": "Registry code: 16069962",
+
+  "contactHeading": "Contact us",
+  "companyHeading": "Company",
+  "resourcesHeading": "Resources",
+
+  "contact": {
+    "createAccount": "Create account",
+    "signIn": "Sign In",
+    "androidApp": "Android app",
+    "iosApp": "iOS app"
+  },
+
+  "company": {
+    "aboutUnelma": "About Unelma",
+    "partners": "Partners",
+    "forBusiness": "For business",
+    "careers": "Careers"
+  },
+
+  "resources": {
+    "helpCenter": "Help center",
+    "privacyTerms": "Privacy & terms"
+  },
+
+  "copyrightAllRightsReserved": "All rights reserved."
+}
+
+
+
+
+
+
+
+
+
+
 }
