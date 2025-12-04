@@ -1,15 +1,11 @@
-import LoginForm from '@/components/Auth/LoginForm/LoginForm';
+import { getServerSession } from "next-auth/next";
+import LoginForm from "@/components/Auth/LoginForm/LoginForm";
+import { redirect } from "next/navigation";
+import { authOptions } from "@/auth";
 
-export default function LoginPage() {
-  return (
-    <div>
-      
+export default async function LoginPage() {
+  const session = await getServerSession(authOptions);
+  if (session) redirect("/");
 
-      {/* <p className="text-center text-gray-200 mb-8 sm:mb-10 text-sm sm:text-base">
-        Log in to your account and continue your journey with Unelma.
-      </p> */}
-
-      <LoginForm />
-    </div>
-  );
+  return <LoginForm />;
 }

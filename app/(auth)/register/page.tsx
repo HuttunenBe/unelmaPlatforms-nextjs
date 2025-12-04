@@ -1,15 +1,11 @@
-import SignUpForm from '@/components/Auth/SignUpForm/SignUpForm';
+import { getServerSession } from "next-auth/next";
+import SignUpForm from "@/components/Auth/SignUpForm/SignUpForm";
+import { redirect } from "next/navigation";
+import { authOptions } from "@/auth";
 
-export default function RegisterPage() {
-  return (
-    <div>
-      
+export default async function LoginPage() {
+  const session = await getServerSession(authOptions);
+  if (session) redirect("/");
 
-      {/* <p className="text-center text-gray-200 mb-8 sm:mb-10 text-sm sm:text-base">
-        Join Unelma Platforms and unlock new possibilities.
-      </p> */}
-
-      <SignUpForm />
-    </div>
-  );
+  return <SignUpForm />;
 }
