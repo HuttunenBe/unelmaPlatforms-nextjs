@@ -1,10 +1,7 @@
-export type NavLinkId = 'home' | 'products' | 'blog' | 'about' | 'contact';
-
-export type NavLink = {
-  id: NavLinkId;     // 👈 new
-  name: string;      // still here for compatibility
+export interface NavLink {
+  name: string;
   path: string;
-};
+}
 
 export interface NavProps {
   navLinks: NavLink[];

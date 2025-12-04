@@ -4,52 +4,53 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { useTranslations } from 'next-intl';
 
-type ServiceId =
-  | 'cyber'
-  | 'dataManagement'
-  | 'dataScience'
-  | 'cloud'
-  | 'aiMl'
-  | 'webMobile';
-
-const services: { id: ServiceId; icon: string; href: string }[] = [
+const services = [
   {
-    id: 'cyber',
+    title: 'Cyber security',
+    description:
+      "Cyber security is fundamental in today's day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company in security-related tasks efficiently and conveniently.",
     icon: '/services-section/cyber.svg',
     href: '/services/cyber-security',
   },
   {
-    id: 'dataManagement',
+    title: 'Data management',
+    description:
+      "Data management is collecting, organizing, protecting, and storing an organization's data so it can be analyzed for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of the vast data.",
     icon: '/services-section/datam.svg',
     href: '/services/data-management',
   },
   {
-    id: 'dataScience',
+    title: 'Data science',
+    description:
+      'Our core expertise is in data science and artificial intelligence - using scientific methods and algorithms to extract insights from complex data and apply them across diverse domains.',
     icon: '/services-section/datas.svg',
     href: '/services/data-science',
   },
   {
-    id: 'cloud',
+    title: 'Cloud service',
+    description:
+      'We are masters of cloud services as we have developed one of the platforms called "Unelma Cloud". Cloud service may refer to a wide range of services delivered on demand to companies and customers over the internet.',
     icon: '/services-section/cloud.svg',
     href: '/services/cloud-services',
   },
   {
-    id: 'aiMl',
+    title: 'AI and machine learning',
+    description:
+      'We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing, and machine learning. We have previously developed Unelma.',
     icon: '/services-section/ai.svg',
     href: '/services/ai-machine-learning',
   },
   {
-    id: 'webMobile',
+    title: 'Web and mobile development',
+    description:
+      'We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science.',
     icon: '/services-section/web.svg',
     href: '/services/web-mobile-development',
   },
 ];
 
 export default function ServicesGrid() {
-  const t = useTranslations('Services');
-
   const [index, setIndex] = useState(0);
   const n = services.length;
 
@@ -94,7 +95,7 @@ export default function ServicesGrid() {
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-8">
         <h2 className="mb-18 text-center text-white text-3xl sm:text-4xl">
-          {t('sectionTitle')}
+          Discover our services
         </h2>
 
         {/* Mobile carousel */}
@@ -114,7 +115,7 @@ export default function ServicesGrid() {
           >
             {services.map((s, i) => (
               <article
-                key={s.id}
+                key={s.title}
                 className="flex-none"
                 style={{ width: vw || '100%' }}
               >
@@ -122,7 +123,7 @@ export default function ServicesGrid() {
                   <div className="mb-4 flex h-16 w-16 items-center justify-center">
                     <Image
                       src={s.icon}
-                      alt={`${t(`${s.id}.title` as const)} icon`}
+                      alt={`${s.title} icon`}
                       width={64}
                       height={64}
                       className="h-16 w-16 object-contain"
@@ -130,16 +131,16 @@ export default function ServicesGrid() {
                     />
                   </div>
                   <h3 className="mb-3 text-xl font-semibold text-white">
-                    {t(`${s.id}.title` as const)}
+                    {s.title}
                   </h3>
                   <p className="mb-6 text-sm leading-relaxed text-white/90">
-                    {t(`${s.id}.description` as const)}
+                    {s.description}
                   </p>
                   <Link
                     href={s.href}
                     className="rounded-lg bg-[#2e6f92] px-5 py-2 text-white hover:bg-[#265f7c] transition"
                   >
-                    {t('seeDetails')}
+                    See details
                   </Link>
                 </div>
               </article>
@@ -168,13 +169,13 @@ export default function ServicesGrid() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-20">
           {services.map((s, i) => (
             <article
-              key={s.id}
+              key={s.title}
               className="flex flex-col items-center text-center p-6 h-full"
             >
               <div className="mb-5 h-20 w-20 flex items-center justify-center">
                 <Image
                   src={s.icon}
-                  alt={`${t(`${s.id}.title` as const)} icon`}
+                  alt={`${s.title} icon`}
                   width={96}
                   height={96}
                   className="h-20 w-20 object-contain"
@@ -183,11 +184,11 @@ export default function ServicesGrid() {
               </div>
 
               <h3 className="mb-3 text-2xl font-semibold text-white">
-                {t(`${s.id}.title` as const)}
+                {s.title}
               </h3>
 
               <p className="mb-6 max-w-md leading-relaxed text-white/90 grow">
-                {t(`${s.id}.description` as const)}
+                {s.description}
               </p>
 
               <Link
@@ -225,12 +226,10 @@ export default function ServicesGrid() {
                 text-white transition-transform duration-300 ease-out
                 transform group-hover:translate-x-full"
                 >
-                  {t('seeDetails')}
+                  See details
                 </span>
 
-                <span className="relative invisible">
-                  {t('seeDetails')}
-                </span>
+                <span className="relative invisible">See details</span>
               </Link>
             </article>
           ))}

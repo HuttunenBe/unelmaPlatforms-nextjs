@@ -5,10 +5,11 @@ import {
   showSuccessMessage,
   showErrorMessage,
 } from '../../Common/SweetAlert/SweetAlert';
-import { NewsletterFormValues, ErrorMessage } from '@/types/contact.types';
+import { NewsletterFormValues } from '@/types/contact.types';
 import { validateNewsletter } from '@/lib/newsletterValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
-import { useTranslations } from 'next-intl';
+import { ErrorMessage } from '@/types/contact.types';
+// import Swal from 'sweetalert2';
 
 export default function NewsletterForm() {
   const [loading, setLoading] = useState(false);
@@ -19,8 +20,6 @@ export default function NewsletterForm() {
     email: '',
     source: '',
   });
-
-  const t = useTranslations('Newsletter');
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -38,6 +37,11 @@ export default function NewsletterForm() {
       email: (formValues.email || '').trim().toLowerCase(),
       source: (formValues.source || '').trim() || null,
       unelma: '',
+      timeStamp: Date.now().toString(),
+      //timeStamp: formEntries['timeStamp']?.toString() || '',
+      /*preferences: (formValues.preferences ?? []).length
+        ? formValues.preferences
+        : ['All'],*/
     };
 
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
@@ -46,6 +50,52 @@ export default function NewsletterForm() {
       showErrorMessage(errorMessage);
       return;
     }
+
+    /*  const { value: selected } = await Swal.fire({
+      title: 'Choose your newsletter topics',
+      html: `
+    <div class="flex flex-col gap-4 text-left text-gray-800">
+      <label class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 cursor-pointer">
+        <input type="checkbox" value="All" class="sw-pref" /> 
+        <span> All Unelma News</span>
+      </label>
+      <label class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 cursor-pointer">
+        <input type="checkbox" value="AI" class="sw-pref" /> 
+        <span>Artificial Intelligence</span>
+      </label>
+      <label class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 cursor-pointer">
+        <input type="checkbox" value="Web dev" class="sw-pref" /> 
+        <span> Web Development</span>
+      </label>
+      <label class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 cursor-pointer">
+        <input type="checkbox" value="Careers" class="sw-pref" /> 
+        <span>Career Opportunities</span>
+      </label>
+      <label class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 cursor-pointer">
+        <input type="checkbox" value="Blogs" class="sw-pref" /> 
+        <span> Blogs & Insights</span>
+      </label>
+    </div>
+  `,
+      showCancelButton: true,
+      confirmButtonText: 'Save Preferences',
+      focusConfirm: false,
+      width: '400px',
+      customClass: {
+        popup: 'rounded-xl shadow-xl',
+      },
+      preConfirm: () => {
+        return Array.from(
+          Swal.getPopup()?.querySelectorAll<HTMLInputElement>(
+            '.sw-pref:checked',
+          ) || [],
+        ).map(checkbox => checkbox.value);
+      },
+    });
+
+    if (!selected) return;
+
+    cleanedNewsletterValues.preferences = selected;*/
 
     setLoading(true);
 
@@ -69,8 +119,10 @@ export default function NewsletterForm() {
 
       showSuccessMessage(data.message || 'Subscribed successfully!');
 
+      //setError(null); //is this needed?
       setFormValues({ email: '', name: '', source: '' });
     } catch {
+      //setError('sSomething went wrong. Try again!');
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
@@ -80,17 +132,15 @@ export default function NewsletterForm() {
   return (
     <section className="w-full bg-white py-20">
       <h3 className="text-black text-3xl md:text-4xl font-normal text-center mb-16">
-        {t('sectionTitle')}
+        Subscribe now
       </h3>
       <div className="w-full max-w-5xl mx-auto px-4">
         <div className="grid md:grid-cols-2 bg-[#0e2839] rounded-xl overflow-hidden shadow-lg">
           <div className="flex flex-col items-center text-center md:items-start md:text-left px-6 py-8 md:px-10 md:py-10">
-            <p className="text-lg text-white mb-5">
-              {t('introSmall')}
-            </p>
+            <p className="text-lg text-white mb-5">Let&apos;s fill it down</p>
 
             <h2 className="text-3xl font-bold text-white mb-6">
-              {t('introHeading')}
+              First off, what is your name and email?
             </h2>
 
             {error && <p className="text-red-300 text-sm">{error}</p>}
@@ -115,21 +165,19 @@ export default function NewsletterForm() {
                   value={Date.now()}
                   autoComplete="off"
                   tabIndex={-1}
-                />
-
+                ></input>*/}
                 <label htmlFor="newsletterName" className="text-white text-sm">
-                  {t('labelName')}{' '}
-                  <span className="text-gray-400 text-sm">
-                    {t('optionalLabel')}
-                  </span>
+                  Full Name{' '}
+                  <span className="text-gray-400 text-sm">(optional)</span>
                 </label>
 
                 <input
                   type="text"
                   name="name"
                   id="newsletterName"
-                  placeholder={t('placeholderName')}
+                  placeholder="John Wick"
                   value={formValues.name}
+                  // autoComplete="off" do we want this?
                   onChange={e =>
                     setFormValues({
                       ...formValues,
@@ -138,16 +186,16 @@ export default function NewsletterForm() {
                   }
                   className="w-full p-3 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                 />
-
                 <label htmlFor="newsletterEmail" className="text-white text-sm">
-                  {t('labelEmail')}
+                  Email
                 </label>
                 <input
                   type="email"
                   name="email"
                   id="newsletterEmail"
-                  placeholder={t('placeholderEmail')}
+                  placeholder="me@email.com"
                   value={formValues.email}
+                  // autoComplete="off" ??
                   onChange={e =>
                     setFormValues({
                       ...formValues,
@@ -164,10 +212,8 @@ export default function NewsletterForm() {
                   htmlFor="newsletterSource"
                   className="text-white text-sm"
                 >
-                  {t('labelSource')}{' '}
-                  <span className="text-gray-400 text-sm">
-                    {t('optionalLabel')}
-                  </span>
+                  Where did you hear from us?{' '}
+                  <span className="text-gray-400 text-sm">(optional)</span>
                 </label>
                 <select
                   name="source"
@@ -181,15 +227,10 @@ export default function NewsletterForm() {
                   }
                   className="w-full p-3 md:p-4 bg-white border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                 >
-                  <option value="">{t('sourcePlaceholder')}</option>
-                  <option value="Social media">
-                    {t('sourceSocialMedia')}
-                  </option>
-                  <option value="Friend">
-                    {t('sourceFriend')}
-                  </option>
+                  <option value="">Please choose an option</option>
+                  <option value="Social media">Social media</option>
+                  <option value="Friend">Friend</option>
                 </select>
-
                 <div className="flex flex-col items-center mt-4">
                   <button
                     type="submit"
@@ -199,7 +240,7 @@ export default function NewsletterForm() {
                     {loading ? (
                       <LoadingSpinner size="small" color="#ab1ff1ff" />
                     ) : (
-                      t('submit')
+                      'Send Message'
                     )}
                   </button>
 
@@ -225,9 +266,11 @@ export default function NewsletterForm() {
             />
             <div className="absolute inset-0 flex items-end">
               <p className="text-white text-xs md:text-sm p-6 mb-6">
-                “{t('quote')}”
-                <br />
-                <br />- {t('signature')}
+                &quot;Every project we create is built on trust, innovation and
+                love for our clients. In cloud computing and cybersecurity,
+                we&apos;re not just solving problems — we&apos;re making the
+                world better!&quot; <br />
+                <br />- Unelma
               </p>
             </div>
           </div>
