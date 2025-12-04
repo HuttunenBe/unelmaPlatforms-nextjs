@@ -58,6 +58,7 @@ export default function LoginForm() {
             Username
           </label>
           <input
+            id="username" 
             type="text"
             name="username"
             placeholder="Your username"
@@ -71,6 +72,7 @@ export default function LoginForm() {
             Password
           </label>
           <input
+            id="password"
             type="password"
             name="password"
             placeholder="••••••••"
