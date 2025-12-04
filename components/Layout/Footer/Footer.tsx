@@ -3,45 +3,28 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { FC } from 'react';
-import { usePathname } from 'next/navigation';
-import { useTranslations } from 'next-intl';
 
 interface FooterProps {
   copyrightHolder: string;
 }
 
-const LOCALES = ['en', 'fi'] as const;
-type Locale = (typeof LOCALES)[number];
-
-type FooterLinkId =
-  | 'aboutUnelma'
-  | 'partners'
-  | 'forBusiness'
-  | 'careers'
-  | 'createAccount'
-  | 'signIn'
-  | 'androidApp'
-  | 'iosApp'
-  | 'helpCenter'
-  | 'privacyTerms';
-
-const contactLinks: { id: FooterLinkId; href: string }[] = [
-  { id: 'createAccount', href: '/register' },
-  { id: 'signIn', href: '/signin' },
-  { id: 'androidApp', href: '/android' },
-  { id: 'iosApp', href: '/ios' },
+const contactLinks = [
+  { name: 'About Unelma', href: '/about' },
+  { name: 'Partners', href: '/partners' },
+  { name: 'For business', href: '/business' },
+  { name: 'Careers', href: '/careers' },
 ];
 
-const companyLinks: { id: FooterLinkId; href: string }[] = [
-  { id: 'aboutUnelma', href: '/about' },
-  { id: 'partners', href: '/partners' },
-  { id: 'forBusiness', href: '/business' },
-  { id: 'careers', href: '/careers' },
+const resourceLinks = [
+  { name: 'Help center', href: '/help' },
+  { name: 'Privacy & terms', href: '/privacy' },
 ];
 
-const resourceLinks: { id: FooterLinkId; href: string }[] = [
-  { id: 'helpCenter', href: '/help' },
-  { id: 'privacyTerms', href: '/privacy' },
+const accountLinks = [
+  { name: 'Create account', href: '/register' },
+  { name: 'Sign In', href: '/signin' },
+  { name: 'Android app', href: '/android' },
+  { name: 'iOS app', href: '/ios' },
 ];
 
 const socialLinks = [
@@ -64,37 +47,12 @@ const socialLinks = [
 
 const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
   const year = new Date().getFullYear();
-  const pathname = usePathname() || '/';
-  const t = useTranslations('Footer');
-
-  // detect current locale from URL
-  const segments = pathname.split('/').filter(Boolean);
-  let currentLocale: Locale | null = null;
-
-  if (segments[0] && LOCALES.includes(segments[0] as Locale)) {
-    currentLocale = segments[0] as Locale;
-  }
-
-  // prefix internal links with locale, e.g. /en/about
-  const withLocale = (href: string) => {
-    if (!currentLocale) return href;
-    if (href.startsWith('http') || href.startsWith('#')) return href;
-
-    const raw = href.startsWith('/') ? href.slice(1) : href;
-    const parts = raw.split('/').filter(Boolean);
-
-    if (parts[0] && LOCALES.includes(parts[0] as Locale)) {
-      return href; // already localized
-    }
-
-    return `/${currentLocale}/${raw}`;
-  };
 
   return (
     <footer className="w-full bg-white text-gray-600 border-t border-gray-300">
       <div className="w-full max-w-6xl mx-auto px-6 py-10 md:px-10 md:py-14">
         <div className="grid gap-y-10 gap-x-8 grid-cols-3 md:grid-cols-5">
-          {/* LOGO */}
+          {/*LOGO*/}
           <div className="order-4 col-span-2 md:col-span-1 md:order-1 flex flex-col items-start">
             <Image
               src="/footer/unelma.png"
@@ -112,7 +70,7 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
                     alt={social.name}
                     width={22}
                     height={22}
-                    className="opacity-90 hover:opacity-100 transition h-auto w-auto"
+                    className="opacity-90 hover:opacity-100 transitionh-auto w-auto"
                   />
                 </Link>
               ))}
@@ -121,39 +79,39 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
             <p className="text-xs md:text-[11px] leading-relaxed">
               Copyright &copy; {year} by {copyrightHolder}.
               <br />
-              {t('copyrightAllRightsReserved')}
+              All rights reserved.
             </p>
           </div>
 
           {/* ADDRESS */}
           <div className="order-1 md:order-2 text-left">
             <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
-              {t('addressHeading')}
+              Address
             </h4>
             <p className="text-xs md:text-[11px] leading-relaxed">
-              {t('addressLine1')}
+              Unelma Platforms OÜ,
               <br />
-              {t('addressLine2')}
+              Tallinn, Estonia region 10111,
               <br />
-              {t('addressLine3')}
+              Estonia. Company
               <br />
-              {t('addressLine4')}
+              Registry code: 16069962
             </p>
           </div>
 
           {/* CONTACT */}
           <div className="order-2 md:order-3 text-left">
             <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
-              {t('contactHeading')}
+              Contact us
             </h4>
             <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
-              {contactLinks.map(link => (
+              {accountLinks.map(link => (
                 <Link
-                  key={link.id}
-                  href={withLocale(link.href)}
+                  key={link.name}
+                  href={link.href}
                   className="hover:text-black transition"
                 >
-                  {t(`contact.${link.id}` as const)}
+                  {link.name}
                 </Link>
               ))}
             </nav>
@@ -162,34 +120,34 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
           {/* COMPANY */}
           <div className="order-3 md:order-4 text-left">
             <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
-              {t('companyHeading')}
+              Company
             </h4>
             <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
-              {companyLinks.map(link => (
+              {contactLinks.map(link => (
                 <Link
-                  key={link.id}
-                  href={withLocale(link.href)}
+                  key={link.name}
+                  href={link.href}
                   className="hover:text-black transition"
                 >
-                  {t(`company.${link.id}` as const)}
+                  {link.name}
                 </Link>
               ))}
             </nav>
           </div>
 
-          {/* RESOURCES */}
+          {/*RESOURCES */}
           <div className="order-5 md:order-5 text-left">
             <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
-              {t('resourcesHeading')}
+              Resources
             </h4>
             <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
               {resourceLinks.map(link => (
                 <Link
-                  key={link.id}
-                  href={withLocale(link.href)}
+                  key={link.name}
+                  href={link.href}
                   className="hover:text-black transition"
                 >
-                  {t(`resources.${link.id}` as const)}
+                  {link.name}
                 </Link>
               ))}
             </nav>

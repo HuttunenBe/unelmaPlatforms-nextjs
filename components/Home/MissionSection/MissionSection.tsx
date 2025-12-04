@@ -1,16 +1,11 @@
-'use client';
-
 import Image from 'next/image';
-import { useTranslations } from 'next-intl';
 
 export default function MissionSection() {
-  const t = useTranslations('Mission');
-
   return (
     <section className="w-full bg-white flex flex-col items-center">
       <div className="w-full mx-auto max-w-screen-2xl px-4 md:px-8 lg:px-12 py-16">
         <h2 className="mb-12 text-center text-black text-3xl sm:text-4xl font-semibold">
-          {t('sectionTitle')}
+          Our Mission
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-16 items-center">
           <div className="flex flex-col gap-4 items-start">
@@ -25,10 +20,14 @@ export default function MissionSection() {
 
           <div className="flex flex-col items-center md:items-start md:pl-6 lg:pl-8">
             <h2 className="text-3xl text-gray-900 mb-6">
-              {t('heading')}
+              With a bland of creativity, innovation and strategy
             </h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-4">
-              {t('body')}
+              Unelma Platforms is a private limited company in multiple
+              jurisdictions (Asia, EU and North America). We are a software
+              platform development agency specialising in state-of-the-art
+              software intended to develop business-specific software and offer
+              IT consulting services.
             </p>
             <button
               className="relative inline-flex items-center justify-center overflow-hidden
@@ -66,9 +65,9 @@ export default function MissionSection() {
                transition-transform duration-300 ease-out
                transform group-hover:translate-x-full"
               >
-                {t('cta')}
+                Learn More
               </span>
-              <span className="relative invisible">{t('cta')}</span>
+              <span className="relative invisible">Learn More</span>
             </button>
           </div>
         </div>
