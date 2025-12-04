@@ -10,6 +10,9 @@ import { usePathname } from 'next/navigation';
 import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/lib/store';
+import { useTranslations } from 'next-intl';
+
+const LOCALIZED_HOME_LOCALES = ['en', 'fi'] as const;
 
 const Header: FC<HeaderProps> = ({ navLinks }) => {
   const { data: session } = useSession();
@@ -18,7 +21,17 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
   const totalItems = useSelector((state: RootState) =>
     state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
   );
-  const isHome = pathname === '/';
+
+  // "/"  -> old home
+  // "/en" or "/fi" -> localized home
+  const pathWithoutSlash = pathname === '/' ? '' : pathname.replace('/', '');
+  const isLocalizedHome =
+    pathname !== '/' &&
+    LOCALIZED_HOME_LOCALES.includes(pathWithoutSlash as (typeof LOCALIZED_HOME_LOCALES)[number]);
+
+  const isHome = pathname === '/' || isLocalizedHome;
+
+  const tHeader = useTranslations('Header');
 
   return (
     <header
@@ -32,7 +45,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
       <div className="p-2 hidden md:block bg-black text-white text-xs md:border-b md:border-white">
         <div className="mx-auto max-w-4xl px-4 py-2 flex items-center justify-center gap-3">
           <p className="tracking-widest text-center text-white">
-            BE THE FIRST TO KNOW! SIGN UP FOR OUR NEWSLETTER TODAY!
+          {tHeader('newsletterBarLine1')} {tHeader('newsletterBarLine2')}
           </p>
           <Link
             href="/newsletter"
@@ -53,7 +66,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                group-hover:-translate-x-56"
             />
             <span className="relative w-full text-left font-bold tracking-wider">
-              Subscribe
+            {tHeader('newsletterCta')}
             </span>
           </Link>
         </div>
@@ -110,7 +123,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                         isHome ? 'text-white' : 'text-black'
                       }`}
                     >
-                      Profile
+                       {tHeader('profile')}
                     </Link>
                   </li>
                   <li>
@@ -122,7 +135,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                       }`}
                       onClick={() => signOut({ callbackUrl: '/' })}
                     >
-                      Logout
+                     {tHeader('logout')}
                     </button>
                   </li>
                 </>
@@ -137,7 +150,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                           : 'text-black/70 hover:text-black'
                       }`}
                     >
-                      Sign Up
+                     {tHeader('signUp')}
                     </Link>
                   </li>
                   <li>
@@ -176,9 +189,9 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                           transition-transform duration-300 ease-out
                           transform group-hover:translate-x-full"
                       >
-                        Log In
+                       {tHeader('logIn')}
                       </span>
-                      <span className="relative invisible">Log In</span>
+                      <span className="relative invisible">{tHeader('logIn')}</span>
                     </Link>
                   </li>
                 </>
