@@ -6,6 +6,7 @@ import Footer from '@/components/Layout/Footer/Footer';
 import StoreProvider from '@/components/StoreProvider/StoreProvider';
 import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
 import { NextAuthProvider } from '@/components/NextAuthProvider/NextAuthProvider';
+import Chatbot from '@/components/Chatbot/Chatbot';
 
 const NAV_LINKS = [
   { name: 'Home', path: '/' },
@@ -74,6 +75,7 @@ export default function RootLayout({
             {/* Main content area */}
             {/* <main style={{ minHeight: '100vh', padding: '20px' }}>{children}</main> */}
             <main className="w-full">{children}</main>
+            <Chatbot />
             {/* Pass the static data into the Footer */}
             <Footer copyrightHolder={COPYRIGHT_HOLDER} />
             <BackToTopButton />
