@@ -5,13 +5,13 @@ const INTERVAL = 60_000;
 const LIMIT = 10;
 const requests = new Map<string, { count: number; firstRequest: number }>();
 
-// Honeypot timestamp check
+/*// Honeypot timestamp check
 function checkHoneypotTimestamp(tsValue?: string) {
   if (!tsValue) return false;
   const ts = parseInt(tsValue, 10);
   if (isNaN(ts)) return false;
   return Date.now() - ts >= MIN_HUMAN_TIME;
-}
+}*/
 
 export async function middleware(req: NextRequest) {
   const ip = req.headers.get('x-forwarded-for') || 'unknown';
@@ -40,7 +40,7 @@ export async function middleware(req: NextRequest) {
     );
     return response;
   }
-
+/*
   // Honeypot for POST
   if (req.method === 'POST') {
     try {
@@ -54,7 +54,7 @@ export async function middleware(req: NextRequest) {
         return response;
       }
     } catch {}
-  }
+  }*/
 
   // CORS headers
   const response = NextResponse.next();
