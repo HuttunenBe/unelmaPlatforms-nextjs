@@ -1,4 +1,4 @@
-/*import { NextResponse, NextRequest } from 'next/server';
+import { NextResponse, NextRequest } from 'next/server';
 
 const MIN_HUMAN_TIME = 1000;
 const INTERVAL = 60_000;
@@ -12,8 +12,8 @@ function checkHoneypotTimestamp(tsValue?: string) {
   if (isNaN(ts)) return false;
   return Date.now() - ts >= MIN_HUMAN_TIME;
 }
-
-export async function middleware(req: NextRequest) {
+*/
+export async function middleware(req: NextRequest) {/*
   const ip = req.headers.get('x-forwarded-for') || 'unknown';
 
   // Rate limiting with ip
@@ -70,8 +70,9 @@ export async function middleware(req: NextRequest) {
   );
 
   return response;
+  */
 }
 
 export const config = {
   matcher: '/api/:path*',
-};*/
+};
