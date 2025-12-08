@@ -1,17 +1,17 @@
-import { NextResponse, NextRequest } from 'next/server';
+/*import { NextResponse, NextRequest } from 'next/server';
 
 const MIN_HUMAN_TIME = 1000;
 const INTERVAL = 60_000;
 const LIMIT = 10;
 const requests = new Map<string, { count: number; firstRequest: number }>();
 
-/*// Honeypot timestamp check
+/* Honeypot timestamp check
 function checkHoneypotTimestamp(tsValue?: string) {
   if (!tsValue) return false;
   const ts = parseInt(tsValue, 10);
   if (isNaN(ts)) return false;
   return Date.now() - ts >= MIN_HUMAN_TIME;
-}*/
+}
 
 export async function middleware(req: NextRequest) {
   const ip = req.headers.get('x-forwarded-for') || 'unknown';
@@ -54,7 +54,7 @@ export async function middleware(req: NextRequest) {
         return response;
       }
     } catch {}
-  }*/
+  }
 
   // CORS headers
   const response = NextResponse.next();
@@ -74,4 +74,4 @@ export async function middleware(req: NextRequest) {
 
 export const config = {
   matcher: '/api/:path*',
-};
+};*/
