@@ -287,7 +287,10 @@
       "placeholderPasswordConfirm": "••••••••",
       "submit": "Rekisteröidy",
       "alreadyHaveAccount": "Onko sinulla jo tili?"
-    }
+    },
+    "BlogPostCard": {
+    "readMore": "Lue Lisää"
+  }
     
   }
   

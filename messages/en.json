@@ -289,5 +289,8 @@
     "placeholderPasswordConfirm": "••••••••",
     "submit": "Sign Up",
     "alreadyHaveAccount": "Already have an account?"
+  },
+  "BlogPostCard": {
+    "readMore": "Read More"
   }
 }
