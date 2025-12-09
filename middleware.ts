@@ -1,13 +1,14 @@
 import createMiddleware from 'next-intl/middleware';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import {LOCALES, DEFAULT_LOCALE} from './i18n/locales';
 
 // i18n language plugin thingy:
 
 const intlMiddleware = createMiddleware({
-  locales: ['en', 'fi', 'ru'],    //add here more languages, if needed
-  defaultLocale: 'en',
-  localePrefix: 'always' // ensures URLs like /en, /fi
+  locales: LOCALES,    
+  defaultLocale: DEFAULT_LOCALE,
+  localePrefix: 'always' 
 });
 
 export function middleware(req: NextRequest) {

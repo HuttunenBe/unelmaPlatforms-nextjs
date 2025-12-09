@@ -10,9 +10,7 @@ import Footer from '@/components/Layout/Footer/Footer';
 import StoreProvider from '@/components/StoreProvider/StoreProvider';
 import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
 import {NextAuthProvider} from '@/components/NextAuthProvider/NextAuthProvider';
-
-const SUPPORTED_LOCALES = ['en', 'fi', 'ru'] as const;
-type Locale = (typeof SUPPORTED_LOCALES)[number];
+import {LOCALES, Locale} from '@/i18n/locales'; // 👈 use shared locales + type
 
 type LocaleLayoutProps = {
   children: ReactNode;
@@ -21,8 +19,7 @@ type LocaleLayoutProps = {
 };
 
 const COPYRIGHT_HOLDER = 'Unelma';
-const IS_USER_LOGGED_IN = false; 
-
+const IS_USER_LOGGED_IN = false;
 
 const NAV_LINKS: NavLink[] = [
   {id: 'home', name: 'Home', path: '/'},
@@ -33,18 +30,21 @@ const NAV_LINKS: NavLink[] = [
 ];
 
 export function generateStaticParams() {
-  return SUPPORTED_LOCALES.map(locale => ({locale}));
+  return LOCALES.map(locale => ({locale}));
 }
 
-export default async function LocaleLayout({children, params}: LocaleLayoutProps) {
+export default async function LocaleLayout({
+  children,
+  params
+}: LocaleLayoutProps) {
   const {locale: rawLocale} = await params;
   const locale = rawLocale as Locale;
 
-  if (!SUPPORTED_LOCALES.includes(locale)) {
+  // ✅ validate using shared LOCALES
+  if (!LOCALES.includes(locale)) {
     notFound();
   }
 
- 
   const messages = await getMessages({locale});
 
   return (

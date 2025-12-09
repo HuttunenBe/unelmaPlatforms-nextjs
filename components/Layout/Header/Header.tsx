@@ -1,40 +1,39 @@
 'use client';
 
 import Link from 'next/link';
-import { FC } from 'react';
+import {FC} from 'react';
 import Navigation from './Navigation';
-import { HeaderProps } from '@/types/navigation.types';
+import {HeaderProps} from '@/types/navigation.types';
 import Image from 'next/image';
-import { signOut, useSession } from 'next-auth/react';
-import { usePathname } from 'next/navigation';
+import {signOut, useSession} from 'next-auth/react';
+import {usePathname} from 'next/navigation';
 import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
-import { useSelector } from 'react-redux';
-import { RootState } from '@/lib/store';
-import { useTranslations, useLocale } from 'next-intl';
+import {useSelector} from 'react-redux';
+import {RootState} from '@/lib/store';
+import {useTranslations, useLocale} from 'next-intl';
+import {LOCALES} from '@/i18n/locales'; // 👈 NEW: use centralized locales
 
-const LOCALIZED_HOME_LOCALES = ['en', 'fi', 'ru'] as const;
-
-const Header: FC<HeaderProps> = ({ navLinks }) => {
-  const { data: session } = useSession();
+const Header: FC<HeaderProps> = ({navLinks}) => {
+  const {data: session} = useSession();
   const isUserLoggedIn = !!session;
   const pathname = usePathname();
   const totalItems = useSelector((state: RootState) =>
-    state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
+    state.cart.items.reduce((sum, item) => sum + item.quantity, 0)
   );
 
   const locale = useLocale();
   const tHeader = useTranslations('Header');
 
-  // "/"  -> old home
-  // "/en" or "/fi" -> localized home
-  const pathWithoutSlash = pathname === '/' ? '' : pathname.replace('/', '');
-  const isLocalizedHome =
-    pathname !== '/' &&
-    LOCALIZED_HOME_LOCALES.includes(
-      pathWithoutSlash as (typeof LOCALIZED_HOME_LOCALES)[number],
-    );
+  // --- HOME DETECTION (centralized, locale-aware) ---
 
-  const isHome = pathname === '/' || isLocalizedHome;
+  const segments = pathname.split('/').filter(Boolean);
+  // Home if:
+  // - `/`
+  // - or exactly `/{locale}` for any supported locale
+  const isHome =
+    segments.length === 0 ||
+    (segments.length === 1 &&
+      LOCALES.includes(segments[0] as (typeof LOCALES)[number]));
 
   return (
     <header
@@ -51,7 +50,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             {tHeader('newsletterBarLine1')} {tHeader('newsletterBarLine2')}
           </p>
           <Link
-            href="/newsletter"
+            href={`/${locale}/newsletter`} 
             className="relative inline-flex items-center justify-start overflow-hidden
              px-4 py-1.5 rounded-xl border-2 border-transparent
              bg-white text-black
@@ -121,7 +120,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                 <>
                   <li>
                     <Link
-                      href="/profile"
+                      href={`/${locale}/profile`} 
                       className={`hover:opacity-80 ${
                         isHome ? 'text-white' : 'text-black'
                       }`}
@@ -136,7 +135,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                           ? 'bg-primary text-white hover:border-white hover:bg-transparent hover:text-white'
                           : 'bg-primary text-white hover:border-black hover:bg-transparent hover:text-black'
                       }`}
-                      onClick={() => signOut({ callbackUrl: `/${locale}` })}
+                      onClick={() => signOut({callbackUrl: `/${locale}`})}
                     >
                       {tHeader('logout')}
                     </button>
@@ -205,7 +204,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
               {/* Cart Icon */}
               <li>
                 <Link
-                  href="/cart"
+                  href={`/${locale}/cart`} 
                   className="relative flex items-center hover:opacity-80"
                 >
                   <ShoppingCartIcon

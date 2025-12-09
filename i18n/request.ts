@@ -1,18 +1,16 @@
-import {getRequestConfig} from 'next-intl/server';
+import { getRequestConfig } from 'next-intl/server';
+import { LOCALES, DEFAULT_LOCALE } from '@/i18n/locales';
 
-export default getRequestConfig(async ({requestLocale}) => {
-  
-  let locale = (await requestLocale) || 'en';
+export default getRequestConfig(async ({ requestLocale }) => {
+  let locale = (await requestLocale) || DEFAULT_LOCALE;
 
-  
-  const supportedLocales = ['en', 'fi', 'ru'] as const;
-  if (!supportedLocales.includes(locale as (typeof supportedLocales)[number])) {
-    locale = 'en';
+ 
+  if (!LOCALES.includes(locale as (typeof LOCALES)[number])) {
+    locale = DEFAULT_LOCALE;
   }
 
   return {
     locale,
-    // Load messages for this locale
     messages: (await import(`../messages/${locale}.json`)).default
   };
 });

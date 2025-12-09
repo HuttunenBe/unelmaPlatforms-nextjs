@@ -7,12 +7,9 @@ import {signOut} from 'next-auth/react';
 import {NavProps} from '@/types/navigation.types';
 import {XMarkIcon, Bars3Icon} from '@heroicons/react/24/solid';
 import {useTranslations} from 'next-intl';
+import {LOCALES, LOCALE_META, Locale, DEFAULT_LOCALE} from '@/i18n/locales';
 
-const LOCALES = ['en', 'fi', 'ru'] as const;
-type Locale = (typeof LOCALES)[number];
-
-const getFlag = (locale: Locale) =>
-  locale === 'en' ? '🇬🇧' : locale === 'fi' ? '🇫🇮' : '🇷🇺';
+const getFlag = (locale: Locale) => LOCALE_META[locale].flag;
 
 const Navigation: FC<NavProps> = ({navLinks, isUserLoggedIn, isHome}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -27,13 +24,13 @@ const Navigation: FC<NavProps> = ({navLinks, isUserLoggedIn, isHome}) => {
 
   // Detect current locale from URL
   const segments = pathname.split('/').filter(Boolean); // e.g. ['en', 'products', 'foo']
-  let currentLocale: Locale = 'en';
+  let currentLocale: Locale = DEFAULT_LOCALE;
 
   if (segments.length > 0 && LOCALES.includes(segments[0] as Locale)) {
     currentLocale = segments[0] as Locale;
   }
 
-  // Build href for a given locale, optionally targeting a specific path
+  
   const buildLocaleHref = (locale: Locale, targetPath?: string) => {
     // If explicit path is given, build /locale/targetPath
     if (targetPath) {
@@ -53,7 +50,7 @@ const Navigation: FC<NavProps> = ({navLinks, isUserLoggedIn, isHome}) => {
     return '/' + newSegments.join('/');
   };
 
-  // Close mobile menu when route changes
+  // Close mobile & locale menus when route changes
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileMenuOpen(false);
@@ -131,17 +128,13 @@ const Navigation: FC<NavProps> = ({navLinks, isUserLoggedIn, isHome}) => {
           >
             <span className="text-base">{getFlag(currentLocale)}</span>
             <span>{currentLocale.toUpperCase()}</span>
-            <span className="text-[10px] opacity-70">
-              ▾
-            </span>
+            <span className="text-[10px] opacity-70">▾</span>
           </button>
 
           {localeMenuOpen && (
             <div
               ref={localeMenuRef}
-              className={`
-                localeMenu absolute right-0 mt-2 w-32 rounded-lg bg-white shadow-lg ring-1 ring-black/5 z-40
-              `}
+              className="localeMenu absolute right-0 mt-2 w-32 rounded-lg bg-white shadow-lg ring-1 ring-black/5 z-40"
             >
               {LOCALES.map(locale => {
                 const isActive = locale === currentLocale;
