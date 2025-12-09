@@ -8,12 +8,19 @@ import {NavProps} from '@/types/navigation.types';
 import {XMarkIcon, Bars3Icon} from '@heroicons/react/24/solid';
 import {useTranslations} from 'next-intl';
 
-const LOCALES = ['en', 'fi'] as const;
+const LOCALES = ['en', 'fi', 'ru'] as const;
 type Locale = (typeof LOCALES)[number];
+
+const getFlag = (locale: Locale) =>
+  locale === 'en' ? '🇬🇧' : locale === 'fi' ? '🇫🇮' : '🇷🇺';
 
 const Navigation: FC<NavProps> = ({navLinks, isUserLoggedIn, isHome}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [localeMenuOpen, setLocaleMenuOpen] = useState(false);
+
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+  const localeMenuRef = useRef<HTMLDivElement | null>(null);
+
   const pathname = usePathname() || '/';
   const tNav = useTranslations('Nav');
   const tHeader = useTranslations('Header');
@@ -46,14 +53,18 @@ const Navigation: FC<NavProps> = ({navLinks, isUserLoggedIn, isHome}) => {
     return '/' + newSegments.join('/');
   };
 
+  // Close mobile menu when route changes
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileMenuOpen(false);
+    setLocaleMenuOpen(false);
   }, [pathname]);
 
+  // Close menus on click outside
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
+
       if (
         mobileMenuOpen &&
         !target.closest('.mobileMenu') &&
@@ -61,11 +72,21 @@ const Navigation: FC<NavProps> = ({navLinks, isUserLoggedIn, isHome}) => {
       ) {
         setMobileMenuOpen(false);
       }
+
+      if (
+        localeMenuOpen &&
+        !target.closest('.localeMenu') &&
+        !target.closest('.localeMenuButton')
+      ) {
+        setLocaleMenuOpen(false);
+      }
     };
+
     document.addEventListener('mousedown', handleClick);
     return () => document.removeEventListener('mousedown', handleClick);
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, localeMenuOpen]);
 
+  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
   }, [mobileMenuOpen]);
@@ -91,35 +112,62 @@ const Navigation: FC<NavProps> = ({navLinks, isUserLoggedIn, isHome}) => {
           </Link>
         ))}
 
-        {/* Language switcher (desktop) */}
-        <div className="flex items-center gap-3 ml-4">
-          {LOCALES.map(locale => {
-            const isActive = locale === currentLocale;
-            const flag = locale === 'en' ? '🇬🇧' : '🇫🇮';
+        {/* Language switcher dropdown (desktop) */}
+        <div className="relative ml-4">
+          <button
+            type="button"
+            onClick={() => setLocaleMenuOpen(open => !open)}
+            className={`
+              localeMenuButton flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-semibold tracking-widest
+              transition
+              ${
+                isHome
+                  ? 'border-white/40 text-white hover:border-white hover:bg-white/10'
+                  : 'border-black/20 text-black hover:border-black hover:bg-black/5'
+              }
+            `}
+            aria-haspopup="listbox"
+            aria-expanded={localeMenuOpen}
+          >
+            <span className="text-base">{getFlag(currentLocale)}</span>
+            <span>{currentLocale.toUpperCase()}</span>
+            <span className="text-[10px] opacity-70">
+              ▾
+            </span>
+          </button>
 
-            return (
-              <Link
-                key={locale}
-                href={buildLocaleHref(locale)}
-                className={`
-                  flex items-center gap-1 text-xs font-semibold tracking-widest
-                  transition
-                  ${
-                    isHome
-                      ? isActive
-                        ? 'text-white'
-                        : 'text-white/70 hover:text-white'
-                      : isActive
-                        ? 'text-black'
-                        : 'text-black/60 hover:text-black'
-                  }
-                `}
-              >
-                <span className="text-base">{flag}</span>
-                <span>{locale.toUpperCase()}</span>
-              </Link>
-            );
-          })}
+          {localeMenuOpen && (
+            <div
+              ref={localeMenuRef}
+              className={`
+                localeMenu absolute right-0 mt-2 w-32 rounded-lg bg-white shadow-lg ring-1 ring-black/5 z-40
+              `}
+            >
+              {LOCALES.map(locale => {
+                const isActive = locale === currentLocale;
+
+                return (
+                  <Link
+                    key={locale}
+                    href={buildLocaleHref(locale)}
+                    onClick={() => setLocaleMenuOpen(false)}
+                    className={`
+                      flex items-center gap-2 px-3 py-2 text-xs font-semibold tracking-widest
+                      transition
+                      ${
+                        isActive
+                          ? 'bg-gray-100 text-black'
+                          : 'text-gray-700 hover:bg-gray-50'
+                      }
+                    `}
+                  >
+                    <span className="text-base">{getFlag(locale)}</span>
+                    <span>{locale.toUpperCase()}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
 
@@ -179,11 +227,10 @@ const Navigation: FC<NavProps> = ({navLinks, isUserLoggedIn, isHome}) => {
                 ))}
               </ul>
 
-              {/* Language switcher (mobile) */}
+              {/* Language switcher (mobile, simple flags) */}
               <div className="mt-10 flex gap-6">
                 {LOCALES.map(locale => {
                   const isActive = locale === currentLocale;
-                  const flag = locale === 'en' ? '🇬🇧' : '🇫🇮';
 
                   return (
                     <Link
@@ -199,7 +246,7 @@ const Navigation: FC<NavProps> = ({navLinks, isUserLoggedIn, isHome}) => {
                         }
                       `}
                     >
-                      <span className="text-2xl">{flag}</span>
+                      <span className="text-2xl">{getFlag(locale)}</span>
                       <span>{locale.toUpperCase()}</span>
                     </Link>
                   );
@@ -244,7 +291,9 @@ const Navigation: FC<NavProps> = ({navLinks, isUserLoggedIn, isHome}) => {
                     </Link>
                     <button
                       onClick={() =>
-                        signOut({callbackUrl: buildLocaleHref(currentLocale, '/')})
+                        signOut({
+                          callbackUrl: buildLocaleHref(currentLocale, '/')
+                        })
                       }
                       className="text-lg hover:opacity-70"
                     >

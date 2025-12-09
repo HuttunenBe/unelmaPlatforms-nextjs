@@ -12,7 +12,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/lib/store';
 import { useTranslations, useLocale } from 'next-intl';
 
-const LOCALIZED_HOME_LOCALES = ['en', 'fi'] as const;
+const LOCALIZED_HOME_LOCALES = ['en', 'fi', 'ru'] as const;
 
 const Header: FC<HeaderProps> = ({ navLinks }) => {
   const { data: session } = useSession();
