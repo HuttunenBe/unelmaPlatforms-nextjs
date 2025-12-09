@@ -5,7 +5,7 @@ import type { NextRequest } from 'next/server';
 // i18n language plugin thingy:
 
 const intlMiddleware = createMiddleware({
-  locales: ['en', 'fi'],
+  locales: ['en', 'fi', 'ru'],    //add here more languages, if needed
   defaultLocale: 'en',
   localePrefix: 'always' // ensures URLs like /en, /fi
 });

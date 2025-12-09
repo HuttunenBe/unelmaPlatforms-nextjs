@@ -11,7 +11,7 @@ import StoreProvider from '@/components/StoreProvider/StoreProvider';
 import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
 import {NextAuthProvider} from '@/components/NextAuthProvider/NextAuthProvider';
 
-const SUPPORTED_LOCALES = ['en', 'fi'] as const;
+const SUPPORTED_LOCALES = ['en', 'fi', 'ru'] as const;
 type Locale = (typeof SUPPORTED_LOCALES)[number];
 
 type LocaleLayoutProps = {
@@ -21,10 +21,9 @@ type LocaleLayoutProps = {
 };
 
 const COPYRIGHT_HOLDER = 'Unelma';
-const IS_USER_LOGGED_IN = false; // still placeholder
+const IS_USER_LOGGED_IN = false; 
 
-// NOTE: paths here are *without* locale prefix.
-// Navigation.tsx will prepend /en or /fi via buildLocaleHref().
+
 const NAV_LINKS: NavLink[] = [
   {id: 'home', name: 'Home', path: '/'},
   {id: 'products', name: 'Products', path: '/products'},
@@ -45,7 +44,7 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
     notFound();
   }
 
-  // Pull messages for this locale (from i18n/request.ts + messages/*.json)
+ 
   const messages = await getMessages({locale});
 
   return (

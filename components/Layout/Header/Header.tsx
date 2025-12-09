@@ -60,7 +60,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
           >
             <span
               className="pointer-events-none w-32 h-32 rotate-45 translate-x-12 -translate-y-2
-               absolute left-0 top-0 bg-white opacity-[3%]"
+               absolute left-0 top-0 bg-white opacity-3"
             />
             <span
               className="pointer-events-none absolute top-0 left-0 w-48 h-48 -mt-1
@@ -88,7 +88,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
             <Link
               href={`/${locale}`}
               aria-label="Unelma Platforms home"
-              className="flex-shrink-0"
+              className="shrink-0"
             >
               <Image
                 src={

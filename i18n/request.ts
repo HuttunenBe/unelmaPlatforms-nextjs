@@ -5,7 +5,7 @@ export default getRequestConfig(async ({requestLocale}) => {
   let locale = (await requestLocale) || 'en';
 
   
-  const supportedLocales = ['en', 'fi'] as const;
+  const supportedLocales = ['en', 'fi', 'ru'] as const;
   if (!supportedLocales.includes(locale as (typeof supportedLocales)[number])) {
     locale = 'en';
   }
