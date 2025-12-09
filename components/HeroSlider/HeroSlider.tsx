@@ -2,67 +2,35 @@
 
 import Image from 'next/image';
 import React, { useState } from 'react';
+import { useTranslations } from 'next-intl';
 
-interface Testimonial {
-  id: number;
-  name: string;
-  role: string;
-  company: string;
-  quote: string;
-  highlight: string;
+type TestimonialId = 't1' | 't2' | 't3' | 't4';
+
+interface TestimonialMeta {
+  id: TestimonialId;
   image: string;
 }
 
-const testimonials: Testimonial[] = [
-  {
-    id: 1,
-    name: 'Martin Almeida',
-    role: 'Senior Product Manager',
-    company: 'EDP',
-    quote:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deserunt excepturi voluptatem, omnis nihil hic quae nam. Iure officiis explicabo id natus quos',
-    highlight:
-      'Your feedback means a lot to us — it helps us make our services even better.',
-    image: '/testimonials/1.jpg',
-  },
-  {
-    id: 2,
-    name: 'Jasmine Carter',
-    role: 'CTO',
-    company: 'Northwind Systems',
-    quote:
-      'Working with Unelma has been incredibly smooth. Their team understood our needs quickly and delivered a secure, scalable solution that our customers love.',
-    highlight: 'We finally have a platform we can rely on every single day.',
-    image: '/testimonials/2.jpg',
-  },
-  {
-    id: 3,
-    name: 'Lilith Tanaka',
-    role: 'Head of Operations',
-    company: 'Kairo Labs',
-    quote:
-      'From kick-off to launch, communication was clear and deadlines were always met. The attention to detail and reliability really stood out.',
-    highlight:
-      'Unelma feels less like a vendor and more like part of our own team.',
-    image: '/testimonials/3.jpg',
-  },
-  {
-    id: 4,
-    name: 'Liam O’Connor',
-    role: 'Founder',
-    company: 'Brightline Studio',
-    quote:
-      'We needed a cloud-native solution that could grow with us. Unelma delivered exactly that and supported us at every step of the journey.',
-    highlight:
-      'Their mix of creativity and engineering discipline is hard to find.',
-    image: '/testimonials/4.jpg',
-  },
+const testimonials: TestimonialMeta[] = [
+  { id: 't1', image: '/testimonials/1.jpg' },
+  { id: 't2', image: '/testimonials/2.jpg' },
+  { id: 't3', image: '/testimonials/3.jpg' },
+  { id: 't4', image: '/testimonials/4.jpg' },
 ];
 
 export default function HeroSlider() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const t = useTranslations('HeroSlider');
+
   const totalSlides = testimonials.length;
-  const active = testimonials[activeIndex];
+  const activeMeta = testimonials[activeIndex];
+  const id = activeMeta.id;
+
+  const name = t(`${id}.name` as const);
+  const role = t(`${id}.role` as const);
+  const company = t(`${id}.company` as const);
+  const quote = t(`${id}.quote` as const);
+  const highlight = t(`${id}.highlight` as const);
 
   const goToPrev = () => {
     setActiveIndex(prevIndex =>
@@ -94,13 +62,13 @@ export default function HeroSlider() {
               {/* IMAGE */}
               <div
                 className="
-          overflow-hidden rounded-[2rem] shadow-xl
-          w-[320px] h-[320px] -mt-6
+          overflow-hidden rounded-4xl shadow-xl
+          w-[320px] h-80 -mt-6
         "
               >
                 <Image
-                  src={active.image}
-                  alt={active.name}
+                  src={activeMeta.image}
+                  alt={name}
                   width={400}
                   height={400}
                   className="w-full h-full object-cover"
@@ -109,11 +77,11 @@ export default function HeroSlider() {
 
               {/* TEXT */}
               <div className="mt-6 px-6 text-center flex flex-col justify-between h-[220px]">
-                <p className="text-sm leading-relaxed">{active.quote}</p>
+                <p className="text-sm leading-relaxed">{quote}</p>
                 <div className="mt-4">
-                  <p className="font-semibold">{active.name}</p>
+                  <p className="font-semibold">{name}</p>
                   <p className="text-xs opacity-80">
-                    {active.role} at {active.company}
+                    {role} at {company}
                   </p>
                 </div>
               </div>
@@ -122,7 +90,7 @@ export default function HeroSlider() {
             {/* Left arrow */}
             <button
               onClick={goToPrev}
-              aria-label="Previous testimonial"
+              aria-label={t('ariaPrev')}
               className="
         absolute
         top-1/2
@@ -149,7 +117,7 @@ export default function HeroSlider() {
             {/* Right arrow */}
             <button
               onClick={goToNext}
-              aria-label="Next testimonial"
+              aria-label={t('ariaNext')}
               className="
         absolute
         top-1/2
@@ -191,15 +159,15 @@ export default function HeroSlider() {
             {/* IMAGE */}
             <div
               className="
-                rounded-[2rem] overflow-hidden shadow-xl
+                rounded-4xl overflow-hidden shadow-xl
                 w-40 h-40 sm:w-48 sm:h-48
                 md:absolute md:left-10 md:top-1/2 md:-translate-y-1/2
                 md:w-80 md:h-80
               "
             >
               <Image
-                src={active.image}
-                alt={active.name}
+                src={activeMeta.image}
+                alt={name}
                 width={400}
                 height={400}
                 className="w-full h-full object-cover"
@@ -209,12 +177,12 @@ export default function HeroSlider() {
             {/* TEXT*/}
             <div className="ml-0 mt-6 md:mt-0 md:ml-40 flex flex-col justify-center">
               <p className="text-sm md:text-base leading-relaxed mb-6">
-                {active.quote}
+                {quote}
               </p>
               <div className="mt-4">
-                <p className="font-semibold">{active.name}</p>
+                <p className="font-semibold">{name}</p>
                 <p className="text-xs md:text-sm opacity-80">
-                  {active.role} at {active.company}
+                  {role} at {company}
                 </p>
               </div>
             </div>
@@ -222,7 +190,7 @@ export default function HeroSlider() {
             {/* Left arrow */}
             <button
               onClick={goToPrev}
-              aria-label="Previous testimonial"
+              aria-label={t('ariaPrev')}
               className="
     absolute 
     top-1/2 left-0
@@ -248,7 +216,7 @@ export default function HeroSlider() {
             {/* Right arrow */}
             <button
               onClick={goToNext}
-              aria-label="Next testimonial"
+              aria-label={t('ariaNext')}
               className="
     absolute 
     top-1/2 right-0
@@ -280,7 +248,7 @@ export default function HeroSlider() {
           <button
             key={index}
             onClick={() => setActiveIndex(index)}
-            aria-label={`Go to testimonial ${index + 1}`}
+            aria-label={t('dotLabel', { index: index + 1 })}
             className={`
               h-3 w-3 rounded-full border transition
               border-primary-shade-70
@@ -292,9 +260,9 @@ export default function HeroSlider() {
 
       {/* Bottom quote */}
       <p className="mt-10 text-lg md:text-xl text-gray-800 text-center max-w-3xl">
-        “{active.highlight}”
+        “{highlight}”
       </p>
-      <p className="mt-3 text-sm text-gray-500">– Unelma team</p>
+      <p className="mt-3 text-sm text-gray-500">– {t('signature')}</p>
     </div>
   );
 }

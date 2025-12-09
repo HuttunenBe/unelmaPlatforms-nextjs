@@ -3,10 +3,12 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 
 export default function HeroSection() {
   const [searchQuery, setSearchQuery] = useState('');
   const router = useRouter();
+  const t = useTranslations('Home');
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,18 +44,16 @@ export default function HeroSection() {
         />
         {/* Headline  */}
         <h1 className="text-white text-2xl md:text-4xl font leading-snug md:leading-tight uppercase">
-          <span className="inline md:block md:mr-1">We are</span>
+          <span className="inline md:block md:mr-1">{t('heroLine1')}</span>
           <span className="inline md:block md:mr-1">
-            a software platform development
+            {t('heroLine2')}
           </span>
-          <span className="">company</span>
+          <span className="">{t('heroLine3')}</span>
         </h1>
 
         {/* Description Text */}
         <p className="text-white mt-4 uppercase text-sm ">
-          In other words, we are the operator of a software platform development
-          company intended to develop business-specific software and offer IT
-          consulting services.
+          {t('heroDescription')}
         </p>
 
         {/* Search Bar */}
@@ -64,14 +64,14 @@ export default function HeroSection() {
           <div className="flex w-full max-w-sm sm:max-w-lg overflow-hidden rounded-lg border border-white/80 bg-white/20">
             <input
               type="search"
-              placeholder="Type to search for a blog..."
+              placeholder={t('searchPlaceholder')}
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               className="flex-1 bg-white/90 px-3 py-2 text-sm sm:px-4 sm:py-3 sm:text-base text-black placeholder-gray-400 focus:outline-none"
             />
             <button
               type="submit"
-              aria-label="Search"
+              aria-label={t('searchButton')}
               className="relative inline-flex items-center justify-center overflow-hidden
              px-4 py-2 sm:px-6 sm:py-3
              text-white bg-primary hover:bg-primary
@@ -99,11 +99,13 @@ export default function HeroSection() {
 
               {/* Text layer that slides out */}
               <span className="absolute flex items-center justify-center w-full h-full text-white transition-all duration-300 transform group-hover:translate-x-full ease-out">
-                Search
+                {t('searchButton')}
               </span>
 
               {/* Invisible copy to preserve button size */}
-              <span className="relative invisible">Search</span>
+              <span className="relative invisible">
+                {t('searchButton')}
+              </span>
             </button>
           </div>
         </form>
@@ -133,7 +135,7 @@ export default function HeroSection() {
 
           {/* Text */}
           <span className="relative w-full text-center font-semibold tracking-wide">
-            Get Started
+            {t('getStarted')}
           </span>
         </button>
       </div>
