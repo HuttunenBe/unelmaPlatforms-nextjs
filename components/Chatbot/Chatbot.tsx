@@ -11,8 +11,8 @@ export default function Chatbot() {
   const [currentTyping, setCurrentTyping] = useState("");
 
   const SUGGESTIONS = [
-    "Why do enterprises choose Unelma Platforms?",
-    "How does Unelma compare to other platforms?",
+    "Where can I download UnelmaBrowser and Unelma Code Translator?",
+    "How do I get started with UnelmaMail?",
     "What services does Unelma offer?",
     "How do I migrate to Unelma Platforms?",
   ];
