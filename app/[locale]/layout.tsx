@@ -10,7 +10,7 @@ import Footer from '@/components/Layout/Footer/Footer';
 import StoreProvider from '@/components/StoreProvider/StoreProvider';
 import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
 import {NextAuthProvider} from '@/components/NextAuthProvider/NextAuthProvider';
-import {LOCALES, Locale} from '@/i18n/locales'; // 👈 use shared locales + type
+import {LOCALES, Locale} from '@/i18n/locales'; 
 import Chatbot from '@/components/Chatbot/Chatbot';
 
 type LocaleLayoutProps = {

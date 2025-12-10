@@ -283,6 +283,7 @@
       "placeholderName": "Matti Meikäläinen",
       "placeholderUsername": "Valitse käyttäjätunnus",
       "placeholderEmail": "sinä@sähköposti.com",
+      "Country": "Maa",
       "placeholderPassword": "••••••••",
       "placeholderPasswordConfirm": "••••••••",
       "submit": "Rekisteröidy",
@@ -290,7 +291,46 @@
     },
     "BlogPostCard": {
     "readMore": "Lue Lisää"
-  }
+  },
+  "ServiceAiMl": {
+    "imagePlaceholder": "[Kuvan paikkamerkki: Tekoäly ja koneoppiminen]",
+    "title": "Tekoäly ja koneoppiminen: Yksityiskohdat",
+    "body": "Toimitamme asiakkaillemme tekoälyratkaisuja tarjoamalla maailmanluokan tekoälyosaamista ja työkaluja tietokonenäköön, luonnollisen kielen käsittelyyn ja koneoppimiseen. Olemme aiemmin kehittäneet Unelma.AI:n, tekoäly palveluna -alustan (AIaaS), jolla on vahva perusta akateemisessa maailmassa ja käytännössä. Yrityksen tarkoituksena on demokratisoida tekoäly ja auttaa asiakkaitaan tulemaan tekoälyvetoisiksi yrityksiksi, jotka muuttavat ja luovat uutta liiketoimintaa tekoälyn avulla. Unelma.AI toteuttaa tekoälyprojekteja käytännön liiketoimintaongelmien ratkaisemiseksi.",
+    "backToServices": "← Takaisin palveluihin",
+    "haveQuery": "Onko kysyttävää?"
+  },
+  "ServiceCloud": {
+    "imagePlaceholder": "[Kuvan paikkamerkki: Pilvipalvelut]",
+    "title": "Pilvipalvelut: Yksityiskohdat",
+    "body": "Olemme pilvipalveluiden mestareita, sillä olemme kehittäneet \"Unelma Cloud\" -nimisen alustan. Pilvipalvelu terminä voi viitata laajaan valikoimaan palveluita, joita toimitetaan yrityksille ja asiakkaille internetin välityksellä tarpeen mukaan. Nämä palvelut on suunniteltu tarjoamaan helppo ja edullinen pääsy sovelluksiin ja resursseihin ilman sisäistä infrastruktuuria tai laitteistoa.",
+    "backToServices": "← Takaisin palveluihin"
+  },
+  "ServiceCyber": {
+    "imagePlaceholder": "[Kuvan paikkamerkki: Kyberturvallisuus]",
+    "title": "Kyberturvallisuus: Yksityiskohdat",
+    "body": "Kyberturvallisuus on perustavanlaatuista nykypäivänä. Tarjoamme kyberturvallisuustyökaluja ja -palveluita laajalla Open Web Application Security Project® -työkalupakilla, joka auttaa sinua ja yritystäsi hoitamaan turvallisuuteen liittyvät tehtävät tehokkaasti ja kätevästi.",
+    "backToServices": "← Takaisin palveluihin"
+  },
+  "ServiceDataScience": {
+    "imagePlaceholder": "[Kuvan paikkamerkki: Datatiede]",
+    "title": "Datatiede: Yksityiskohdat",
+    "body": "Ydinosaamisemme on datatieteessä ja tekoälyssä. Datatiede on tieteidenvälinen ala, joka käyttää tieteellisiä menetelmiä, prosesseja, algoritmeja ja järjestelmiä tiedon ja oivallusten louhimiseen kohinaisesta, strukturoidusta ja strukturoimattomasta datasta. Olemme aiemmin kehittäneet tekoälypohjaisia sähköpostisovelluksia, jotka skaalautuivat miljoonille käyttäjille. Ota yhteyttä, jos tarvitset tukea datatieteeseen liittyvissä palveluissa.",
+    "backToServices": "← Takaisin palveluihin"
+  },
+  "ServiceWebMobile": {
+    "imagePlaceholder": "[Kuvan paikkamerkki: Verkko- ja mobiilikehitys]",
+    "title": "Verkko- ja mobiilikehitys: Yksityiskohdat",
+    "body": "Aloitimme yrityksemme vuonna 2015 verkko- ja mobiilikehityksellä pienille paikallisille asiakkaille, mikä on mielestämme kriittinen sovellusalue tietojenkäsittelytieteessä. Monet maailman suurimmista teknologiayrityksistä ylläpitävät laajamittaisia verkkosovelluksia ja tarjoavat palveluita, kuten sosiaalinen media, haku, mainonta sekä video- ja ääni suoratoisto. Mobiilisovelluskehityksestä on tullut merkittävä osa ohjelmistoteollisuutta viimeisen vuosikymmenen aikana, ja sekä vakiintuneet että uudet yritykset luovat tuhansia sovelluksia ja palveluita.",
+    "ctaLine": "Me tiedämme mitä teemme. Pyydä tarjous – et tule pettymään.",
+    "backToServices": "← Takaisin palveluihin"
+  },
+  "ServiceDataManagement": {
+  "imagePlaceholder": "[Kuvapaikkamerkki: Tiedonhallinta]",
+  "title": "Tiedonhallinnan lisätiedot",
+  "body": "Tiedonhallinta tarkoittaa organisaation datan keräämistä, järjestämistä, suojaamista ja tallentamista, jotta sitä voidaan analysoida ja hyödyntää liiketoimintapäätöksissä. Kun organisaatiot tuottavat ja käyttävät dataa ennennäkemättömällä tahdilla, tiedonhallintaratkaisut ovat välttämättömiä suuren datamäärän ymmärtämiseksi. Unelma Platforms auttaa erilaisissa tiedonhallintaan liittyvissä tuotteissa ja palveluissa. Kehittämiimme alustoihin kuuluvat muun muassa UnelmaCRM, analytiikkatyökalut sekä sosiaalisen todisteen ratkaisut.",
+  "backToServices": "← Takaisin palveluihin"
+}
+
     
   }
   
