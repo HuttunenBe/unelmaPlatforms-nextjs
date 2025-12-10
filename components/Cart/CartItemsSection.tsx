@@ -1,5 +1,6 @@
 "use client";
 
+import {useTranslations} from "next-intl";
 import CartItemCard from "./CartItemCard";
 
 interface Props {
@@ -24,26 +25,32 @@ export default function CartItemsSection({
   onRemove,
   subtotal,
 }: Props) {
+  const t = useTranslations("Cart");
+
+  const itemCount = items.length;
+  const subtotalFormatted = `€${subtotal.toFixed(2)}`;
+
   return (
     <div className="flex flex-col gap-10">
-
       <div className="flex flex-col gap-2 sm:gap-3">
         <p className="text-[10px] sm:text-xs font-medium uppercase tracking-[0.18em] text-primary-shade-20 opacity-80">
-          Your bag
+          {t("bagLabel")}
         </p>
 
-        <h1 className="
+        <h1
+          className="
           text-3xl sm:text-4xl font-bold 
           text-primary-shade-70 leading-tight
-        ">
-          Shopping Cart
+        "
+        >
+          {t("title")}
         </h1>
 
         <p className="text-sm text-primary-shade-20 opacity-90">
-          {items.length} item{items.length > 1 ? "s" : ""} • Subtotal{" "}
-          <span className="font-semibold text-primary-shade-70">
-            €{subtotal.toFixed(2)}
-          </span>
+          {t("summary", {
+            count: itemCount,
+            amount: subtotalFormatted,
+          })}
         </p>
       </div>
 

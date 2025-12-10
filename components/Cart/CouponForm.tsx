@@ -1,11 +1,14 @@
 "use client";
 
+import {useTranslations} from "next-intl";
+
 export default function CouponForm() {
+  const t = useTranslations("Cart");
+
   return (
     <div className="flex flex-col gap-3 sm:gap-4">
-      
       <label className="text-sm font-medium text-(--primary-shade-70)">
-        Coupon Code
+        {t("couponLabel")}
       </label>
 
       <div
@@ -16,7 +19,7 @@ export default function CouponForm() {
       >
         <input
           type="text"
-          placeholder="Enter code"
+          placeholder={t("couponPlaceholder")}
           className="
             flex-1
             px-4 py-2.5
@@ -44,14 +47,13 @@ export default function CouponForm() {
             cursor-pointer
           "
         >
-          Apply
+          {t("couponApply")}
         </button>
       </div>
 
       <p className="text-xs text-primary-shade-20 leading-relaxed">
-        Discounts will appear here before checkout.
+        {t("couponHint")}
       </p>
     </div>
   );
 }
-

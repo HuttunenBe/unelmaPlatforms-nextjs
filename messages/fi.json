@@ -329,7 +329,41 @@
   "title": "Tiedonhallinnan lisätiedot",
   "body": "Tiedonhallinta tarkoittaa organisaation datan keräämistä, järjestämistä, suojaamista ja tallentamista, jotta sitä voidaan analysoida ja hyödyntää liiketoimintapäätöksissä. Kun organisaatiot tuottavat ja käyttävät dataa ennennäkemättömällä tahdilla, tiedonhallintaratkaisut ovat välttämättömiä suuren datamäärän ymmärtämiseksi. Unelma Platforms auttaa erilaisissa tiedonhallintaan liittyvissä tuotteissa ja palveluissa. Kehittämiimme alustoihin kuuluvat muun muassa UnelmaCRM, analytiikkatyökalut sekä sosiaalisen todisteen ratkaisut.",
   "backToServices": "← Takaisin palveluihin"
+},
+"Cart": {
+  "emptyTitle": "Ostoskorisi on tyhjä",
+  "emptyDescription": "Näyttää siltä, ettet ole lisännyt vielä mitään.",
+  "browseProducts": "Selaa tuotteita",
+  "bagLabel": "Laukku",
+  "title": "Ostoskori",
+  "summary": "{count, plural, one {{count} tuote • Välisumma {amount}} other {{count} tuotetta • Välisumma {amount}}}",
+  "summaryTitle": "Tilausyhteenveto",
+  "subtotalLabel": "Välisumma",
+  "taxLabel": "Vero (24%)",
+  "totalLabel": "Yhteensä (sis. ALV)",
+  "secureCheckout": "Turvallinen maksaminen taattu",
+  "instantDelivery": "Välitön digitaalinen toimitus",
+  "proceedToCheckout": "Siirry kassalle →",
+  "checkoutError": "Jotain meni pieleen. Yritä uudelleen.",
+  "backToHome": "Takaisin etusivulle",
+  "couponLabel": "Kuponkikoodi",
+  "couponPlaceholder": "Syötä koodi",
+  "couponApply": "Käytä",
+  "couponHint": "Alennukset näkyvät tässä ennen maksua.",
+  "mobileTotalLabel": "Yhteensä",
+  "mobileCheckoutCta": "Kassalle →",
+  "orderSummaryTitle": "Tilausyhteenveto",
+  "orderIdLabel": "Tilausnumero:",
+  "totalAmountLabel": "Kokonaissumma:",
+  "lineItemsTitle": "Rivit",
+  "lineItemQuantityLabel": "Määrä:",
+  "lineItemPriceLabel": "Hinta:",
+  "removeItem": "Poista"
 }
+
+
+
+
 
     
   }

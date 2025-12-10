@@ -1,12 +1,15 @@
 "use client";
 
-import { TrashIcon } from "@heroicons/react/24/outline";
+import {TrashIcon} from "@heroicons/react/24/outline";
+import {useTranslations} from "next-intl";
 
 interface Props {
   onRemove: () => void;
 }
 
-export default function RemoveItemButton({ onRemove }: Props) {
+export default function RemoveItemButton({onRemove}: Props) {
+  const t = useTranslations("Cart");
+
   return (
     <button
       onClick={onRemove}
@@ -25,7 +28,7 @@ export default function RemoveItemButton({ onRemove }: Props) {
       "
     >
       <TrashIcon className="w-4 h-4 sm:w-4 sm:h-4" />
-      <span>Remove</span>
+      <span>{t("removeItem")}</span>
     </button>
   );
 }

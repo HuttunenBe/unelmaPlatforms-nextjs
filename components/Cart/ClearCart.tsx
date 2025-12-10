@@ -1,12 +1,15 @@
 "use client";
 
-import { clearCart } from "@/lib/features/cart/cartSlice";
+import {clearCart} from "@/lib/features/cart/cartSlice";
 import Link from "next/link";
-import { useEffect } from "react";
-import { useDispatch } from "react-redux";
+import {useEffect} from "react";
+import {useDispatch} from "react-redux";
+import {useTranslations, useLocale} from "next-intl";
 
 export default function ClearCart() {
   const dispatch = useDispatch();
+  const t = useTranslations("Cart");
+  const locale = useLocale();
 
   useEffect(() => {
     dispatch(clearCart());
@@ -14,7 +17,7 @@ export default function ClearCart() {
 
   return (
     <Link
-      href="/"
+      href={`/${locale}`}
       className="
         inline-block px-8 py-4 rounded-xl
         text-white font-semibold
@@ -23,7 +26,7 @@ export default function ClearCart() {
         hover:scale-[1.03]
       "
     >
-      Back to Home →
+      {t("backToHome")} →
     </Link>
   );
 }
