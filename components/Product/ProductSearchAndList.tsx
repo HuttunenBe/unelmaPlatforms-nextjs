@@ -6,9 +6,8 @@ import { useRouter } from "next/navigation";
 import SearchControls from "@/components/Common/SearchControls/SearchControls";
 import CategoryButtons from "@/components/Common/CategoryButtons/CategoryButtons";
 import ProductList from "@/components/Product/ProductList";
-
-import PriceDropdown from "./PriceDropdown";
 import { ProductCategory, Product } from "@/types/product.types";
+import PriceFilter from "./PriceFilter/PriceFilter";
 
 interface ProductSearchAndListProps {
   initialProducts: Product[];
@@ -80,6 +79,7 @@ export default function ProductSearchAndList({
     updateURL(searchQuery, selectedCategory, min, max, selectedRating);
   };
 
+
   const handleRatingSelect = (rating: number | null) => {
     const newRating = rating ?? 0;
     setSelectedRating(newRating);
@@ -94,13 +94,6 @@ export default function ProductSearchAndList({
     setSelectedRating(0);
     router.push("/products");
   };
-
-  const hasFilters =
-    !!searchQuery ||
-    !!selectedCategory ||
-    minPrice > 0 ||
-    maxPrice < maxValue ||
-    selectedRating > 0;
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 sm:py-10 md:py-12">
@@ -125,12 +118,11 @@ export default function ProductSearchAndList({
             />
           </div>
 
-          <PriceDropdown
-            minPrice={minPrice}
-            maxPrice={maxPrice}
+          <PriceFilter
+            defaultMin={minPrice}
+            defaultMax={maxPrice}
             sliderMax={maxValue}
-            onApplyPrice={handlePriceApply}
-            onClearAll={handleClear}
+            onApply={handlePriceApply}
           />
         </div>
 
