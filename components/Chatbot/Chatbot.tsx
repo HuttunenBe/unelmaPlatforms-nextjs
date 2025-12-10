@@ -1,41 +1,172 @@
 "use client";
 
-import { useState } from "react";
-import { ChatBubbleOvalLeftIcon } from "@heroicons/react/24/solid";
+import { useState, useEffect } from "react";
+import { ChatBubbleOvalLeftIcon, XMarkIcon, ArrowPathIcon } from "@heroicons/react/24/solid";
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
-  const [message, setMessage] = useState("");
+  const [chatLog, setChatLog] = useState<{ user: string; bot: string }[]>([]);
+  const [input, setInput] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
+  const [currentTyping, setCurrentTyping] = useState("");
 
-  const handleUnelmaClick = () => {
-    setMessage("Unelma is a SaaS platform that offers digital tools, apps, and services for businesses and creators. 💙");
+  const SUGGESTIONS = [
+    "Why do enterprises choose Unelma Platforms?",
+    "How does Unelma compare to other platforms?",
+    "What services does Unelma offer?",
+    "How do I migrate to Unelma Platforms?",
+  ];
+
+  useEffect(() => {
+    if (!isTyping) return;
+
+    let i = 0;
+    const botMsg = chatLog[chatLog.length - 1]?.bot || "";
+
+    const interval = setInterval(() => {
+      setCurrentTyping(botMsg.slice(0, i));
+      i++;
+
+      if (i > botMsg.length) {
+        setIsTyping(false);
+        clearInterval(interval);
+      }
+    }, 25);
+
+    return () => clearInterval(interval);
+  }, [isTyping, chatLog]);
+
+  const sendMessage = async (message?: string) => {
+    const userMessage = message || input;
+    if (!userMessage.trim()) return;
+
+    setChatLog((prev) => [...prev, { user: userMessage, bot: "" }]);
+    setInput("");
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: userMessage }),
+      });
+
+      const data = await res.json();
+      const answer = data.answer || "I'm not sure about this yet.";
+
+      setChatLog((prev) =>
+        prev.map((msg, i) =>
+          i === prev.length - 1 ? { ...msg, bot: answer } : msg
+        )
+      );
+
+      setCurrentTyping("");
+      setIsTyping(true);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const resetChat = () => {
+    setChatLog([]);
+    setCurrentTyping("");
+    setIsTyping(false);
   };
 
   return (
     <>
       <button
         onClick={() => setOpen(!open)}
-        className="fixed bottom-4 right-4 p-3 bg-primary-shade-20 text-white rounded-full shadow-lg hover:bg-primary-700 transition-all cursor-pointer"
+        className="
+          fixed bottom-4 right-4 p-4 rounded-full shadow-xl cursor-pointer 
+          bg-linear-to-r from-primary-shade-20 to-primary-shade-20/50
+          text-white hover:scale-105 transition-all backdrop-blur-md
+        "
       >
-        <ChatBubbleOvalLeftIcon className="w-6 h-6" />
+        <ChatBubbleOvalLeftIcon className="w-6 h-6 drop-shadow" />
       </button>
 
       {open && (
-        <div className="fixed bottom-20 right-4 w-72 bg-white shadow-xl rounded-xl p-4 border">
-          <h3 className="font-semibold text-lg mb-2">🤖💙</h3>
+        <div className="fixed bottom-24 right-4 w-96 rounded-2xl p-5 shadow-2xl bg-white/90 backdrop-blur-xl border border-black/10 animate-fadeIn">
+          
+          <div className="flex justify-between items-center mb-3">
+            <h3 className="font-semibold text-xl text-gray-900">
+              Unelma Platforms Assistant
+            </h3>
+            <button onClick={() => setOpen(false)} className="text-gray-500 hover:text-gray-800 transition">
+              <XMarkIcon className="w-5 h-5" />
+            </button>
+          </div>
 
-          <button
-            onClick={handleUnelmaClick}
-            className="w-full py-2 px-3 bg-primary-shade-20 text-white rounded-lg text-sm mb-3 hover:bg-primary-200 transition-all cursor-pointer"
-          >
-            What is Unelma?
-          </button>
+          {chatLog.length === 0 && (
+            <div className="mb-4">
+              <p className="text-gray-700 font-medium text-sm mb-3">
+                Welcome to Unelma Platforms.
+                <span className="block text-gray-500">How can we assist you today?</span>
+              </p>
 
-          {message && (
-            <div className="p-3 bg-gray-50 rounded-lg text-sm text-gray-800 border">
-              {message}
+              <div className="flex flex-col gap-2">
+                {SUGGESTIONS.map((s, i) => (
+                  <button
+                    key={i}
+                    onClick={() => sendMessage(s)}
+                    className="text-left px-3 py-2 rounded-lg text-sm bg-gray-50 hover:bg-gray-100 border border-gray-200 shadow-sm text-gray-700 transition cursor-pointer"
+                  >
+                    {s}
+                  </button>
+                ))}
+              </div>
+
+              <p className="mt-3 text-[10px] text-gray-500">
+                AI-generated answers may contain inaccuracies. Please verify when needed.
+              </p>
             </div>
           )}
+
+          <div className="flex flex-col gap-4 max-h-72 overflow-y-auto pr-1">
+            {chatLog.map((msg, i) => (
+              <div key={i}>
+                <div className="text-sm text-gray-700 mb-1">
+                  <strong>You:</strong> {msg.user}
+                </div>
+
+                {i === chatLog.length - 1 && isTyping ? (
+                  <div className="text-sm text-gray-800 bg-gray-50 p-3 rounded-lg border shadow-sm">
+                    <strong>Assistant:</strong> {currentTyping}
+                    <span className="inline-block ml-1 w-1 h-4 bg-gray-500 animate-pulse"></span>
+                  </div>
+                ) : msg.bot ? (
+                  <div className="text-sm text-gray-800 bg-gray-50 p-3 rounded-lg border shadow-sm">
+                    <strong>Assistant:</strong> {msg.bot}
+                  </div>
+                ) : null}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex gap-2 mt-4">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              className="flex-1 border rounded-xl px-3 py-2 text-sm bg-white shadow-inner"
+              placeholder="Type your question..."
+              onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+            />
+            <button
+              onClick={() => sendMessage()}
+              disabled={input.trim().length === 0}
+              className="bg-primary-shade-20 text-white px-4 py-2 rounded-xl shadow hover:opacity-90 transition disabled:opacity-40 cursor-pointer"
+            >
+              Send
+            </button>
+          </div>
+           <button
+                onClick={resetChat}
+              className="mt-4 flex items-center gap-1 text-xs text-gray-600 hover:text-gray-800 transition cursor-pointer"
+            >
+              <ArrowPathIcon className="w-4 h-4" />
+              Reset chat
+            </button>
         </div>
       )}
     </>
