@@ -36,15 +36,18 @@ export default function SignUpForm() {
     <div
       className="
         w-full max-w-md 
-        bg-[#0e2839] text-white 
+        bg-white text-primary-shade-70 
         rounded-xl shadow-lg
         p-6 sm:p-8 md:p-10
       "
     >
+      <h2 className="text-center text-3xl text-primary-shade-70 mb-4 sm:mb-6">
+        Create Your Account
+      </h2>
       <form action={formAction} className="flex flex-col gap-4 sm:gap-5">
 
         <div>
-          <label htmlFor="name" className="text-sm text-gray-200">Name</label>
+          <label htmlFor="name" className="text-sm text-primary-shade-70 ">Name</label>
           <input
             type="text"
             id="name"
@@ -61,7 +64,7 @@ export default function SignUpForm() {
         </div>
         
         <div>
-          <label htmlFor="username" className="text-sm text-gray-200">Username</label>
+          <label htmlFor="username" className="text-sm text-primary-shade-70">Username</label>
           <input
             type="text"
             id="username"
@@ -78,7 +81,7 @@ export default function SignUpForm() {
         </div>
 
         <div>
-          <label htmlFor="email" className="text-sm text-gray-200">Email</label>
+          <label htmlFor="email" className="text-sm text-primary-shade-70">Email</label>
           <input
             type="email"
             id="email"
@@ -97,7 +100,7 @@ export default function SignUpForm() {
         <CountrySelect />
 
         <div>
-          <label htmlFor="password" className="text-sm text-gray-200">Password</label>
+          <label htmlFor="password" className="text-sm text-primary-shade-70">Password</label>
           <input
             type="password"
             id="password"
@@ -114,7 +117,7 @@ export default function SignUpForm() {
         </div>
 
         <div>
-          <label htmlFor="confirmPassword" className="text-sm text-gray-200">Confirm Password</label>
+          <label htmlFor="confirmPassword" className="text-sm text-primary-shade-70">Confirm Password</label>
           <input
             type="password"
             id="confirmPassword"
@@ -143,7 +146,7 @@ export default function SignUpForm() {
         </p>
       )}
 
-      <div className="mt-6 text-center text-sm text-gray-300">
+      <div className="mt-6 text-center text-sm text-primary-shade-70">
         <Link href="/login" className="hover:underline">
           Already have an account?
         </Link>

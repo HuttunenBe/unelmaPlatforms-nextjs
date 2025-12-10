@@ -1,0 +1,122 @@
+'use client';
+
+import { useState } from 'react';
+import { StarIcon } from '@heroicons/react/24/solid';
+import { Review } from '@/types/review.types';
+import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
+import {
+  showErrorMessage,
+  showSuccessMessage,
+} from '@/components/Common/SweetAlert/SweetAlert';
+import BaseModal from './BaseModal';
+import { useRouter } from 'next/navigation';
+
+export function EditReviewModal({
+  review,
+  isOpen,
+  onClose,
+  productId,
+}: {
+  review?: Review;
+  isOpen: boolean;
+  onClose: () => void;
+  productId: string;
+}) {
+  const [rating, setRating] = useState(review?.rating ?? 0);
+  const [text, setText] = useState(review?.review ?? '');
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+
+  const originalRating = review?.rating ?? 0;
+  const originalText = review?.review ?? '';
+
+  const isUnchanged =
+    rating === originalRating && text.trim() === originalText.trim();
+
+  const isInvalid = rating <= 0 || text.trim().length === 0;
+
+  async function handleUpdate(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (loading) return;
+
+    const formEntries = Object.fromEntries(
+      new FormData(e.currentTarget).entries(),
+    );
+    if ((formEntries['unelma'] || '').toString().trim()) return;
+
+    const cleanedReview = {
+      rating,
+      review: text.trim(),
+      date: new Date().toISOString(),
+      productDocumentId: productId,
+      reviewId: review?.documentId,
+    };
+
+    setLoading(true);
+
+    try {
+      const response = await fetch('/api/reviews', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(cleanedReview),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        showErrorMessage(data.error || 'Something went wrong.');
+        return;
+      }
+
+      showSuccessMessage(
+        data.message || 'Your review was updated successfully!',
+      );
+      onClose();
+      router.refresh();
+    } catch {
+      showErrorMessage('Something went wrong. Try again!');
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <BaseModal isOpen={isOpen} onClose={onClose}>
+      <h3 className="text-xl font-semibold text-primary-shade-70 mb-4">
+        Edit Review
+      </h3>
+
+      <form onSubmit={handleUpdate}>
+        <div className="flex gap-1 mb-4">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <StarIcon
+              key={i}
+              onClick={() => setRating(i + 1)}
+              className={`w-6 h-6 cursor-pointer ${i < rating ? 'text-yellow-400' : 'text-primary-shade-20/30'}`}
+            />
+          ))}
+        </div>
+
+        <textarea
+          className="w-full p-3 h-28 rounded-lg border border-white-shade-30 bg-white/70 mb-4"
+          placeholder="Write your thoughts..."
+          value={text}
+          onChange={e => setText(e.target.value)}
+        />
+
+        <button
+          disabled={loading || isUnchanged || isInvalid}
+          type="submit"
+          className={`
+            mt-2 w-full py-3 rounded-lg 
+            bg-primary text-white transition 
+            flex justify-center cursor-pointer
+            ${loading || isUnchanged || isInvalid ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#1d6184] cursor-pointer'}
+          `}
+        >
+          {loading ? <LoadingSpinner size="small" /> : 'Save changes'}
+        </button>
+      </form>
+    </BaseModal>
+  );
+}

@@ -1,18 +1,24 @@
 import { ContactFormValues, ResponseMessage } from '@/types/contact.types';
 import { validateContact } from '@/lib/contactValidation';
-import ratelimit from '@/lib/security/rateLimit';
+//import ratelimit from '@/lib/security/rateLimit';
 import { verifyCaptcha } from '@/lib/security/verifyCaptcha';
 // import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
+//import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
+import sanitizeHtml from 'sanitize-html';
 
 const routeHandler = async (req: Request) => {
   try {
     const body: ContactFormValues & {
       unelma?: string;
+      timeStamp?: string;
       captchaToken?: string;
     } = await req.json();
 
     if (body.unelma) return new Response(null, { status: 204 });
 
+    /*if (!checkHoneypotTimestamp(body.timeStamp)) {
+      return new Response(null, { status: 204 });
+    }*/
     const captchaResult = await verifyCaptcha(body.captchaToken);
 
     if (!captchaResult.success) {
@@ -26,13 +32,11 @@ const routeHandler = async (req: Request) => {
       return new Response(JSON.stringify({ error }), { status: 400 });
     }
 
-    const {
-      name = '',
-      email = '',
-      phone = '',
-      message = '',
-      date = new Date().toISOString(),
-    } = body;
+    const name = sanitizeHtml((body.name || '').trim());
+    const email = sanitizeHtml((body.email || '').trim().toLowerCase());
+    const phone = sanitizeHtml((body.phone || '').trim());
+    const message = sanitizeHtml((body.message || '').trim());
+    const date = new Date().toISOString();
     const apiEndpoint = process.env.NEXT_PUBLIC_STRAPI_URL;
 
     if (!apiEndpoint) {
@@ -95,7 +99,10 @@ const routeHandler = async (req: Request) => {
   }
 };
 
-export const POST: (req: Request) => Promise<Response> = ratelimit(
+export const POST = routeHandler;
+
+/*export const POST: (req: Request) => Promise<Response> = ratelimit(
   10,
   60_000,
 )(routeHandler);
+*/

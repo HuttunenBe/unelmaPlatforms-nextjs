@@ -57,3 +57,13 @@ export function getInitials(name: string) {
     .join("")
     .slice(0, 2);
 }
+
+export const formatDate = (dateString: string | Date) => {
+  if (!dateString) return null
+  const date = typeof dateString === 'string' ? new Date(dateString) : dateString;
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
+}

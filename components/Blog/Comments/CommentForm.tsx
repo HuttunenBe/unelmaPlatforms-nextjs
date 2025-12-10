@@ -1,11 +1,11 @@
 'use client';
 
-import { useSession } from "next-auth/react";
-import { useActionState } from "react";
-import { useFormStatus } from "react-dom";
-import SocialLoginPrompt from "./SocialLoginPrompt";
-import { useState } from "react";
-import { postCommentAction } from "@/lib/actions/comments.actions";
+import { useSession } from 'next-auth/react';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
+import { useState } from 'react';
+import { postCommentAction } from '@/lib/actions/comments.actions';
+import Link from 'next/link';
 
 interface CommentFormProps {
   blogId: string;
@@ -13,17 +13,28 @@ interface CommentFormProps {
 
 export default function CommentForm({ blogId }: CommentFormProps) {
   const { data: session } = useSession();
-  const [content, setContent] = useState("");
+  const [content, setContent] = useState('');
   const [state, formAction] = useActionState(postCommentAction, {
     success: false,
-    message: "",
+    message: '',
   });
 
-  if (!session) return <SocialLoginPrompt />;
+  if (!session)
+    return (
+      <div>
+        <p className="text-gray-600">
+          Please{' '}
+          <Link className="text-primary font-medium" href="/login">
+            login
+          </Link>{' '}
+          to leave a comment.
+        </p>
+      </div>
+    );
 
   const handleSubmit = (formData: FormData) => {
     formAction(formData);
-    setContent("");
+    setContent('');
   };
 
   return (
@@ -41,7 +52,7 @@ export default function CommentForm({ blogId }: CommentFormProps) {
           name="content"
           placeholder="Write a comment..."
           value={content}
-          onChange={(e) => setContent(e.target.value)}
+          onChange={e => setContent(e.target.value)}
           required
           className="
             min-h-28 p-3 
@@ -61,7 +72,7 @@ export default function CommentForm({ blogId }: CommentFormProps) {
         {state.message && (
           <p
             className={`text-sm mt-1 ${
-              state.success ? "text-green-600" : "text-red-600"
+              state.success ? 'text-green-600' : 'text-red-600'
             }`}
           >
             {state.message}
@@ -83,12 +94,14 @@ function SubmitButton() {
         w-full py-3 rounded-xl 
         text-white font-semibold text-base 
         transition-all duration-200
-        ${pending
-          ? "bg-white-shade-30 cursor-not-allowed"
-          : "bg-primary hover:bg-primary-shade-20 hover:scale-[1.015] active:scale-[0.985]"}
+        ${
+          pending
+            ? 'bg-white-shade-30 cursor-not-allowed'
+            : 'bg-primary hover:bg-primary-shade-20 hover:scale-[1.015] active:scale-[0.985]'
+        }
       `}
     >
-      {pending ? "Sending..." : "Send Comment"}
+      {pending ? 'Sending...' : 'Send Comment'}
     </button>
   );
 }
