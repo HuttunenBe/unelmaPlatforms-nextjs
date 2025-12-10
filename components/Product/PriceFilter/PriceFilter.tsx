@@ -28,6 +28,14 @@ export default function PriceFilter({
   const trackRef = useRef<HTMLDivElement | null>(null);
   const minGap = Math.round(safeSliderMax * 0.02);
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      onApply(minPrice, maxPrice);
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [minPrice, maxPrice]);
+
   const updateTrack = () => {
     if (!trackRef.current) return;
 
@@ -42,19 +50,8 @@ export default function PriceFilter({
     updateTrack();
   }, [minPrice, maxPrice, safeSliderMax]);
 
-  const handleReset = () => {
-    setMinPrice(0);
-    setMaxPrice(safeSliderMax);
-    onApply(0, safeSliderMax);
-  };
-
   return (
-    <div className="
-      w-full 
-      flex flex-col sm:flex-row
-      sm:items-center
-      gap-3
-    ">
+    <div className="w-full flex flex-col sm:flex-row sm:items-center gap-3">
       <div className="flex-1 space-y-2">
         <div className="flex justify-between text-[11px] text-gray-400">
           <span>
@@ -99,33 +96,6 @@ export default function PriceFilter({
             ></div>
           </div>
         </div>
-      </div>
-
-      <div className="flex gap-2 self-end sm:self-auto flex-wrap">
-        <button
-          onClick={handleReset}
-          className="
-            px-3 py-1 text-xs rounded-md
-            text-[#8E8B8B] border border-gray-300
-            bg-white
-            hover:bg-[#0E2839]/10 hover:text-[#0E2839]
-            transition-colors
-          "
-        >
-          Reset
-        </button>
-
-        <button
-          onClick={() => onApply(minPrice, maxPrice)}
-          className="
-            px-3 py-1 text-xs rounded-md
-            bg-[#0E2839] text-white border border-[#0E2839]
-            hover:bg-white hover:text-[#0E2839]
-            transition-colors shadow-sm
-          "
-        >
-          Apply
-        </button>
       </div>
     </div>
   );
