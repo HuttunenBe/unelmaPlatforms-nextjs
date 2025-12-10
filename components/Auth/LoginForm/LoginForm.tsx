@@ -7,6 +7,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { signInFormSchema } from '@/lib/schemas/user.schema';
 import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
 import SocialButtons from './SocialButtons';
+import { useTranslations } from 'next-intl';
 
 export default function LoginForm() {
   const [error, setError] = useState<string | null>(null);
@@ -14,6 +15,8 @@ export default function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get('callbackUrl') || '/';
+
+  const t = useTranslations('Login');
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -50,17 +53,17 @@ export default function LoginForm() {
   return (
     <div className="w-full max-w-md bg-white text-primary-shade-70 rounded-xl shadow-lg p-6 sm:p-8 md:p-10">
       <h2 className="text-center text-3xl text-primary-shade-70 mb-4 sm:mb-6">
-        Welcome Back
+        {t('title')}
       </h2>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4 sm:gap-5">
         <div>
           <label htmlFor="username" className="text-sm text-primary-shade-70">
-            Username
+            {t('labelUsername')}
           </label>
           <input
             type="text"
             name="username"
-            placeholder="Your username"
+            placeholder={t('placeholderUsername')}
             className="w-full mt-1 p-3 rounded-lg border border-gray-300 bg-white text-gray-800 focus:ring-2 focus:ring-primary"
             required
           />
@@ -68,7 +71,7 @@ export default function LoginForm() {
 
         <div>
           <label htmlFor="password" className="text-sm text-primary-shade-70">
-            Password
+            {t('labelPassword')}
           </label>
           <input
             type="password"
@@ -82,7 +85,7 @@ export default function LoginForm() {
         <div className="flex items-center gap-2">
           <input type="checkbox" id="remember" className="h-4 w-4" />
           <label htmlFor="remember" className="text-sm text-primary-shade-70">
-            Remember Me
+            {t('rememberMe')}
           </label>
         </div>
 
@@ -113,9 +116,9 @@ export default function LoginForm() {
                 </svg>
               </span>
               <span className="absolute inset-0 flex items-center justify-center text-white transition-transform duration-300 ease-out transform group-hover:translate-x-full">
-                Sign In
+                {t('submit')}
               </span>
-              <span className="invisible">Sign In</span>
+              <span className="invisible">{t('submit')}</span>
             </>
           )}
         </button>
@@ -127,10 +130,10 @@ export default function LoginForm() {
 
       <div className="mt-6 flex flex-col items-center text-sm text-primary-shade-70 gap-1">
         <Link href="/register" className="hover:underline">
-          Create New Account?
+          {t('createAccount')}
         </Link>
         <Link href="/forgot-password" className="hover:underline">
-          Forgot Password?
+          {t('forgotPassword')}
         </Link>
       </div>
     </div>

@@ -1,15 +1,15 @@
 'use client';
 import { useState, useRef } from 'react';
-import { ContactFormValues } from '@/types/contact.types';
+import { ContactFormValues, ErrorMessage } from '@/types/contact.types';
 import {
   showSuccessMessage,
   showErrorMessage,
 } from '../../Common/SweetAlert/SweetAlert';
 import { validateContact } from '../../../lib/contactValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
-import { ErrorMessage } from '@/types/contact.types';
 import CountryCodeDropdown from './CountryCodeDropdown';
 import ReCAPTCHA from 'react-google-recaptcha';
+import { useTranslations } from 'next-intl';
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
@@ -17,6 +17,8 @@ export default function ContactForm() {
   const [error, setError] = useState<ErrorMessage>(null);
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
+
+  const t = useTranslations('ContactForm');
 
   const handleCodeChange = (code: string) => {
     setPhoneCode(code);
@@ -37,7 +39,9 @@ export default function ContactForm() {
 
     const captchaToken = recaptchaRef.current?.getValue();
     if (!captchaToken) {
-      setError('Please complete the CAPTCHA');
+      const msg = t('errorCaptcha');
+      setError(msg);
+      showErrorMessage(msg);
       return;
     }
 
@@ -81,37 +85,37 @@ export default function ContactForm() {
 
       if (!response.ok) {
         recaptchaRef.current?.reset();
-        showErrorMessage(data.error || 'Something went wrong.');
+        showErrorMessage(data.error || t('errorGeneric'));
         return;
       }
 
       await new Promise(resolve => setTimeout(resolve, 700));
 
-      showSuccessMessage(data.message || 'Message sent succesfully!');
-      setError(null); //is this needed?
+      showSuccessMessage(data.message || t('success'));
+      setError(null);
       setFormValues({ name: '', email: '', phone: '', message: '' });
       recaptchaRef.current?.reset();
     } catch {
-      showErrorMessage('Something went wrong. Try again!');
+      showErrorMessage(t('errorTryAgain'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <section className="  pt-2">
-      <div className="max-w-md mx-auto ">
+    <section className="pt-2">
+      <div className="max-w-md mx-auto">
         <form
           onSubmit={onSubmit}
           aria-busy={loading}
           noValidate
           className="
-         border border-gray-200 
-          rounded-2xl shadow-sm 
-          p-8 sm:p-10 
-          space-y-6
-          mb-10
-        "
+            border border-gray-200 
+            rounded-2xl shadow-sm 
+            p-8 sm:p-10 
+            space-y-6
+            mb-10
+          "
         >
           <fieldset disabled={loading} className="flex flex-col gap-4">
             <input
@@ -129,16 +133,15 @@ export default function ContactForm() {
               tabIndex={-1}
             ></input>*/}
 
-            <label htmlFor="contactName" className=" text-gray-900">
-              Your Name
+            <label htmlFor="contactName" className="text-gray-900">
+              {t('labelName')}
             </label>
             <input
               type="text"
               name="name"
-              placeholder="Name"
+              placeholder={t('placeholderName')}
               id="contactName"
               value={formValues.name}
-              // autoComplete="off" ??
               onChange={e =>
                 setFormValues({
                   ...formValues,
@@ -153,17 +156,16 @@ export default function ContactForm() {
                 transition
               "
             />
-            <label htmlFor="contactEmail" className="text-gray-800 font-medium">
-              Your Email
-            </label>
 
+            <label htmlFor="contactEmail" className="text-gray-800 font-medium">
+              {t('labelEmail')}
+            </label>
             <input
               type="email"
               name="email"
-              placeholder="your@email.com"
+              placeholder={t('placeholderEmail')}
               id="contactEmail"
               value={formValues.email}
-              // autoComplete="off" ??
               onChange={e =>
                 setFormValues({
                   ...formValues,
@@ -172,9 +174,12 @@ export default function ContactForm() {
               }
               className="border border-gray-300 p-3 text-gray-700 rounded-md"
             />
-            <label htmlFor="contactPhone" className=" text-gray-900">
-              Phone Number{' '}
-              <span className="text-gray-400 text-sm ">(optional)</span>
+
+            <label htmlFor="contactPhone" className="text-gray-900">
+              {t('labelPhone')}{' '}
+              <span className="text-gray-400 text-sm">
+                {t('optional')}
+              </span>
             </label>
 
             <div className="flex gap-2 w-full">
@@ -184,9 +189,8 @@ export default function ContactForm() {
               <input
                 type="tel"
                 name="phone"
-                placeholder="+1234567890"
+                placeholder={t('placeholderPhone')}
                 value={formValues.phone || ''}
-                // autoComplete="off" ??
                 onChange={e =>
                   setFormValues({
                     ...formValues,
@@ -197,12 +201,13 @@ export default function ContactForm() {
                 className="w-full border border-gray-300 p-3 text-gray-700 rounded-md"
               />
             </div>
-            <label htmlFor="contactMessage" className=" text-gray-900">
-              Message
+
+            <label htmlFor="contactMessage" className="text-gray-900">
+              {t('labelMessage')}
             </label>
             <textarea
               name="message"
-              placeholder="How can we help?"
+              placeholder={t('placeholderMessage')}
               value={formValues.message}
               onChange={e =>
                 setFormValues({
@@ -213,6 +218,7 @@ export default function ContactForm() {
               id="contactMessage"
               className="border border-gray-300 p-3 text-gray-700 rounded-md"
             />
+
             {formValues.message ? (
               <div className="w-full flex justify-center mt-4">
                 <ReCAPTCHA
@@ -222,19 +228,20 @@ export default function ContactForm() {
                 />
               </div>
             ) : null}
+
             <button
               type="submit"
               disabled={loading}
               className="rounded-md bg-primary hover:bg-[#1d6184] text-white p-4 font-bold cursor-pointer"
             >
-              {' '}
               {loading ? (
                 <LoadingSpinner size="small" color="#FF00FF" />
               ) : (
-                'Send Message'
+                t('submit')
               )}
             </button>
           </fieldset>
+
           {error && <p className="text-red-300 text-sm">{error}</p>}
         </form>
       </div>

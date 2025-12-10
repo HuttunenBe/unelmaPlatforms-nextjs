@@ -6,8 +6,11 @@ import { signUserUp } from '@/lib/actions/user.actions';
 import { useFormStatus } from 'react-dom';
 import { useActionState } from 'react';
 import LoadingSpinner from '@/components/Common/LoadingSpinner/LoadingSpinner';
+import { useTranslations } from 'next-intl';
 
 export default function SignUpForm() {
+  const t = useTranslations('Auth');
+
   const [state, formAction] = useActionState(signUserUp, {
     success: false,
     message: '',
@@ -27,7 +30,7 @@ export default function SignUpForm() {
           flex justify-center
         "
       >
-        {pending ? <LoadingSpinner size="small" color="#fff" /> : 'Sign Up'}
+        {pending ? <LoadingSpinner size="small" color="#fff" /> : t('submit')}
       </button>
     );
   };
@@ -42,57 +45,51 @@ export default function SignUpForm() {
       "
     >
       <h2 className="text-center text-3xl text-primary-shade-70 mb-4 sm:mb-6">
-        Create Your Account
+        {t('signUpTitle')}
       </h2>
-      <form action={formAction} className="flex flex-col gap-4 sm:gap-5">
 
+      <form action={formAction} className="flex flex-col gap-4 sm:gap-5">
         <div>
-          <label htmlFor="name" className="text-sm text-primary-shade-70 ">Name</label>
+          <label htmlFor="name" className="text-sm text-primary-shade-70">
+            {t('name')}
+          </label>
           <input
             type="text"
             id="name"
             name="name"
-            placeholder="John Doe"
-            className="
-              w-full mt-1 p-3 
-              rounded-lg border border-gray-300
-              bg-white text-gray-800 
-              focus:ring-2 focus:ring-primary
-            "
-            required
-          />
-        </div>
-        
-        <div>
-          <label htmlFor="username" className="text-sm text-primary-shade-70">Username</label>
-          <input
-            type="text"
-            id="username"
-            name="username"
-            placeholder="Choose a username"
-            className="
-              w-full mt-1 p-3 
-              rounded-lg border border-gray-300
-              bg-white text-gray-800 
-              focus:ring-2 focus:ring-primary
-            "
+            placeholder={t('placeholderName')}
+            className="w-full mt-1 p-3 rounded-lg border border-gray-300
+                       bg-white text-gray-800 focus:ring-2 focus:ring-primary"
             required
           />
         </div>
 
         <div>
-          <label htmlFor="email" className="text-sm text-primary-shade-70">Email</label>
+          <label htmlFor="username" className="text-sm text-primary-shade-70">
+            {t('username')}
+          </label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder={t('placeholderUsername')}
+            className="w-full mt-1 p-3 rounded-lg border border-gray-300
+                       bg-white text-gray-800 focus:ring-2 focus:ring-primary"
+            required
+          />
+        </div>
+
+        <div>
+          <label htmlFor="email" className="text-sm text-primary-shade-70">
+            {t('email')}
+          </label>
           <input
             type="email"
             id="email"
             name="email"
-            placeholder="you@email.com"
-            className="
-              w-full mt-1 p-3 
-              rounded-lg border border-gray-300
-              bg-white text-gray-800 
-              focus:ring-2 focus:ring-primary
-            "
+            placeholder={t('placeholderEmail')}
+            className="w-full mt-1 p-3 rounded-lg border border-gray-300
+                       bg-white text-gray-800 focus:ring-2 focus:ring-primary"
             required
           />
         </div>
@@ -100,35 +97,31 @@ export default function SignUpForm() {
         <CountrySelect />
 
         <div>
-          <label htmlFor="password" className="text-sm text-primary-shade-70">Password</label>
+          <label htmlFor="password" className="text-sm text-primary-shade-70">
+            {t('password')}
+          </label>
           <input
             type="password"
             id="password"
             name="password"
-            placeholder="••••••••"
-            className="
-              w-full mt-1 p-3 
-              rounded-lg border border-gray-300
-              bg-white text-gray-800 
-              focus:ring-2 focus:ring-primary
-            "
+            placeholder={t('placeholderPassword')}
+            className="w-full mt-1 p-3 rounded-lg border border-gray-300
+                       bg-white text-gray-800 focus:ring-2 focus:ring-primary"
             required
           />
         </div>
 
         <div>
-          <label htmlFor="confirmPassword" className="text-sm text-primary-shade-70">Confirm Password</label>
+          <label htmlFor="confirmPassword" className="text-sm text-primary-shade-70">
+            {t('confirmPassword')}
+          </label>
           <input
             type="password"
             id="confirmPassword"
             name="confirmPassword"
-            placeholder="••••••••"
-            className="
-              w-full mt-1 p-3 
-              rounded-lg border border-gray-300
-              bg-white text-gray-800 
-              focus:ring-2 focus:ring-primary
-            "
+            placeholder={t('placeholderPasswordConfirm')}
+            className="w-full mt-1 p-3 rounded-lg border border-gray-300
+                       bg-white text-gray-800 focus:ring-2 focus:ring-primary"
             required
           />
         </div>
@@ -148,7 +141,7 @@ export default function SignUpForm() {
 
       <div className="mt-6 text-center text-sm text-primary-shade-70">
         <Link href="/login" className="hover:underline">
-          Already have an account?
+          {t('alreadyHaveAccount')}
         </Link>
       </div>
     </div>

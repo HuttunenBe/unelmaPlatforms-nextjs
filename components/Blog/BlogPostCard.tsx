@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Blog } from '@/types/blog.types';
 import { CalendarIcon, UserIcon, TagIcon } from '@heroicons/react/24/outline';
+import { useTranslations } from 'next-intl';
 
 export default function BlogPostCard({
   post,
@@ -15,6 +16,8 @@ export default function BlogPostCard({
   const imageUrl = post.image?.url
     ? `${strapiUrl}${post.image.url}`
     : '/blog_placeholder.jpg';
+
+  const t = useTranslations('BlogPostCard');
 
   return (
     <div
@@ -93,7 +96,7 @@ export default function BlogPostCard({
               hover:bg-primary transition-colors
             "
           >
-            Read more
+            {t('readMore')}
           </Link>
         </div>
       </div>

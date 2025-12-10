@@ -73,6 +73,7 @@ Organized checklist of everything that needs to be completed, verified, or impro
   - [ ] Unsubscribe form validation
     - [ ] If time: (Sanitize all user inputs (XSS protection)
           Check CORS configuration)
+- [ ] Security + validation issue with deploying? 
 - [ ] Read Me + Setup instructions? 
 
 ---
