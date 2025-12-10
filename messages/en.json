@@ -365,7 +365,30 @@
   "lineItemPriceLabel": "Price:",
   "removeItem": "Remove"
 
+},
+"Blogs": {
+  "commentLoginPrompt": "Please",
+  "commentLoginLink": "log in",
+  "commentLoginSuffix": "to leave a comment.",
+  "commentLabel": "Your comment",
+  "commentPlaceholder": "Write a comment...",
+  "commentSending": "Sending...",
+  "commentSend": "Send comment",
+   "noComments": "No comments yet. Be the first to share your thoughts!",
+  "anonymousAuthor": "Anonymous Author",
+   "tagHeader": "Showing blogs tags: #{tag}",
+  "backToAllBlogs": "← Back to blogs",
+  "searchPlaceholder": "Search blog posts...",
+  "categoryTitle": "Browse by category",
+  "allPostsLabel": "All posts",
+  "noPostsForFilters": "No blog posts found for current filters.",
+  "noPostsAtAll": "No blog posts have been published yet.",
+  "tagHeaderTitleSimple": "Blogs for tag: {tag}",
+  "tagHeaderBack": "← Back to all blogs",
+  "searchBlogsPlaceholder": "Search blogs...",
+  "clearFilters": "Clear"
 }
+
 }
 
 

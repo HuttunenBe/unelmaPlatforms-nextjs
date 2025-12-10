@@ -1,14 +1,15 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import {useState} from "react";
+import {useRouter} from "next/navigation";
+import {useLocale, useTranslations} from "next-intl";
 
 import SearchControls from "@/components/Common/SearchControls/SearchControls";
 import CategoryButtons from "@/components/Common/CategoryButtons/CategoryButtons";
 import BlogPostCard from "./BlogPostCard";
 import BlogTagHeader from "./Tags/BlogTagHeader";
 
-import { BlogSearchAndListProps } from "@/types/blog.types";
+import {BlogSearchAndListProps} from "@/types/blog.types";
 
 export default function BlogSearchAndList({
   initialBlogs,
@@ -19,6 +20,8 @@ export default function BlogSearchAndList({
   initialTag = "",
 }: BlogSearchAndListProps) {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations("Blogs");
 
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] =
@@ -36,7 +39,10 @@ export default function BlogSearchAndList({
     if (category) params.set("category", category);
     if (tag) params.set("tag", tag);
 
-    router.push(`/blog?${params}`);
+    const base = `/${locale}/blog`;
+    const queryString = params.toString();
+
+    router.push(queryString ? `${base}?${queryString}` : base);
   };
 
   const handleSearch = (query: string) => {
@@ -53,7 +59,7 @@ export default function BlogSearchAndList({
     setSearchQuery("");
     setSelectedCategory(null);
     setSelectedTag(null);
-    router.push("/blog");
+    router.push(`/${locale}/blog`);
   };
 
   const hasFilters =
@@ -61,13 +67,11 @@ export default function BlogSearchAndList({
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 sm:py-12">
-
       {selectedTag && (
         <BlogTagHeader selectedTag={selectedTag} onBackToAll={handleClear} />
       )}
 
       <div className="mb-10 p-4 sm:p-5 space-y-5">
-
         <div
           className="
             flex flex-wrap items-center
@@ -79,7 +83,7 @@ export default function BlogSearchAndList({
               searchQuery={searchQuery}
               onSearch={handleSearch}
               onClear={handleClear}
-              placeholder="Search blog posts..."
+              placeholder={t("searchPlaceholder")}
               rating={0}
               onRatingChange={() => {}}
             />
@@ -88,11 +92,11 @@ export default function BlogSearchAndList({
 
         {!selectedTag && (
           <CategoryButtons
-            title="Browse by Category"
+            title={t("categoryTitle")}
             categories={categories}
             selectedCategory={selectedCategory}
             onSelect={handleCategorySelect}
-            allLabel="All Posts"
+            allLabel={t("allPostsLabel")}
             showTitle={false}
           />
         )}
@@ -100,7 +104,7 @@ export default function BlogSearchAndList({
 
       {initialBlogs.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-          {initialBlogs.map((post) => (
+          {initialBlogs.map(post => (
             <BlogPostCard
               key={post.id}
               post={post}
@@ -110,10 +114,11 @@ export default function BlogSearchAndList({
         </div>
       ) : (
         <p className="text-center text-color-primary-shade-70 mt-12">
-          No blog posts found for current filters.
+          {hasFilters
+            ? t("noPostsForFilters")
+            : t("noPostsAtAll")}
         </p>
       )}
     </div>
   );
 }
-

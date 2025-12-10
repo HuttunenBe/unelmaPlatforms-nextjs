@@ -339,7 +339,30 @@
   "lineItemQuantityLabel": "Количество:",
   "lineItemPriceLabel": "Цена:",
   "removeItem": "Удалить"
+},
+"Blogs": {
+  "commentLoginPrompt": "Пожалуйста,",
+  "commentLoginLink": "войдите",
+  "commentLoginSuffix": "чтобы оставить комментарий.",
+  "commentLabel": "Ваш комментарий",
+  "commentPlaceholder": "Напишите комментарий...",
+  "commentSending": "Отправка...",
+  "commentSend": "Отправить комментарий",
+  "noComments": "Комментариев пока нет. Будьте первым, кто поделится своим мнением!",
+  "anonymousAuthor": "Анонимный автор",
+  "tagHeader": "Показаны блоги с тегом: #{tag}",
+  "backToAllBlogs": "← Назад к блогам",
+  "searchPlaceholder": "Поиск записей в блоге...",
+  "categoryTitle": "Просмотр по категориям",
+  "allPostsLabel": "Все записи",
+  "noPostsForFilters": "Для текущих фильтров записи не найдены.",
+  "noPostsAtAll": "Пока не опубликовано ни одной записи в блоге.",
+  "tagHeaderTitleSimple": "Блоги по тегу: {tag}",
+  "tagHeaderBack": "← Назад ко всем блогам",
+  "searchBlogsPlaceholder": "Искать блоги...",
+  "clearFilters": "Сбросить"
 }
+
 
 
 

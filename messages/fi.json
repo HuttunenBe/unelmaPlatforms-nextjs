@@ -359,7 +359,30 @@
   "lineItemQuantityLabel": "Määrä:",
   "lineItemPriceLabel": "Hinta:",
   "removeItem": "Poista"
+},
+"Blogs": {
+  "commentLoginPrompt": "Ole hyvä ja",
+  "commentLoginLink": "kirjaudu sisään",
+  "commentLoginSuffix": "jättääksesi kommentin.",
+  "commentLabel": "Kommenttisi",
+  "commentPlaceholder": "Kirjoita kommentti...",
+  "commentSending": "Lähetetään...",
+  "commentSend": "Lähetä kommentti",
+  "noComments": "Ei vielä kommentteja. Ole ensimmäinen, joka jakaa ajatuksensa!",
+  "anonymousAuthor": "Anonyymi kirjoittaja",
+  "tagHeader": "Näytetään blogit tunnisteelle: #{tag}",
+  "backToAllBlogs": "← Takaisin blogeihin",
+  "searchPlaceholder": "Hae blogikirjoituksia...",
+  "categoryTitle": "Selaa kategorioita",
+  "allPostsLabel": "Kaikki artikkelit",
+  "noPostsForFilters": "Nykyisille suodattimille ei löytynyt blogikirjoituksia.",
+  "noPostsAtAll": "Blogikirjoituksia ei ole vielä julkaistu.",
+  "tagHeaderTitleSimple": "Blogit tunnisteelle: {tag}",
+  "tagHeaderBack": "← Takaisin kaikkiin blogeihin",
+  "searchBlogsPlaceholder": "Hae blogeja...",
+  "clearFilters": "Tyhjennä"
 }
+
 
 
 

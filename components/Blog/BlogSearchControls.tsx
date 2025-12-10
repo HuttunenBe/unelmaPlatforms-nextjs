@@ -1,6 +1,7 @@
 "use client";
 
 import SearchBar from "@/components/SearchBar/SearchBar";
+import {useTranslations} from "next-intl";
 
 interface BlogSearchControlsProps {
   searchQuery: string;
@@ -19,18 +20,20 @@ export default function BlogSearchControls({
   selectedTag,
   onBackToAll,
 }: BlogSearchControlsProps) {
+  const t = useTranslations("Blogs");
+
   if (selectedTag) {
     return (
       <div className="text-center mb-10">
         <h1 className="text-3xl font-bold mb-3 text-gray-800">
-          Blogs for tag: <span className="text-blue-600">{selectedTag}</span>
+          {t("tagHeaderTitleSimple", {tag: selectedTag})}
         </h1>
         {onBackToAll && (
           <button
             onClick={onBackToAll}
             className="text-blue-700 underline hover:text-blue-800 transition text-sm cursor-pointer"
           >
-            ← Back to all blogs
+            {t("tagHeaderBack")}
           </button>
         )}
       </div>
@@ -41,7 +44,7 @@ export default function BlogSearchControls({
     <div className="flex items-center gap-2 mb-6">
       <SearchBar
         onSearch={onSearch}
-        placeholder="Search blogs..."
+        placeholder={t("searchBlogsPlaceholder")}
         value={searchQuery}
       />
       {hasFilters && (
@@ -49,10 +52,9 @@ export default function BlogSearchControls({
           onClick={onClear}
           className="text-sm underline cursor-pointer"
         >
-          Clear
+          {t("clearFilters")}
         </button>
       )}
     </div>
   );
 }
-

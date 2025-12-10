@@ -341,7 +341,30 @@
   "lineItemQuantityLabel": "Antal:",
   "lineItemPriceLabel": "Pris:",
   "removeItem": "Ta bort"
+},
+"Blogs": {
+  "commentLoginPrompt": "Vänligen",
+  "commentLoginLink": "logga in",
+  "commentLoginSuffix": "för att lämna en kommentar.",
+  "commentLabel": "Din kommentar",
+  "commentPlaceholder": "Skriv en kommentar...",
+  "commentSending": "Skickar...",
+  "commentSend": "Skicka kommentar",
+  "noComments": "Inga kommentarer ännu. Bli den första att dela dina tankar!",
+  "anonymousAuthor": "Anonym författare",
+  "tagHeader": "Visar bloggar med tagg: #{tag}",
+  "backToAllBlogs": "← Tillbaka till bloggar",
+  "searchPlaceholder": "Sök blogginlägg...",
+  "categoryTitle": "Bläddra efter kategori",
+  "allPostsLabel": "Alla inlägg",
+  "noPostsForFilters": "Inga blogginlägg hittades för de valda filtren.",
+  "noPostsAtAll": "Inga blogginlägg har publicerats ännu.",
+  "tagHeaderTitleSimple": "Bloggar för tagg: {tag}",
+  "tagHeaderBack": "← Tillbaka till alla bloggar",
+  "searchBlogsPlaceholder": "Sök bloggar...",
+  "clearFilters": "Rensa"
 }
+
 
 
 
