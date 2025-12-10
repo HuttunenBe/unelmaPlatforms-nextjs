@@ -21,7 +21,7 @@ Organized checklist of everything that needs to be completed, verified, or impro
 - [ ] Add lazy loading?
 - [ ] Add alt, labels and aria-labels, meta-tags
 - [ ] Proper heading hierarchy
-
+- [ ] Fix the scrollslider on the right side!
 
 ---
 
@@ -96,7 +96,7 @@ Organized checklist of everything that needs to be completed, verified, or impro
 
 ## ⭐ Wanna do?
 
-- [ ] Multi-language support?
+- [x] Multi-language support? (almost complete)
 - [ ] Add a chatbot 
 - [ ] Deploy project
 - [ ] Peer review?

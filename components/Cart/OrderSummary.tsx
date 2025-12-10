@@ -1,10 +1,15 @@
+"use client";
+
 import Stripe from "stripe";
+import {useTranslations} from "next-intl";
 
 export default function OrderSummary({
   session,
 }: {
   session: Stripe.Checkout.Session;
 }) {
+  const t = useTranslations("Cart");
+
   return (
     <div
       className="
@@ -17,23 +22,24 @@ export default function OrderSummary({
       "
     >
       <h2 className="text-2xl font-semibold text-primary-shade-70 mb-6">
-        Order Summary
+        {t("orderSummaryTitle")}
       </h2>
 
       <div className="space-y-2 text-primary-shade-70">
         <p className="break-all">
-          <span className="font-semibold">Order ID:</span> {session.id}
+          <span className="font-semibold">{t("orderIdLabel")}</span>{" "}
+          {session.id}
         </p>
 
         <p>
-          <span className="font-semibold">Total Amount:</span>{" "}
+          <span className="font-semibold">{t("totalAmountLabel")}</span>{" "}
           €{(session.amount_total! / 100).toFixed(2)}
         </p>
       </div>
 
       <div className="mt-6">
         <h3 className="text-lg font-semibold text-primary-shade-70 mb-3">
-          Line Items
+          {t("lineItemsTitle")}
         </h3>
 
         <div className="space-y-4">
@@ -47,10 +53,10 @@ export default function OrderSummary({
             >
               <p className="font-medium">{item.description}</p>
               <p className="text-primary-shade-20 text-sm sm:text-base">
-                Quantity: {item.quantity}
+                {t("lineItemQuantityLabel")} {item.quantity}
               </p>
               <p className="text-primary-shade-20 text-sm sm:text-base">
-                Price: €{(item.amount_total / 100).toFixed(2)}
+                {t("lineItemPriceLabel")} €{(item.amount_total / 100).toFixed(2)}
               </p>
             </div>
           ))}
@@ -59,4 +65,3 @@ export default function OrderSummary({
     </div>
   );
 }
-

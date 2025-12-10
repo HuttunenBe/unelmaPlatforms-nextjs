@@ -334,6 +334,61 @@
   "title": "Data Management Details",
   "body": "Data management is the practice of collecting, organizing, protecting and storing an organization’s data so it can be analyzed and used for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of this growing volume of information. At Unelma Platforms, we can help you with a range of data management products and services. Some of the platforms we have developed include UnelmaCRM, analytics tools and social proof solutions.",
   "backToServices": "← Back to Services"
+},
+"Cart": {
+  "emptyTitle": "Your cart is empty",
+  "emptyDescription": "Looks like you haven’t added anything yet.",
+  "browseProducts": "Browse products",
+  "bagLabel": "Your bag",
+  "title": "Shopping cart",
+  "summary": "{count, plural, one {{count} item • Subtotal {amount}} other {{count} items • Subtotal {amount}}}",
+  "summaryTitle": "Order Summary",
+  "subtotalLabel": "Subtotal",
+  "taxLabel": "Tax (24%)",
+  "totalLabel": "Total (incl. VAT)",
+  "secureCheckout": "Secure checkout guaranteed",
+  "instantDelivery": "Instant digital delivery",
+  "proceedToCheckout": "Proceed to checkout →",
+  "checkoutError": "Something went wrong. Please try again.",
+  "backToHome": "Back to home",
+  "couponLabel": "Coupon code",
+  "couponPlaceholder": "Enter code",
+  "couponApply": "Apply",
+  "couponHint": "Discounts will appear here before checkout.",
+  "mobileTotalLabel": "Total",
+  "mobileCheckoutCta": "Checkout →",
+  "orderSummaryTitle": "Order summary",
+  "orderIdLabel": "Order ID:",
+  "totalAmountLabel": "Total amount:",
+  "lineItemsTitle": "Line items",
+  "lineItemQuantityLabel": "Quantity:",
+  "lineItemPriceLabel": "Price:",
+  "removeItem": "Remove"
+
+},
+"Blogs": {
+  "commentLoginPrompt": "Please",
+  "commentLoginLink": "log in",
+  "commentLoginSuffix": "to leave a comment.",
+  "commentLabel": "Your comment",
+  "commentPlaceholder": "Write a comment...",
+  "commentSending": "Sending...",
+  "commentSend": "Send comment",
+   "noComments": "No comments yet. Be the first to share your thoughts!",
+  "anonymousAuthor": "Anonymous Author",
+   "tagHeader": "Showing blogs tags: #{tag}",
+  "backToAllBlogs": "← Back to blogs",
+  "searchPlaceholder": "Search blog posts...",
+  "categoryTitle": "Browse by category",
+  "allPostsLabel": "All posts",
+  "noPostsForFilters": "No blog posts found for current filters.",
+  "noPostsAtAll": "No blog posts have been published yet.",
+  "tagHeaderTitleSimple": "Blogs for tag: {tag}",
+  "tagHeaderBack": "← Back to all blogs",
+  "searchBlogsPlaceholder": "Search blogs...",
+  "clearFilters": "Clear"
+}
+
 }
 
 
@@ -341,4 +396,6 @@
 
 
 
-}
+
+
+

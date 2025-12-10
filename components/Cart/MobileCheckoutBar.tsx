@@ -1,10 +1,14 @@
 "use client";
 
+import {useTranslations} from "next-intl";
+
 interface Props {
   total: number;
 }
 
-export default function MobileCheckoutBar({ total }: Props) {
+export default function MobileCheckoutBar({total}: Props) {
+  const t = useTranslations("Cart");
+
   return (
     <div
       className="
@@ -28,7 +32,7 @@ export default function MobileCheckoutBar({ total }: Props) {
       >
         <div className="flex flex-col">
           <span className="text-[10px] uppercase tracking-[0.16em] text-primary-shade-20">
-            Total
+            {t("mobileTotalLabel")}
           </span>
           <span className="text-lg font-semibold text-primary-shade-70">
             €{total.toFixed(2)}
@@ -46,7 +50,7 @@ export default function MobileCheckoutBar({ total }: Props) {
             shadow-[0_12px_32px_rgba(42,125,177,0.25)]
           "
         >
-          Checkout →
+          {t("mobileCheckoutCta")}
         </button>
       </div>
     </div>

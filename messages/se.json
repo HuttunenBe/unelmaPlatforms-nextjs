@@ -310,6 +310,64 @@
   "title": "Datamanagement – detaljer",
   "body": "Datamanagement handlar om att samla in, organisera, skydda och lagra en organisations data så att den kan analyseras och användas för affärsbeslut. I takt med att organisationer skapar och använder data i en aldrig tidigare skådad takt blir lösningar för datamanagement avgörande för att skapa ordning och insikt i den växande datamängden. På Unelma Platforms kan vi hjälpa dig med olika produkter och tjänster inom datamanagement. Några av de plattformar vi har utvecklat är UnelmaCRM, analystjänster och social proof-verktyg.",
   "backToServices": "← Tillbaka till tjänsterna"
+},
+
+"Cart": {
+  "emptyTitle": "Din varukorg är tom",
+  "emptyDescription": "Det verkar som att du inte har lagt till något ännu.",
+  "browseProducts": "Bläddra bland produkter",
+  "bagLabel": "Varukorg",
+  "title": "Kundvagn",
+  "summary": "{count, plural, one {{count} artikel • Delsumma {amount}} other {{count} artiklar • Delsumma {amount}}}",
+  "summaryTitle": "Ordersammanfattning",
+  "subtotalLabel": "Delsumma",
+  "taxLabel": "Moms (24%)",
+  "totalLabel": "Totalt (inkl. moms)",
+  "secureCheckout": "Säker betalning garanterad",
+  "instantDelivery": "Omedelbar digital leverans",
+  "proceedToCheckout": "Gå till kassan →",
+  "checkoutError": "Något gick fel. Försök igen.",
+  "backToHome": "Tillbaka till startsidan",
+  "couponLabel": "Rabattkod",
+  "couponPlaceholder": "Ange kod",
+  "couponApply": "Använd",
+  "couponHint": "Rabatter visas här innan betalning.",
+  "mobileTotalLabel": "Totalt",
+  "mobileCheckoutCta": "Kassa →",
+  "orderSummaryTitle": "Ordersammanfattning",
+  "orderIdLabel": "Order-ID:",
+  "totalAmountLabel": "Totalsumma:",
+  "lineItemsTitle": "Artiklar",
+  "lineItemQuantityLabel": "Antal:",
+  "lineItemPriceLabel": "Pris:",
+  "removeItem": "Ta bort"
+},
+"Blogs": {
+  "commentLoginPrompt": "Vänligen",
+  "commentLoginLink": "logga in",
+  "commentLoginSuffix": "för att lämna en kommentar.",
+  "commentLabel": "Din kommentar",
+  "commentPlaceholder": "Skriv en kommentar...",
+  "commentSending": "Skickar...",
+  "commentSend": "Skicka kommentar",
+  "noComments": "Inga kommentarer ännu. Bli den första att dela dina tankar!",
+  "anonymousAuthor": "Anonym författare",
+  "tagHeader": "Visar bloggar med tagg: #{tag}",
+  "backToAllBlogs": "← Tillbaka till bloggar",
+  "searchPlaceholder": "Sök blogginlägg...",
+  "categoryTitle": "Bläddra efter kategori",
+  "allPostsLabel": "Alla inlägg",
+  "noPostsForFilters": "Inga blogginlägg hittades för de valda filtren.",
+  "noPostsAtAll": "Inga blogginlägg har publicerats ännu.",
+  "tagHeaderTitleSimple": "Bloggar för tagg: {tag}",
+  "tagHeaderBack": "← Tillbaka till alla bloggar",
+  "searchBlogsPlaceholder": "Sök bloggar...",
+  "clearFilters": "Rensa"
 }
+
+
+
+
+
 
   }
