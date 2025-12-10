@@ -1,6 +1,11 @@
+'use client';
+
 import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
 export default function About() {
+  const t = useTranslations('About');
+
   return (
     <>
       {/* HERO */}
@@ -16,7 +21,7 @@ export default function About() {
           <div className="relative w-full max-w-[1810px] aspect-[1810/920] overflow-hidden">
             <Image
               src="/about/hero.jpg"
-              alt="Tech desk with smart speaker and magazine"
+              alt={t('hero.alt')}
               fill
               className="object-cover"
               priority
@@ -37,8 +42,8 @@ export default function About() {
                   drop-shadow-lg
                 "
               >
-                <span className="block">Transforming Tomorrow with</span>
-                <span className="block">Next-Generation Tech Solutions</span>
+                <span className="block">{t('hero.line1')}</span>
+                <span className="block">{t('hero.line2')}</span>
               </h1>
             </div>
           </div>
@@ -49,7 +54,7 @@ export default function About() {
       <section className="relative w-full min-h-screen flex items-center justify-center">
         <Image
           src="/about/us.jpg"
-          alt="Abstract background"
+          alt={t('identity.bgAlt')}
           fill
           className="object-cover"
           priority
@@ -59,24 +64,23 @@ export default function About() {
         <div className="" />
 
         <div className="relative bg-white max-w-3xl w-full mx-4 py-26 px-16 rounded-sm shadow-md text-center">
-          <h2 className="text-6xl font-semibold mb-14">About Us</h2>
+          <h2 className="text-6xl font-semibold mb-14">
+            {t('aboutUs.title')}
+          </h2>
 
           <div className="mx-auto max-w-xl text-center">
             <p className="text-black text-normal leading-loose">
-              Arrange an appointment with our technology professionals
+              {t('aboutUs.p1')}
               <br className="hidden sm:block" />
-              to fully leverage your digital capabilities.
             </p>
 
             <p className="text-black text-normal leading-loose mb-14">
-              Our team is ready to deliver strategic, tailored recommendations
-              <br className="hidden sm:block" />
-              that support your organizational goals.
+              {t('aboutUs.p2')}
             </p>
           </div>
 
           <button className="px-6 py-3 text-normal bg-primary text-white rounded-md transition">
-            Learn more
+            {t('aboutUs.cta')}
           </button>
         </div>
       </section>
@@ -85,18 +89,18 @@ export default function About() {
       <section className="bg-white py-24">
         <div
           className="
-      flex justify-center
-      px-4
-      sm:px-6
-      lg:px-[55px]
-    "
+            flex justify-center
+            px-4
+            sm:px-6
+            lg:px-[55px]
+          "
         >
           <div className="w-full max-w-[1810px] grid grid-cols-1 lg:grid-cols-5 gap-24 items-center">
             <div className="w-full lg:col-span-2">
               <div className="relative w-full h-[850px] lg:h-[1000px] overflow-hidden shadow-md">
                 <Image
                   src="/about/comp.jpg"
-                  alt="Company image"
+                  alt={t('aboutCompany.imgAlt')}
                   fill
                   className="object-cover"
                 />
@@ -105,37 +109,17 @@ export default function About() {
 
             <div className="flex flex-col justify-center items-center text-center lg:col-span-3">
               <h2 className="text-6xl font-semibold mb-10 text-black">
-                About our Company
+                {t('aboutCompany.title')}
               </h2>
 
               <div className="space-y-6 text-black leading-relaxed max-w-xl">
-                <p>
-                  We lead with technological innovation, delivering advanced
-                  solutions that enhance efficiency and elevate every part of
-                  your business. Our expert team provides robust, dependable,
-                  and customized technology services designed to meet each
-                  client’s unique requirements.
-                </p>
-
-                <p>
-                  Driven by technological innovation, we deliver cutting-edge
-                  solutions that boost efficiency and performance across your
-                  business. Our specialists ensure every service is strong,
-                  reliable, and tailored to your specific needs.
-                </p>
-
-                <p>
-                  As a leader in technological innovation, we are committed to
-                  offering state-of-the-art solutions that promote efficiency
-                  and excellence throughout your organization. Our experienced
-                  professionals deliver reliable, resilient, and customized
-                  technology services aligned with the distinct needs of our
-                  clients.
-                </p>
+                <p>{t('aboutCompany.p1')}</p>
+                <p>{t('aboutCompany.p2')}</p>
+                <p>{t('aboutCompany.p3')}</p>
               </div>
 
               <button className="mt-10 px-6 py-3 text-normal bg-primary text-white rounded-md transition w-fit">
-                Learn more
+                {t('aboutCompany.cta')}
               </button>
             </div>
           </div>
@@ -146,46 +130,26 @@ export default function About() {
       <section className="bg-white py-24">
         <div
           className="
-      flex justify-center
-      px-4
-      sm:px-6
-      lg:px-[55px]
-    "
+            flex justify-center
+            px-4
+            sm:px-6
+            lg:px-[55px]
+          "
         >
           <div className="w-full max-w-[1810px] grid grid-cols-1 lg:grid-cols-5 gap-24 items-center">
             <div className="flex flex-col justify-center items-center text-center lg:col-span-3">
               <h2 className="text-6xl font-semibold mb-10 text-black">
-                Our Identity
+                {t('identity.title')}
               </h2>
 
               <div className="space-y-6 text-black leading-relaxed max-w-xl">
-                <p>
-                  Our identity is defined by innovation, integrity, and a
-                  commitment to excellence. We are a team of dedicated
-                  professionals who share a passion for advancing digital
-                  transformation and helping organizations succeed in a rapidly
-                  evolving technological world.
-                </p>
-
-                <p>
-                  We believe progress comes from curiosity, collaboration, and a
-                  willingness to challenge convention. This mindset drives us to
-                  explore new possibilities, refine our craft, and deliver
-                  solutions that are both forward-thinking and reliable. Every
-                  project we undertake reflects our focus on quality, precision,
-                  and long-term impact.
-                </p>
-
-                <p>
-                  Above all, we see ourselves as partners in your
-                  progress—committed to empowering your organization with
-                  technology that enhances performance, strengthens resilience,
-                  and opens pathways to new opportunities.
-                </p>
+                <p>{t('identity.p1')}</p>
+                <p>{t('identity.p2')}</p>
+                <p>{t('identity.p3')}</p>
               </div>
 
               <button className="mt-10 px-6 py-3 text-normal bg-primary text-white rounded-md transition w-fit">
-                Learn more
+                {t('identity.cta')}
               </button>
             </div>
 
@@ -193,7 +157,7 @@ export default function About() {
               <div className="relative w-full h-[850px] lg:h-[1000px] overflow-hidden shadow-md">
                 <Image
                   src="/about/iden.jpg"
-                  alt="Identity image"
+                  alt={t('identity.imgAlt')}
                   fill
                   className="object-cover"
                 />

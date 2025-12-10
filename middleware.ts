@@ -1,78 +1,37 @@
-import { NextResponse, NextRequest } from 'next/server';
+import createMiddleware from 'next-intl/middleware';
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+import {LOCALES, DEFAULT_LOCALE} from './i18n/locales';
 
-const MIN_HUMAN_TIME = 1000;
-const INTERVAL = 60_000;
-const LIMIT = 10;
-const requests = new Map<string, { count: number; firstRequest: number }>();
+// i18n language plugin thingy:
 
-/* Honeypot timestamp check
-function checkHoneypotTimestamp(tsValue?: string) {
-  if (!tsValue) return false;
-  const ts = parseInt(tsValue, 10);
-  if (isNaN(ts)) return false;
-  return Date.now() - ts >= MIN_HUMAN_TIME;
-}
-*/
-export async function middleware(req: NextRequest) {/*
-  const ip = req.headers.get('x-forwarded-for') || 'unknown';
+const intlMiddleware = createMiddleware({
+  locales: LOCALES,    
+  defaultLocale: DEFAULT_LOCALE,
+  localePrefix: 'always' 
+});
 
-  // Rate limiting with ip
-  if (!requests.has(ip))
-    requests.set(ip, { count: 0, firstRequest: Date.now() });
-  const data = requests.get(ip)!;
+export function middleware(req: NextRequest) {
+  const { pathname } = req.nextUrl;
 
-  if (Date.now() - data.firstRequest > INTERVAL) {
-    data.count = 0;
-    data.firstRequest = Date.now();
+  // Keep existing /api behavior
+  if (pathname.startsWith('/api')) {
+    /*
+    const url = req.nextUrl.clone();
+    url.pathname = `/api/proxy${url.pathname.replace('/api', '')}`;
+
+    return NextResponse.rewrite(url);
+    */
+    return NextResponse.next();
   }
 
-  data.count += 1;
-  requests.set(ip, data);
-
-  if (data.count > LIMIT) {
-    const response = NextResponse.json(
-      { message: 'Too many requests. Try again later.' },
-      { status: 429 },
-    );
-    response.headers.set(
-      'Access-Control-Allow-Origin',
-      'http://localhost:3000',
-    );
-    return response;
-  }
-/*
-  // Honeypot for POST
-  if (req.method === 'POST') {
-    try {
-      const body = await req.json();
-      if (body.unelma || !checkHoneypotTimestamp(body.timeStamp)) {
-        const response = new NextResponse(null, { status: 204 });
-        response.headers.set(
-          'Access-Control-Allow-Origin',
-          'http://localhost:3000',
-        );
-        return response;
-      }
-    } catch {}
-  }
-
-  // CORS headers
-  const response = NextResponse.next();
-  response.headers.set('Access-Control-Allow-Origin', 'http://localhost:3000');
-  response.headers.set('Access-Control-Allow-Credentials', 'true');
-  response.headers.set(
-    'Access-Control-Allow-Methods',
-    'GET,DELETE,PATCH,POST,PUT',
-  );
-  response.headers.set(
-    'Access-Control-Allow-Headers',
-    'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version',
-  );
-
-  return response;
-  */
+  // For all non-API routes, use next-intl
+  return intlMiddleware(req);
 }
 
 export const config = {
-  matcher: '/api/:path*',
+  matcher: [
+    '/((?!_next|.*\\..*).*)', 
+    '/api/:path*'             
+  ]
 };

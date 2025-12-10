@@ -1,0 +1,312 @@
+{
+    "Common": {
+      "hello": "Hei",
+      "welcome": "Tervetuloa Unelmaan"
+    },
+    "Nav": {
+      "home": "Etusivu",
+      "products": "Tuotteet",
+      "blog": "Blogi",
+      "about": "Tietoa meistä",
+      "contact": "Yhteystiedot"
+    },
+    "Header": {
+      "newsletterBarLine1": "OLE ENSIMMÄINEN JOKA KUULEE MEISTÄ!",
+      "newsletterBarLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI!",
+      "newsletterLine1": "OLE ENSIMMÄINEN JOKA KUULEE",
+      "newsletterLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI",
+      "newsletterCta": "Tilaa",
+      "signUp": "Rekisteröidy",
+      "logIn": "Kirjaudu sisään",
+      "profile": "Profiili",
+      "logout": "Kirjaudu ulos"
+    },
+    "Home": {
+      "heroLine1": "Olemme",
+      "heroLine2": "ohjelmistoalustojen kehitykseen",
+      "heroLine3": "erikoistunut yritys",
+      "heroDescription": "Toisin sanoen olemme ohjelmistoalustoja kehittävä yritys, joka suunnittelee asiakaskohtaisia ratkaisuja ja tarjoaa IT-konsultointia.",
+      "searchPlaceholder": "Hae blogista...",
+      "searchButton": "Hae",
+      "getStarted": "Aloita"
+  },
+    "Partners": {
+      "title": "Olet hyvässä seurassa",
+      "subtitle": "Maailman inspiroivimpien organisaatioiden johtajien luottama"
+  },
+  "Services": {
+    "sectionTitle": "Tutustu palveluihimme",
+    "seeDetails": "Katso lisää",
+  
+    "cyber": {
+      "title": "Kyberturvallisuus",
+      "description": "Kyberturvallisuus on tänä päivänä välttämätöntä. Tarjoamme kyberturvallisuuden työkaluja ja palveluja hyödyntäen laajasti Open Web Application Security Project® -työkalupakkia, joka auttaa sinua ja yritystäsi turvallisuustehtävissä tehokkaasti ja vaivattomasti."
+    },
+    "dataManagement": {
+      "title": "Datanhallinta",
+      "description": "Datanhallinta on organisaation datan keräämistä, järjestämistä, suojaamista ja tallentamista, jotta sitä voidaan analysoida ja hyödyntää päätöksenteossa. Kun organisaatiot tuottavat ja käyttävät dataa ennennäkemättömällä vauhdilla, datanhallintaratkaisut ovat välttämättömiä datamassan ymmärtämiseksi."
+    },
+    "dataScience": {
+      "title": "Data science",
+      "description": "Ydinosaamistamme ovat data science ja tekoäly – käytämme tieteellisiä menetelmiä ja algoritmeja monimutkaisesta datasta saatavan oivalluksen löytämiseen ja sovellamme niitä eri toimialoilla."
+    },
+    "cloud": {
+      "title": "Pilvipalvelut",
+      "description": "Olemme pilvipalveluiden asiantuntijoita ja olemme kehittäneet esimerkiksi \"Unelma Cloud\" -alustan. Pilvipalveluilla tarkoitetaan laajaa joukkoa palveluja, joita toimitetaan yrityksille ja asiakkaille internetin kautta tarpeen mukaan."
+    },
+    "aiMl": {
+      "title": "Tekoäly ja koneoppiminen",
+      "description": "Toimitamme asiakkaillemme tekoälypohjaisia ratkaisuja tarjoamalla huippuluokan osaamista ja työkaluja muun muassa konenäköön, luonnollisen kielen käsittelyyn ja koneoppimiseen."
+    },
+    "webMobile": {
+      "title": "Web- ja mobiilikehitys",
+      "description": "Aloitimme toimintamme vuonna 2015 web- ja mobiilisovellusten kehityksellä paikallisille asiakkaille, ja näemme ne edelleen tietojenkäsittelytieteen keskeisinä sovellusalueina."
+    }
+  },
+  "Mission": {
+    "sectionTitle": "Missiomme",
+    "heading": "Luovuuden, innovaatioiden ja strategian yhdistelmällä",
+    "body": "Unelma Platforms on useissa maantieteellisissä alueissa (Aasia, EU ja Pohjois-Amerikka) toimiva osakeyhtiö. Olemme ohjelmistoalustojen kehittämiseen erikoistunut toimisto, joka tuottaa nykyaikaisia ratkaisuja, kehittää asiakaskohtaisia järjestelmiä ja tarjoaa IT-konsultointipalveluja.",
+    "cta": "Lue lisää"
+  },
+  "Testimonials": {
+    "title": "Yli 1 miljoonaa tyytyväistä käyttäjää",
+    "subtitle": "Löydä digitaalinen tasapaino yhdessä miljoonien muiden kanssa – Unelman avulla.",
+    "stat1": {
+      "title": "30 päivää",
+      "desc": "Keskimääräinen projektin läpimenoaika"
+    },
+    "stat2": {
+      "title": "15 vuotta",
+      "desc": "Olemme olleet markkinoilla"
+    },
+    "stat3": {
+      "title": "90 PB",
+      "desc": "Dataa toimitetaan vuosittain"
+    },
+    "stat4": {
+      "title": "400 ihmistä",
+      "desc": "Asiantuntijaa valmiina luomaan uutta"
+    },
+    "stat5": {
+      "title": "3 miljoonaa",
+      "desc": "Latausta yhteensä"
+    }
+  },
+  "UserSlider": {
+    "title": "Tyytyväiset asiakkaamme"
+  },
+  "HeroSlider": {
+    "t1": {
+      "name": "Martin Almeida",
+      "role": "Senior Product Manager",
+      "company": "EDP",
+      "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deserunt excepturi voluptatem, omnis nihil hic quae nam. Iure officiis explicabo id natus quos.",
+      "highlight": "Palautteesi on meille tärkeää – sen avulla kehitämme palveluistamme entistä parempia."
+    },
+    "t2": {
+      "name": "Jasmine Carter",
+      "role": "CTO",
+      "company": "Northwind Systems",
+      "quote": "Yhteistyö Unelman kanssa on ollut erittäin sujuvaa. Tiimi ymmärsi tarpeemme nopeasti ja toimitti turvallisen, skaalautuvan ratkaisun, josta asiakkaamme pitävät.",
+      "highlight": "Meillä on vihdoin alusta, johon voimme luottaa joka päivä."
+    },
+    "t3": {
+      "name": "Lilith Tanaka",
+      "role": "Head of Operations",
+      "company": "Kairo Labs",
+      "quote": "Alusta loppuun viestintä oli selkeää ja aikataulut pitivät. Huolellisuus ja luotettavuus tekivät erityisen vaikutuksen.",
+      "highlight": "Unelma tuntuu enemmän omalta tiimiltämme kuin ulkopuoliselta toimittajalta."
+    },
+    "t4": {
+      "name": "Liam O’Connor",
+      "role": "Founder",
+      "company": "Brightline Studio",
+      "quote": "Tarvitsimme pilvipohjaisen ratkaisun, joka kasvaa mukanamme. Unelma toimitti juuri sen ja tuki meitä koko matkan ajan.",
+      "highlight": "Heidän luovuuden ja insinööriosaamisen yhdistelmänsä on harvinaista."
+    },
+    "signature": "Unelma-tiimi",
+    "ariaPrev": "Edellinen suosittelu",
+    "ariaNext": "Seuraava suosittelu",
+    "dotLabel": "Siirry suositteluun {index}"
+  },
+  
+  "Workflow": {
+    "title": "Näin työskentelemme",
+    "signIn": "Kirjaudu sisään",
+    "selectProduct": "Valitse tuote",
+    "submitOrder": "Lähetä tilaus",
+    "provideContents": "Toimita materiaalit",
+    "paymentDelivery": "Maksu ja toimitus"
+  },
+  
+  "Newsletter": {
+    "sectionTitle": "Tilaa uutiskirje",
+    "introSmall": "Täytetään lomake",
+    "introHeading": "Aloitetaan: mikä on nimesi ja sähköpostiosoitteesi?",
+    "optionalLabel": "(vapaaehtoinen)",
+    "labelName": "Koko nimi",
+    "placeholderName": "Matti Meikäläinen",
+    "labelEmail": "Sähköposti",
+    "placeholderEmail": "minä@sähköposti.fi",
+    "labelSource": "Mistä kuulit meistä?",
+    "sourcePlaceholder": "Valitse vaihtoehto",
+    "sourceSocialMedia": "Sosiaalinen media",
+    "sourceFriend": "Ystävä",
+    "submit": "Lähetä viesti",
+    "quote": "Jokainen projektimme rakentuu luottamuksen, innovoinnin ja asiakkaista välittämisen varaan. Pilvipalveluissa ja kyberturvallisuudessa emme vain ratkaise ongelmia – teemme maailmasta parempaa paikkaa!",
+    "signature": "Unelma"
+  },
+  
+  "Footer": {
+    "addressHeading": "Osoite",
+    "addressLine1": "Unelma Platforms OÜ,",
+    "addressLine2": "Tallinna, Viro 10111,",
+    "addressLine3": "Viro. Yhtiö",
+    "addressLine4": "Rekisterinumero: 16069962",
+  
+    "contactHeading": "Ota yhteyttä",
+    "companyHeading": "Yritys",
+    "resourcesHeading": "Resurssit",
+  
+    "contact": {
+      "createAccount": "Luo tili",
+      "signIn": "Kirjaudu sisään",
+      "androidApp": "Android-sovellus",
+      "iosApp": "iOS-sovellus"
+    },
+  
+    "company": {
+      "aboutUnelma": "Tietoa Unelmasta",
+      "partners": "Yhteistyökumppanit",
+      "forBusiness": "Yritysasiakkaille",
+      "careers": "Avoimet työpaikat"
+    },
+  
+    "resources": {
+      "helpCenter": "Ohjekeskus",
+      "privacyTerms": "Tietosuoja ja ehdot"
+    },
+  
+    "copyrightAllRightsReserved": "Kaikki oikeudet pidätetään."
+  },
+  
+  "About": {
+    "hero": {
+      "alt": "Tekninen työpöytä, älykaiutin ja lehti",
+      "line1": "Rakennamme huomista",
+      "line2": "seuraavan sukupolven teknologiaratkaisuilla"
+    },
+  
+    "aboutUs": {
+      "title": "Meistä",
+      "p1": "Sovi tapaaminen asiantuntijoidemme kanssa ja hyödynnä digitaalinen potentiaalisi täysimääräisesti.",
+      "p2": "Tiimimme on valmis tarjoamaan strategisia, räätälöityjä suosituksia, jotka tukevat organisaatiosi tavoitteita.",
+      "cta": "Lue lisää"
+    },
+  
+    "aboutCompany": {
+      "title": "Tietoa yrityksestämme",
+      "p1": "Johdamme teknologista kehitystä toimittamalla kehittyneitä ratkaisuja, jotka tehostavat toimintaa ja tukevat liiketoimintaa kokonaisvaltaisesti. Asiantuntijamme tarjoavat luotettavia ja räätälöityjä teknologiapalveluja jokaisen asiakkaan tarpeisiin.",
+      "p2": "Teknologinen innovaatio on toimintamme ytimessä. Toimitamme moderneja ratkaisuja, jotka parantavat tehokkuutta ja suorituskykyä koko organisaatiossa. Varmistamme, että palvelumme ovat vahvoja, luotettavia ja juuri sinun tilanteeseesi sopivia.",
+      "p3": "Teknologisen innovaation edelläkävijänä olemme sitoutuneet tarjoamaan huippuluokan ratkaisuja, jotka tukevat tehokkuutta ja laatua organisaatiosi kaikilla osa-alueilla. Kokeneet ammattilaisemme tuottavat kestäviä ja räätälöityjä palveluja asiakkaidemme yksilöllisiin tarpeisiin.",
+      "cta": "Lue lisää",
+      "imgAlt": "Yrityskuva"
+    },
+  
+    "identity": {
+      "title": "Identiteettimme",
+      "p1": "Identiteettiämme määrittävät innovaatio, rehellisyys ja tinkimätön laatu. Olemme asiantuntijatiimi, jota yhdistää halu edistää digitaalista muutosta ja auttaa organisaatioita menestymään nopeasti muuttuvassa teknologiaympäristössä.",
+      "p2": "Uskomme, että kehitys syntyy uteliaisuudesta, yhteistyöstä ja rohkeudesta kyseenalaistaa totuttua. Tämä ajattelutapa ohjaa meitä etsimään uusia mahdollisuuksia, hiomaan tekemistämme ja luomaan ratkaisuja, jotka ovat sekä edistyksellisiä että luotettavia.",
+      "p3": "Ennen kaikkea näemme itsemme kumppanina matkallasi eteenpäin – tarjoamassa teknologiaa, joka parantaa suorituskykyä, vahvistaa resilienssiä ja avaa ovia uusiin mahdollisuuksiin.",
+      "cta": "Lue lisää",
+      "imgAlt": "Identiteettikuva",
+      "bgAlt": "Abstrakti tausta"
+    }
+  },
+  
+  "Contact": {
+    "heroTitle": "Haluaisimme kuulla sinusta!",
+    "keepInTouch": "Pidetään yhteyttä"
+  },
+  
+  "ContactForm": {
+    "labelName": "Nimesi",
+    "placeholderName": "Nimi",
+    "labelEmail": "Sähköpostisi",
+    "placeholderEmail": "sinun@sähköposti.fi",
+    "labelPhone": "Puhelinnumero",
+    "optional": "(vapaaehtoinen)",
+    "placeholderPhone": "+358123456789",
+    "labelMessage": "Viesti",
+    "placeholderMessage": "Kuinka voimme auttaa?",
+    "submit": "Lähetä viesti",
+    "errorCaptcha": "Täytä CAPTCHA-varmistus",
+    "errorGeneric": "Jotain meni vikaan.",
+    "errorTryAgain": "Jotain meni vikaan. Yritä uudelleen!",
+    "success": "Viesti lähetetty onnistuneesti!"
+  },
+  
+  "ContactInfo": {
+    "emailTitle": "Lähetä sähköpostia",
+    "phoneTitle": "Soita meille",
+    "hoursTitle": "Aukioloajat",
+    "locationsTitle": "Sijainnit",
+  
+    "hoursRange": "Ma – Pe",
+    "hoursTime": "10–17",
+  
+    "location1": "Tallinna, Viro",
+    "location2": "Espoo, Suomi",
+    "location3": "CO, Yhdysvallat",
+    "location4": "Chitwan, Nepal"
+  },
+  
+  "Login": {
+    "title": "Tervetuloa takaisin",
+    "labelUsername": "Käyttäjätunnus",
+    "placeholderUsername": "Käyttäjätunnuksesi",
+    "labelPassword": "Salasana",
+    "rememberMe": "Muista minut",
+    "submit": "Kirjaudu sisään",
+    "createAccount": "Luo uusi tili",
+    "forgotPassword": "Unohditko salasanasi?"
+  },
+  
+    "Auth": {
+      "signUpTitle": "Luo uusi käyttäjätili",
+      "name": "Nimi",
+      "username": "Käyttäjätunnus",
+      "email": "Sähköposti",
+      "password": "Salasana",
+      "confirmPassword": "Vahvista salasana",
+      "placeholderName": "Matti Meikäläinen",
+      "placeholderUsername": "Valitse käyttäjätunnus",
+      "placeholderEmail": "sinä@sähköposti.com",
+      "placeholderPassword": "••••••••",
+      "placeholderPasswordConfirm": "••••••••",
+      "submit": "Rekisteröidy",
+      "alreadyHaveAccount": "Onko sinulla jo tili?"
+    },
+    "BlogPostCard": {
+    "readMore": "Lue Lisää"
+  }
+    
+  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
