@@ -1,24 +1,39 @@
 'use client';
 
 import Link from 'next/link';
-import { FC } from 'react';
+import {FC} from 'react';
 import Navigation from './Navigation';
-import { HeaderProps } from '@/types/navigation.types';
+import {HeaderProps} from '@/types/navigation.types';
 import Image from 'next/image';
-import { signOut, useSession } from 'next-auth/react';
-import { usePathname } from 'next/navigation';
+import {signOut, useSession} from 'next-auth/react';
+import {usePathname} from 'next/navigation';
 import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
-import { useSelector } from 'react-redux';
-import { RootState } from '@/lib/store';
+import {useSelector} from 'react-redux';
+import {RootState} from '@/lib/store';
+import {useTranslations, useLocale} from 'next-intl';
+import {LOCALES} from '@/i18n/locales'; // 👈 NEW: use centralized locales
 
-const Header: FC<HeaderProps> = ({ navLinks }) => {
-  const { data: session } = useSession();
+const Header: FC<HeaderProps> = ({navLinks}) => {
+  const {data: session} = useSession();
   const isUserLoggedIn = !!session;
   const pathname = usePathname();
   const totalItems = useSelector((state: RootState) =>
-    state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
+    state.cart.items.reduce((sum, item) => sum + item.quantity, 0)
   );
-  const isHome = pathname === '/';
+
+  const locale = useLocale();
+  const tHeader = useTranslations('Header');
+
+  // --- HOME DETECTION (centralized, locale-aware) ---
+
+  const segments = pathname.split('/').filter(Boolean);
+  // Home if:
+  // - `/`
+  // - or exactly `/{locale}` for any supported locale
+  const isHome =
+    segments.length === 0 ||
+    (segments.length === 1 &&
+      LOCALES.includes(segments[0] as (typeof LOCALES)[number]));
 
   return (
     <header
@@ -32,10 +47,10 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
       <div className="p-2 hidden md:block bg-black text-white text-xs md:border-b md:border-white">
         <div className="mx-auto max-w-4xl px-4 py-2 flex items-center justify-center gap-3">
           <p className="tracking-widest text-center text-white">
-            BE THE FIRST TO KNOW! SIGN UP FOR OUR NEWSLETTER TODAY!
+            {tHeader('newsletterBarLine1')} {tHeader('newsletterBarLine2')}
           </p>
           <Link
-            href="/newsletter"
+            href={`/${locale}/newsletter`} 
             className="relative inline-flex items-center justify-start overflow-hidden
              px-4 py-1.5 rounded-xl border-2 border-transparent
              bg-white text-black
@@ -44,7 +59,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
           >
             <span
               className="pointer-events-none w-32 h-32 rotate-45 translate-x-12 -translate-y-2
-               absolute left-0 top-0 bg-white opacity-[3%]"
+               absolute left-0 top-0 bg-white opacity-3"
             />
             <span
               className="pointer-events-none absolute top-0 left-0 w-48 h-48 -mt-1
@@ -53,7 +68,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                group-hover:-translate-x-56"
             />
             <span className="relative w-full text-left font-bold tracking-wider">
-              Subscribe
+              {tHeader('newsletterCta')}
             </span>
           </Link>
         </div>
@@ -70,9 +85,9 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
           {/* LOGO */}
           <div className="flex-1 flex items-center">
             <Link
-              href="/"
+              href={`/${locale}`}
               aria-label="Unelma Platforms home"
-              className="flex-shrink-0"
+              className="shrink-0"
             >
               <Image
                 src={
@@ -105,12 +120,12 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                 <>
                   <li>
                     <Link
-                      href="/profile"
+                      href={`/${locale}/profile`} 
                       className={`hover:opacity-80 ${
                         isHome ? 'text-white' : 'text-black'
                       }`}
                     >
-                      Profile
+                      {tHeader('profile')}
                     </Link>
                   </li>
                   <li>
@@ -120,9 +135,9 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                           ? 'bg-primary text-white hover:border-white hover:bg-transparent hover:text-white'
                           : 'bg-primary text-white hover:border-black hover:bg-transparent hover:text-black'
                       }`}
-                      onClick={() => signOut({ callbackUrl: '/' })}
+                      onClick={() => signOut({callbackUrl: `/${locale}`})}
                     >
-                      Logout
+                      {tHeader('logout')}
                     </button>
                   </li>
                 </>
@@ -130,19 +145,19 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                 <>
                   <li>
                     <Link
-                      href="/register"
+                      href={`/${locale}/register`}
                       className={`font-semibold transition ease-in-out duration-250 hover:[text-shadow:0_0_1px_currentColor] ${
                         isHome
                           ? 'text-white/70 hover:text-white'
                           : 'text-black/70 hover:text-black'
                       }`}
                     >
-                      Sign Up
+                      {tHeader('signUp')}
                     </Link>
                   </li>
                   <li>
                     <Link
-                      href="/login"
+                      href={`/${locale}/login`}
                       className="relative inline-flex items-center justify-center overflow-hidden
                         rounded-lg bg-primary px-4 py-1 text-white
                         border-2 border-transparent
@@ -176,9 +191,11 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                           transition-transform duration-300 ease-out
                           transform group-hover:translate-x-full"
                       >
-                        Log In
+                        {tHeader('logIn')}
                       </span>
-                      <span className="relative invisible">Log In</span>
+                      <span className="relative invisible">
+                        {tHeader('logIn')}
+                      </span>
                     </Link>
                   </li>
                 </>
@@ -187,7 +204,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
               {/* Cart Icon */}
               <li>
                 <Link
-                  href="/cart"
+                  href={`/${locale}/cart`} 
                   className="relative flex items-center hover:opacity-80"
                 >
                   <ShoppingCartIcon
