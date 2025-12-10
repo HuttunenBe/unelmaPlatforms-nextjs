@@ -1,8 +1,13 @@
+import { useTranslations } from "next-intl"
+
+
 export default function CountrySelect() {
+  const t = useTranslations('Auth');
+
   return (
     <div className="flex flex-col">
       <label htmlFor="country" className="text-sm text-primary-shade-70 mb-1">
-        Country
+        {t('Country')}
       </label>
 
       <select

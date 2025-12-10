@@ -2,9 +2,11 @@
 import { useRouter } from 'next/navigation';
 import Navigation from '../navigation';
 import ContactForm from '@/components/ContactPage/ContactForm/ContactForm';
+import { useTranslations } from 'next-intl';
 
 const DataManagementPage = () => {
   const router = useRouter();
+  const t = useTranslations('ServiceData');
   return (
     <main className="min-h-screen flex flex-col items-center pt-36 bg-gray-900 text-white">
       <Navigation />
