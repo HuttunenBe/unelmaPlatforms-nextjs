@@ -323,7 +323,14 @@
     "body": "Aloitimme yrityksemme vuonna 2015 verkko- ja mobiilikehityksellä pienille paikallisille asiakkaille, mikä on mielestämme kriittinen sovellusalue tietojenkäsittelytieteessä. Monet maailman suurimmista teknologiayrityksistä ylläpitävät laajamittaisia verkkosovelluksia ja tarjoavat palveluita, kuten sosiaalinen media, haku, mainonta sekä video- ja ääni suoratoisto. Mobiilisovelluskehityksestä on tullut merkittävä osa ohjelmistoteollisuutta viimeisen vuosikymmenen aikana, ja sekä vakiintuneet että uudet yritykset luovat tuhansia sovelluksia ja palveluita.",
     "ctaLine": "Me tiedämme mitä teemme. Pyydä tarjous – et tule pettymään.",
     "backToServices": "← Takaisin palveluihin"
-  }
+  },
+  "ServiceDataManagement": {
+  "imagePlaceholder": "[Kuvapaikkamerkki: Tiedonhallinta]",
+  "title": "Tiedonhallinnan lisätiedot",
+  "body": "Tiedonhallinta tarkoittaa organisaation datan keräämistä, järjestämistä, suojaamista ja tallentamista, jotta sitä voidaan analysoida ja hyödyntää liiketoimintapäätöksissä. Kun organisaatiot tuottavat ja käyttävät dataa ennennäkemättömällä tahdilla, tiedonhallintaratkaisut ovat välttämättömiä suuren datamäärän ymmärtämiseksi. Unelma Platforms auttaa erilaisissa tiedonhallintaan liittyvissä tuotteissa ja palveluissa. Kehittämiimme alustoihin kuuluvat muun muassa UnelmaCRM, analytiikkatyökalut sekä sosiaalisen todisteen ratkaisut.",
+  "backToServices": "← Takaisin palveluihin"
+}
+
     
   }
   

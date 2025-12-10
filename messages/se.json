@@ -304,5 +304,12 @@
       "body": "Vi startade vårt företag 2015 med webb- och mobilutveckling för små lokala kunder, vilket vi anser vara kritiska tillämpningsområden för datavetenskap. Många av världens största teknikföretag underhåller storskaliga webbapplikationer och levererar tjänster som sociala medier, sök, reklam samt video- och ljudströmning. Utveckling av mobilapplikationer har blivit en stor del av mjukvaruindustrin under det senaste decenniet, där både etablerade och nya företag skapar tusentals applikationer och tjänster.",
       "ctaLine": "Vi vet vad vi gör. Begär en offert – du kommer inte att bli besviken.",
       "backToServices": "← Tillbaka till tjänster"
-    }
+    },
+    "ServiceDataManagement": {
+  "imagePlaceholder": "[Bildplatshållare: Datamanagement]",
+  "title": "Datamanagement – detaljer",
+  "body": "Datamanagement handlar om att samla in, organisera, skydda och lagra en organisations data så att den kan analyseras och användas för affärsbeslut. I takt med att organisationer skapar och använder data i en aldrig tidigare skådad takt blir lösningar för datamanagement avgörande för att skapa ordning och insikt i den växande datamängden. På Unelma Platforms kan vi hjälpa dig med olika produkter och tjänster inom datamanagement. Några av de plattformar vi har utvecklat är UnelmaCRM, analystjänster och social proof-verktyg.",
+  "backToServices": "← Tillbaka till tjänsterna"
+}
+
   }
