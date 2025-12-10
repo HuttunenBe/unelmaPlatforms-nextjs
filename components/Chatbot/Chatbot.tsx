@@ -78,7 +78,7 @@ export default function Chatbot() {
         onClick={() => setOpen(!open)}
         className="
           fixed bottom-4 right-4 p-4 rounded-full shadow-xl cursor-pointer 
-          bg-linear-to-r from-primary-shade-20 to-primary-shade-20/50
+          bg-primary-shade-20
           text-white hover:scale-105 transition-all backdrop-blur-md
         "
       >
