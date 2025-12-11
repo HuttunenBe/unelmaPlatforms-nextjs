@@ -1,7 +1,11 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { ChatBubbleOvalLeftIcon, XMarkIcon, ArrowPathIcon } from "@heroicons/react/24/solid";
+import {
+  ChatBubbleOvalLeftIcon,
+  XMarkIcon,
+  ArrowPathIcon,
+} from "@heroicons/react/24/solid";
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
@@ -18,34 +22,31 @@ export default function Chatbot() {
     "How do I migrate to Unelma Platforms?",
   ];
 
-
   useEffect(() => {
     if (!isTyping) return;
 
-    let i = 0;
     const botMsg = chatLog[chatLog.length - 1]?.bot || "";
+    let i = 0;
 
     const interval = setInterval(() => {
       setCurrentTyping(botMsg.slice(0, i));
       i++;
 
       if (i > botMsg.length) {
-        setIsTyping(false);
         clearInterval(interval);
+        setIsTyping(false);
       }
     }, 25);
 
     return () => clearInterval(interval);
   }, [isTyping, chatLog]);
 
-  
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [chatLog, currentTyping, isTyping]);
 
-  
   const sendMessage = async (message?: string) => {
     const userMessage = message || input;
     if (!userMessage.trim()) return;
@@ -72,12 +73,10 @@ export default function Chatbot() {
 
       setCurrentTyping("");
       setIsTyping(true);
-
     } catch (err) {
       console.error(err);
     }
   };
-
 
   const resetChat = () => {
     setChatLog([]);
@@ -100,12 +99,15 @@ export default function Chatbot() {
 
       {open && (
         <div className="fixed bottom-24 right-4 w-96 rounded-2xl p-5 shadow-2xl bg-white/90 backdrop-blur-xl border border-black/10 animate-fadeIn">
-          
+
           <div className="flex justify-between items-center mb-3">
             <h3 className="font-semibold text-xl text-gray-900">
               Unelma Platforms Assistant
             </h3>
-            <button onClick={() => setOpen(false)} className="text-gray-500 hover:text-gray-800 transition">
+            <button
+              onClick={() => setOpen(false)}
+              className="text-gray-500 hover:text-gray-800 transition"
+            >
               <XMarkIcon className="w-5 h-5" />
             </button>
           </div>
@@ -114,7 +116,9 @@ export default function Chatbot() {
             <div className="mb-4">
               <p className="text-gray-700 font-medium text-sm mb-3">
                 Welcome to Unelma Platforms.
-                <span className="block text-gray-500">How can we assist you today?</span>
+                <span className="block text-gray-500">
+                  How can we assist you today?
+                </span>
               </p>
 
               <div className="flex flex-col gap-2">
@@ -130,7 +134,8 @@ export default function Chatbot() {
               </div>
 
               <p className="mt-3 text-[10px] text-gray-500">
-                AI-generated answers may contain inaccuracies. Please verify when needed.
+                AI-generated answers may contain inaccuracies. Please verify when
+                needed.
               </p>
             </div>
           )}
@@ -139,32 +144,36 @@ export default function Chatbot() {
             ref={scrollRef}
             className="flex flex-col gap-4 max-h-72 overflow-y-auto pr-1"
           >
-            {chatLog.map((msg, i) => (
-              <div key={i}>
-                <div className="text-sm text-gray-700 mb-1">
-                  <strong>You:</strong> {msg.user}
+            {chatLog.map((msg, i) => {
+              const isLast = i === chatLog.length - 1;
+
+              return (
+                <div key={i}>
+                  <div className="text-sm text-gray-700 mb-1">
+                    <strong>You:</strong> {msg.user}
+                  </div>
+
+                  {isLast && msg.bot === "..." && (
+                    <div className="text-sm text-gray-500 bg-gray-50 p-3 rounded-lg border shadow-sm animate-pulse">
+                      <strong>Assistant:</strong> Thinking…
+                    </div>
+                  )}
+
+                  {isLast && isTyping && (
+                    <div className="text-sm text-gray-800 bg-gray-50 p-3 rounded-lg border shadow-sm">
+                      <strong>Assistant:</strong> {currentTyping}
+                      <span className="inline-block ml-1 w-1 h-4 bg-gray-500 animate-pulse"></span>
+                    </div>
+                  )}
+
+                  {msg.bot !== "..." && (!isTyping || !isLast) && (
+                    <div className="text-sm text-gray-800 bg-gray-50 p-3 rounded-lg border shadow-sm">
+                      <strong>Assistant:</strong> {msg.bot}
+                    </div>
+                  )}
                 </div>
-
-                {i === chatLog.length - 1 && msg.bot === "..." ? (
-                  <div className="text-sm text-gray-500 bg-gray-50 p-3 rounded-lg border shadow-sm animate-pulse">
-                    <strong>Assistant:</strong> <span>Thinking…</span>
-                  </div>
-                ) : null}
-
-                {i === chatLog.length - 1 && isTyping ? (
-                  <div className="text-sm text-gray-800 bg-gray-50 p-3 rounded-lg border shadow-sm">
-                    <strong>Assistant:</strong> {currentTyping}
-                    <span className="inline-block ml-1 w-1 h-4 bg-gray-500 animate-pulse"></span>
-                  </div>
-                ) : null}
-
-                {msg.bot !== "..." && !isTyping && i !== chatLog.length - 1 && (
-                  <div className="text-sm text-gray-800 bg-gray-50 p-3 rounded-lg border shadow-sm">
-                    <strong>Assistant:</strong> {msg.bot}
-                  </div>
-                )}
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="flex gap-2 mt-4">
