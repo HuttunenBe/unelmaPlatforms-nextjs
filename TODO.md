@@ -99,6 +99,13 @@ Organized checklist of everything that needs to be completed, verified, or impro
 - [x] Multi-language support? (almost complete)
 - [ ] Add a chatbot 
 - [ ] Deploy project
-- [ ] Peer review?
 
 
+Validation make work everywhere 
+Mockups
+Sweet alert 
+Go trough code 
+Make middlewire work 
+Check permissions and roles 
+Fix finnish texts 
+Readme 

@@ -24,7 +24,7 @@ export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
 
   const imageUrl = product.image?.url
     ? `${strapiUrl}${product.image.url}`
-    : '/product_placeholder.jpg';
+    : '/product_placeholder.png';
 
   const ratingValue = product.rating ?? 0;
   const maxStars = 5;
