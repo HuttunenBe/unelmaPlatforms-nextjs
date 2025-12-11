@@ -1,113 +1,159 @@
-"use client";
+'use client';
 
-import { Product } from "@/types/product.types";
-import Image from "next/image";
-import { ButtonLink } from "@/components/ui/button-link";
-import { ShoppingCartIcon } from "@heroicons/react/24/outline";
-import { addToCart } from "@/lib/features/cart/cartSlice";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "@/lib/store";
-import { StarIcon } from "@heroicons/react/24/solid";
-import { showErrorMessage, showSuccessMessage } from "../Common/SweetAlert/SweetAlert";
+import Image from 'next/image';
+import Link from 'next/link';
+import { Product } from '@/types/product.types';
+import { ButtonLink } from '@/components/ui/button-link';
+import {
+  ShoppingCartIcon,
+  StarIcon as OutlineStarIcon,
+} from '@heroicons/react/24/outline';
+import { StarIcon as SolidStarIcon } from '@heroicons/react/24/solid';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@/lib/store';
+import { addToCart } from '@/lib/features/cart/cartSlice';
+import {
+  showErrorMessage,
+  showSuccessMessage,
+} from '../Common/SweetAlert/SweetAlert';
 
 interface ProductCardProps {
   product: Product;
   strapiUrl: string;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
   const dispatch = useDispatch<AppDispatch>();
+
+  const imageUrl = product.image?.url
+    ? `${strapiUrl}${product.image.url}`
+    : '/product_placeholder.jpg';
+
+  const ratingValue = product.rating ?? 0;
+  const maxStars = 5;
 
   const handleAddToCart = () => {
     try {
-      const imageUrl = product?.image?.url
-      ? `${process.env.NEXT_PUBLIC_STRAPI_URL}/${product.image.url}`
-      : "/product_placeholder.png";
+      const cartImageUrl = product.image?.url
+        ? `${strapiUrl}${product.image.url}`
+        : '/product_placeholder.jpg';
 
       dispatch(
-       addToCart({
-        id: product.documentId,
-        title: product.title,
-        price: product.price,
-        image: imageUrl,
-      })
+        addToCart({
+          id: product.documentId,
+          title: product.title,
+          price: product.price,
+          image: cartImageUrl,
+        }),
       );
-      showSuccessMessage("Item added to cart!", '<a style="color: #0d2535; font-size: 1.2rem" href="/cart">View cart</a>')
+
+      showSuccessMessage(
+        'Item added to cart!',
+        '<a style="color: #0d2535; font-size: 1.2rem" href="/cart">View cart</a>',
+      );
     } catch {
-      showErrorMessage("Something went wrong!")
+      showErrorMessage('Something went wrong!');
     }
   };
 
-  const imageUrl = product?.image?.url ? `${process.env.NEXT_PUBLIC_STRAPI_URL}/${product?.image?.url}` : "/product_placeholder.png"
-
-
   return (
-    <div className="rounded-2xl shadow-md p-5 bg-white flex flex-col transition hover:shadow-lg duration-200">
-      <div className="relative w-full aspect-4/3 mb-4 bg-gray-100 rounded-lg overflow-hidden">
-        <Image
-          src={imageUrl}
-          alt={product.title}
-          fill
-          className="object-contain p-3"
-          sizes="(max-width: 768px) 100vw,
-                 (max-width: 1200px) 50vw,
-                 33vw"
-        />
-      </div>
+    <div className="flex flex-col bg-white shadow-lg overflow-hidden">
+      {/* IMAGE */}
+      <Link href={`/products/${product.slug}`}>
+        <div className="relative w-full aspect-[4/3] bg-gray-100">
+          <Image
+            src={imageUrl}
+            alt={product.title}
+            width={1200}
+            height={900}
+            unoptimized
+            className="object-cover w-full h-full"
+          />
+        </div>
+      </Link>
 
-      <h2 className="text-lg font-semibold text-(--primary-shade-70) mb-1">
-        {product.title}
-      </h2>
+      {/* CONTENT */}
+      <div className="flex flex-col px-12 pt-8 pb-6 h-full">
+        {/* RATING */}
+        <div className="flex justify-center mb-10">
+          {Array.from({ length: maxStars }).map((_, i) => {
+            const filled = i < Math.round(ratingValue);
+            const Star = filled ? SolidStarIcon : OutlineStarIcon;
+            return (
+              <Star
+                key={i}
+                className={`h-4 w-4 ${filled ? 'text-black' : 'text-gray-300'}`}
+              />
+            );
+          })}
+        </div>
 
-      <p className="text-sm text-gray-500 mb-3 line-clamp-3">
-        {product.shortDescription ?? ""}
-      </p>
+        {/* TITLE */}
+        <h2 className="text-5xl font-semibold text-gray-900 mb-4">
+          {product.title}
+        </h2>
 
-    <div className="mt-auto space-y-2">
-      <p className="text-base font-bold text-(--primary-shade-70)">
-        €{product.price}
-      </p>
+        {/* PRICE ROW */}
+        <div className="mb-4">
+          <p className="text-3xl font-light italic text-gray-900">
+            €{product.price.toFixed(2)}
+            {product.originalPrice && product.originalPrice > product.price && (
+              <span
+                className="
+        ml-3 
+        text-2xl
+        italic 
+        text-gray-400 
+        line-through 
+        font-slim
+      "
+              >
+                €{product.originalPrice.toFixed(2)}
+              </span>
+            )}
+          </p>
+        </div>
 
-      <p className="text-sm text-gray-600 flex gap-1">
-        <StarIcon className="w-5 h-5 text-yellow-500"/> {product.rating ?? "No rating"}
-      </p>
-
-      {product.product_category && (
-        <p className="text-xs text-gray-500">
-          Category: {product.product_category.name}
+        {/* DESCRIPTION */}
+        <p className="text-xl text-gray-600 leading-snug line-clamp-3 min-h-[3.75rem]">
+          {product.shortDescription ?? ''}
         </p>
-      )}
 
-      <div className="flex flex-col gap-2 mt-3">
+        {/* BUTTONS */}
+        <div className="mt-auto flex gap-4 pt-12 pb-4">
           <button
             onClick={handleAddToCart}
             className="
-              w-full flex items-center justify-center gap-2
-              rounded-lg bg-primary-shade-20 text-white font-medium
-              px-4 py-2 transition 
-              hover:bg-primary-shade-20/90
-              cursor-pointer
-            "
+      flex-1 flex items-center justify-center
+      bg-primary
+      text-white
+      font-semibold
+      text-xl
+      px-6 py-5
+      rounded-md
+    "
           >
-            <ShoppingCartIcon className="w-5 h-5" />
-            Add to Cart
+            Buy now
           </button>
 
           <ButtonLink
             href={`/products/${product.slug}`}
-            variant="secondary"
-            size="sm"
+            variant="clean"
             className="
-              w-full text-center
-              text-primary-shade-7) hover:text-primary
-            "
+      flex-1 text-center
+      text-primary
+      bg-white
+      font-semibold
+      px-6 py-5
+      rounded-md
+      text-xl
+      border border-primary
+    "
           >
-            View Details →
+            View details
           </ButtonLink>
         </div>
       </div>
-
     </div>
   );
 }
-

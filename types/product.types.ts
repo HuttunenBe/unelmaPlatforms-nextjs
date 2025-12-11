@@ -1,4 +1,4 @@
-import { Review } from "./review.types";
+import { Review } from './review.types';
 
 export interface ProductCategory {
   id: number;
@@ -18,15 +18,15 @@ export interface Product {
   shortDescription?: string;
   description: string;
   price: number;
+  originalPrice?: number;
   rating?: number | null;
   SKU: string;
   additionalInfo?: string;
-  tags?: "new" | "popular" | null;
+  tags?: 'new' | 'popular' | null;
   image?: { url: string; alternativeText?: string };
   product_category?: ProductCategory | null;
   createdAt: string;
   updatedAt: string;
   publishedAt: string;
-  reviews: Review[]
+  reviews: Review[];
 }
-
