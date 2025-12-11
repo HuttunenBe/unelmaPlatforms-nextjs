@@ -45,9 +45,7 @@ export default function HeroSection() {
         {/* MAIN HEADER */}
         <h1 className="text-white text-2xl md:text-4xl font leading-snug md:leading-tight uppercase">
           <span className="inline md:block md:mr-1">{t('heroLine1')}</span>
-          <span className="inline md:block md:mr-1">
-            {t('heroLine2')}
-          </span>
+          <span className="inline md:block md:mr-1">{t('heroLine2')}</span>
           <span className="">{t('heroLine3')}</span>
         </h1>
 
@@ -101,15 +99,8 @@ export default function HeroSection() {
                 {t('searchButton')}
               </span>
 
-<<<<<<< HEAD
               {/* Invisible copy */}
-              <span className="relative invisible">Search</span>
-=======
-              {/* Invisible copy to preserve button size */}
-              <span className="relative invisible">
-                {t('searchButton')}
-              </span>
->>>>>>> ad81fd1025bba3227b71890462695e1f0053b40c
+              <span className="relative invisible">{t('searchButton')}</span>
             </button>
           </div>
         </form>
