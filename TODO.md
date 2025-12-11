@@ -109,3 +109,4 @@ Make middlewire work
 Check permissions and roles 
 Fix finnish texts 
 Readme 
+Check forms that they are working 
