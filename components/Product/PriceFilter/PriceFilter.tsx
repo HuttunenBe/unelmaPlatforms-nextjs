@@ -52,7 +52,7 @@ export default function PriceFilter({
   return (
     <div className="w-full flex flex-col sm:flex-row sm:items-center gap-4">
       <div className="flex-1 space-y-3">
-        {/* VALUES – bigger text */}
+        {/* VALUES */}
         <div className="flex justify-between text-xs sm:text-sm text-gray-500">
           <span>
             {currencySymbol}
@@ -64,7 +64,7 @@ export default function PriceFilter({
           </span>
         </div>
 
-        {/* RANGE SLIDER – taller track + bigger thumbs */}
+        {/* RANGE SLIDER */}
         <div className="relative h-9 w-full">
           {/* MIN RANGE */}
           <input
@@ -142,7 +142,7 @@ export default function PriceFilter({
             "
           />
 
-          {/* TRACK LINE – thicker */}
+          {/* TRACK LINE */}
           <div className="relative w-full h-[5px] bg-[#dcdcdc] rounded-full">
             <div
               ref={trackRef}
