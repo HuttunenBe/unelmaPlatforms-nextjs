@@ -70,11 +70,7 @@ export default function BlogSearchAndList({
     setSearchQuery('');
     setSelectedCategory(null);
     setSelectedTag(null);
-<<<<<<< HEAD
-    router.push('/blog');
-=======
     router.push(`/${locale}/blog`);
->>>>>>> bfab1c95673cc07d04ddd18aff523ea99b67d4b9
   };
 
   const hasFilters = !!searchQuery || !!selectedCategory || !!selectedTag;
