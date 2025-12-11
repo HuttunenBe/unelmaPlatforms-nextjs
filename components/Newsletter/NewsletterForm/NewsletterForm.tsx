@@ -186,10 +186,12 @@ export default function NewsletterForm() {
                   className="w-full p-3 md:p-4 bg-white border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                 >
                   <option value="">{t('sourcePlaceholder')}</option>
-                  <option value="Social media">
-                    {t('sourceSocialMedia')}
-                  </option>
-                  <option value="Friend">{t('sourceFriend')}</option>
+                  <option value="google">{t('sourceGoogle')}</option>
+                  <option value="linkedin">{t('sourceLinkedin')}</option>
+                  <option value="facebook">{t('sourceFacebook')}</option>
+                  <option value="socialmedia">{t('sourceSocialMedia')}</option>
+                  <option value="friendfamily">{t('sourceFriend')}</option>
+                  <option value="other">{t('sourceOther')}</option>
                 </select>
 
                 <div className="flex flex-col items-center mt-4">

@@ -29,251 +29,255 @@
     "searchPlaceholder": "Type to search for a blog...",
     "searchButton": "Search",
     "getStarted": "Get Started"
-},
+  },
   "Partners": {
     "title": "You are in a good company",
     "subtitle": "Trusted by leaders of the world's most inspired organizations"
-},
-"Services": {
-  "sectionTitle": "Discover our services",
-  "seeDetails": "See details",
+  },
+  "Services": {
+    "sectionTitle": "Discover our services",
+    "seeDetails": "See details",
 
-  "cyber": {
-    "title": "Cyber security",
-    "description": "Cyber security is fundamental in today's day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company in security-related tasks efficiently and conveniently."
+    "cyber": {
+      "title": "Cyber security",
+      "description": "Cyber security is fundamental in today's day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company in security-related tasks efficiently and conveniently."
+    },
+    "dataManagement": {
+      "title": "Data management",
+      "description": "Data management is collecting, organizing, protecting, and storing an organization's data so it can be analyzed for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of the vast data."
+    },
+    "dataScience": {
+      "title": "Data science",
+      "description": "Our core expertise is in data science and artificial intelligence - using scientific methods and algorithms to extract insights from complex data and apply them across diverse domains."
+    },
+    "cloud": {
+      "title": "Cloud service",
+      "description": "We are masters of cloud services as we have developed one of the platforms called \"Unelma Cloud\". Cloud service may refer to a wide range of services delivered on demand to companies and customers over the internet."
+    },
+    "aiMl": {
+      "title": "AI and machine learning",
+      "description": "We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing, and machine learning. We have previously developed Unelma."
+    },
+    "webMobile": {
+      "title": "Web and mobile development",
+      "description": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science."
+    }
   },
-  "dataManagement": {
-    "title": "Data management",
-    "description": "Data management is collecting, organizing, protecting, and storing an organization's data so it can be analyzed for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of the vast data."
+  "Mission": {
+    "sectionTitle": "Our Mission",
+    "heading": "With a blend of creativity, innovation and strategy",
+    "body": "Unelma Platforms is a private limited company in multiple jurisdictions (Asia, EU and North America). We are a software platform development agency specialising in state-of-the-art software intended to develop business-specific software and offer IT consulting services.",
+    "cta": "Learn More"
   },
-  "dataScience": {
-    "title": "Data science",
-    "description": "Our core expertise is in data science and artificial intelligence - using scientific methods and algorithms to extract insights from complex data and apply them across diverse domains."
-  },
-  "cloud": {
-    "title": "Cloud service",
-    "description": "We are masters of cloud services as we have developed one of the platforms called \"Unelma Cloud\". Cloud service may refer to a wide range of services delivered on demand to companies and customers over the internet."
-  },
-  "aiMl": {
-    "title": "AI and machine learning",
-    "description": "We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing, and machine learning. We have previously developed Unelma."
-  },
-  "webMobile": {
-    "title": "Web and mobile development",
-    "description": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science."
-  }
-},
-"Mission": {
-  "sectionTitle": "Our Mission",
-  "heading": "With a blend of creativity, innovation and strategy",
-  "body": "Unelma Platforms is a private limited company in multiple jurisdictions (Asia, EU and North America). We are a software platform development agency specialising in state-of-the-art software intended to develop business-specific software and offer IT consulting services.",
-  "cta": "Learn More"
-},
 
-"Testimonials": {
-  "title": "1+ million happy users",
-  "subtitle": "Discover mindfulness with millions around the world — with Unelma.",
-  "stat1": {
-    "title": "30 days",
-    "desc": "Average time for a project flow"
+  "Testimonials": {
+    "title": "1+ million happy users",
+    "subtitle": "Discover mindfulness with millions around the world — with Unelma.",
+    "stat1": {
+      "title": "30 days",
+      "desc": "Average time for a project flow"
+    },
+    "stat2": {
+      "title": "15 years",
+      "desc": "We are on the market"
+    },
+    "stat3": {
+      "title": "90 PB",
+      "desc": "Data served annually"
+    },
+    "stat4": {
+      "title": "400 people",
+      "desc": "Number of employees ready to create"
+    },
+    "stat5": {
+      "title": "3 million",
+      "desc": "Total downloads"
+    }
   },
-  "stat2": {
-    "title": "15 years",
-    "desc": "We are on the market"
+  "UserSlider": {
+    "title": "Our happy clients"
   },
-  "stat3": {
-    "title": "90 PB",
-    "desc": "Data served annually"
-  },
-  "stat4": {
-    "title": "400 people",
-    "desc": "Number of employees ready to create"
-  },
-  "stat5": {
-    "title": "3 million",
-    "desc": "Total downloads"
-  }
-},
-"UserSlider": {
-  "title": "Our happy clients"
-},
 
-"HeroSlider": {
-  "t1": {
-    "name": "Martin Almeida",
-    "role": "Senior Product Manager",
-    "company": "EDP",
-    "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deserunt excepturi voluptatem, omnis nihil hic quae nam. Iure officiis explicabo id natus quos",
-    "highlight": "Your feedback means a lot to us — it helps us make our services even better."
+  "HeroSlider": {
+    "t1": {
+      "name": "Martin Almeida",
+      "role": "Senior Product Manager",
+      "company": "EDP",
+      "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deserunt excepturi voluptatem, omnis nihil hic quae nam. Iure officiis explicabo id natus quos",
+      "highlight": "Your feedback means a lot to us — it helps us make our services even better."
+    },
+    "t2": {
+      "name": "Jasmine Carter",
+      "role": "CTO",
+      "company": "Northwind Systems",
+      "quote": "Working with Unelma has been incredibly smooth. Their team understood our needs quickly and delivered a secure, scalable solution that our customers love.",
+      "highlight": "We finally have a platform we can rely on every single day."
+    },
+    "t3": {
+      "name": "Lilith Tanaka",
+      "role": "Head of Operations",
+      "company": "Kairo Labs",
+      "quote": "From kick-off to launch, communication was clear and deadlines were always met. The attention to detail and reliability really stood out.",
+      "highlight": "Unelma feels less like a vendor and more like part of our own team."
+    },
+    "t4": {
+      "name": "Liam O’Connor",
+      "role": "Founder",
+      "company": "Brightline Studio",
+      "quote": "We needed a cloud-native solution that could grow with us. Unelma delivered exactly that and supported us at every step of the journey.",
+      "highlight": "Their mix of creativity and engineering discipline is hard to find."
+    },
+    "signature": "Unelma team",
+    "ariaPrev": "Previous testimonial",
+    "ariaNext": "Next testimonial",
+    "dotLabel": "Go to testimonial {index}"
   },
-  "t2": {
-    "name": "Jasmine Carter",
-    "role": "CTO",
-    "company": "Northwind Systems",
-    "quote": "Working with Unelma has been incredibly smooth. Their team understood our needs quickly and delivered a secure, scalable solution that our customers love.",
-    "highlight": "We finally have a platform we can rely on every single day."
-  },
-  "t3": {
-    "name": "Lilith Tanaka",
-    "role": "Head of Operations",
-    "company": "Kairo Labs",
-    "quote": "From kick-off to launch, communication was clear and deadlines were always met. The attention to detail and reliability really stood out.",
-    "highlight": "Unelma feels less like a vendor and more like part of our own team."
-  },
-  "t4": {
-    "name": "Liam O’Connor",
-    "role": "Founder",
-    "company": "Brightline Studio",
-    "quote": "We needed a cloud-native solution that could grow with us. Unelma delivered exactly that and supported us at every step of the journey.",
-    "highlight": "Their mix of creativity and engineering discipline is hard to find."
-  },
-  "signature": "Unelma team",
-  "ariaPrev": "Previous testimonial",
-  "ariaNext": "Next testimonial",
-  "dotLabel": "Go to testimonial {index}"
-},
 
-"Workflow": {
-  "title": "The way we work",
-  "signIn": "Sign In",
-  "selectProduct": "Select a product",
-  "submitOrder": "Submit your order",
-  "provideContents": "Provide contents",
-  "paymentDelivery": "Payment & Delivery"
-},
-
-"Newsletter": {
-  "sectionTitle": "Subscribe now",
-  "introSmall": "Let's fill this out",
-  "introHeading": "First off, what is your name and email?",
-  "optionalLabel": "(optional)",
-  "labelName": "Full Name",
-  "placeholderName": "John Wick",
-  "labelEmail": "Email",
-  "placeholderEmail": "me@email.com",
-  "labelSource": "Where did you hear from us?",
-  "sourcePlaceholder": "Please choose an option",
-  "sourceSocialMedia": "Social media",
-  "sourceFriend": "Friend",
-  "submit": "Send Message",
-  "quote": "Every project we create is built on trust, innovation and love for our clients. In cloud computing and cybersecurity, we're not just solving problems — we're making the world better!",
-  "signature": "Unelma"
-},
-
-"Footer": {
-  "addressHeading": "Address",
-  "addressLine1": "Unelma Platforms OÜ,",
-  "addressLine2": "Tallinn, Estonia region 10111,",
-  "addressLine3": "Estonia. Company",
-  "addressLine4": "Registry code: 16069962",
-
-  "contactHeading": "Contact us",
-  "companyHeading": "Company",
-  "resourcesHeading": "Resources",
-
-  "contact": {
-    "createAccount": "Create account",
+  "Workflow": {
+    "title": "The way we work",
     "signIn": "Sign In",
-    "androidApp": "Android app",
-    "iosApp": "iOS app"
+    "selectProduct": "Select a product",
+    "submitOrder": "Submit your order",
+    "provideContents": "Provide contents",
+    "paymentDelivery": "Payment & Delivery"
   },
 
-  "company": {
-    "aboutUnelma": "About Unelma",
-    "partners": "Partners",
-    "forBusiness": "For business",
-    "careers": "Careers"
+  "Newsletter": {
+    "sectionTitle": "Subscribe now",
+    "introSmall": "Let's fill this out",
+    "introHeading": "First off, what is your name and email?",
+    "optionalLabel": "(optional)",
+    "labelName": "Full Name",
+    "placeholderName": "John Wick",
+    "labelEmail": "Email",
+    "placeholderEmail": "me@email.com",
+    "labelSource": "Where did you hear from us?",
+    "sourcePlaceholder": "Please choose an option",
+    "sourceGoogle": "Google",
+    "sourceLinkedin": "LinkedIn",
+    "sourceFacebook": "Facebook",
+    "sourceSocialMedia": "Other Social Media (e.g., Instagram, TikTok)",
+    "sourceFriend": "Friend or Family",
+    "sourceOther": "Other / I Don't Remember",
+    "submit": "Send Message",
+    "quote": "Every project we create is built on trust, innovation and love for our clients. In cloud computing and cybersecurity, we're not just solving problems — we're making the world better!",
+    "signature": "Unelma"
   },
 
-  "resources": {
-    "helpCenter": "Help center",
-    "privacyTerms": "Privacy & terms"
+  "Footer": {
+    "addressHeading": "Address",
+    "addressLine1": "Unelma Platforms OÜ,",
+    "addressLine2": "Tallinn, Estonia region 10111,",
+    "addressLine3": "Estonia. Company",
+    "addressLine4": "Registry code: 16069962",
+
+    "contactHeading": "Contact us",
+    "companyHeading": "Company",
+    "resourcesHeading": "Resources",
+
+    "contact": {
+      "createAccount": "Create account",
+      "signIn": "Sign In",
+      "androidApp": "Android app",
+      "iosApp": "iOS app"
+    },
+
+    "company": {
+      "aboutUnelma": "About Unelma",
+      "partners": "Partners",
+      "forBusiness": "For business",
+      "careers": "Careers"
+    },
+
+    "resources": {
+      "helpCenter": "Help center",
+      "privacyTerms": "Privacy & terms"
+    },
+
+    "copyrightAllRightsReserved": "All rights reserved."
   },
 
-  "copyrightAllRightsReserved": "All rights reserved."
-},
+  "About": {
+    "hero": {
+      "alt": "Tech desk with smart speaker and magazine",
+      "line1": "Transforming Tomorrow with",
+      "line2": "Next-Generation Tech Solutions"
+    },
 
-"About": {
-  "hero": {
-    "alt": "Tech desk with smart speaker and magazine",
-    "line1": "Transforming Tomorrow with",
-    "line2": "Next-Generation Tech Solutions"
+    "aboutUs": {
+      "title": "About Us",
+      "p1": "Arrange an appointment with our technology professionals to fully leverage your digital capabilities.",
+      "p2": "Our team is ready to deliver strategic, tailored recommendations that support your organizational goals.",
+      "cta": "Learn more"
+    },
+
+    "aboutCompany": {
+      "title": "About our Company",
+      "p1": "We lead with technological innovation, delivering advanced solutions that enhance efficiency and elevate every part of your business. Our expert team provides robust, dependable, and customized technology services designed to meet each client’s unique requirements.",
+      "p2": "Driven by technological innovation, we deliver cutting-edge solutions that boost efficiency and performance across your business. Our specialists ensure every service is strong, reliable, and tailored to your specific needs.",
+      "p3": "As a leader in technological innovation, we are committed to offering state-of-the-art solutions that promote efficiency and excellence throughout your organization. Our experienced professionals deliver reliable, resilient, and customized technology services aligned with the distinct needs of our clients.",
+      "cta": "Learn more",
+      "imgAlt": "Company image"
+    },
+
+    "identity": {
+      "title": "Our Identity",
+      "p1": "Our identity is defined by innovation, integrity, and a commitment to excellence. We are a team of dedicated professionals who share a passion for advancing digital transformation and helping organizations succeed in a rapidly evolving technological world.",
+      "p2": "We believe progress comes from curiosity, collaboration, and a willingness to challenge convention. This mindset drives us to explore new possibilities, refine our craft, and deliver solutions that are both forward-thinking and reliable. Every project we undertake reflects our focus on quality, precision, and long-term impact.",
+      "p3": "Above all, we see ourselves as partners in your progress—committed to empowering your organization with technology that enhances performance, strengthens resilience, and opens pathways to new opportunities.",
+      "cta": "Learn more",
+      "imgAlt": "Identity image",
+      "bgAlt": "Abstract background"
+    }
   },
 
-  "aboutUs": {
-    "title": "About Us",
-    "p1": "Arrange an appointment with our technology professionals to fully leverage your digital capabilities.",
-    "p2": "Our team is ready to deliver strategic, tailored recommendations that support your organizational goals.",
-    "cta": "Learn more"
+  "Contact": {
+    "heroTitle": "We would love to hear from you!",
+    "keepInTouch": "Keep In Touch"
   },
 
-  "aboutCompany": {
-    "title": "About our Company",
-    "p1": "We lead with technological innovation, delivering advanced solutions that enhance efficiency and elevate every part of your business. Our expert team provides robust, dependable, and customized technology services designed to meet each client’s unique requirements.",
-    "p2": "Driven by technological innovation, we deliver cutting-edge solutions that boost efficiency and performance across your business. Our specialists ensure every service is strong, reliable, and tailored to your specific needs.",
-    "p3": "As a leader in technological innovation, we are committed to offering state-of-the-art solutions that promote efficiency and excellence throughout your organization. Our experienced professionals deliver reliable, resilient, and customized technology services aligned with the distinct needs of our clients.",
-    "cta": "Learn more",
-    "imgAlt": "Company image"
+  "ContactForm": {
+    "labelName": "Your Name",
+    "placeholderName": "Name",
+    "labelEmail": "Your Email",
+    "placeholderEmail": "your@email.com",
+    "labelPhone": "Phone Number",
+    "optional": "(optional)",
+    "placeholderPhone": "+1234567890",
+    "labelMessage": "Message",
+    "placeholderMessage": "How can we help?",
+    "submit": "Send Message",
+    "errorCaptcha": "Please complete the CAPTCHA",
+    "errorGeneric": "Something went wrong.",
+    "errorTryAgain": "Something went wrong. Try again!",
+    "success": "Message sent successfully!"
   },
 
-  "identity": {
-    "title": "Our Identity",
-    "p1": "Our identity is defined by innovation, integrity, and a commitment to excellence. We are a team of dedicated professionals who share a passion for advancing digital transformation and helping organizations succeed in a rapidly evolving technological world.",
-    "p2": "We believe progress comes from curiosity, collaboration, and a willingness to challenge convention. This mindset drives us to explore new possibilities, refine our craft, and deliver solutions that are both forward-thinking and reliable. Every project we undertake reflects our focus on quality, precision, and long-term impact.",
-    "p3": "Above all, we see ourselves as partners in your progress—committed to empowering your organization with technology that enhances performance, strengthens resilience, and opens pathways to new opportunities.",
-    "cta": "Learn more",
-    "imgAlt": "Identity image",
-    "bgAlt": "Abstract background"
-  }
-},
+  "ContactInfo": {
+    "emailTitle": "Email us",
+    "phoneTitle": "Phone us",
+    "hoursTitle": "Hours",
+    "locationsTitle": "Locations",
 
-"Contact": {
-  "heroTitle": "We would love to hear from you!",
-  "keepInTouch": "Keep In Touch"
-},
+    "hoursRange": "Mon – Fri",
+    "hoursTime": "10AM – 5PM",
 
-"ContactForm": {
-  "labelName": "Your Name",
-  "placeholderName": "Name",
-  "labelEmail": "Your Email",
-  "placeholderEmail": "your@email.com",
-  "labelPhone": "Phone Number",
-  "optional": "(optional)",
-  "placeholderPhone": "+1234567890",
-  "labelMessage": "Message",
-  "placeholderMessage": "How can we help?",
-  "submit": "Send Message",
-  "errorCaptcha": "Please complete the CAPTCHA",
-  "errorGeneric": "Something went wrong.",
-  "errorTryAgain": "Something went wrong. Try again!",
-  "success": "Message sent successfully!"
-},
+    "location1": "Tallinn, EE",
+    "location2": "Espoo, FI",
+    "location3": "CO, US",
+    "location4": "Chitwan, NP"
+  },
 
-"ContactInfo": {
-  "emailTitle": "Email us",
-  "phoneTitle": "Phone us",
-  "hoursTitle": "Hours",
-  "locationsTitle": "Locations",
-
-  "hoursRange": "Mon – Fri",
-  "hoursTime": "10AM – 5PM",
-
-  "location1": "Tallinn, EE",
-  "location2": "Espoo, FI",
-  "location3": "CO, US",
-  "location4": "Chitwan, NP"
-},
-
-"Login": {
-  "title": "Welcome Back",
-  "labelUsername": "Username",
-  "placeholderUsername": "Your username",
-  "labelPassword": "Password",
-  "rememberMe": "Remember Me",
-  "submit": "Sign In",
-  "createAccount": "Create New Account?",
-  "forgotPassword": "Forgot Password?"
-},
+  "Login": {
+    "title": "Welcome Back",
+    "labelUsername": "Username",
+    "placeholderUsername": "Your username",
+    "labelPassword": "Password",
+    "rememberMe": "Remember Me",
+    "submit": "Sign In",
+    "createAccount": "Create New Account?",
+    "forgotPassword": "Forgot Password?"
+  },
 
   "Auth": {
     "signUpTitle": "Create Your Account",
@@ -296,106 +300,95 @@
   },
 
   "ServiceAiMl": {
-  "imagePlaceholder": "[Image Placeholder: AI and machine learning]",
-  "title": "AI Machine Learning Details",
-  "body": "We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing and machine learning. We have previously developed Unelma.AI, an artificial intelligence as a service platform with a strong foundation in academia and practice. The company’s purpose is to democratize artificial intelligence and help its customers become AI-first companies, transforming and creating new business using AI. Unelma.AI executes AI projects to solve practical business problems.",
-  "backToServices": "← Back to Services",
-  "haveQuery": "Have a query?"
-},
-"ServiceCloud": {
-  "imagePlaceholder": "[Image Placeholder: Cloud services]",
-  "title": "Cloud Services Details",
-  "body": "We are masters of cloud services as we have developed one of the platforms called \"Unelma Cloud\". Cloud service as a term may refer to a wide range of services delivered on demand to companies and customers over the internet. These services are designed to provide easy, affordable access to applications and resources, without the need for internal infrastructure or hardware.",
-  "backToServices": "← Back to Services"
-},
+    "imagePlaceholder": "[Image Placeholder: AI and machine learning]",
+    "title": "AI Machine Learning Details",
+    "body": "We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing and machine learning. We have previously developed Unelma.AI, an artificial intelligence as a service platform with a strong foundation in academia and practice. The company’s purpose is to democratize artificial intelligence and help its customers become AI-first companies, transforming and creating new business using AI. Unelma.AI executes AI projects to solve practical business problems.",
+    "backToServices": "← Back to Services",
+    "haveQuery": "Have a query?"
+  },
+  "ServiceCloud": {
+    "imagePlaceholder": "[Image Placeholder: Cloud services]",
+    "title": "Cloud Services Details",
+    "body": "We are masters of cloud services as we have developed one of the platforms called \"Unelma Cloud\". Cloud service as a term may refer to a wide range of services delivered on demand to companies and customers over the internet. These services are designed to provide easy, affordable access to applications and resources, without the need for internal infrastructure or hardware.",
+    "backToServices": "← Back to Services"
+  },
 
-"ServiceCyber": {
-  "imagePlaceholder": "[Image Placeholder: Cyber security]",
-  "title": "Cyber Security Details",
-  "body": "Cyber security is fundamental in today’s day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company handle security-related tasks efficiently and conveniently.",
-  "backToServices": "← Back to Services"
-},
-"ServiceDataScience": {
-  "imagePlaceholder": "[Image Placeholder: Data Science]",
-  "title": "Data Science Details",
-  "body": "Our core set of skills lies in data science and artificial intelligence. Data science is an interdisciplinary field that uses scientific methods, processes, algorithms and systems to extract knowledge and insights from noisy, structured and unstructured data. We have previously developed AI-powered email applications that scaled to millions of users. Contact us if you need support with data-science-related services.",
-  "backToServices": "← Back to Services"
-},
+  "ServiceCyber": {
+    "imagePlaceholder": "[Image Placeholder: Cyber security]",
+    "title": "Cyber Security Details",
+    "body": "Cyber security is fundamental in today’s day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company handle security-related tasks efficiently and conveniently.",
+    "backToServices": "← Back to Services"
+  },
+  "ServiceDataScience": {
+    "imagePlaceholder": "[Image Placeholder: Data Science]",
+    "title": "Data Science Details",
+    "body": "Our core set of skills lies in data science and artificial intelligence. Data science is an interdisciplinary field that uses scientific methods, processes, algorithms and systems to extract knowledge and insights from noisy, structured and unstructured data. We have previously developed AI-powered email applications that scaled to millions of users. Contact us if you need support with data-science-related services.",
+    "backToServices": "← Back to Services"
+  },
 
-"ServiceWebMobile": {
-  "imagePlaceholder": "[Image Placeholder: Web & Mobile development]",
-  "title": "Web & Mobile Development Details",
-  "body": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science. Many of the world’s largest technology companies maintain large-scale web applications, delivering services such as social media, search, advertising, and video and audio streaming. Mobile application development has become a major part of the software industry over the last decade, with both established and new companies creating thousands of applications and services.",
-  "ctaLine": "We know what we’re doing. Request a quote — you won’t be disappointed.",
-  "backToServices": "← Back to Services"
-},
-"ServiceDataManagement": {
-  "imagePlaceholder": "[Image Placeholder: Data management]",
-  "title": "Data Management Details",
-  "body": "Data management is the practice of collecting, organizing, protecting and storing an organization’s data so it can be analyzed and used for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of this growing volume of information. At Unelma Platforms, we can help you with a range of data management products and services. Some of the platforms we have developed include UnelmaCRM, analytics tools and social proof solutions.",
-  "backToServices": "← Back to Services"
-},
-"Cart": {
-  "emptyTitle": "Your cart is empty",
-  "emptyDescription": "Looks like you haven’t added anything yet.",
-  "browseProducts": "Browse products",
-  "bagLabel": "Your bag",
-  "title": "Shopping cart",
-  "summary": "{count, plural, one {{count} item • Subtotal {amount}} other {{count} items • Subtotal {amount}}}",
-  "summaryTitle": "Order Summary",
-  "subtotalLabel": "Subtotal",
-  "taxLabel": "Tax (24%)",
-  "totalLabel": "Total (incl. VAT)",
-  "secureCheckout": "Secure checkout guaranteed",
-  "instantDelivery": "Instant digital delivery",
-  "proceedToCheckout": "Proceed to checkout →",
-  "checkoutError": "Something went wrong. Please try again.",
-  "backToHome": "Back to home",
-  "couponLabel": "Coupon code",
-  "couponPlaceholder": "Enter code",
-  "couponApply": "Apply",
-  "couponHint": "Discounts will appear here before checkout.",
-  "mobileTotalLabel": "Total",
-  "mobileCheckoutCta": "Checkout →",
-  "orderSummaryTitle": "Order summary",
-  "orderIdLabel": "Order ID:",
-  "totalAmountLabel": "Total amount:",
-  "lineItemsTitle": "Line items",
-  "lineItemQuantityLabel": "Quantity:",
-  "lineItemPriceLabel": "Price:",
-  "removeItem": "Remove"
-
-},
-"Blogs": {
-  "commentLoginPrompt": "Please",
-  "commentLoginLink": "log in",
-  "commentLoginSuffix": "to leave a comment.",
-  "commentLabel": "Your comment",
-  "commentPlaceholder": "Write a comment...",
-  "commentSending": "Sending...",
-  "commentSend": "Send comment",
-   "noComments": "No comments yet. Be the first to share your thoughts!",
-  "anonymousAuthor": "Anonymous Author",
-   "tagHeader": "Showing blogs tags: #{tag}",
-  "backToAllBlogs": "← Back to blogs",
-  "searchPlaceholder": "Search blog posts...",
-  "categoryTitle": "Browse by category",
-  "allPostsLabel": "All posts",
-  "noPostsForFilters": "No blog posts found for current filters.",
-  "noPostsAtAll": "No blog posts have been published yet.",
-  "tagHeaderTitleSimple": "Blogs for tag: {tag}",
-  "tagHeaderBack": "← Back to all blogs",
-  "searchBlogsPlaceholder": "Search blogs...",
-  "clearFilters": "Clear"
+  "ServiceWebMobile": {
+    "imagePlaceholder": "[Image Placeholder: Web & Mobile development]",
+    "title": "Web & Mobile Development Details",
+    "body": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science. Many of the world’s largest technology companies maintain large-scale web applications, delivering services such as social media, search, advertising, and video and audio streaming. Mobile application development has become a major part of the software industry over the last decade, with both established and new companies creating thousands of applications and services.",
+    "ctaLine": "We know what we’re doing. Request a quote — you won’t be disappointed.",
+    "backToServices": "← Back to Services"
+  },
+  "ServiceDataManagement": {
+    "imagePlaceholder": "[Image Placeholder: Data management]",
+    "title": "Data Management Details",
+    "body": "Data management is the practice of collecting, organizing, protecting and storing an organization’s data so it can be analyzed and used for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of this growing volume of information. At Unelma Platforms, we can help you with a range of data management products and services. Some of the platforms we have developed include UnelmaCRM, analytics tools and social proof solutions.",
+    "backToServices": "← Back to Services"
+  },
+  "Cart": {
+    "emptyTitle": "Your cart is empty",
+    "emptyDescription": "Looks like you haven’t added anything yet.",
+    "browseProducts": "Browse products",
+    "bagLabel": "Your bag",
+    "title": "Shopping cart",
+    "summary": "{count, plural, one {{count} item • Subtotal {amount}} other {{count} items • Subtotal {amount}}}",
+    "summaryTitle": "Order Summary",
+    "subtotalLabel": "Subtotal",
+    "taxLabel": "Tax (24%)",
+    "totalLabel": "Total (incl. VAT)",
+    "secureCheckout": "Secure checkout guaranteed",
+    "instantDelivery": "Instant digital delivery",
+    "proceedToCheckout": "Proceed to checkout →",
+    "checkoutError": "Something went wrong. Please try again.",
+    "backToHome": "Back to home",
+    "couponLabel": "Coupon code",
+    "couponPlaceholder": "Enter code",
+    "couponApply": "Apply",
+    "couponHint": "Discounts will appear here before checkout.",
+    "mobileTotalLabel": "Total",
+    "mobileCheckoutCta": "Checkout →",
+    "orderSummaryTitle": "Order summary",
+    "orderIdLabel": "Order ID:",
+    "totalAmountLabel": "Total amount:",
+    "lineItemsTitle": "Line items",
+    "lineItemQuantityLabel": "Quantity:",
+    "lineItemPriceLabel": "Price:",
+    "removeItem": "Remove"
+  },
+  "Blogs": {
+    "commentLoginPrompt": "Please",
+    "commentLoginLink": "log in",
+    "commentLoginSuffix": "to leave a comment.",
+    "commentLabel": "Your comment",
+    "commentPlaceholder": "Write a comment...",
+    "commentSending": "Sending...",
+    "commentSend": "Send comment",
+    "noComments": "No comments yet. Be the first to share your thoughts!",
+    "anonymousAuthor": "Anonymous Author",
+    "tagHeader": "Showing blogs tags: #{tag}",
+    "backToAllBlogs": "← Back to blogs",
+    "searchPlaceholder": "Search blog posts...",
+    "categoryTitle": "Browse by category",
+    "allPostsLabel": "All posts",
+    "noPostsForFilters": "No blog posts found for current filters.",
+    "noPostsAtAll": "No blog posts have been published yet.",
+    "tagHeaderTitleSimple": "Blogs for tag: {tag}",
+    "tagHeaderBack": "← Back to all blogs",
+    "searchBlogsPlaceholder": "Search blogs...",
+    "clearFilters": "Clear"
+  }
 }
-
-}
-
-
-
-
-
-
-
-
-
