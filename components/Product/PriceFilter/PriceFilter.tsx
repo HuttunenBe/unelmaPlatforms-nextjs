@@ -50,10 +50,10 @@ export default function PriceFilter({
   }, [minPrice, maxPrice, safeSliderMax]);
 
   return (
-    <div className="w-full flex flex-col sm:flex-row sm:items-center gap-3">
-      <div className="flex-1 space-y-2">
-        {/* VALUES */}
-        <div className="flex justify-between text-[11px] text-gray-400">
+    <div className="w-full flex flex-col sm:flex-row sm:items-center gap-4">
+      <div className="flex-1 space-y-3">
+        {/* VALUES – bigger text */}
+        <div className="flex justify-between text-xs sm:text-sm text-gray-500">
           <span>
             {currencySymbol}
             {minPrice.toLocaleString()}
@@ -64,8 +64,8 @@ export default function PriceFilter({
           </span>
         </div>
 
-        {/* RANGE SLIDER */}
-        <div className="relative h-6 w-full">
+        {/* RANGE SLIDER – taller track + bigger thumbs */}
+        <div className="relative h-9 w-full">
           {/* MIN RANGE */}
           <input
             type="range"
@@ -82,8 +82,8 @@ export default function PriceFilter({
               appearance-none
 
               [&::-webkit-slider-thumb]:appearance-none
-              [&::-webkit-slider-thumb]:w-3.5
-              [&::-webkit-slider-thumb]:h-3.5
+              [&::-webkit-slider-thumb]:w-4.5
+              [&::-webkit-slider-thumb]:h-4.5
               [&::-webkit-slider-thumb]:rounded-full
               [&::-webkit-slider-thumb]:bg-primary
               [&::-webkit-slider-thumb]:border-2
@@ -92,10 +92,10 @@ export default function PriceFilter({
               [&::-webkit-slider-thumb]:cursor-pointer
               [&::-webkit-slider-thumb]:relative
               [&::-webkit-slider-thumb]:z-30
-              [&::-webkit-slider-thumb]:-translate-y-1.5
+              [&::-webkit-slider-thumb]:-translate-y-2
 
-              [&::-moz-range-thumb]:w-3.5
-              [&::-moz-range-thumb]:h-3.5
+              [&::-moz-range-thumb]:w-4.5
+              [&::-moz-range-thumb]:h-4.5
               [&::-moz-range-thumb]:rounded-full
               [&::-moz-range-thumb]:bg-primary
               [&::-moz-range-thumb]:border-2
@@ -120,8 +120,8 @@ export default function PriceFilter({
               appearance-none
 
               [&::-webkit-slider-thumb]:appearance-none
-              [&::-webkit-slider-thumb]:w-3.5
-              [&::-webkit-slider-thumb]:h-3.5
+              [&::-webkit-slider-thumb]:w-4.5
+              [&::-webkit-slider-thumb]:h-4.5
               [&::-webkit-slider-thumb]:rounded-full
               [&::-webkit-slider-thumb]:bg-primary
               [&::-webkit-slider-thumb]:border-2
@@ -130,10 +130,10 @@ export default function PriceFilter({
               [&::-webkit-slider-thumb]:cursor-pointer
               [&::-webkit-slider-thumb]:relative
               [&::-webkit-slider-thumb]:z-30
-              [&::-webkit-slider-thumb]:-translate-y-1.5
+              [&::-webkit-slider-thumb]:-translate-y-2
 
-              [&::-moz-range-thumb]:w-3.5
-              [&::-moz-range-thumb]:h-3.5
+              [&::-moz-range-thumb]:w-4.5
+              [&::-moz-range-thumb]:h-4.5
               [&::-moz-range-thumb]:rounded-full
               [&::-moz-range-thumb]:bg-primary
               [&::-moz-range-thumb]:border-2
@@ -142,11 +142,11 @@ export default function PriceFilter({
             "
           />
 
-          {/* TRACK LINE */}
-          <div className="relative w-full h-[3px] bg-[#dcdcdc] rounded">
+          {/* TRACK LINE – thicker */}
+          <div className="relative w-full h-[5px] bg-[#dcdcdc] rounded-full">
             <div
               ref={trackRef}
-              className="absolute h-[3px] bg-[#0E2839] rounded"
+              className="absolute h-[5px] bg-[#0E2839] rounded-full"
             ></div>
           </div>
         </div>
