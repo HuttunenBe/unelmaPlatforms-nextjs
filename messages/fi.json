@@ -235,13 +235,13 @@
   },
 
   "ContactForm": {
-    "labelName": "Nimesi",
+    "labelName": "Nimesi", 
     "placeholderName": "Nimi",
     "labelEmail": "Sähköpostisi",
-    "placeholderEmail": "sinun@sähköposti.fi",
+    "placeholderEmail": "minä@sähköposti.fi",
     "labelPhone": "Puhelinnumero",
     "optional": "(vapaaehtoinen)",
-    "placeholderPhone": "+358123456789",
+    "placeholderPhone": "123456789",
     "labelMessage": "Viesti",
     "placeholderMessage": "Kuinka voimme auttaa?",
     "submit": "Lähetä viesti",

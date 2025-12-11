@@ -31,10 +31,10 @@ Organized checklist of everything that needs to be completed, verified, or impro
 - [ ] Make a checklist of all Strapi items we need to add + Unelma (mockup newsletter etc)
 - [x] Fix "update form" issue — why won’t it update? 
 - [ ] Add review validations to match everywhere and to make sense - All forms + Strapi 
-- [ ] Check privacy notice requirements - Do we need one?
+- [?] Check privacy notice requirements - Do we need one?
 - [ ] Verify form security works properly(honey-pot, timeout, captcha)
     - Fix error for captcha 
-- [ ] Confirm correct country code list and check code
+- [x] Confirm correct country code list and check code
 - [ ] Ask for map addresses (which ones to show?) and decide between dropdown and buttons
 - [ ] Check if category buttons and all search bars are be sorted chronologically
 - [ ] Check all Strapi permissions/roles to make sense
@@ -58,6 +58,7 @@ Organized checklist of everything that needs to be completed, verified, or impro
 - [ ] Move all types into `/types` folder
 - [ ] Split large files into smaller, readable chunks
 - [ ] Delete unused branches + console.logs
+- [ ] Check all texts
 
 ---
 
@@ -110,3 +111,4 @@ Check permissions and roles
 Fix finnish texts 
 Readme 
 Check forms that they are working 
+What is wrong with errors and do they work? 

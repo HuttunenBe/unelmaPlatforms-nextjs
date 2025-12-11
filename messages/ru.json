@@ -226,7 +226,7 @@
     "placeholderEmail": "your@email.com",
     "labelPhone": "Номер телефона",
     "optional": "(необязательно)",
-    "placeholderPhone": "+1234567890",
+    "placeholderPhone": "1234567890",
     "labelMessage": "Сообщение",
     "placeholderMessage": "Чем мы можем помочь?",
     "submit": "Отправить сообщение",

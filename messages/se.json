@@ -226,7 +226,7 @@
     "placeholderEmail": "din@email.com",
     "labelPhone": "Telefonnummer",
     "optional": "(frivilligt)",
-    "placeholderPhone": "+1234567890",
+    "placeholderPhone": "1234567890",
     "labelMessage": "Meddelande",
     "placeholderMessage": "Hur kan vi hjälpa till?",
     "submit": "Skicka meddelande",
