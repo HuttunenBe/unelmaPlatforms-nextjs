@@ -1,24 +1,15 @@
 'use client';
 
-<<<<<<< HEAD
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-=======
-import {useState} from "react";
-import {useRouter} from "next/navigation";
-import {useLocale, useTranslations} from "next-intl";
->>>>>>> bfab1c95673cc07d04ddd18aff523ea99b67d4b9
+import { useLocale, useTranslations } from 'next-intl';
 
 import SearchControls from '@/components/Common/SearchControls/SearchControls';
 import CategoryButtons from '@/components/Common/CategoryButtons/CategoryButtons';
 import BlogPostCard from './BlogPostCard';
 import BlogTagHeader from './Tags/BlogTagHeader';
 
-<<<<<<< HEAD
 import { BlogSearchAndListProps } from '@/types/blog.types';
-=======
-import {BlogSearchAndListProps} from "@/types/blog.types";
->>>>>>> bfab1c95673cc07d04ddd18aff523ea99b67d4b9
 
 export default function BlogSearchAndList({
   initialBlogs,
@@ -30,7 +21,7 @@ export default function BlogSearchAndList({
 }: BlogSearchAndListProps) {
   const router = useRouter();
   const locale = useLocale();
-  const t = useTranslations("Blogs");
+  const t = useTranslations('Blogs');
 
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(
@@ -88,7 +79,7 @@ export default function BlogSearchAndList({
               searchQuery={searchQuery}
               onSearch={handleSearch}
               onClear={handleClear}
-              placeholder={t("searchPlaceholder")}
+              placeholder={t('searchPlaceholder')}
               rating={0}
               onRatingChange={() => {}}
             />
@@ -117,9 +108,7 @@ export default function BlogSearchAndList({
         </div>
       ) : (
         <p className="text-center text-color-primary-shade-70 mt-12">
-          {hasFilters
-            ? t("noPostsForFilters")
-            : t("noPostsAtAll")}
+          {hasFilters ? t('noPostsForFilters') : t('noPostsAtAll')}
         </p>
       )}
     </div>
