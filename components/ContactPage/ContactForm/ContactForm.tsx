@@ -1,12 +1,13 @@
 'use client';
 import { useState, useRef } from 'react';
-import { ContactFormValues, ErrorMessage } from '@/types/contact.types';
+import { ContactFormValues } from '@/types/contact.types';
 import {
   showSuccessMessage,
   showErrorMessage,
 } from '../../Common/SweetAlert/SweetAlert';
 import { validateContact } from '../../../lib/contactValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
+import { ErrorMessage } from '@/types/contact.types';
 import CountryCodeDropdown from './CountryCodeDropdown';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useTranslations } from 'next-intl';
@@ -19,7 +20,6 @@ export default function ContactForm() {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const t = useTranslations('ContactForm');
-
   const handleCodeChange = (code: string) => {
     setPhoneCode(code);
   };
@@ -39,9 +39,7 @@ export default function ContactForm() {
 
     const captchaToken = recaptchaRef.current?.getValue();
     if (!captchaToken) {
-      const msg = t('errorCaptcha');
-      setError(msg);
-      showErrorMessage(msg);
+      setError('Please complete the CAPTCHA');
       return;
     }
 
@@ -85,18 +83,18 @@ export default function ContactForm() {
 
       if (!response.ok) {
         recaptchaRef.current?.reset();
-        showErrorMessage(data.error || t('errorGeneric'));
+        showErrorMessage(data.error || 'Something went wrong.');
         return;
       }
 
       await new Promise(resolve => setTimeout(resolve, 700));
 
-      showSuccessMessage(data.message || t('success'));
-      setError(null);
+      showSuccessMessage(data.message || 'Message sent succesfully!');
+      setError(null); //is this needed?
       setFormValues({ name: '', email: '', phone: '', message: '' });
       recaptchaRef.current?.reset();
     } catch {
-      showErrorMessage(t('errorTryAgain'));
+      showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
     }
@@ -142,6 +140,7 @@ export default function ContactForm() {
               placeholder={t('placeholderName')}
               id="contactName"
               value={formValues.name}
+              // autoComplete="off" ??
               onChange={e =>
                 setFormValues({
                   ...formValues,
@@ -166,6 +165,8 @@ export default function ContactForm() {
               placeholder={t('placeholderEmail')}
               id="contactEmail"
               value={formValues.email}
+              // autoComplete="off" ??
+
               onChange={e =>
                 setFormValues({
                   ...formValues,
@@ -177,9 +178,7 @@ export default function ContactForm() {
 
             <label htmlFor="contactPhone" className="text-gray-900">
               {t('labelPhone')}{' '}
-              <span className="text-gray-400 text-sm">
-                {t('optional')}
-              </span>
+              <span className="text-gray-400 text-sm">{t('optional')}</span>
             </label>
 
             <div className="flex gap-2 w-full">
@@ -191,6 +190,7 @@ export default function ContactForm() {
                 name="phone"
                 placeholder={t('placeholderPhone')}
                 value={formValues.phone || ''}
+                // autoComplete="off" ??
                 onChange={e =>
                   setFormValues({
                     ...formValues,
@@ -241,7 +241,6 @@ export default function ContactForm() {
               )}
             </button>
           </fieldset>
-
           {error && <p className="text-red-300 text-sm">{error}</p>}
         </form>
       </div>

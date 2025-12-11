@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ChatBubbleOvalLeftIcon, XMarkIcon, ArrowPathIcon } from "@heroicons/react/24/solid";
 
 export default function Chatbot() {
@@ -9,6 +9,7 @@ export default function Chatbot() {
   const [input, setInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [currentTyping, setCurrentTyping] = useState("");
+  const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const SUGGESTIONS = [
     "Where can I download UnelmaBrowser and Unelma Code Translator?",
@@ -16,6 +17,7 @@ export default function Chatbot() {
     "What services does Unelma offer?",
     "How do I migrate to Unelma Platforms?",
   ];
+
 
   useEffect(() => {
     if (!isTyping) return;
@@ -36,12 +38,21 @@ export default function Chatbot() {
     return () => clearInterval(interval);
   }, [isTyping, chatLog]);
 
+  
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [chatLog, currentTyping, isTyping]);
+
+  
   const sendMessage = async (message?: string) => {
     const userMessage = message || input;
     if (!userMessage.trim()) return;
 
-    setChatLog((prev) => [...prev, { user: userMessage, bot: "" }]);
+    setChatLog((prev) => [...prev, { user: userMessage, bot: "..." }]);
     setInput("");
+    setIsTyping(false);
 
     try {
       const res = await fetch("/api/chat", {
@@ -61,10 +72,12 @@ export default function Chatbot() {
 
       setCurrentTyping("");
       setIsTyping(true);
+
     } catch (err) {
       console.error(err);
     }
   };
+
 
   const resetChat = () => {
     setChatLog([]);
@@ -122,23 +135,34 @@ export default function Chatbot() {
             </div>
           )}
 
-          <div className="flex flex-col gap-4 max-h-72 overflow-y-auto pr-1">
+          <div
+            ref={scrollRef}
+            className="flex flex-col gap-4 max-h-72 overflow-y-auto pr-1"
+          >
             {chatLog.map((msg, i) => (
               <div key={i}>
                 <div className="text-sm text-gray-700 mb-1">
                   <strong>You:</strong> {msg.user}
                 </div>
 
+                {i === chatLog.length - 1 && msg.bot === "..." ? (
+                  <div className="text-sm text-gray-500 bg-gray-50 p-3 rounded-lg border shadow-sm animate-pulse">
+                    <strong>Assistant:</strong> <span>Thinking…</span>
+                  </div>
+                ) : null}
+
                 {i === chatLog.length - 1 && isTyping ? (
                   <div className="text-sm text-gray-800 bg-gray-50 p-3 rounded-lg border shadow-sm">
                     <strong>Assistant:</strong> {currentTyping}
                     <span className="inline-block ml-1 w-1 h-4 bg-gray-500 animate-pulse"></span>
                   </div>
-                ) : msg.bot ? (
+                ) : null}
+
+                {msg.bot !== "..." && !isTyping && i !== chatLog.length - 1 && (
                   <div className="text-sm text-gray-800 bg-gray-50 p-3 rounded-lg border shadow-sm">
                     <strong>Assistant:</strong> {msg.bot}
                   </div>
-                ) : null}
+                )}
               </div>
             ))}
           </div>
@@ -160,13 +184,14 @@ export default function Chatbot() {
               Send
             </button>
           </div>
-           <button
-                onClick={resetChat}
-              className="mt-4 flex items-center gap-1 text-xs text-gray-600 hover:text-gray-800 transition cursor-pointer"
-            >
-              <ArrowPathIcon className="w-4 h-4" />
-              Reset chat
-            </button>
+
+          <button
+            onClick={resetChat}
+            className="mt-4 flex items-center gap-1 text-xs text-gray-600 hover:text-gray-800 transition cursor-pointer"
+          >
+            <ArrowPathIcon className="w-4 h-4" />
+            Reset chat
+          </button>
         </div>
       )}
     </>
