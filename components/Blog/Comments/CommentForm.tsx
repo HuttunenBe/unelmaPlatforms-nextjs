@@ -1,33 +1,40 @@
 'use client';
 
-import { useSession } from 'next-auth/react';
-import { useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
-import { useState } from 'react';
-import { postCommentAction } from '@/lib/actions/comments.actions';
+import {useSession} from 'next-auth/react';
+import {useActionState} from 'react';
+import {useFormStatus} from 'react-dom';
+import {useState} from 'react';
+import {postCommentAction} from '@/lib/actions/comments.actions';
 import Link from 'next/link';
+import {useTranslations, useLocale} from 'next-intl';
 
 interface CommentFormProps {
   blogId: string;
 }
 
-export default function CommentForm({ blogId }: CommentFormProps) {
-  const { data: session } = useSession();
+export default function CommentForm({blogId}: CommentFormProps) {
+  const {data: session} = useSession();
   const [content, setContent] = useState('');
   const [state, formAction] = useActionState(postCommentAction, {
     success: false,
     message: '',
   });
 
+  const t = useTranslations('Blogs');
+  const locale = useLocale();
+
   if (!session)
     return (
       <div>
         <p className="text-gray-600">
-          Please{' '}
-          <Link className="text-primary font-medium" href="/login">
-            login
+          {t('commentLoginPrompt')}{' '}
+          <Link
+            className="text-primary font-medium"
+            href={`/${locale}/login`}
+          >
+            {t('commentLoginLink')}
           </Link>{' '}
-          to leave a comment.
+          {t('commentLoginSuffix')}
         </p>
       </div>
     );
@@ -44,13 +51,13 @@ export default function CommentForm({ blogId }: CommentFormProps) {
           htmlFor="content"
           className="text-sm font-semibold text-primary-shade-70"
         >
-          Your Comment
+          {t('commentLabel')}
         </label>
 
         <textarea
           id="content"
           name="content"
-          placeholder="Write a comment..."
+          placeholder={t('commentPlaceholder')}
           value={content}
           onChange={e => setContent(e.target.value)}
           required
@@ -68,7 +75,6 @@ export default function CommentForm({ blogId }: CommentFormProps) {
         <input type="hidden" name="blogId" value={blogId} />
 
         <SubmitButton />
-
         {state.message && (
           <p
             className={`text-sm mt-1 ${
@@ -84,7 +90,8 @@ export default function CommentForm({ blogId }: CommentFormProps) {
 }
 
 function SubmitButton() {
-  const { pending } = useFormStatus();
+  const {pending} = useFormStatus();
+  const t = useTranslations('Blogs');
 
   return (
     <button
@@ -101,7 +108,11 @@ function SubmitButton() {
         }
       `}
     >
+<<<<<<< HEAD
       {pending ? 'Sending...' : 'Send Comment'}
+=======
+      {pending ? t('commentSending') : t('commentSend')}
+>>>>>>> bfab1c95673cc07d04ddd18aff523ea99b67d4b9
     </button>
   );
 }

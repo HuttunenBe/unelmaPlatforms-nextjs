@@ -1,43 +1,49 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useSession, signIn } from "next-auth/react";
-import { useSelector } from "react-redux";
-import { RootState } from "@/lib/store";
-import { useState } from "react";
+import {useRouter} from "next/navigation";
+import {useSession, signIn} from "next-auth/react";
+import {useSelector} from "react-redux";
+import {RootState} from "@/lib/store";
+import {useState} from "react";
 import LoadingSpinner from "../Common/LoadingSpinner/LoadingSpinner";
-import { showErrorMessage } from "../Common/SweetAlert/SweetAlert";
+import {showErrorMessage} from "../Common/SweetAlert/SweetAlert";
+import {useTranslations, useLocale} from "next-intl";
 
 export default function CheckoutButton() {
   const router = useRouter();
-  const { data: session } = useSession();
+  const {data: session} = useSession();
   const items = useSelector((state: RootState) => state.cart.items);
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
+
+  const t = useTranslations("Cart");
+  const locale = useLocale();
 
   const handleCheckout = async () => {
     try {
-      setLoading(true)
+      setLoading(true);
+
       const response = await fetch("/api/checkout-sessions", {
         method: "POST",
-        headers: { "Content-type": "application/json" },
+        headers: {"Content-type": "application/json"},
         body: JSON.stringify({
           cartItems: items,
-        })
-      })
+        }),
+      });
 
-      const data = await response.json()
+      const data = await response.json();
+
       if (!session) {
-        return signIn(undefined, { callbackUrl: "/cart" });
+        return signIn(undefined, {callbackUrl: `/${locale}/cart`});
       }
 
       router.push(data.url);
     } catch (error) {
-      console.error(error)
-      showErrorMessage("Something went wrong")
+      console.error(error);
+      showErrorMessage(t("checkoutError"));
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   return (
     <button
@@ -58,8 +64,7 @@ export default function CheckoutButton() {
         justify-center
       "
     >
-      {loading ? <LoadingSpinner size="small"/> : "Proceed to Checkout →"}
+      {loading ? <LoadingSpinner size="small" /> : t("proceedToCheckout")}
     </button>
   );
 }
-

@@ -4,6 +4,7 @@ import PriceLine from "./PriceLine";
 import CheckoutButton from "./CheckoutButton";
 import CouponForm from "./CouponForm";
 import PaymentIcons from "./PaymentIcons";
+import {useTranslations} from "next-intl";
 
 interface CartSummaryProps {
   subtotal: number;
@@ -11,7 +12,9 @@ interface CartSummaryProps {
   total: number;
 }
 
-export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) {
+export default function CartSummary({subtotal, tax, total}: CartSummaryProps) {
+  const t = useTranslations("Cart");
+
   return (
     <aside
       className="
@@ -29,7 +32,7 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
           font-bold text-(--primary-shade-70)
         "
       >
-        Order Summary
+        {t("summaryTitle")}
       </h2>
 
       <div className="opacity-95">
@@ -37,9 +40,15 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
       </div>
 
       <div className="space-y-4 sm:space-y-5 text-sm sm:text-base">
-        <PriceLine label="Subtotal" value={`€${subtotal.toFixed(2)}`} />
+        <PriceLine
+          label={t("subtotalLabel")}
+          value={`€${subtotal.toFixed(2)}`}
+        />
 
-        <PriceLine label="Tax (24%)" value={`€${tax.toFixed(2)}`} />
+        <PriceLine
+          label={t("taxLabel")}
+          value={`€${tax.toFixed(2)}`}
+        />
 
         {/* <PriceLine label="Delivery" value="🤔🤔🤔" /> */}
 
@@ -51,13 +60,13 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
               font-semibold text-primary-shade-70
             "
           >
-            <span>Total (incl. VAT)</span>
+            <span>{t("totalLabel")}</span>
             <span>€{total.toFixed(2)}</span>
           </div>
         </div>
       </div>
 
-      <CheckoutButton/>
+      <CheckoutButton />
 
       <div
         className="
@@ -69,11 +78,11 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-            Secure checkout guaranteed
+            {t("secureCheckout")}
           </div>
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-            Instant digital delivery
+            {t("instantDelivery")}
           </div>
         </div>
 
@@ -84,4 +93,3 @@ export default function CartSummary({ subtotal, tax, total }: CartSummaryProps) 
     </aside>
   );
 }
-

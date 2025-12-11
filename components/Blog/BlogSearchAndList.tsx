@@ -1,14 +1,24 @@
 'use client';
 
+<<<<<<< HEAD
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+=======
+import {useState} from "react";
+import {useRouter} from "next/navigation";
+import {useLocale, useTranslations} from "next-intl";
+>>>>>>> bfab1c95673cc07d04ddd18aff523ea99b67d4b9
 
 import SearchControls from '@/components/Common/SearchControls/SearchControls';
 import CategoryButtons from '@/components/Common/CategoryButtons/CategoryButtons';
 import BlogPostCard from './BlogPostCard';
 import BlogTagHeader from './Tags/BlogTagHeader';
 
+<<<<<<< HEAD
 import { BlogSearchAndListProps } from '@/types/blog.types';
+=======
+import {BlogSearchAndListProps} from "@/types/blog.types";
+>>>>>>> bfab1c95673cc07d04ddd18aff523ea99b67d4b9
 
 export default function BlogSearchAndList({
   initialBlogs,
@@ -19,6 +29,8 @@ export default function BlogSearchAndList({
   initialTag = '',
 }: BlogSearchAndListProps) {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations("Blogs");
 
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(
@@ -38,7 +50,10 @@ export default function BlogSearchAndList({
     if (category) params.set('category', category);
     if (tag) params.set('tag', tag);
 
-    router.push(`/blog?${params}`);
+    const base = `/${locale}/blog`;
+    const queryString = params.toString();
+
+    router.push(queryString ? `${base}?${queryString}` : base);
   };
 
   const handleSearch = (query: string) => {
@@ -55,7 +70,11 @@ export default function BlogSearchAndList({
     setSearchQuery('');
     setSelectedCategory(null);
     setSelectedTag(null);
+<<<<<<< HEAD
     router.push('/blog');
+=======
+    router.push(`/${locale}/blog`);
+>>>>>>> bfab1c95673cc07d04ddd18aff523ea99b67d4b9
   };
 
   const hasFilters = !!searchQuery || !!selectedCategory || !!selectedTag;
@@ -73,7 +92,7 @@ export default function BlogSearchAndList({
               searchQuery={searchQuery}
               onSearch={handleSearch}
               onClear={handleClear}
-              placeholder="Search blog posts..."
+              placeholder={t("searchPlaceholder")}
               rating={0}
               onRatingChange={() => {}}
             />
@@ -102,7 +121,9 @@ export default function BlogSearchAndList({
         </div>
       ) : (
         <p className="text-center text-color-primary-shade-70 mt-12">
-          No blog posts found for current filters.
+          {hasFilters
+            ? t("noPostsForFilters")
+            : t("noPostsAtAll")}
         </p>
       )}
     </div>

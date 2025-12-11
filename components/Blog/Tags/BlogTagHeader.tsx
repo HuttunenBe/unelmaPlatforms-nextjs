@@ -1,5 +1,7 @@
 "use client";
 
+import {useTranslations} from "next-intl";
+
 interface BlogTagHeaderProps {
   selectedTag: string;
   onBackToAll: () => void;
@@ -9,13 +11,14 @@ export default function BlogTagHeader({
   selectedTag,
   onBackToAll,
 }: BlogTagHeaderProps) {
+  const t = useTranslations("Blogs");
+
   if (!selectedTag) return null;
 
   return (
     <div className="text-center mb-10">
       <h1 className="text-3xl font-bold mb-3 text-primary-shade-70">
-        Showing blogs for tag:{" "}
-        <span className="text-primary">#{selectedTag}</span>
+        {t("tagHeader", {tag: selectedTag})}
       </h1>
 
       <button
@@ -29,7 +32,7 @@ export default function BlogTagHeader({
           text-sm
         "
       >
-        ← Back to all blogs
+        {t("backToAllBlogs")}
       </button>
     </div>
   );

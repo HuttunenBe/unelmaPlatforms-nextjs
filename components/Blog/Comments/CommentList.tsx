@@ -1,17 +1,24 @@
-import { CommentItem } from "@/types/comment.types";
-import Comment from "./Comment";
-import CommentForm from "./CommentForm";
+'use client';
+
+import {CommentItem} from '@/types/comment.types';
+import Comment from './Comment';
+import CommentForm from './CommentForm';
+import {useTranslations} from 'next-intl';
 
 interface CommentListProps {
   comments: CommentItem[];
   blogId: string;
 }
 
-export default function CommentList({ comments, blogId }: CommentListProps) {
+export default function CommentList({comments, blogId}: CommentListProps) {
+  const t = useTranslations('Blogs');
+
   return (
     <div className="space-y-4">
       {comments.length === 0 && (
-        <p className="text-gray-600">No comments yet. Be the first to share your thoughts!</p>
+        <p className="text-gray-600">
+          {t('noComments')}
+        </p>
       )}
 
       {comments.map((item: CommentItem) => (
@@ -19,7 +26,7 @@ export default function CommentList({ comments, blogId }: CommentListProps) {
           key={item.id}
           content={item.content}
           createdAt={item.createdAt}
-          author={item.users_permissions_user?.username ?? "Someone"}
+          author={item.users_permissions_user?.username ?? t('anonymousAuthor')}
         />
       ))}
 
@@ -27,4 +34,3 @@ export default function CommentList({ comments, blogId }: CommentListProps) {
     </div>
   );
 }
-
