@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 interface Category {
   id: number;
@@ -16,11 +16,11 @@ interface CategoryButtonsProps {
 }
 
 export default function CategoryButtons({
-  title = "Browse by Category",
+  title = 'Browse by Category',
   categories,
   selectedCategory,
   onSelect,
-  allLabel = "All Products",
+  allLabel = 'All Products',
   showTitle = true,
 }: CategoryButtonsProps) {
   return (
@@ -31,41 +31,46 @@ export default function CategoryButtons({
         </h2>
       )}
 
-      <div className="flex flex-wrap items-center gap-3 text-sm">
-      <span
+      <div className="flex items-center text-sm">
+        {/* ALL */}
+        <span
           onClick={() => onSelect(null)}
           className={`
-            cursor-pointer transition 
-            ${
-              selectedCategory === null
-                ? "font-semibold text-(--primary)"
-                : "text-(--primary-shade-70) hover:text-(--primary-shade-20)"
-            }
-          `}
+  cursor-pointer px-2 pb-0.5 border-b-2
+  ${
+    selectedCategory === null
+      ? 'text-[--primary] border-[--primary]'
+      : 'text-[--primary-shade-70] border-transparent hover:text-[--primary-shade-20]'
+  }
+`}
         >
-        {allLabel}
-      </span>
+          {allLabel}
+        </span>
 
-      {categories.map((cat) => {
-        const isActive = selectedCategory === cat.slug;
-        return (
-          <span
-            key={cat.id}
-            onClick={() => onSelect(cat.slug)}
-            className={`
-              cursor-pointer transition 
-              ${
-                isActive
-                  ? "font-semibold text-(--primary)"
-                  : "text-(--primary-shade-70) hover:text-(--primary-shade-20)"
-              }
-            `}
-          >
-            {cat.name}
-          </span>
-        );
-      })}
+        {categories.map(cat => {
+          const isActive = selectedCategory === cat.slug;
 
+          return (
+            <span key={cat.id} className="flex items-center">
+              {/* Separator */}
+              <span aria-hidden="true" className="mx-4 h-5 w-px bg-black" />
+              {/* REST */}
+              <span
+                onClick={() => onSelect(cat.slug)}
+                className={`
+                  cursor-pointer transition px-2 pb-0.5 border-b-2
+                  ${
+                    isActive
+                      ? 'text-[--primary] border-[--primary]'
+                      : 'text-[--primary-shade-70] border-transparent hover:text-[--primary-shade-20]'
+                  }
+                `}
+              >
+                {cat.name}
+              </span>
+            </span>
+          );
+        })}
       </div>
     </section>
   );

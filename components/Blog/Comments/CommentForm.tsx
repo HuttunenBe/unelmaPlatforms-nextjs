@@ -108,7 +108,11 @@ function SubmitButton() {
         }
       `}
     >
+<<<<<<< HEAD
+      {pending ? 'Sending...' : 'Send Comment'}
+=======
       {pending ? t('commentSending') : t('commentSend')}
+>>>>>>> bfab1c95673cc07d04ddd18aff523ea99b67d4b9
     </button>
   );
 }

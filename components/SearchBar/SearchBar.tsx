@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 
 interface SearchBarProps {
   onSearch: (query: string) => void;
@@ -11,8 +10,8 @@ interface SearchBarProps {
 
 export default function SearchBar({
   onSearch,
-  placeholder = "Search...",
-  value = "",
+  placeholder = 'Search...',
+  value = '',
 }: SearchBarProps) {
   const [searchTerm, setSearchTerm] = useState(value);
 
@@ -30,40 +29,85 @@ export default function SearchBar({
   };
 
   return (
-    <form
-      onSubmit={handleFormSubmit}
-      className="
-        flex items-center w-full 
-        rounded-xl bg-white 
-        border border-gray-300 shadow-sm overflow-hidden
-        focus-within:ring-2 focus-within:ring-[#0E2839] transition
-        max-w-full sm:max-w-md
-      "
-    >
-      <input
-        type="text"
-        placeholder={placeholder}
-        value={searchTerm}
-        onChange={handleChange}
-        aria-label={placeholder}
+    <form onSubmit={handleFormSubmit} className="w-full flex justify-center">
+      <div
         className="
-          grow px-3 py-2 sm:px-4 sm:py-2 text-sm 
-          text-[#0E2839] placeholder-[#8E8B8B]
-          focus:outline-none truncate
-        "
-      />
-
-      <button
-        type="submit"
-        className="
-          w-10 sm:w-auto px-3 sm:px-4 py-2 
-          bg-primary text-white flex items-center justify-center
-          hover:bg-[#0B1F2C] transition cursor-pointer
-        "
-        aria-label="Search"
+      flex w-64 sm:w-72 
+      overflow-hidden 
+      rounded-md 
+      border border-white-shade-20
+      bg-white
+      p-[2px]
+    "
       >
-        <MagnifyingGlassIcon className="w-5 h-5" />
-      </button>
+        <div className="flex w-full overflow-hidden rounded-md bg-white/10">
+          <input
+            type="search"
+            placeholder={placeholder}
+            value={searchTerm}
+            onChange={handleChange}
+            aria-label={placeholder}
+            className="
+          flex-1 
+          bg-white/90
+          px-2 py-1 text-xs
+          sm:px-3 sm:py-2 sm:text-sm
+          text-black placeholder-gray-400
+          focus:outline-none
+        "
+          />
+
+          <button
+            type="submit"
+            aria-label="Search"
+            className="
+          relative inline-flex items-center justify-center overflow-hidden
+          px-3 py-1 text-xs
+          sm:px-4 sm:py-2 sm:text-sm
+          text-white bg-primary hover:bg-primary
+          rounded-r-md 
+          transition duration-300 ease-out group
+        "
+          >
+            <span
+              className="
+            absolute inset-0 flex items-center justify-center
+            w-full h-full 
+            duration-300 -translate-x-full
+            bg-primary text-white group-hover:translate-x-0 ease-out
+          "
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.5}
+                stroke="currentColor"
+                className="w-4 h-4"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"
+                />
+              </svg>
+            </span>
+
+            <span
+              className="
+            absolute flex items-center justify-center
+            w-full h-full text-white
+            transition-all duration-300 transform
+            group-hover:translate-x-full ease-out
+          "
+            >
+              Search
+            </span>
+
+            <span className="relative invisible">Search</span>
+          </button>
+        </div>
+      </div>
     </form>
   );
 }
