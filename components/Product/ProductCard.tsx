@@ -33,7 +33,7 @@ export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
     try {
       const cartImageUrl = product.image?.url
         ? `${strapiUrl}${product.image.url}`
-        : '/product_placeholder.jpg';
+        : '/product_placeholder.png';
 
       dispatch(
         addToCart({
@@ -86,7 +86,7 @@ export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
         </div>
 
         {/* TITLE */}
-        <h2 className="text-5xl font-semibold text-gray-900 mb-6">
+        <h2 className="text-4xl font-semibold text-gray-900 mb-6">
           {product.title}
         </h2>
 
