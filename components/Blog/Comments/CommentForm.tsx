@@ -1,19 +1,19 @@
 'use client';
 
-import {useSession} from 'next-auth/react';
-import {useActionState} from 'react';
-import {useFormStatus} from 'react-dom';
-import {useState} from 'react';
-import {postCommentAction} from '@/lib/actions/comments.actions';
+import { useSession } from 'next-auth/react';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
+import { useState } from 'react';
+import { postCommentAction } from '@/lib/actions/comments.actions';
 import Link from 'next/link';
-import {useTranslations, useLocale} from 'next-intl';
+import { useTranslations, useLocale } from 'next-intl';
 
 interface CommentFormProps {
   blogId: string;
 }
 
-export default function CommentForm({blogId}: CommentFormProps) {
-  const {data: session} = useSession();
+export default function CommentForm({ blogId }: CommentFormProps) {
+  const { data: session } = useSession();
   const [content, setContent] = useState('');
   const [state, formAction] = useActionState(postCommentAction, {
     success: false,
@@ -28,10 +28,7 @@ export default function CommentForm({blogId}: CommentFormProps) {
       <div>
         <p className="text-gray-600">
           {t('commentLoginPrompt')}{' '}
-          <Link
-            className="text-primary font-medium"
-            href={`/${locale}/login`}
-          >
+          <Link className="text-primary font-medium" href={`/${locale}/login`}>
             {t('commentLoginLink')}
           </Link>{' '}
           {t('commentLoginSuffix')}
@@ -90,7 +87,7 @@ export default function CommentForm({blogId}: CommentFormProps) {
 }
 
 function SubmitButton() {
-  const {pending} = useFormStatus();
+  const { pending } = useFormStatus();
   const t = useTranslations('Blogs');
 
   return (

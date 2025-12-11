@@ -31,9 +31,9 @@ export default function HeroSection() {
     justify-center       
     text-center"
     >
-      {/* Content Container  */}
+      {/* MAIN CONTAINER  */}
       <div className="max-w-3xl px-4">
-        {/* Logo  */}
+        {/* LOGO  */}
         <Image
           src="/home-page/unelma-logo-big.png"
           alt="Unelma logotype"
@@ -42,21 +42,19 @@ export default function HeroSection() {
           className="mx-auto mb-6"
           priority
         />
-        {/* Headline  */}
+        {/* MAIN HEADER */}
         <h1 className="text-white text-2xl md:text-4xl font leading-snug md:leading-tight uppercase">
           <span className="inline md:block md:mr-1">{t('heroLine1')}</span>
-          <span className="inline md:block md:mr-1">
-            {t('heroLine2')}
-          </span>
+          <span className="inline md:block md:mr-1">{t('heroLine2')}</span>
           <span className="">{t('heroLine3')}</span>
         </h1>
 
-        {/* Description Text */}
+        {/* DESCRIPTION */}
         <p className="text-white mt-4 uppercase text-sm ">
           {t('heroDescription')}
         </p>
 
-        {/* Search Bar */}
+        {/* SEARCH BAR */}
         <form
           onSubmit={handleSearch}
           className="mt-6 flex justify-center px-4 sm:mt-8"
@@ -79,7 +77,7 @@ export default function HeroSection() {
              transition duration-300 ease-out group
              text-sm sm:text-base"
             >
-              {/* Sliding overlay with search icon */}
+              {/* Sliding overlay */}
               <span className="absolute inset-0 flex items-center justify-center w-full h-full text-white duration-300 -translate-x-full bg-primary group-hover:translate-x-0 ease-out">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -97,20 +95,17 @@ export default function HeroSection() {
                 </svg>
               </span>
 
-              {/* Text layer that slides out */}
               <span className="absolute flex items-center justify-center w-full h-full text-white transition-all duration-300 transform group-hover:translate-x-full ease-out">
                 {t('searchButton')}
               </span>
 
-              {/* Invisible copy to preserve button size */}
-              <span className="relative invisible">
-                {t('searchButton')}
-              </span>
+              {/* Invisible copy */}
+              <span className="relative invisible">{t('searchButton')}</span>
             </button>
           </div>
         </form>
 
-        {/* Get Started Button */}
+        {/* GET STARTED */}
         <button
           className="relative inline-flex items-center justify-start overflow-hidden
              mt-10 px-6 py-2 rounded-lg
@@ -119,13 +114,11 @@ export default function HeroSection() {
              hover:bg-transparent hover:text-white hover:border-white
              text-base sm:text-lg md:text-xl"
         >
-          {/* Subtle highlight */}
           <span
             className="pointer-events-none w-32 h-32 rotate-45 translate-x-12 -translate-y-2
                absolute left-0 top-0 bg-white opacity-[3%]"
           />
 
-          {/* Main animated square – reverse animation */}
           <span
             className="pointer-events-none absolute top-0 left-0 w-48 h-48 -mt-1
                rotate-45 -translate-x-8 -translate-y-24 bg-white opacity-100
@@ -133,7 +126,6 @@ export default function HeroSection() {
                group-hover:-translate-x-56"
           />
 
-          {/* Text */}
           <span className="relative w-full text-center font-semibold tracking-wide">
             {t('getStarted')}
           </span>
