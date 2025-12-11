@@ -4,10 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Product } from '@/types/product.types';
 import { ButtonLink } from '@/components/ui/button-link';
-import {
-  ShoppingCartIcon,
-  StarIcon as OutlineStarIcon,
-} from '@heroicons/react/24/outline';
+import { StarIcon as OutlineStarIcon } from '@heroicons/react/24/outline';
 import { StarIcon as SolidStarIcon } from '@heroicons/react/24/solid';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@/lib/store';
@@ -89,19 +86,19 @@ export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
         </div>
 
         {/* TITLE */}
-        <h2 className="text-5xl font-semibold text-gray-900 mb-4">
+        <h2 className="text-5xl font-semibold text-gray-900 mb-6">
           {product.title}
         </h2>
 
         {/* PRICE ROW */}
-        <div className="mb-4">
-          <p className="text-3xl font-light italic text-gray-900">
+        <div className="mb-6">
+          <p className="text-4xl font-light italic text-gray-900">
             €{product.price.toFixed(2)}
             {product.originalPrice && product.originalPrice > product.price && (
               <span
                 className="
         ml-3 
-        text-2xl
+        text-3xl
         italic 
         text-gray-400 
         line-through 
