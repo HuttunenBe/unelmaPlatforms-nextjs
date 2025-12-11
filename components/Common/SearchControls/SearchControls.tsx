@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import RatingChipFilter from "@/components/Product/RatingFilter";
-import SearchBar from "@/components/SearchBar/SearchBar";
+import RatingChipFilter from '@/components/Product/RatingFilter';
+import SearchBar from '@/components/SearchBar/SearchBar';
 
 interface SearchControlsProps {
   searchQuery: string;
@@ -16,35 +16,37 @@ interface SearchControlsProps {
 export default function SearchControls({
   searchQuery,
   onSearch,
+  onClear,
   showRating = false,
-  placeholder = "Search...",
+  placeholder = 'Search...',
   rating,
   onRatingChange,
 }: SearchControlsProps) {
   return (
     <div className="w-full flex flex-col gap-3 sm:gap-4">
-
-      <div
-        className="
-          flex flex-wrap sm:flex-nowrap
-          items-center gap-2 sm:gap-3
-        "
-      >
-        <div className="flex-1 min-w-[200px]">
-          <SearchBar
-            onSearch={onSearch}
-            placeholder={placeholder}
-            value={searchQuery}
-          />
-        </div>
-
-        {showRating && <div className="flex flex-wrap sm:flex-nowrap items-center gap-2">
-          <RatingChipFilter
-            initialRating={rating}
-            onSelect={onRatingChange}
-          />
-        </div>}
+      {/* SEARCH BAR ROW */}
+      <div className="w-full">
+        <SearchBar
+          onSearch={onSearch}
+          placeholder={placeholder}
+          value={searchQuery}
+        />
       </div>
+
+      {/* RATING ROW */}
+      {showRating && (
+        <div className="flex items-center justify-center gap-4">
+          <button
+            type="button"
+            className="text-sm text-gray-700 underline-offset-2 hover:underline"
+            onClick={() => onRatingChange(null)}
+          >
+            Any rating
+          </button>
+
+          <RatingChipFilter initialRating={rating} onSelect={onRatingChange} />
+        </div>
+      )}
     </div>
   );
 }

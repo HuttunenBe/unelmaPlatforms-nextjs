@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
-import SearchControls from "@/components/Common/SearchControls/SearchControls";
-import CategoryButtons from "@/components/Common/CategoryButtons/CategoryButtons";
-import ProductList from "@/components/Product/ProductList";
-import { ProductCategory, Product } from "@/types/product.types";
-import PriceFilter from "./PriceFilter/PriceFilter";
+import SearchControls from '@/components/Common/SearchControls/SearchControls';
+import CategoryButtons from '@/components/Common/CategoryButtons/CategoryButtons';
+import ProductList from '@/components/Product/ProductList';
+import { ProductCategory, Product } from '@/types/product.types';
+import PriceFilter from './PriceFilter/PriceFilter';
 
 interface ProductSearchAndListProps {
   initialProducts: Product[];
@@ -25,8 +25,8 @@ export default function ProductSearchAndList({
   initialProducts,
   strapiUrl,
   categories,
-  initialSearch = "",
-  initialCategory = "",
+  initialSearch = '',
+  initialCategory = '',
   initialMinPrice,
   initialMaxPrice,
   initialMinRating = 0,
@@ -35,12 +35,13 @@ export default function ProductSearchAndList({
   const router = useRouter();
 
   const [searchQuery, setSearchQuery] = useState(initialSearch);
-  const [selectedCategory, setSelectedCategory] =
-    useState<string | null>(initialCategory || null);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(
+    initialCategory || null,
+  );
 
   const [minPrice, setMinPrice] = useState(initialMinPrice ?? 0);
   const [maxPrice, setMaxPrice] = useState(
-    initialMaxPrice !== undefined ? initialMaxPrice : maxValue
+    initialMaxPrice !== undefined ? initialMaxPrice : maxValue,
   );
 
   const [selectedRating, setSelectedRating] = useState(initialMinRating);
@@ -50,17 +51,18 @@ export default function ProductSearchAndList({
     category?: string | null,
     min?: number,
     max?: number,
-    rating?: number
+    rating?: number,
   ) => {
     const params = new URLSearchParams();
 
-    if (query) params.set("search", query);
-    if (category) params.set("category", category);
-    if (min != null) params.set("minPrice", String(min));
-    if (max != null) params.set("maxPrice", String(max));
-    if (rating && rating > 0) params.set("minRating", String(rating));
+    if (query) params.set('search', query);
+    if (category) params.set('category', category);
+    if (min != null) params.set('minPrice', String(min));
+    if (max != null) params.set('maxPrice', String(max));
+    if (rating && rating > 0) params.set('minRating', String(rating));
 
-    router.push(`/products?${params.toString()}`);
+    const queryString = params.toString();
+    router.push(queryString ? `/products?${queryString}` : '/products');
   };
 
   const handleSearch = (query: string) => {
@@ -79,7 +81,6 @@ export default function ProductSearchAndList({
     updateURL(searchQuery, selectedCategory, min, max, selectedRating);
   };
 
-
   const handleRatingSelect = (rating: number | null) => {
     const newRating = rating ?? 0;
     setSelectedRating(newRating);
@@ -87,26 +88,20 @@ export default function ProductSearchAndList({
   };
 
   const handleClear = () => {
-    setSearchQuery("");
+    setSearchQuery('');
     setSelectedCategory(null);
     setMinPrice(0);
     setMaxPrice(maxValue);
     setSelectedRating(0);
-    router.push("/products");
+    router.push('/products');
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 sm:py-10 md:py-12">
-
-      <div className="mb-8 p-4 sm:p-5 space-y-4">
-
-        <div
-          className="
-            flex flex-wrap items-center 
-            justify-between gap-3 sm:gap-4
-          "
-        >
-          <div className="flex-1 min-w-[220px]">
+    <div className="max-w-[1800px] mx-auto px-6 py-8 sm:py-12">
+      <div className="mb-10 p-4 sm:p-5 space-y-5">
+        {/* SEARCH AND RATING BLOCK */}
+        <div className="flex justify-center">
+          <div className="w-full max-w-md">
             <SearchControls
               searchQuery={searchQuery}
               onSearch={handleSearch}
@@ -117,23 +112,28 @@ export default function ProductSearchAndList({
               showRating={true}
             />
           </div>
-
-          <PriceFilter
-            defaultMin={minPrice}
-            defaultMax={maxPrice}
-            sliderMax={maxValue}
-            onApply={handlePriceApply}
-          />
         </div>
 
-        <CategoryButtons
-          title="Shop by Category"
-          categories={categories}
-          selectedCategory={selectedCategory}
-          onSelect={handleCategorySelect}
-          allLabel="All Products"
-          showTitle={false}
-        />
+        {/* CATEGORIES */}
+        <div className="flex flex-col items-center gap-4">
+          <CategoryButtons
+            title="Shop by Category"
+            categories={categories}
+            selectedCategory={selectedCategory}
+            onSelect={handleCategorySelect}
+            allLabel="All Products"
+            showTitle={false}
+          />
+
+          <div className="w-full max-w-md">
+            <PriceFilter
+              defaultMin={minPrice}
+              defaultMax={maxPrice}
+              sliderMax={maxValue}
+              onApply={handlePriceApply}
+            />
+          </div>
+        </div>
       </div>
 
       {initialProducts.length > 0 ? (
@@ -144,7 +144,7 @@ export default function ProductSearchAndList({
           initialCategory={initialCategory}
         />
       ) : (
-        <p className="text-center text-color-primary-shade-70 mt-10">
+        <p className="text-center text-color-primary-shade-70 mt-12">
           No products found for current filters.
         </p>
       )}

@@ -1,7 +1,6 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, useState } from "react";
-import "./PriceFilter.css";
+import { useEffect, useRef, useState } from 'react';
 
 interface PriceFilterProps {
   defaultMin?: number;
@@ -16,13 +15,13 @@ export default function PriceFilter({
   defaultMax,
   sliderMax,
   onApply,
-  currencySymbol = "$",
+  currencySymbol = '$',
 }: PriceFilterProps) {
   const safeSliderMax = sliderMax > 0 ? sliderMax : 1;
 
   const [minPrice, setMinPrice] = useState(defaultMin ?? 0);
   const [maxPrice, setMaxPrice] = useState(
-    defaultMax !== undefined ? defaultMax : safeSliderMax
+    defaultMax !== undefined ? defaultMax : safeSliderMax,
   );
 
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -53,6 +52,7 @@ export default function PriceFilter({
   return (
     <div className="w-full flex flex-col sm:flex-row sm:items-center gap-3">
       <div className="flex-1 space-y-2">
+        {/* VALUES */}
         <div className="flex justify-between text-[11px] text-gray-400">
           <span>
             {currencySymbol}
@@ -64,31 +64,85 @@ export default function PriceFilter({
           </span>
         </div>
 
+        {/* RANGE SLIDER */}
         <div className="relative h-6 w-full">
+          {/* MIN RANGE */}
           <input
             type="range"
             min={0}
             max={safeSliderMax}
             value={minPrice}
-            onChange={(e) => {
+            onChange={e => {
               const value = Number(e.target.value);
               if (maxPrice - value < minGap) return;
               setMinPrice(value);
             }}
+            className="
+              absolute w-full z-20 pointer-events-none bg-transparent
+              appearance-none
+
+              [&::-webkit-slider-thumb]:appearance-none
+              [&::-webkit-slider-thumb]:w-3.5
+              [&::-webkit-slider-thumb]:h-3.5
+              [&::-webkit-slider-thumb]:rounded-full
+              [&::-webkit-slider-thumb]:bg-primary
+              [&::-webkit-slider-thumb]:border-2
+              [&::-webkit-slider-thumb]:border-primary
+              [&::-webkit-slider-thumb]:pointer-events-auto
+              [&::-webkit-slider-thumb]:cursor-pointer
+              [&::-webkit-slider-thumb]:relative
+              [&::-webkit-slider-thumb]:z-30
+              [&::-webkit-slider-thumb]:-translate-y-1.5
+
+              [&::-moz-range-thumb]:w-3.5
+              [&::-moz-range-thumb]:h-3.5
+              [&::-moz-range-thumb]:rounded-full
+              [&::-moz-range-thumb]:bg-primary
+              [&::-moz-range-thumb]:border-2
+              [&::-moz-range-thumb]:border-primary
+              [&::-moz-range-thumb]:cursor-pointer
+            "
           />
 
+          {/* MAX RANGE */}
           <input
             type="range"
             min={0}
             max={safeSliderMax}
             value={maxPrice}
-            onChange={(e) => {
+            onChange={e => {
               const value = Number(e.target.value);
               if (value - minPrice < minGap) return;
               setMaxPrice(value);
             }}
+            className="
+              absolute w-full z-20 pointer-events-none bg-transparent
+              appearance-none
+
+              [&::-webkit-slider-thumb]:appearance-none
+              [&::-webkit-slider-thumb]:w-3.5
+              [&::-webkit-slider-thumb]:h-3.5
+              [&::-webkit-slider-thumb]:rounded-full
+              [&::-webkit-slider-thumb]:bg-primary
+              [&::-webkit-slider-thumb]:border-2
+              [&::-webkit-slider-thumb]:border-primary
+              [&::-webkit-slider-thumb]:pointer-events-auto
+              [&::-webkit-slider-thumb]:cursor-pointer
+              [&::-webkit-slider-thumb]:relative
+              [&::-webkit-slider-thumb]:z-30
+              [&::-webkit-slider-thumb]:-translate-y-1.5
+
+              [&::-moz-range-thumb]:w-3.5
+              [&::-moz-range-thumb]:h-3.5
+              [&::-moz-range-thumb]:rounded-full
+              [&::-moz-range-thumb]:bg-primary
+              [&::-moz-range-thumb]:border-2
+              [&::-moz-range-thumb]:border-primary
+              [&::-moz-range-thumb]:cursor-pointer
+            "
           />
 
+          {/* TRACK LINE */}
           <div className="relative w-full h-[3px] bg-[#dcdcdc] rounded">
             <div
               ref={trackRef}
