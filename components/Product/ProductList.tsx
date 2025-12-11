@@ -23,7 +23,7 @@ export default function ProductList({
   }
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-items-center gap-x-8 gap-y-34 mt-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-items-center gap-x-8 gap-y-34 mt-6 mb-40">
       {initialProducts.map(product => (
         <div key={product.id} className="w-full max-w-[510px]">
           <ProductCard product={product} strapiUrl={strapiUrl} />

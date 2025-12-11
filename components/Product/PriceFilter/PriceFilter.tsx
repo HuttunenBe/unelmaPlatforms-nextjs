@@ -82,8 +82,8 @@ export default function PriceFilter({
               appearance-none
  
               [&::-webkit-slider-thumb]:appearance-none
-              [&::-webkit-slider-thumb]:w-4.5
-              [&::-webkit-slider-thumb]:h-4.5
+              [&::-webkit-slider-thumb]:w-5
+              [&::-webkit-slider-thumb]:h-5
               [&::-webkit-slider-thumb]:rounded-full
               [&::-webkit-slider-thumb]:bg-primary
               [&::-webkit-slider-thumb]:border-2
@@ -93,9 +93,9 @@ export default function PriceFilter({
               [&::-webkit-slider-thumb]:relative
               [&::-webkit-slider-thumb]:z-30
               [&::-webkit-slider-thumb]:-translate-y-2
- 
-              [&::-moz-range-thumb]:w-4.5
-              [&::-moz-range-thumb]:h-4.5
+
+              [&::-moz-range-thumb]:w-5
+              [&::-moz-range-thumb]:h-5
               [&::-moz-range-thumb]:rounded-full
               [&::-moz-range-thumb]:bg-primary
               [&::-moz-range-thumb]:border-2
@@ -120,8 +120,8 @@ export default function PriceFilter({
               appearance-none
  
               [&::-webkit-slider-thumb]:appearance-none
-              [&::-webkit-slider-thumb]:w-4.5
-              [&::-webkit-slider-thumb]:h-4.5
+              [&::-webkit-slider-thumb]:w-5
+              [&::-webkit-slider-thumb]:h-5
               [&::-webkit-slider-thumb]:rounded-full
               [&::-webkit-slider-thumb]:bg-primary
               [&::-webkit-slider-thumb]:border-2
@@ -131,9 +131,9 @@ export default function PriceFilter({
               [&::-webkit-slider-thumb]:relative
               [&::-webkit-slider-thumb]:z-30
               [&::-webkit-slider-thumb]:-translate-y-2
- 
-              [&::-moz-range-thumb]:w-4.5
-              [&::-moz-range-thumb]:h-4.5
+
+              [&::-moz-range-thumb]:w-5
+              [&::-moz-range-thumb]:h-5
               [&::-moz-range-thumb]:rounded-full
               [&::-moz-range-thumb]:bg-primary
               [&::-moz-range-thumb]:border-2
