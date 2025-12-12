@@ -55,18 +55,6 @@ export const MapDisplay = () => {
           </select>
         </div>
       </div>
-      <div className="flex flex-wrap gap-2 mt-3 mb-3 ml-2 ">
-        {Object.keys(locations).map(key => (
-          <button
-            key={key}
-            value={key}
-            onClick={() => setSelectedLocations(key as keyof typeof locations)}
-            className="px-3 py-1 border rounded text-sm text-gray-800cursor-pointer"
-          >
-            {key}
-          </button>
-        ))}
-      </div>
       <iframe
         title={`Map ${selectedLocations}`}
         width="100%"
