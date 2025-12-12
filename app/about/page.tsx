@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
@@ -64,9 +65,7 @@ export default function About() {
         <div className="" />
 
         <div className="relative bg-white max-w-3xl w-full mx-4 py-26 px-16 rounded-sm shadow-md text-center">
-          <h2 className="text-6xl font-semibold mb-14">
-            {t('aboutUs.title')}
-          </h2>
+          <h2 className="text-6xl font-semibold mb-14">{t('aboutUs.title')}</h2>
 
           <div className="mx-auto max-w-xl text-center">
             <p className="text-black text-normal leading-loose">
@@ -78,10 +77,11 @@ export default function About() {
               {t('aboutUs.p2')}
             </p>
           </div>
-
-          <button className="px-6 py-3 text-normal bg-primary text-white rounded-md transition">
-            {t('aboutUs.cta')}
-          </button>
+          <Link href="/underConstruction">
+            <button className="px-6 py-3 text-normal bg-primary text-white rounded-md transition">
+              {t('aboutUs.cta')}
+            </button>
+          </Link>
         </div>
       </section>
 
@@ -117,10 +117,11 @@ export default function About() {
                 <p>{t('aboutCompany.p2')}</p>
                 <p>{t('aboutCompany.p3')}</p>
               </div>
-
-              <button className="mt-10 px-6 py-3 text-normal bg-primary text-white rounded-md transition w-fit">
-                {t('aboutCompany.cta')}
-              </button>
+              <Link href="/underConstruction">
+                <button className="mt-10 px-6 py-3 text-normal bg-primary text-white rounded-md transition w-fit">
+                  {t('aboutCompany.cta')}
+                </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -147,10 +148,11 @@ export default function About() {
                 <p>{t('identity.p2')}</p>
                 <p>{t('identity.p3')}</p>
               </div>
-
-              <button className="mt-10 px-6 py-3 text-normal bg-primary text-white rounded-md transition w-fit">
-                {t('identity.cta')}
-              </button>
+              <Link href="/underConstruction">
+                <button className="mt-10 px-6 py-3 text-normal bg-primary text-white rounded-md transition w-fit">
+                  {t('identity.cta')}
+                </button>
+              </Link>
             </div>
 
             <div className="w-full lg:col-span-2">
