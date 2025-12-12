@@ -62,6 +62,8 @@ export default function Chatbot() {
         body: JSON.stringify({ question: userMessage }),
       });
 
+      console.log("RES IS", res)
+
       const data = await res.json();
       const answer = data.answer || "I'm not sure about this yet.";
 

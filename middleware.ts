@@ -12,7 +12,7 @@ const intlMiddleware = createMiddleware({
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
 
-    if (pathname.startsWith('/api/auth')) {
+    if (pathname.startsWith('/api/auth') || pathname.startsWith('/api/chat')) {
     return NextResponse.next();
   }
 

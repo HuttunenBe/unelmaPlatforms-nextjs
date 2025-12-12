@@ -2,9 +2,15 @@ import { NextResponse } from "next/server";
 
 export async function POST(req: Request) {
   try {
+    const apiEndpoint = process.env.NEXT_PUBLIC_CHATBOT_URL;
+
+    if (!apiEndpoint)
+      return new Response(JSON.stringify({ error: "Server error." }), {
+        status: 500,
+      });
     const { question } = await req.json();
 
-    const response = await fetch("http://localhost:8000/api/chat", {
+    const response = await fetch(`${apiEndpoint}/api/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question })
@@ -20,3 +26,5 @@ export async function POST(req: Request) {
     );
   }
 }
+
+
