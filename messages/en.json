@@ -1,7 +1,9 @@
 {
   "Common": {
     "hello": "Hello",
-    "welcome": "Welcome to Unelma"
+    "welcome": "Welcome to Unelma",
+     "search": "Search",
+    "searchPlaceholder": "Search..."
   },
   "Nav": {
     "home": "Home",
@@ -397,7 +399,10 @@
     "prevPost": "←",
     "nextPost": "→",
     "commentsTitle": "Comments",
-    "readMore": "Read more"
+    "readMore": "Read more",
+    "paginationPrev": "Prev",
+    "paginationNext": "Next",
+    "paginationPage": "Page {page} / {pageCount}"
  
   },
   
@@ -424,10 +429,42 @@
   "welcome": "Welcome, {name}!",
   "loggedInAs": "Logged in as",
   "logout": "Logout"
-}
+},
+  "NotFound": {
+    "title": "Page Not Found",
+    "description": "Oops! We searched everywhere but couldn’t find that page.",
+    "backHome": "Back to Home",
+    "orCheck": "Or check out our",
+    "blogs": "blogs?"
+  },
 
+    "Unsubscribe": {
+      "title": "We’re sorry to see you go!",
+      "subtitle": "Enter your email below to unsubscribe from our mailing list.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "Enter your email",
+      "submit": "Unsubscribe",
+      "confirmTitle": "Are you sure?",
+      "confirmText": "Press the button to unsubscribe.",
+      "confirmButton": "Confirm",
+      "cancelButton": "Cancel",
+      "unsubscribeSuccess": "Thank you. Unsubscribed successfully!",
+      "unsubscribeFailed": "Unable to unsubscribe.",
+      "genericError": "Something went wrong. Try again!"
+    },
+      "Products": {
+        "buyNow": "Buy now",
+        "viewDetails": "View details",
+        "addedToCart": "Item added to cart!",
+        "viewCart": "View cart",
+        "noProducts": "No products found.",
+        "searchPlaceholder": "Search products...",
+        "categoryTitle": "Shop by category",
+        "allProductsLabel": "All products",
+        "noProductsForFilters": "No products found for current filters."
+    
 
-
-  }
+      }
+    }
+    
   
-

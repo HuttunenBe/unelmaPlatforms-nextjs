@@ -1,7 +1,9 @@
 {
   "Common": {
     "hello": "Hei",
-    "welcome": "Tervetuloa Unelmaan"
+    "welcome": "Tervetuloa Unelmaan",
+     "search": "Search",
+    "searchPlaceholder": "Search..."
   },
   "Nav": {
     "home": "Etusivu",
@@ -392,7 +394,10 @@
     "prevPost": "←",
     "nextPost": "→",
     "commentsTitle": "Kommentit",
-    "readMore": "Lue lisää"
+    "readMore": "Lue lisää",
+    "paginationPrev": "Edellinen",
+    "paginationNext": "Seuraava",
+    "paginationPage": "Sivu {page} / {pageCount}"
   },
   
  "Payments": {
@@ -418,8 +423,40 @@
   "welcome": "Tervetuloa, {name}!",
   "loggedInAs": "Kirjautuneena käyttäjänä",
   "logout": "Kirjaudu ulos"
+},
+"NotFound": {
+  "title": "Sivua ei löytynyt",
+  "description": "Hups! Etsimme kaikkialta, mutta emme löytäneet kyseistä sivua.",
+  "backHome": "Takaisin etusivulle",
+  "orCheck": "Tai tutustu",
+  "blogs": "blogeihimme?"
+},
+
+  "Unsubscribe": {
+    "title": "Harmi, että lähdet!",
+    "subtitle": "Syötä sähköpostiosoitteesi alle poistuaksesi postituslistaltamme.",
+    "emailLabel": "Sähköposti",
+    "emailPlaceholder": "Syötä sähköpostiosoitteesi",
+    "submit": "Peruuta tilaus",
+    "confirmTitle": "Oletko varma?",
+    "confirmText": "Paina painiketta peruuttaaksesi tilauksen.",
+    "confirmButton": "Vahvista",
+    "cancelButton": "Peruuta",
+    "unsubscribeSuccess": "Kiitos. Tilaus peruutettu onnistuneesti!",
+    "unsubscribeFailed": "Tilauksen peruminen ei onnistunut.",
+    "genericError": "Jotain meni pieleen. Yritä uudelleen!"
+  },
+    "Products": {
+      "buyNow": "Osta nyt",
+      "viewDetails": "Näytä tiedot",
+      "addedToCart": "Tuote lisätty ostoskoriin!",
+      "viewCart": "Näytä ostoskori",
+       "noProducts": "Tuotteita ei löytynyt.",
+       "searchPlaceholder": "Hae tuotteita...",
+       "categoryTitle": "Osta kategorian mukaan",
+       "allProductsLabel": "Kaikki tuotteet",
+       "noProductsForFilters": "Nykyisillä suodattimilla ei löytynyt tuotteita."
+    }
+  
 }
 
-
-
-}

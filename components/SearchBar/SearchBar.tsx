@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { useTranslations } from 'next-intl';
 
 interface SearchBarProps {
   onSearch: (query: string) => void;
@@ -10,9 +11,11 @@ interface SearchBarProps {
 
 export default function SearchBar({
   onSearch,
-  placeholder = 'Search...',
+  placeholder,
   value = '',
 }: SearchBarProps) {
+  const t = useTranslations('Common');
+
   const [searchTerm, setSearchTerm] = useState(value);
 
   useEffect(() => {
@@ -28,54 +31,57 @@ export default function SearchBar({
     onSearch(searchTerm.trim());
   };
 
+  const resolvedPlaceholder = placeholder ?? t('searchPlaceholder');
+  const searchLabel = t('search');
+
   return (
     <form onSubmit={handleFormSubmit} className="w-full flex justify-center">
       <div
         className="
-      flex w-64 sm:w-72 
-      overflow-hidden 
-      rounded-md 
-      border border-white-shade-20
-      bg-white
-      p-[2px]
-    "
+          flex w-64 sm:w-72 
+          overflow-hidden 
+          rounded-md 
+          border border-white-shade-20
+          bg-white
+          p-[2px]
+        "
       >
         <div className="flex w-full overflow-hidden rounded-md bg-white/10">
           <input
             type="search"
-            placeholder={placeholder}
+            placeholder={resolvedPlaceholder}
             value={searchTerm}
             onChange={handleChange}
-            aria-label={placeholder}
+            aria-label={resolvedPlaceholder}
             className="
-          flex-1 
-          bg-white/90
-          px-2 py-1 text-xs
-          sm:px-3 sm:py-2 sm:text-sm
-          text-black placeholder-gray-400
-          focus:outline-none
-        "
+              flex-1 
+              bg-white/90
+              px-2 py-1 text-xs
+              sm:px-3 sm:py-2 sm:text-sm
+              text-black placeholder-gray-400
+              focus:outline-none
+            "
           />
 
           <button
             type="submit"
-            aria-label="Search"
+            aria-label={searchLabel}
             className="
-          relative inline-flex items-center justify-center overflow-hidden
-          px-3 py-1 text-xs
-          sm:px-4 sm:py-2 sm:text-sm
-          text-white bg-primary hover:bg-primary
-          rounded-r-md 
-          transition duration-300 ease-out group
-        "
+              relative inline-flex items-center justify-center overflow-hidden
+              px-3 py-1 text-xs
+              sm:px-4 sm:py-2 sm:text-sm
+              text-white bg-primary hover:bg-primary
+              rounded-r-md 
+              transition duration-300 ease-out group
+            "
           >
             <span
               className="
-            absolute inset-0 flex items-center justify-center
-            w-full h-full 
-            duration-300 -translate-x-full
-            bg-primary text-white group-hover:translate-x-0 ease-out
-          "
+                absolute inset-0 flex items-center justify-center
+                w-full h-full 
+                duration-300 -translate-x-full
+                bg-primary text-white group-hover:translate-x-0 ease-out
+              "
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -95,16 +101,16 @@ export default function SearchBar({
 
             <span
               className="
-            absolute flex items-center justify-center
-            w-full h-full text-white
-            transition-all duration-300 transform
-            group-hover:translate-x-full ease-out
-          "
+                absolute flex items-center justify-center
+                w-full h-full text-white
+                transition-all duration-300 transform
+                group-hover:translate-x-full ease-out
+              "
             >
-              Search
+              {searchLabel}
             </span>
 
-            <span className="relative invisible">Search</span>
+            <span className="relative invisible">{searchLabel}</span>
           </button>
         </div>
       </div>

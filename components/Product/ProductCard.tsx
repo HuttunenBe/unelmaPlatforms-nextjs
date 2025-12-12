@@ -13,6 +13,7 @@ import {
   showErrorMessage,
   showSuccessMessage,
 } from '../Common/SweetAlert/SweetAlert';
+import { useLocale, useTranslations } from 'next-intl';
 
 interface ProductCardProps {
   product: Product;
@@ -22,12 +23,19 @@ interface ProductCardProps {
 export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
   const dispatch = useDispatch<AppDispatch>();
 
+  const locale = useLocale();
+  const t = useTranslations('Products');
+  const tAlerts = useTranslations('Alerts');
+
   const imageUrl = product.image?.url
     ? `${strapiUrl}${product.image.url}`
     : '/product_placeholder.png';
 
   const ratingValue = product.rating ?? 0;
   const maxStars = 5;
+
+  const productHref = `/${locale}/products/${product.slug}`;
+  const cartHref = `/${locale}/cart`;
 
   const handleAddToCart = () => {
     try {
@@ -45,18 +53,18 @@ export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
       );
 
       showSuccessMessage(
-        'Item added to cart!',
-        '<a style="color: #0d2535; font-size: 1.2rem" href="/cart">View cart</a>',
+        tAlerts('successTitle'),
+        `${t('addedToCart')} <a style="color: #0d2535; font-size: 1.2rem" href="${cartHref}">${t('viewCart')}</a>`
       );
     } catch {
-      showErrorMessage('Something went wrong!');
+      showErrorMessage(tAlerts('errorTitle'), tAlerts('defaultError'));
     }
   };
 
   return (
-    <div className="flex flex-col bg-white shadow-lg overflow-hidden h-[880px]">
+    <div className="flex flex-col bg-white shadow-lg overflow-hidden h-220">
       {/* IMAGE */}
-      <Link href={`/products/${product.slug}`}>
+      <Link href={productHref}>
         <div className="relative w-full aspect-4/3 bg-gray-100">
           <Image
             src={imageUrl}
@@ -97,13 +105,13 @@ export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
             {product.originalPrice && product.originalPrice > product.price && (
               <span
                 className="
-        ml-3 
-        text-3xl
-        italic 
-        text-gray-400 
-        line-through 
-        font-slim
-      "
+                  ml-3 
+                  text-3xl
+                  italic 
+                  text-gray-400 
+                  line-through 
+                  font-slim
+                "
               >
                 €{product.originalPrice.toFixed(2)}
               </span>
@@ -121,33 +129,33 @@ export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
           <button
             onClick={handleAddToCart}
             className="
-      flex-1 flex items-center justify-center
-      bg-primary
-      text-white
-      font-semibold
-      text-xl
-      px-6 py-5
-      rounded-md
-    "
+              flex-1 flex items-center justify-center
+              bg-primary
+              text-white
+              font-semibold
+              text-xl
+              px-6 py-5
+              rounded-md
+            "
           >
-            Buy now
+            {t('buyNow')}
           </button>
 
           <ButtonLink
-            href={`/products/${product.slug}`}
+            href={productHref}
             variant="clean"
             className="
-      flex-1 text-center
-      text-primary
-      bg-white
-      font-semibold
-      px-6 py-5
-      rounded-md
-      text-xl
-      border border-primary
-    "
+              flex-1 text-center
+              text-primary
+              bg-white
+              font-semibold
+              px-6 py-5
+              rounded-md
+              text-xl
+              border border-primary
+            "
           >
-            View details
+            {t('viewDetails')}
           </ButtonLink>
         </div>
       </div>
