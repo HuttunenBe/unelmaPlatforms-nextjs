@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-/*
+
 const MIN_HUMAN_TIME = 1000;
 const INTERVAL = 60_000;
 const LIMIT = 10;
@@ -17,12 +17,12 @@ function checkHoneypotTimestamp(tsValue?: string) {
   if (isNaN(ts)) return false;
   return Date.now() - ts >= MIN_HUMAN_TIME;
 }
-*/
+
 export async function POST(req: NextRequest) {
-  /*
+  return NextResponse.json({ ok: true });
   const ip = req.headers.get('x-forwarded-for') || 'unknown';
 
-// Rate limiting with ip
+  // Rate limiting with ip
   if (!requests.has(ip)) {
     requests.set(ip, { count: 0, firstRequest: Date.now() });
   }
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
   } catch {
     body = {};
   }
-// Honeupot check field
+  // Honeupot check field
   if (body.unelma || !checkHoneypotTimestamp(body.timeStamp)) {
     return new NextResponse(null, {
       status: 204,
@@ -74,6 +74,5 @@ export async function POST(req: NextRequest) {
     },
   );
 }
-*/
-  return new NextResponse('placeholder', { status: 200 });
-}
+
+//return new NextResponse('placeholder', { status: 200 });

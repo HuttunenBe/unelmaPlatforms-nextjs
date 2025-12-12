@@ -1,7 +1,9 @@
 {
   "Common": {
     "hello": "Hello",
-    "welcome": "Welcome to Unelma"
+    "welcome": "Welcome to Unelma",
+     "search": "Search",
+    "searchPlaceholder": "Search..."
   },
   "Nav": {
     "home": "Home",
@@ -389,6 +391,80 @@
     "tagHeaderTitleSimple": "Blogs for tag: {tag}",
     "tagHeaderBack": "← Back to all blogs",
     "searchBlogsPlaceholder": "Search blogs...",
-    "clearFilters": "Clear"
-  }
-}
+    "clearFilters": "Clear",
+    "blogNotFound": "Blog not found",
+    "unknownAuthor": "Unknown",
+    "uncategorized": "Uncategorized",
+    "noContent": "No content available.",
+    "prevPost": "←",
+    "nextPost": "→",
+    "commentsTitle": "Comments",
+    "readMore": "Read more",
+    "paginationPrev": "Prev",
+    "paginationNext": "Next",
+    "paginationPage": "Page {page} / {pageCount}"
+ 
+  },
+  
+"Payments": {
+  "successTitle": "Payment successful!",
+  "successDescription": "Thank you for your purchase — your order is confirmed!",
+  "sessionError": "Error loading session details.",
+  "cancelTitle": "Payment canceled.",
+  "cancelDescription": "Something went wrong, and your payment couldn’t be completed. Don’t worry — you can try again anytime.",
+  "tryAgain": "Try again →",
+  "supportNote": "If the issue continues, feel free to reach out to us — we’re happy to help."
+},
+"UnderConstruction": {
+  "ohNo": "Oh no!",
+  "title": "Under Construction",
+  "description": "We’re building something new. Stay tuned and check back soon!",
+  "backHome": "Back to home",
+  "orExplore": "Or explore our",
+  "blogsLink": "blogs?"
+},
+"Profile": {
+  "loading": "Loading...",
+  "notLoggedIn": "Not logged in",
+  "welcome": "Welcome, {name}!",
+  "loggedInAs": "Logged in as",
+  "logout": "Logout"
+},
+  "NotFound": {
+    "title": "Page Not Found",
+    "description": "Oops! We searched everywhere but couldn’t find that page.",
+    "backHome": "Back to Home",
+    "orCheck": "Or check out our",
+    "blogs": "blogs?"
+  },
+
+    "Unsubscribe": {
+      "title": "We’re sorry to see you go!",
+      "subtitle": "Enter your email below to unsubscribe from our mailing list.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "Enter your email",
+      "submit": "Unsubscribe",
+      "confirmTitle": "Are you sure?",
+      "confirmText": "Press the button to unsubscribe.",
+      "confirmButton": "Confirm",
+      "cancelButton": "Cancel",
+      "unsubscribeSuccess": "Thank you. Unsubscribed successfully!",
+      "unsubscribeFailed": "Unable to unsubscribe.",
+      "genericError": "Something went wrong. Try again!"
+    },
+      "Products": {
+        "buyNow": "Buy now",
+        "viewDetails": "View details",
+        "addedToCart": "Item added to cart!",
+        "viewCart": "View cart",
+        "noProducts": "No products found.",
+        "searchPlaceholder": "Search products...",
+        "categoryTitle": "Shop by category",
+        "allProductsLabel": "All products",
+        "noProductsForFilters": "No products found for current filters."
+    
+
+      }
+    }
+    
+  

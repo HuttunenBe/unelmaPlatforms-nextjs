@@ -1,6 +1,7 @@
-"use client";
+'use client';
 
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
 
 interface PaginationControlsProps {
   pagination: {
@@ -11,9 +12,13 @@ interface PaginationControlsProps {
   };
 }
 
-export default function PaginationControls({ pagination }: PaginationControlsProps) {
+export default function PaginationControls({
+  pagination,
+}: PaginationControlsProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const locale = useLocale();
+  const t = useTranslations('Blogs');
 
   const currentPage = pagination.page;
   const hasNextPage = currentPage < pagination.pageCount;
@@ -21,9 +26,10 @@ export default function PaginationControls({ pagination }: PaginationControlsPro
 
   const handlePageChange = (newPage: number) => {
     const params = new URLSearchParams(searchParams);
-    params.set("page", newPage.toString());
-    router.push(`?${params.toString()}`);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    params.set('page', newPage.toString());
+
+    router.push(`/${locale}/blog?${params.toString()}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -36,16 +42,19 @@ export default function PaginationControls({ pagination }: PaginationControlsPro
           transition-all duration-200
           ${
             hasPrevPage
-              ? "bg-white text-[#0E2839] border-gray-300 hover:bg-[#0E2839] hover:text-white"
-              : "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed"
+              ? 'bg-white text-[#0E2839] border-gray-300 hover:bg-[#0E2839] hover:text-white'
+              : 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
           }
         `}
       >
-        ← Prev
+        ← {t('paginationPrev')}
       </button>
 
       <span className="text-sm text-gray-600 font-medium">
-        Page {pagination.page} / {pagination.pageCount}
+        {t('paginationPage', {
+          page: pagination.page,
+          pageCount: pagination.pageCount,
+        })}
       </span>
 
       <button
@@ -56,12 +65,12 @@ export default function PaginationControls({ pagination }: PaginationControlsPro
           transition-all duration-200
           ${
             hasNextPage
-              ? "bg-white text-[#0E2839] border-gray-300 hover:bg-[#0E2839] hover:text-white"
-              : "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed"
+              ? 'bg-white text-[#0E2839] border-gray-300 hover:bg-[#0E2839] hover:text-white'
+              : 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
           }
         `}
       >
-        Next →
+        {t('paginationNext')} →
       </button>
     </div>
   );

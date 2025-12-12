@@ -1,7 +1,9 @@
 {
   "Common": {
     "hello": "Hei",
-    "welcome": "Tervetuloa Unelmaan"
+    "welcome": "Tervetuloa Unelmaan",
+     "search": "Hae",
+    "searchPlaceholder": "Hae..."
   },
   "Nav": {
     "home": "Etusivu",
@@ -384,6 +386,77 @@
     "tagHeaderTitleSimple": "Blogit tunnisteelle: {tag}",
     "tagHeaderBack": "← Takaisin kaikkiin blogeihin",
     "searchBlogsPlaceholder": "Hae blogeja...",
-    "clearFilters": "Tyhjennä"
-  }
+    "clearFilters": "Tyhjennä",
+    "blogNotFound": "Blogia ei löytynyt",
+    "unknownAuthor": "Tuntematon",
+    "uncategorized": "Luokittelematon",
+    "noContent": "Sisältöä ei ole saatavilla.",
+    "prevPost": "←",
+    "nextPost": "→",
+    "commentsTitle": "Kommentit",
+    "readMore": "Lue lisää",
+    "paginationPrev": "Edellinen",
+    "paginationNext": "Seuraava",
+    "paginationPage": "Sivu {page} / {pageCount}"
+  },
+  
+ "Payments": {
+  "successTitle": "Maksu onnistui!",
+  "successDescription": "Kiitos ostoksestasi — tilauksesi on vahvistettu!",
+  "sessionError": "Istunnon tietojen lataaminen epäonnistui.",
+  "cancelTitle": "Maksu peruutettiin.",
+  "cancelDescription": "Jotain meni pieleen, eikä maksua voitu suorittaa. Voit yrittää uudelleen milloin tahansa.",
+  "tryAgain": "Yritä uudelleen →",
+  "supportNote": "Jos ongelma jatkuu, ota rohkeasti yhteyttä — autamme mielellämme."
+},
+"UnderConstruction": {
+  "ohNo": "Voi ei!",
+  "title": "Rakenteilla",
+  "description": "Rakennamme jotain uutta. Pysy kuulolla ja palaa pian!",
+  "backHome": "Takaisin etusivulle",
+  "orExplore": "Tai tutustu",
+  "blogsLink": "blogeihimme?"
+},
+"Profile": {
+  "loading": "Ladataan...",
+  "notLoggedIn": "Et ole kirjautunut sisään",
+  "welcome": "Tervetuloa, {name}!",
+  "loggedInAs": "Kirjautuneena käyttäjänä",
+  "logout": "Kirjaudu ulos"
+},
+"NotFound": {
+  "title": "Sivua ei löytynyt",
+  "description": "Hups! Etsimme kaikkialta, mutta emme löytäneet kyseistä sivua.",
+  "backHome": "Takaisin etusivulle",
+  "orCheck": "Tai tutustu",
+  "blogs": "blogeihimme?"
+},
+
+  "Unsubscribe": {
+    "title": "Harmi, että lähdet!",
+    "subtitle": "Syötä sähköpostiosoitteesi alle poistuaksesi postituslistaltamme.",
+    "emailLabel": "Sähköposti",
+    "emailPlaceholder": "Syötä sähköpostiosoitteesi",
+    "submit": "Peruuta tilaus",
+    "confirmTitle": "Oletko varma?",
+    "confirmText": "Paina painiketta peruuttaaksesi tilauksen.",
+    "confirmButton": "Vahvista",
+    "cancelButton": "Peruuta",
+    "unsubscribeSuccess": "Kiitos. Tilaus peruutettu onnistuneesti!",
+    "unsubscribeFailed": "Tilauksen peruminen ei onnistunut.",
+    "genericError": "Jotain meni pieleen. Yritä uudelleen!"
+  },
+    "Products": {
+      "buyNow": "Osta nyt",
+      "viewDetails": "Näytä tiedot",
+      "addedToCart": "Tuote lisätty ostoskoriin!",
+      "viewCart": "Näytä ostoskori",
+       "noProducts": "Tuotteita ei löytynyt.",
+       "searchPlaceholder": "Hae tuotteita...",
+       "categoryTitle": "Osta kategorian mukaan",
+       "allProductsLabel": "Kaikki tuotteet",
+       "noProductsForFilters": "Nykyisillä suodattimilla ei löytynyt tuotteita."
+    }
+  
 }
+

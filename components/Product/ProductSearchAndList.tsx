@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { useLocale, useTranslations } from 'next-intl';
 
 import SearchControls from '@/components/Common/SearchControls/SearchControls';
 import CategoryButtons from '@/components/Common/CategoryButtons/CategoryButtons';
@@ -33,6 +34,8 @@ export default function ProductSearchAndList({
   maxValue,
 }: ProductSearchAndListProps) {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations('Products');
 
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(
@@ -45,6 +48,8 @@ export default function ProductSearchAndList({
   );
 
   const [selectedRating, setSelectedRating] = useState(initialMinRating);
+
+  const base = `/${locale}/products`;
 
   const updateURL = (
     query?: string,
@@ -62,7 +67,7 @@ export default function ProductSearchAndList({
     if (rating && rating > 0) params.set('minRating', String(rating));
 
     const queryString = params.toString();
-    router.push(queryString ? `/products?${queryString}` : '/products');
+    router.push(queryString ? `${base}?${queryString}` : base);
   };
 
   const handleSearch = (query: string) => {
@@ -93,11 +98,11 @@ export default function ProductSearchAndList({
     setMinPrice(0);
     setMaxPrice(maxValue);
     setSelectedRating(0);
-    router.push('/products');
+    router.push(base);
   };
 
   return (
-    <div className="max-w-[1800px] mx-auto px-6 py-8 sm:py-12">
+    <div className="max-w-450 mx-auto px-6 py-8 sm:py-12">
       <div className="mb-10 p-4 sm:p-5 space-y-5">
         {/* SEARCH AND RATING BLOCK */}
         <div className="flex justify-center">
@@ -106,7 +111,7 @@ export default function ProductSearchAndList({
               searchQuery={searchQuery}
               onSearch={handleSearch}
               onClear={handleClear}
-              placeholder="Search products..."
+              placeholder={t('searchPlaceholder')}
               rating={selectedRating}
               onRatingChange={handleRatingSelect}
               showRating={true}
@@ -117,11 +122,11 @@ export default function ProductSearchAndList({
         {/* CATEGORIES */}
         <div className="flex flex-col items-center gap-4">
           <CategoryButtons
-            title="Shop by Category"
+            title={t('categoryTitle')}
             categories={categories}
             selectedCategory={selectedCategory}
             onSelect={handleCategorySelect}
-            allLabel="All Products"
+            allLabel={t('allProductsLabel')}
             showTitle={false}
           />
 
@@ -145,7 +150,7 @@ export default function ProductSearchAndList({
         />
       ) : (
         <p className="text-center text-color-primary-shade-70 mt-12">
-          No products found for current filters.
+          {t('noProductsForFilters')}
         </p>
       )}
     </div>
