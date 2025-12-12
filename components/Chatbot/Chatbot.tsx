@@ -102,6 +102,7 @@ export default function Chatbot() {
         hover:scale-110  
         transition
         z-50
+        cursor-pointer
         "
       >
         <ChatBubbleOvalLeftIcon className="w-6 h-6 drop-shadow" />
