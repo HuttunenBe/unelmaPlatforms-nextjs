@@ -12,6 +12,8 @@ import { FC } from 'react';
 // import Link from 'next/link';
 import BackToTopButton from '@/components/Common/BackToTopButton/BackToTopButton';
 
+
+
 const Home: FC = () => {
   return (
     <>

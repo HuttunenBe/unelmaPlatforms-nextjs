@@ -49,7 +49,7 @@ _______
 - Contact form - Confirmation email 
 - Navigation with _____ 
 
-## ⚙️ Setup Instructions
+## ⚙️ Setup Instructions / Maybe skip? 
 - Git clone ____
 - npm install
 - npm run dev

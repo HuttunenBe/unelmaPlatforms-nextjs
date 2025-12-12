@@ -15,10 +15,10 @@ export default function About() {
             flex justify-center
             px-4 pt-6 pb-10     
             sm:px-6 sm:pt-8 sm:pb-12
-            lg:px-[55px] lg:pt-[40px] lg:pb-[80px] 
+            lg:px-[55px] lg:pt-10 lg:pb-20 
           "
         >
-          <div className="relative w-full max-w-[1810px] aspect-[1810/920] overflow-hidden">
+          <div className="relative w-full max-w-[1810px] aspect-1810/920 overflow-hidden">
             <Image
               src="/about/hero.jpg"
               alt={t('hero.alt')}

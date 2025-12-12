@@ -57,7 +57,7 @@ export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
     <div className="flex flex-col bg-white shadow-lg overflow-hidden h-[880px]">
       {/* IMAGE */}
       <Link href={`/products/${product.slug}`}>
-        <div className="relative w-full aspect-[4/3] bg-gray-100">
+        <div className="relative w-full aspect-4/3 bg-gray-100">
           <Image
             src={imageUrl}
             alt={product.title}
@@ -112,7 +112,7 @@ export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
         </div>
 
         {/* DESCRIPTION */}
-        <p className="text-xl text-gray-600 leading-snug line-clamp-3 min-h-[3.75rem]">
+        <p className="text-xl text-gray-600 leading-snug line-clamp-3 min-h-15">
           {product.shortDescription ?? ''}
         </p>
 
