@@ -88,14 +88,15 @@ export default function BlogSearchAndList({
 
         {!selectedTag && (
           <div className="flex justify-center">
-            <CategoryButtons
-              title="Browse by Category"
-              categories={categories}
-              selectedCategory={selectedCategory}
-              onSelect={handleCategorySelect}
-              allLabel="All"
-              showTitle={false}
-            />
+           <CategoryButtons
+  title={t('categoryTitle')}
+  categories={categories}
+  selectedCategory={selectedCategory}
+  onSelect={handleCategorySelect}
+  allLabel={t('allPostsLabel')}
+  showTitle={false}
+/>
+
           </div>
         )}
       </div>

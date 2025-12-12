@@ -384,6 +384,42 @@
     "tagHeaderTitleSimple": "Blogit tunnisteelle: {tag}",
     "tagHeaderBack": "← Takaisin kaikkiin blogeihin",
     "searchBlogsPlaceholder": "Hae blogeja...",
-    "clearFilters": "Tyhjennä"
-  }
+    "clearFilters": "Tyhjennä",
+    "blogNotFound": "Blogia ei löytynyt",
+    "unknownAuthor": "Tuntematon",
+    "uncategorized": "Luokittelematon",
+    "noContent": "Sisältöä ei ole saatavilla.",
+    "prevPost": "←",
+    "nextPost": "→",
+    "commentsTitle": "Kommentit",
+    "readMore": "Lue lisää"
+  },
+  
+ "Payments": {
+  "successTitle": "Maksu onnistui!",
+  "successDescription": "Kiitos ostoksestasi — tilauksesi on vahvistettu!",
+  "sessionError": "Istunnon tietojen lataaminen epäonnistui.",
+  "cancelTitle": "Maksu peruutettiin.",
+  "cancelDescription": "Jotain meni pieleen, eikä maksua voitu suorittaa. Voit yrittää uudelleen milloin tahansa.",
+  "tryAgain": "Yritä uudelleen →",
+  "supportNote": "Jos ongelma jatkuu, ota rohkeasti yhteyttä — autamme mielellämme."
+},
+"UnderConstruction": {
+  "ohNo": "Voi ei!",
+  "title": "Rakenteilla",
+  "description": "Rakennamme jotain uutta. Pysy kuulolla ja palaa pian!",
+  "backHome": "Takaisin etusivulle",
+  "orExplore": "Tai tutustu",
+  "blogsLink": "blogeihimme?"
+},
+"Profile": {
+  "loading": "Ladataan...",
+  "notLoggedIn": "Et ole kirjautunut sisään",
+  "welcome": "Tervetuloa, {name}!",
+  "loggedInAs": "Kirjautuneena käyttäjänä",
+  "logout": "Kirjaudu ulos"
+}
+
+
+
 }
