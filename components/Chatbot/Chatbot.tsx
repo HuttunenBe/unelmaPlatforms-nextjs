@@ -89,9 +89,17 @@ export default function Chatbot() {
       <button
         onClick={() => setOpen(!open)}
         className="
-          fixed bottom-4 right-4 p-4 rounded-full shadow-xl cursor-pointer 
-          bg-primary-shade-20
-          text-white hover:scale-105 transition-all backdrop-blur-md
+           fixed
+        bottom-2 right-6
+        p-3               
+        rounded-full
+        bg-primary
+        text-white
+        shadow-lg
+        hover:bg-[#1d6184]  
+        hover:scale-110  
+        transition
+        z-50
         "
       >
         <ChatBubbleOvalLeftIcon className="w-6 h-6 drop-shadow" />
