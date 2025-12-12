@@ -2,8 +2,8 @@
   "Common": {
     "hello": "Hei",
     "welcome": "Tervetuloa Unelmaan",
-     "search": "Search",
-    "searchPlaceholder": "Search..."
+     "search": "Hae",
+    "searchPlaceholder": "Hae..."
   },
   "Nav": {
     "home": "Etusivu",
