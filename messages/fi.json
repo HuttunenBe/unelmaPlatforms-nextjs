@@ -1,43 +1,45 @@
 {
-    "Common": {
-      "hello": "Hei",
-      "welcome": "Tervetuloa Unelmaan"
-    },
-    "Nav": {
-      "home": "Etusivu",
-      "products": "Tuotteet",
-      "blog": "Blogi",
-      "about": "Tietoa meistä",
-      "contact": "Yhteystiedot"
-    },
-    "Header": {
-      "newsletterBarLine1": "OLE ENSIMMÄINEN JOKA KUULEE MEISTÄ!",
-      "newsletterBarLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI!",
-      "newsletterLine1": "OLE ENSIMMÄINEN JOKA KUULEE",
-      "newsletterLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI",
-      "newsletterCta": "Tilaa",
-      "signUp": "Rekisteröidy",
-      "logIn": "Kirjaudu sisään",
-      "profile": "Profiili",
-      "logout": "Kirjaudu ulos"
-    },
-    "Home": {
-      "heroLine1": "Olemme",
-      "heroLine2": "ohjelmistoalustojen kehitykseen",
-      "heroLine3": "erikoistunut yritys",
-      "heroDescription": "Toisin sanoen olemme ohjelmistoalustoja kehittävä yritys, joka suunnittelee asiakaskohtaisia ratkaisuja ja tarjoaa IT-konsultointia.",
-      "searchPlaceholder": "Hae blogista...",
-      "searchButton": "Hae",
-      "getStarted": "Aloita"
+  "Common": {
+    "hello": "Hei",
+    "welcome": "Tervetuloa Unelmaan",
+     "search": "Hae",
+    "searchPlaceholder": "Hae..."
   },
-    "Partners": {
-      "title": "Olet hyvässä seurassa",
-      "subtitle": "Maailman inspiroivimpien organisaatioiden johtajien luottama"
+  "Nav": {
+    "home": "Etusivu",
+    "products": "Tuotteet",
+    "blog": "Blogi",
+    "about": "Tietoa meistä",
+    "contact": "Yhteystiedot"
+  },
+  "Header": {
+    "newsletterBarLine1": "OLE ENSIMMÄINEN JOKA KUULEE MEISTÄ!",
+    "newsletterBarLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI!",
+    "newsletterLine1": "OLE ENSIMMÄINEN JOKA KUULEE",
+    "newsletterLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI",
+    "newsletterCta": "Tilaa",
+    "signUp": "Rekisteröidy",
+    "logIn": "Kirjaudu sisään",
+    "profile": "Profiili",
+    "logout": "Kirjaudu ulos"
+  },
+  "Home": {
+    "heroLine1": "Olemme",
+    "heroLine2": "ohjelmistoalustojen kehitykseen",
+    "heroLine3": "erikoistunut yritys",
+    "heroDescription": "Toisin sanoen olemme ohjelmistoalustoja kehittävä yritys, joka suunnittelee asiakaskohtaisia ratkaisuja ja tarjoaa IT-konsultointia.",
+    "searchPlaceholder": "Hae blogista...",
+    "searchButton": "Hae",
+    "getStarted": "Aloita"
+  },
+  "Partners": {
+    "title": "Olet hyvässä seurassa",
+    "subtitle": "Maailman inspiroivimpien organisaatioiden johtajien luottama"
   },
   "Services": {
     "sectionTitle": "Tutustu palveluihimme",
     "seeDetails": "Katso lisää",
-  
+
     "cyber": {
       "title": "Kyberturvallisuus",
       "description": "Kyberturvallisuus on tänä päivänä välttämätöntä. Tarjoamme kyberturvallisuuden työkaluja ja palveluja hyödyntäen laajasti Open Web Application Security Project® -työkalupakkia, joka auttaa sinua ja yritystäsi turvallisuustehtävissä tehokkaasti ja vaivattomasti."
@@ -130,7 +132,7 @@
     "ariaNext": "Seuraava suosittelu",
     "dotLabel": "Siirry suositteluun {index}"
   },
-  
+
   "Workflow": {
     "title": "Näin työskentelemme",
     "signIn": "Kirjaudu sisään",
@@ -139,7 +141,7 @@
     "provideContents": "Toimita materiaalit",
     "paymentDelivery": "Maksu ja toimitus"
   },
-  
+
   "Newsletter": {
     "sectionTitle": "Tilaa uutiskirje",
     "introSmall": "Täytetään lomake",
@@ -151,60 +153,64 @@
     "placeholderEmail": "minä@sähköposti.fi",
     "labelSource": "Mistä kuulit meistä?",
     "sourcePlaceholder": "Valitse vaihtoehto",
-    "sourceSocialMedia": "Sosiaalinen media",
-    "sourceFriend": "Ystävä",
+    "sourceGoogle": "Google",
+    "sourceLinkedin": "LinkedIn",
+    "sourceFacebook": "Facebook",
+    "sourceSocialMedia": "Muu sosiaalinen media (esim. Instagram, TikTok)",
+    "sourceFriend": "Ystävä tai perheenjäsen",
+    "sourceOther": "Muu / En muista",
     "submit": "Lähetä viesti",
     "quote": "Jokainen projektimme rakentuu luottamuksen, innovoinnin ja asiakkaista välittämisen varaan. Pilvipalveluissa ja kyberturvallisuudessa emme vain ratkaise ongelmia – teemme maailmasta parempaa paikkaa!",
     "signature": "Unelma"
   },
-  
+
   "Footer": {
     "addressHeading": "Osoite",
     "addressLine1": "Unelma Platforms OÜ,",
     "addressLine2": "Tallinna, Viro 10111,",
     "addressLine3": "Viro. Yhtiö",
     "addressLine4": "Rekisterinumero: 16069962",
-  
+
     "contactHeading": "Ota yhteyttä",
     "companyHeading": "Yritys",
     "resourcesHeading": "Resurssit",
-  
+
     "contact": {
       "createAccount": "Luo tili",
       "signIn": "Kirjaudu sisään",
       "androidApp": "Android-sovellus",
       "iosApp": "iOS-sovellus"
     },
-  
+
     "company": {
       "aboutUnelma": "Tietoa Unelmasta",
       "partners": "Yhteistyökumppanit",
       "forBusiness": "Yritysasiakkaille",
       "careers": "Avoimet työpaikat"
     },
-  
+
     "resources": {
       "helpCenter": "Ohjekeskus",
       "privacyTerms": "Tietosuoja ja ehdot"
     },
-  
+
     "copyrightAllRightsReserved": "Kaikki oikeudet pidätetään."
   },
-  
+
   "About": {
     "hero": {
       "alt": "Tekninen työpöytä, älykaiutin ja lehti",
       "line1": "Rakennamme huomista",
       "line2": "seuraavan sukupolven teknologiaratkaisuilla"
     },
-  
+
     "aboutUs": {
       "title": "Meistä",
       "p1": "Sovi tapaaminen asiantuntijoidemme kanssa ja hyödynnä digitaalinen potentiaalisi täysimääräisesti.",
       "p2": "Tiimimme on valmis tarjoamaan strategisia, räätälöityjä suosituksia, jotka tukevat organisaatiosi tavoitteita.",
       "cta": "Lue lisää"
     },
-  
+
     "aboutCompany": {
       "title": "Tietoa yrityksestämme",
       "p1": "Johdamme teknologista kehitystä toimittamalla kehittyneitä ratkaisuja, jotka tehostavat toimintaa ja tukevat liiketoimintaa kokonaisvaltaisesti. Asiantuntijamme tarjoavat luotettavia ja räätälöityjä teknologiapalveluja jokaisen asiakkaan tarpeisiin.",
@@ -213,7 +219,7 @@
       "cta": "Lue lisää",
       "imgAlt": "Yrityskuva"
     },
-  
+
     "identity": {
       "title": "Identiteettimme",
       "p1": "Identiteettiämme määrittävät innovaatio, rehellisyys ja tinkimätön laatu. Olemme asiantuntijatiimi, jota yhdistää halu edistää digitaalista muutosta ja auttaa organisaatioita menestymään nopeasti muuttuvassa teknologiaympäristössä.",
@@ -224,20 +230,20 @@
       "bgAlt": "Abstrakti tausta"
     }
   },
-  
+
   "Contact": {
     "heroTitle": "Haluaisimme kuulla sinusta!",
     "keepInTouch": "Pidetään yhteyttä"
   },
-  
+
   "ContactForm": {
-    "labelName": "Nimesi",
+    "labelName": "Nimesi", 
     "placeholderName": "Nimi",
     "labelEmail": "Sähköpostisi",
-    "placeholderEmail": "sinun@sähköposti.fi",
+    "placeholderEmail": "minä@sähköposti.fi",
     "labelPhone": "Puhelinnumero",
     "optional": "(vapaaehtoinen)",
-    "placeholderPhone": "+358123456789",
+    "placeholderPhone": "123456789",
     "labelMessage": "Viesti",
     "placeholderMessage": "Kuinka voimme auttaa?",
     "submit": "Lähetä viesti",
@@ -246,22 +252,22 @@
     "errorTryAgain": "Jotain meni vikaan. Yritä uudelleen!",
     "success": "Viesti lähetetty onnistuneesti!"
   },
-  
+
   "ContactInfo": {
     "emailTitle": "Lähetä sähköpostia",
     "phoneTitle": "Soita meille",
     "hoursTitle": "Aukioloajat",
     "locationsTitle": "Sijainnit",
-  
+
     "hoursRange": "Ma – Pe",
     "hoursTime": "10–17",
-  
+
     "location1": "Tallinna, Viro",
     "location2": "Espoo, Suomi",
     "location3": "CO, Yhdysvallat",
     "location4": "Chitwan, Nepal"
   },
-  
+
   "Login": {
     "title": "Tervetuloa takaisin",
     "labelUsername": "Käyttäjätunnus",
@@ -272,24 +278,24 @@
     "createAccount": "Luo uusi tili",
     "forgotPassword": "Unohditko salasanasi?"
   },
-  
-    "Auth": {
-      "signUpTitle": "Luo uusi käyttäjätili",
-      "name": "Nimi",
-      "username": "Käyttäjätunnus",
-      "email": "Sähköposti",
-      "password": "Salasana",
-      "confirmPassword": "Vahvista salasana",
-      "placeholderName": "Matti Meikäläinen",
-      "placeholderUsername": "Valitse käyttäjätunnus",
-      "placeholderEmail": "sinä@sähköposti.com",
-      "Country": "Maa",
-      "placeholderPassword": "••••••••",
-      "placeholderPasswordConfirm": "••••••••",
-      "submit": "Rekisteröidy",
-      "alreadyHaveAccount": "Onko sinulla jo tili?"
-    },
-    "BlogPostCard": {
+
+  "Auth": {
+    "signUpTitle": "Luo uusi käyttäjätili",
+    "name": "Nimi",
+    "username": "Käyttäjätunnus",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "confirmPassword": "Vahvista salasana",
+    "placeholderName": "Matti Meikäläinen",
+    "placeholderUsername": "Valitse käyttäjätunnus",
+    "placeholderEmail": "sinä@sähköposti.com",
+    "Country": "Maa",
+    "placeholderPassword": "••••••••",
+    "placeholderPasswordConfirm": "••••••••",
+    "submit": "Rekisteröidy",
+    "alreadyHaveAccount": "Onko sinulla jo tili?"
+  },
+  "BlogPostCard": {
     "readMore": "Lue Lisää"
   },
   "ServiceAiMl": {
@@ -325,85 +331,132 @@
     "backToServices": "← Takaisin palveluihin"
   },
   "ServiceDataManagement": {
-  "imagePlaceholder": "[Kuvapaikkamerkki: Tiedonhallinta]",
-  "title": "Tiedonhallinnan lisätiedot",
-  "body": "Tiedonhallinta tarkoittaa organisaation datan keräämistä, järjestämistä, suojaamista ja tallentamista, jotta sitä voidaan analysoida ja hyödyntää liiketoimintapäätöksissä. Kun organisaatiot tuottavat ja käyttävät dataa ennennäkemättömällä tahdilla, tiedonhallintaratkaisut ovat välttämättömiä suuren datamäärän ymmärtämiseksi. Unelma Platforms auttaa erilaisissa tiedonhallintaan liittyvissä tuotteissa ja palveluissa. Kehittämiimme alustoihin kuuluvat muun muassa UnelmaCRM, analytiikkatyökalut sekä sosiaalisen todisteen ratkaisut.",
-  "backToServices": "← Takaisin palveluihin"
+    "imagePlaceholder": "[Kuvapaikkamerkki: Tiedonhallinta]",
+    "title": "Tiedonhallinnan lisätiedot",
+    "body": "Tiedonhallinta tarkoittaa organisaation datan keräämistä, järjestämistä, suojaamista ja tallentamista, jotta sitä voidaan analysoida ja hyödyntää liiketoimintapäätöksissä. Kun organisaatiot tuottavat ja käyttävät dataa ennennäkemättömällä tahdilla, tiedonhallintaratkaisut ovat välttämättömiä suuren datamäärän ymmärtämiseksi. Unelma Platforms auttaa erilaisissa tiedonhallintaan liittyvissä tuotteissa ja palveluissa. Kehittämiimme alustoihin kuuluvat muun muassa UnelmaCRM, analytiikkatyökalut sekä sosiaalisen todisteen ratkaisut.",
+    "backToServices": "← Takaisin palveluihin"
+  },
+  "Cart": {
+    "emptyTitle": "Ostoskorisi on tyhjä",
+    "emptyDescription": "Näyttää siltä, ettet ole lisännyt vielä mitään.",
+    "browseProducts": "Selaa tuotteita",
+    "bagLabel": "Laukku",
+    "title": "Ostoskori",
+    "summary": "{count, plural, one {{count} tuote • Välisumma {amount}} other {{count} tuotetta • Välisumma {amount}}}",
+    "summaryTitle": "Tilausyhteenveto",
+    "subtotalLabel": "Välisumma",
+    "taxLabel": "Vero (24%)",
+    "totalLabel": "Yhteensä (sis. ALV)",
+    "secureCheckout": "Turvallinen maksaminen taattu",
+    "instantDelivery": "Välitön digitaalinen toimitus",
+    "proceedToCheckout": "Siirry kassalle →",
+    "checkoutError": "Jotain meni pieleen. Yritä uudelleen.",
+    "backToHome": "Takaisin etusivulle",
+    "couponLabel": "Kuponkikoodi",
+    "couponPlaceholder": "Syötä koodi",
+    "couponApply": "Käytä",
+    "couponHint": "Alennukset näkyvät tässä ennen maksua.",
+    "mobileTotalLabel": "Yhteensä",
+    "mobileCheckoutCta": "Kassalle →",
+    "orderSummaryTitle": "Tilausyhteenveto",
+    "orderIdLabel": "Tilausnumero:",
+    "totalAmountLabel": "Kokonaissumma:",
+    "lineItemsTitle": "Rivit",
+    "lineItemQuantityLabel": "Määrä:",
+    "lineItemPriceLabel": "Hinta:",
+    "removeItem": "Poista"
+  },
+  "Blogs": {
+    "commentLoginPrompt": "Ole hyvä ja",
+    "commentLoginLink": "kirjaudu sisään",
+    "commentLoginSuffix": "jättääksesi kommentin.",
+    "commentLabel": "Kommenttisi",
+    "commentPlaceholder": "Kirjoita kommentti...",
+    "commentSending": "Lähetetään...",
+    "commentSend": "Lähetä kommentti",
+    "noComments": "Ei vielä kommentteja. Ole ensimmäinen, joka jakaa ajatuksensa!",
+    "anonymousAuthor": "Anonyymi kirjoittaja",
+    "tagHeader": "Näytetään blogit tunnisteelle: #{tag}",
+    "backToAllBlogs": "← Takaisin blogeihin",
+    "searchPlaceholder": "Hae blogikirjoituksia...",
+    "categoryTitle": "Selaa kategorioita",
+    "allPostsLabel": "Kaikki artikkelit",
+    "noPostsForFilters": "Nykyisille suodattimille ei löytynyt blogikirjoituksia.",
+    "noPostsAtAll": "Blogikirjoituksia ei ole vielä julkaistu.",
+    "tagHeaderTitleSimple": "Blogit tunnisteelle: {tag}",
+    "tagHeaderBack": "← Takaisin kaikkiin blogeihin",
+    "searchBlogsPlaceholder": "Hae blogeja...",
+    "clearFilters": "Tyhjennä",
+    "blogNotFound": "Blogia ei löytynyt",
+    "unknownAuthor": "Tuntematon",
+    "uncategorized": "Luokittelematon",
+    "noContent": "Sisältöä ei ole saatavilla.",
+    "prevPost": "←",
+    "nextPost": "→",
+    "commentsTitle": "Kommentit",
+    "readMore": "Lue lisää",
+    "paginationPrev": "Edellinen",
+    "paginationNext": "Seuraava",
+    "paginationPage": "Sivu {page} / {pageCount}"
+  },
+  
+ "Payments": {
+  "successTitle": "Maksu onnistui!",
+  "successDescription": "Kiitos ostoksestasi — tilauksesi on vahvistettu!",
+  "sessionError": "Istunnon tietojen lataaminen epäonnistui.",
+  "cancelTitle": "Maksu peruutettiin.",
+  "cancelDescription": "Jotain meni pieleen, eikä maksua voitu suorittaa. Voit yrittää uudelleen milloin tahansa.",
+  "tryAgain": "Yritä uudelleen →",
+  "supportNote": "Jos ongelma jatkuu, ota rohkeasti yhteyttä — autamme mielellämme."
 },
-"Cart": {
-  "emptyTitle": "Ostoskorisi on tyhjä",
-  "emptyDescription": "Näyttää siltä, ettet ole lisännyt vielä mitään.",
-  "browseProducts": "Selaa tuotteita",
-  "bagLabel": "Laukku",
-  "title": "Ostoskori",
-  "summary": "{count, plural, one {{count} tuote • Välisumma {amount}} other {{count} tuotetta • Välisumma {amount}}}",
-  "summaryTitle": "Tilausyhteenveto",
-  "subtotalLabel": "Välisumma",
-  "taxLabel": "Vero (24%)",
-  "totalLabel": "Yhteensä (sis. ALV)",
-  "secureCheckout": "Turvallinen maksaminen taattu",
-  "instantDelivery": "Välitön digitaalinen toimitus",
-  "proceedToCheckout": "Siirry kassalle →",
-  "checkoutError": "Jotain meni pieleen. Yritä uudelleen.",
-  "backToHome": "Takaisin etusivulle",
-  "couponLabel": "Kuponkikoodi",
-  "couponPlaceholder": "Syötä koodi",
-  "couponApply": "Käytä",
-  "couponHint": "Alennukset näkyvät tässä ennen maksua.",
-  "mobileTotalLabel": "Yhteensä",
-  "mobileCheckoutCta": "Kassalle →",
-  "orderSummaryTitle": "Tilausyhteenveto",
-  "orderIdLabel": "Tilausnumero:",
-  "totalAmountLabel": "Kokonaissumma:",
-  "lineItemsTitle": "Rivit",
-  "lineItemQuantityLabel": "Määrä:",
-  "lineItemPriceLabel": "Hinta:",
-  "removeItem": "Poista"
+"UnderConstruction": {
+  "ohNo": "Voi ei!",
+  "title": "Rakenteilla",
+  "description": "Rakennamme jotain uutta. Pysy kuulolla ja palaa pian!",
+  "backHome": "Takaisin etusivulle",
+  "orExplore": "Tai tutustu",
+  "blogsLink": "blogeihimme?"
 },
-"Blogs": {
-  "commentLoginPrompt": "Ole hyvä ja",
-  "commentLoginLink": "kirjaudu sisään",
-  "commentLoginSuffix": "jättääksesi kommentin.",
-  "commentLabel": "Kommenttisi",
-  "commentPlaceholder": "Kirjoita kommentti...",
-  "commentSending": "Lähetetään...",
-  "commentSend": "Lähetä kommentti",
-  "noComments": "Ei vielä kommentteja. Ole ensimmäinen, joka jakaa ajatuksensa!",
-  "anonymousAuthor": "Anonyymi kirjoittaja",
-  "tagHeader": "Näytetään blogit tunnisteelle: #{tag}",
-  "backToAllBlogs": "← Takaisin blogeihin",
-  "searchPlaceholder": "Hae blogikirjoituksia...",
-  "categoryTitle": "Selaa kategorioita",
-  "allPostsLabel": "Kaikki artikkelit",
-  "noPostsForFilters": "Nykyisille suodattimille ei löytynyt blogikirjoituksia.",
-  "noPostsAtAll": "Blogikirjoituksia ei ole vielä julkaistu.",
-  "tagHeaderTitleSimple": "Blogit tunnisteelle: {tag}",
-  "tagHeaderBack": "← Takaisin kaikkiin blogeihin",
-  "searchBlogsPlaceholder": "Hae blogeja...",
-  "clearFilters": "Tyhjennä"
+"Profile": {
+  "loading": "Ladataan...",
+  "notLoggedIn": "Et ole kirjautunut sisään",
+  "welcome": "Tervetuloa, {name}!",
+  "loggedInAs": "Kirjautuneena käyttäjänä",
+  "logout": "Kirjaudu ulos"
+},
+"NotFound": {
+  "title": "Sivua ei löytynyt",
+  "description": "Hups! Etsimme kaikkialta, mutta emme löytäneet kyseistä sivua.",
+  "backHome": "Takaisin etusivulle",
+  "orCheck": "Tai tutustu",
+  "blogs": "blogeihimme?"
+},
+
+  "Unsubscribe": {
+    "title": "Harmi, että lähdet!",
+    "subtitle": "Syötä sähköpostiosoitteesi alle poistuaksesi postituslistaltamme.",
+    "emailLabel": "Sähköposti",
+    "emailPlaceholder": "Syötä sähköpostiosoitteesi",
+    "submit": "Peruuta tilaus",
+    "confirmTitle": "Oletko varma?",
+    "confirmText": "Paina painiketta peruuttaaksesi tilauksen.",
+    "confirmButton": "Vahvista",
+    "cancelButton": "Peruuta",
+    "unsubscribeSuccess": "Kiitos. Tilaus peruutettu onnistuneesti!",
+    "unsubscribeFailed": "Tilauksen peruminen ei onnistunut.",
+    "genericError": "Jotain meni pieleen. Yritä uudelleen!"
+  },
+    "Products": {
+      "buyNow": "Osta nyt",
+      "viewDetails": "Näytä tiedot",
+      "addedToCart": "Tuote lisätty ostoskoriin!",
+      "viewCart": "Näytä ostoskori",
+       "noProducts": "Tuotteita ei löytynyt.",
+       "searchPlaceholder": "Hae tuotteita...",
+       "categoryTitle": "Osta kategorian mukaan",
+       "allProductsLabel": "Kaikki tuotteet",
+       "noProductsForFilters": "Nykyisillä suodattimilla ei löytynyt tuotteita."
+    }
+  
 }
 
-
-
-
-
-
-    
-  }
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  

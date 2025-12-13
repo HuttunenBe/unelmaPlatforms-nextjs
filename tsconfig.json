@@ -40,7 +40,7 @@
     "components/Categorization/BlogCategoryButtons.tsx",
     ".next\\dev/types/**/*.ts",
     ".next\\dev/types/**/*.ts"
-  ],
+, "app/show-500/page.js"  ],
   "exclude": [
     "node_modules"
   ]

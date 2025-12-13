@@ -18,9 +18,9 @@ _______
 - Products - Reviews - cart - payments
 - Sign up + Log in
 - Contact us 
-- Unsubsribe 
+- Unsubscribe 
 - Blog 
-- 404 + 500 error 
+- 404 + 500 error + global error 
 
 ## 🚀 Features
 - Header - Logo with navigation to homepage, desktop and mobile navigation, slider
@@ -49,7 +49,7 @@ _______
 - Contact form - Confirmation email 
 - Navigation with _____ 
 
-## ⚙️ Setup Instructions
+## ⚙️ Setup Instructions / Maybe skip? 
 - Git clone ____
 - npm install
 - npm run dev

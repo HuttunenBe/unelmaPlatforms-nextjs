@@ -1,7 +1,7 @@
 'use client';
-
+ 
 import { useEffect, useRef, useState } from 'react';
-
+ 
 interface PriceFilterProps {
   defaultMin?: number;
   defaultMax?: number;
@@ -9,7 +9,7 @@ interface PriceFilterProps {
   onApply: (min: number, max: number) => void;
   currencySymbol?: string;
 }
-
+ 
 export default function PriceFilter({
   defaultMin = 0,
   defaultMax,
@@ -18,37 +18,37 @@ export default function PriceFilter({
   currencySymbol = '$',
 }: PriceFilterProps) {
   const safeSliderMax = sliderMax > 0 ? sliderMax : 1;
-
+ 
   const [minPrice, setMinPrice] = useState(defaultMin ?? 0);
   const [maxPrice, setMaxPrice] = useState(
     defaultMax !== undefined ? defaultMax : safeSliderMax,
   );
-
+ 
   const trackRef = useRef<HTMLDivElement | null>(null);
   const minGap = Math.round(safeSliderMax * 0.02);
-
+ 
   useEffect(() => {
     const timer = setTimeout(() => {
       onApply(minPrice, maxPrice);
     }, 400);
-
+ 
     return () => clearTimeout(timer);
   }, [minPrice, maxPrice]);
-
+ 
   const updateTrack = () => {
     if (!trackRef.current) return;
-
+ 
     const minPercent = (minPrice / safeSliderMax) * 100;
     const maxPercent = (maxPrice / safeSliderMax) * 100;
-
+ 
     trackRef.current.style.left = `${minPercent}%`;
     trackRef.current.style.right = `${100 - maxPercent}%`;
   };
-
+ 
   useEffect(() => {
     updateTrack();
   }, [minPrice, maxPrice, safeSliderMax]);
-
+ 
   return (
     <div className="w-full flex flex-col sm:flex-row sm:items-center gap-4">
       <div className="flex-1 space-y-3">
@@ -67,7 +67,7 @@ export default function PriceFilter({
             })}
           </span>
         </div>
-
+ 
         {/* RANGE SLIDER */}
         <div className="relative h-9 w-full">
           {/* MIN RANGE */}
@@ -84,7 +84,7 @@ export default function PriceFilter({
             className="
               absolute w-full z-20 pointer-events-none bg-transparent
               appearance-none
-
+ 
               [&::-webkit-slider-thumb]:appearance-none
               [&::-webkit-slider-thumb]:w-5
               [&::-webkit-slider-thumb]:h-5
@@ -107,7 +107,7 @@ export default function PriceFilter({
               [&::-moz-range-thumb]:cursor-pointer
             "
           />
-
+ 
           {/* MAX RANGE */}
           <input
             type="range"
@@ -122,7 +122,7 @@ export default function PriceFilter({
             className="
               absolute w-full z-20 pointer-events-none bg-transparent
               appearance-none
-
+ 
               [&::-webkit-slider-thumb]:appearance-none
               [&::-webkit-slider-thumb]:w-5
               [&::-webkit-slider-thumb]:h-5
@@ -145,7 +145,7 @@ export default function PriceFilter({
               [&::-moz-range-thumb]:cursor-pointer
             "
           />
-
+ 
           {/* TRACK LINE */}
           <div className="relative w-full h-[5px] bg-[#dcdcdc] rounded-full">
             <div
