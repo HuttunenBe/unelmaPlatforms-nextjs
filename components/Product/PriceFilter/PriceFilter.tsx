@@ -56,11 +56,15 @@ export default function PriceFilter({
         <div className="flex justify-between text-xs sm:text-sm text-gray-500">
           <span>
             {currencySymbol}
-            {minPrice.toLocaleString()}
+            {(minPrice / 1000).toLocaleString(undefined, {
+              maximumFractionDigits: 2,
+            })}
           </span>
           <span>
             {currencySymbol}
-            {maxPrice.toLocaleString()}
+            {(maxPrice / 1000).toLocaleString(undefined, {
+              maximumFractionDigits: 2,
+            })}
           </span>
         </div>
 

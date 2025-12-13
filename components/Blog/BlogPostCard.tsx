@@ -3,18 +3,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Blog } from '@/types/blog.types';
-import { CalendarIcon, UserIcon, TagIcon } from '@heroicons/react/24/outline';
+import { UserIcon, TagIcon } from '@heroicons/react/24/outline';
 import { useTranslations } from 'next-intl';
 
 export default function BlogPostCard({
   post,
-  strapiUrl,
 }: {
   post: Blog;
   strapiUrl: string;
 }) {
   const imageUrl = post.image?.url
-    ? `${strapiUrl}${post.image.url}`
+    ? `${post.image.url}`
     : '/blog_placeholder.jpg';
 
   const t = useTranslations('BlogPostCard');

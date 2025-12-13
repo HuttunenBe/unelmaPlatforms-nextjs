@@ -17,7 +17,7 @@ export async function getBlogCategories() {
 
 export async function getBlogPosts(
   page = 1,
-  pageSize = 0,
+  pageSize = 6,
   search?: string,
   category?: string,
   tag?: string,
