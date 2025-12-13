@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'renowned-ducks-862d968eaa.media.strapiapp.com',
+      },
+      {
+        protocol: 'https',
         hostname: 'api.dicebear.com',
       },
     ],
