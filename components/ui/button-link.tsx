@@ -18,7 +18,7 @@ export function ButtonLink({
   ...props
 }: ButtonLinkProps) {
   const variants = {
-    default: 'bg-primary text-white hover:bg-[#265f7c]',
+    default: 'bg-primary text-white hover:bg-primary',
     secondary: 'bg-gray-200 text-gray-700 hover:bg-gray-300',
     outline: 'border border-gray-300 text-gray-700 hover:bg-gray-100',
     clean: '',

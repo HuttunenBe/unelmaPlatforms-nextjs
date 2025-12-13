@@ -1,21 +1,21 @@
-import type { NextConfig } from "next";
-import createNextIntlPlugin from "next-intl/plugin";
+import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
 
 const nextConfig: NextConfig = {
-  // reactStrictMode: false, 
+  // reactStrictMode: false,
   /* config options here */
 
   // Allow images from localhost
   images: {
     remotePatterns: [
       {
-        protocol: "http",
-        hostname: "localhost"
+        protocol: 'https',
+        hostname: 'renowned-ducks-862d968eaa.strapiapp.com',
       },
       {
-        protocol: "https",
-        hostname: "api.dicebear.com"
-      }
+        protocol: 'https',
+        hostname: 'api.dicebear.com',
+      },
     ],
   },
 };

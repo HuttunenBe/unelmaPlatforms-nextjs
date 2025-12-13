@@ -20,7 +20,7 @@ interface ProductCardProps {
   strapiUrl: string;
 }
 
-export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
+export default function ProductCard({ product }: ProductCardProps) {
   const dispatch = useDispatch<AppDispatch>();
 
   const locale = useLocale();
@@ -28,7 +28,7 @@ export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
   const tAlerts = useTranslations('Alerts');
 
   const imageUrl = product.image?.url
-    ? `${strapiUrl}${product.image.url}`
+    ? `${product.image.url}`
     : '/product_placeholder.png';
 
   const ratingValue = product.rating ?? 0;
@@ -40,7 +40,7 @@ export default function ProductCard({ product, strapiUrl }: ProductCardProps) {
   const handleAddToCart = () => {
     try {
       const cartImageUrl = product.image?.url
-        ? `${strapiUrl}${product.image.url}`
+        ? `${product.image.url}`
         : '/product_placeholder.png';
 
       dispatch(

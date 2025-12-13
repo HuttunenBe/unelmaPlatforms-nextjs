@@ -50,7 +50,7 @@ export default async function BlogPostPage({
       {blog.image?.url && (
         <div className="mb-6 overflow-hidden shadow-sm">
           <Image
-            src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${blog.image.url}`}
+            src={`${blog.image.url}`}
             alt={blog.image.alternativeText || blog.title}
             width={1200}
             height={700}
