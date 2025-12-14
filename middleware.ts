@@ -1,4 +1,13 @@
-import createMiddleware from 'next-intl/middleware';
+import type { NextRequest } from 'next/server';
+import { NextResponse } from 'next/server';
+
+export function middleware(req: NextRequest) {
+  return NextResponse.next();
+} // Does nothing but site failes without this 
+ 
+
+
+/*import createMiddleware from 'next-intl/middleware';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { LOCALES, DEFAULT_LOCALE } from './i18n/locales';
@@ -33,3 +42,4 @@ export const config = {
     '/api/:path*',
   ],
 };
+*/
