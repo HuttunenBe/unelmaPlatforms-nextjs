@@ -7,7 +7,6 @@ const intlMiddleware = createMiddleware({
   defaultLocale: DEFAULT_LOCALE,
   localePrefix: 'always',
 });
-
 export function middleware(req: NextRequest) {
   if (req.nextUrl.pathname.startsWith('/api')) return NextResponse.next();
 
@@ -15,7 +14,10 @@ export function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|.*\\..*).*)'],
+  matcher: [
+    //'/((?!_next|.*\\..*).*)',
+    '/((?!_next|.*\\..*).*)',
+  ],
 };
 
 /*import createMiddleware from 'next-intl/middleware';
