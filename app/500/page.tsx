@@ -1,7 +1,9 @@
 'use client';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function ServerError() {
+  const router = useRouter();
   return (
     <div className="flex items-center justify-center p-40 bg-[#0A1A27]">
       <div className="max-w-xl text-center">
@@ -15,10 +17,16 @@ export default function ServerError() {
           Oops! Something went wrong on our side. Please try again.
         </p>
 
-        <div className="mb-6">
+        <div className="mb-6 flex gap-4 justify-center">
+          <button
+            onClick={() => window.location.reload()}
+            className="px-10 py-4 bg-blue-600 font-semibold rounded-2xl text-gray-200"
+          >
+            Refresh Page
+          </button>
           <Link
             href="/"
-            className="px-10 py-4 bg-blue-600 font-semibold rounded-2xl text-gray-200"
+            className="px-10 py-4 bg-gray-600 font-semibold rounded-2xl text-gray-200"
           >
             Back to Home
           </Link>
