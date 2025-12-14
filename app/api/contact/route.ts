@@ -1,26 +1,15 @@
 import { ContactFormValues, ResponseMessage } from '@/types/contact.types';
 import { validateContact } from '@/lib/contactValidation';
-//import ratelimit from '@/lib/security/rateLimit';
-import { verifyCaptcha } from '@/lib/security/verifyCaptcha';
+import { verifyCaptcha } from '@/lib/formSafety/verifyCaptcha';
 // import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
-//import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
 import sanitizeHtml from 'sanitize-html';
+import { formSafety } from '@/lib/formSafety/formSafetyWrapper';
 
-const routeHandler = async (req: Request) => {
+async function contactHandler(
+  body: ContactFormValues & { captchaToken?: string },
+) {
   try {
-    const body: ContactFormValues & {
-      unelma?: string;
-      timeStamp?: string;
-      captchaToken?: string;
-    } = await req.json();
-
-    if (body.unelma) return new Response(null, { status: 204 });
-
-    /*if (!checkHoneypotTimestamp(body.timeStamp)) {
-      return new Response(null, { status: 204 });
-    }*/
     const captchaResult = await verifyCaptcha(body.captchaToken);
-
     if (!captchaResult.success) {
       return new Response(JSON.stringify({ error: captchaResult.error }), {
         status: 400,
@@ -97,9 +86,9 @@ const routeHandler = async (req: Request) => {
       },
     );
   }
-};
+}
 
-export const POST = routeHandler;
+export const POST = formSafety(contactHandler);
 
 /*export const POST: (req: Request) => Promise<Response> = ratelimit(
   10,

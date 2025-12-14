@@ -29,11 +29,6 @@ export default function NewsletterForm() {
 
     setError(null);
 
-    /*const formEntries = Object.fromEntries(
-      new FormData(e.currentTarget).entries(),
-    );
-    if ((formEntries['unelma'] || '').toString().trim()) return;
-*/
     const cleanedNewsletterValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
@@ -41,9 +36,6 @@ export default function NewsletterForm() {
       unelma: '',
       timeStamp: Date.now().toString(),
       //timeStamp: formEntries['timeStamp']?.toString() || '',
-      /*preferences: (formValues.preferences ?? []).length
-        ? formValues.preferences
-        : ['All'],*/
     };
 
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
@@ -53,52 +45,7 @@ export default function NewsletterForm() {
       return;
     }
 
-    /*  const { value: selected } = await Swal.fire({
-      title: 'Choose your newsletter topics',
-      html: `
-    <div class="flex flex-col gap-4 text-left text-gray-800">
-      <label class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 cursor-pointer">
-        <input type="checkbox" value="All" class="sw-pref" /> 
-        <span> All Unelma News</span>
-      </label>
-      <label class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 cursor-pointer">
-        <input type="checkbox" value="AI" class="sw-pref" /> 
-        <span>Artificial Intelligence</span>
-      </label>
-      <label class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 cursor-pointer">
-        <input type="checkbox" value="Web dev" class="sw-pref" /> 
-        <span> Web Development</span>
-      </label>
-      <label class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 cursor-pointer">
-        <input type="checkbox" value="Careers" class="sw-pref" /> 
-        <span>Career Opportunities</span>
-      </label>
-      <label class="flex items-center gap-2 p-2 rounded hover:bg-gray-100 cursor-pointer">
-        <input type="checkbox" value="Blogs" class="sw-pref" /> 
-        <span> Blogs & Insights</span>
-      </label>
-    </div>
-  `,
-      showCancelButton: true,
-      confirmButtonText: 'Save Preferences',
-      focusConfirm: false,
-      width: '400px',
-      customClass: {
-        popup: 'rounded-xl shadow-xl',
-      },
-      preConfirm: () => {
-        return Array.from(
-          Swal.getPopup()?.querySelectorAll<HTMLInputElement>(
-            '.sw-pref:checked',
-          ) || [],
-        ).map(checkbox => checkbox.value);
-      },
-    });
-
-    if (!selected) return;
-
-    cleanedNewsletterValues.preferences = selected;*/
-
+    
     setLoading(true);
 
     try {
