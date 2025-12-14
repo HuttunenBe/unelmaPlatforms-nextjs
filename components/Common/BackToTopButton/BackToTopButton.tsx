@@ -17,18 +17,15 @@ export default function BackToTopButton() {
       onClick={scrollToTop}
       aria-label="Scroll back to top"
       className="
-        fixed
-        bottom-20 right-6
-        p-3               
-        rounded-full
-        bg-primary
-        text-white
-        shadow-lg
-        hover:bg-[#1d6184]  
-        hover:scale-110  
-        transition
-        z-50
-      "
+  p-3
+  rounded-full
+  bg-primary
+  text-white
+  shadow-lg
+  hover:bg-[#1d6184]
+  hover:scale-110
+  transition
+"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

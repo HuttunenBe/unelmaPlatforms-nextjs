@@ -1,31 +1,31 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from 'react';
 import {
   ChatBubbleOvalLeftIcon,
   XMarkIcon,
   ArrowPathIcon,
-} from "@heroicons/react/24/solid";
+} from '@heroicons/react/24/solid';
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false);
   const [chatLog, setChatLog] = useState<{ user: string; bot: string }[]>([]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState('');
   const [isTyping, setIsTyping] = useState(false);
-  const [currentTyping, setCurrentTyping] = useState("");
+  const [currentTyping, setCurrentTyping] = useState('');
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const SUGGESTIONS = [
-    "Where can I download UnelmaBrowser and Unelma Code Translator?",
-    "How do I get started with UnelmaMail?",
-    "What services does Unelma offer?",
-    "How do I migrate to Unelma Platforms?",
+    'Where can I download UnelmaBrowser and Unelma Code Translator?',
+    'How do I get started with UnelmaMail?',
+    'What services does Unelma offer?',
+    'How do I migrate to Unelma Platforms?',
   ];
 
   useEffect(() => {
     if (!isTyping) return;
 
-    const botMsg = chatLog[chatLog.length - 1]?.bot || "";
+    const botMsg = chatLog[chatLog.length - 1]?.bot || '';
     let i = 0;
 
     const interval = setInterval(() => {
@@ -51,29 +51,29 @@ export default function Chatbot() {
     const userMessage = message || input;
     if (!userMessage.trim()) return;
 
-    setChatLog((prev) => [...prev, { user: userMessage, bot: "..." }]);
-    setInput("");
+    setChatLog(prev => [...prev, { user: userMessage, bot: '...' }]);
+    setInput('');
     setIsTyping(false);
 
     try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ question: userMessage }),
       });
 
-      console.log("RES IS", res)
+      console.log('RES IS', res);
 
       const data = await res.json();
       const answer = data.answer || "I'm not sure about this yet.";
 
-      setChatLog((prev) =>
+      setChatLog(prev =>
         prev.map((msg, i) =>
-          i === prev.length - 1 ? { ...msg, bot: answer } : msg
-        )
+          i === prev.length - 1 ? { ...msg, bot: answer } : msg,
+        ),
       );
 
-      setCurrentTyping("");
+      setCurrentTyping('');
       setIsTyping(true);
     } catch (err) {
       console.error(err);
@@ -82,35 +82,31 @@ export default function Chatbot() {
 
   const resetChat = () => {
     setChatLog([]);
-    setCurrentTyping("");
+    setCurrentTyping('');
     setIsTyping(false);
   };
 
   return (
-    <>
+    <div className="relative">
       <button
         onClick={() => setOpen(!open)}
         className="
-           fixed
-        bottom-2 right-6
-        p-3               
+        p-3
         rounded-full
         bg-primary
         text-white
         shadow-lg
-        hover:bg-[#1d6184]  
-        hover:scale-110  
+        hover:bg-[#1d6184]
+        hover:scale-110
         transition
-        z-50
         cursor-pointer
-        "
+      "
       >
         <ChatBubbleOvalLeftIcon className="w-6 h-6 drop-shadow" />
       </button>
 
       {open && (
-        <div className="fixed bottom-24 right-4 w-96 rounded-2xl p-5 shadow-2xl bg-white/90 backdrop-blur-xl border border-black/10 animate-fadeIn">
-
+        <div className="absolute z-50 bottom-16 right-0 w-96 rounded-2xl p-5 shadow-2xl bg-white/90 backdrop-blur-xl border border-black/10 animate-fadeIn">
           <div className="flex justify-between items-center mb-3">
             <h3 className="font-semibold text-xl text-gray-900">
               Unelma Platforms Assistant
@@ -145,8 +141,8 @@ export default function Chatbot() {
               </div>
 
               <p className="mt-3 text-[10px] text-gray-500">
-                AI-generated answers may contain inaccuracies. Please verify when
-                needed.
+                AI-generated answers may contain inaccuracies. Please verify
+                when needed.
               </p>
             </div>
           )}
@@ -164,7 +160,7 @@ export default function Chatbot() {
                     <strong>You:</strong> {msg.user}
                   </div>
 
-                  {isLast && msg.bot === "..." && (
+                  {isLast && msg.bot === '...' && (
                     <div className="text-sm text-gray-500 bg-gray-50 p-3 rounded-lg border shadow-sm animate-pulse">
                       <strong>Assistant:</strong> Thinking…
                     </div>
@@ -177,7 +173,7 @@ export default function Chatbot() {
                     </div>
                   )}
 
-                  {msg.bot !== "..." && (!isTyping || !isLast) && (
+                  {msg.bot !== '...' && (!isTyping || !isLast) && (
                     <div className="text-sm text-gray-800 bg-gray-50 p-3 rounded-lg border shadow-sm">
                       <strong>Assistant:</strong> {msg.bot}
                     </div>
@@ -191,10 +187,10 @@ export default function Chatbot() {
             <input
               type="text"
               value={input}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={e => setInput(e.target.value)}
               className="flex-1 border rounded-xl px-3 py-2 text-sm bg-white shadow-inner"
               placeholder="Type your question..."
-              onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+              onKeyDown={e => e.key === 'Enter' && sendMessage()}
             />
             <button
               onClick={() => sendMessage()}
@@ -214,6 +210,6 @@ export default function Chatbot() {
           </button>
         </div>
       )}
-    </>
+    </div>
   );
 }
