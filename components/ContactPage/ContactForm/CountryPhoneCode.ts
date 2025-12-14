@@ -2,7 +2,6 @@ import { CountryNumbers } from "@/types/contact.types";
 export const CountryPhoneCode: CountryNumbers[] = [
   
   { countryCode: "AF", countryName: "Afghanistan", phoneCode: "+93" },
-  { countryCode: "AX", countryName: "Åland Islands", phoneCode: "+358" },
   { countryCode: "AL", countryName: "Albania", phoneCode: "+355" },
   { countryCode: "DZ", countryName: "Algeria", phoneCode: "+213" },
   { countryCode: "AS", countryName: "American Samoa", phoneCode: "+1-684" },

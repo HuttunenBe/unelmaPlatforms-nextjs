@@ -15,11 +15,12 @@ import { useTranslations } from 'next-intl';
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);
   const [phoneCode, setPhoneCode] = useState('+358');
-  const [error, setError] = useState<ErrorMessage>(null);
+  const [error, setError] = useState<Partial<ContactFormValues>>({});
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const t = useTranslations('ContactForm');
+
   const handleCodeChange = (code: string) => {
     setPhoneCode(code);
   };
@@ -35,12 +36,15 @@ export default function ContactForm() {
     e.preventDefault();
     if (loading) return;
 
-    setError(null);
+    setError({});
 
-    const captchaToken = recaptchaRef.current?.getValue();
-    if (!captchaToken) {
-      setError('Please complete the CAPTCHA');
-      return;
+    if (
+      formValues.name &&
+      formValues.email &&
+      formValues.message &&
+      !captchaToken
+    ) {
+      setError({ captchaToken: 'Please complete the CAPTCHA' });
     }
 
     const cleanedContactValues = {
@@ -50,7 +54,7 @@ export default function ContactForm() {
         ? phoneCode + formValues.phone.trim().replace(/\D/g, '')
         : null,
       message: (formValues.message || '').trim(),
-      captchaToken: captchaToken,
+
       unelma: '',
       timeStamp: Date.now().toString(),
       //timeStamp: formEntries['timeStamp']?.toString() || '',
@@ -59,10 +63,8 @@ export default function ContactForm() {
     const errorMessage = validateContact(cleanedContactValues);
     if (errorMessage) {
       setError(errorMessage);
-      showErrorMessage(errorMessage);
       return;
     }
-
     setLoading(true);
 
     try {
@@ -85,9 +87,10 @@ export default function ContactForm() {
       await new Promise(resolve => setTimeout(resolve, 700));
 
       showSuccessMessage(data.message || 'Message sent succesfully!');
-      setError(null); //is this needed?
+
       setFormValues({ name: '', email: '', phone: '', message: '' });
       recaptchaRef.current?.reset();
+      setCaptchaToken(null);
     } catch {
       showErrorMessage('Something went wrong. Try again!');
     } finally {
@@ -118,8 +121,6 @@ export default function ContactForm() {
               tabIndex={-1}
               autoComplete="off"
             />
-    
-
             <label htmlFor="contactName" className="text-gray-900">
               {t('labelName')}
             </label>
@@ -143,8 +144,9 @@ export default function ContactForm() {
                 focus:ring-2 focus:ring-primary focus:border-primary
                 transition
               "
-            />
-
+              required
+            />{' '}
+            {error && <p className="text-red-300 text-sm">{error.name}</p>}
             <label htmlFor="contactEmail" className="text-gray-800 font-medium">
               {t('labelEmail')}
             </label>
@@ -154,6 +156,7 @@ export default function ContactForm() {
               placeholder={t('placeholderEmail')}
               id="contactEmail"
               value={formValues.email}
+              required
               // autoComplete="off" ??
 
               onChange={e =>
@@ -164,12 +167,11 @@ export default function ContactForm() {
               }
               className="border border-gray-300 p-3 text-gray-700 rounded-md"
             />
-
+            {error && <p className="text-red-300 text-sm">{error.email}</p>}
             <label htmlFor="contactPhone" className="text-gray-900">
               {t('labelPhone')}{' '}
               <span className="text-gray-400 text-sm">{t('optional')}</span>
             </label>
-
             <div className="flex gap-2 w-full">
               <div className="w-1/3 sm:w-1/2">
                 <CountryCodeDropdown onCodeChange={handleCodeChange} />
@@ -188,9 +190,9 @@ export default function ContactForm() {
                 }
                 id="contactPhone"
                 className="w-full border border-gray-300 p-3 text-gray-700 rounded-md"
-              />
+              />{' '}
+              {error && <p className="text-red-300 text-sm">{error.phone}</p>}
             </div>
-
             <label htmlFor="contactMessage" className="text-gray-900">
               {t('labelMessage')}
             </label>
@@ -206,18 +208,23 @@ export default function ContactForm() {
               }
               id="contactMessage"
               className="border border-gray-300 p-3 text-gray-700 rounded-md"
-            />
-
-            {formValues.message ? (
-              <div className="w-full flex justify-center mt-4">
+              required
+            />{' '}
+            {error && <p className="text-red-300 text-sm">{error.message}</p>}
+            {formValues.name && formValues.email && formValues.message && (
+              <div className="w-full flex flex-col items-center mt-4">
                 <ReCAPTCHA
                   sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}
                   ref={recaptchaRef}
                   onChange={token => setCaptchaToken(token)}
                 />
+                {error.captchaToken && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {error.captchaToken}
+                  </p>
+                )}
               </div>
-            ) : null}
-
+            )}
             <button
               type="submit"
               disabled={loading}
@@ -230,7 +237,6 @@ export default function ContactForm() {
               )}
             </button>
           </fieldset>
-          {error && <p className="text-red-300 text-sm">{error}</p>}
         </form>
       </div>
     </section>

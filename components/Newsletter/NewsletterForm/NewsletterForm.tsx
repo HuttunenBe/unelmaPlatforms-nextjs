@@ -8,13 +8,13 @@ import {
 import { NewsletterFormValues } from '@/types/contact.types';
 import { validateNewsletter } from '@/lib/newsletterValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
-import { ErrorMessage } from '@/types/contact.types';
+//import { ErrorMessage } from '@/types/contact.types';
 // import Swal from 'sweetalert2';
 import { useTranslations } from 'next-intl';
 
 export default function NewsletterForm() {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<ErrorMessage>(null);
+  const [error, setError] = useState<Partial<NewsletterFormValues>>({});
 
   const [formValues, setFormValues] = useState<NewsletterFormValues>({
     name: '',
@@ -23,11 +23,12 @@ export default function NewsletterForm() {
   });
 
   const t = useTranslations('Newsletter');
+
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (loading) return;
 
-    setError(null);
+    setError({});
 
     const cleanedNewsletterValues = {
       name: (formValues.name || '').trim(),
@@ -35,17 +36,13 @@ export default function NewsletterForm() {
       source: (formValues.source || '').trim() || null,
       unelma: '',
       timeStamp: Date.now().toString(),
-      //timeStamp: formEntries['timeStamp']?.toString() || '',
     };
 
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
     if (errorMessage) {
       setError(errorMessage);
-      showErrorMessage(errorMessage);
       return;
     }
-
-    
     setLoading(true);
 
     try {
@@ -68,10 +65,8 @@ export default function NewsletterForm() {
 
       showSuccessMessage(data.message || 'Subscribed successfully!');
 
-      //setError(null); //is this needed?
       setFormValues({ email: '', name: '', source: '' });
     } catch {
-      //setError('sSomething went wrong. Try again!');
       showErrorMessage('Something went wrong. Try again!');
     } finally {
       setLoading(false);
@@ -91,8 +86,6 @@ export default function NewsletterForm() {
             <h2 className="text-3xl font-bold text-white mb-6">
               {t('introHeading')}
             </h2>
-
-            {error && <p className="text-red-300 text-sm">{error}</p>}
 
             <form
               onSubmit={onSubmit}
@@ -143,6 +136,8 @@ export default function NewsletterForm() {
                   className="w-full p-3 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                 />
 
+                {error && <p className="text-red-300 text-sm">{error.name}</p>}
+
                 <label htmlFor="newsletterEmail" className="text-white text-sm">
                   {t('labelEmail')}
                 </label>
@@ -163,7 +158,7 @@ export default function NewsletterForm() {
                   required
                 />
 
-                {error && <p className="text-red-300 text-sm">{error}</p>}
+                {error && <p className="text-red-300 text-sm">{error.email}</p>}
 
                 <label
                   htmlFor="newsletterSource"
@@ -194,6 +189,10 @@ export default function NewsletterForm() {
                   <option value="friendfamily">{t('sourceFriend')}</option>
                   <option value="other">{t('sourceOther')}</option>
                 </select>
+
+                {error && (
+                  <p className="text-red-300 text-sm">{error.source}</p>
+                )}
 
                 <div className="flex flex-col items-center mt-4">
                   <button

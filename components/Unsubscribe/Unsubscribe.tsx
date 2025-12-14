@@ -39,7 +39,7 @@ export default function Unsubscribe() {
     const errorMessage = validateUnSubscribe(cleanedEmail);
     if (errorMessage) {
       setError(errorMessage);
-      showErrorMessage(tAlerts('errorTitle'), errorMessage);
+      //showErrorMessage(tAlerts('errorTitle'), errorMessage);
       return;
     }
 
@@ -70,14 +70,14 @@ export default function Unsubscribe() {
       if (!response.ok) {
         showErrorMessage(
           tAlerts('errorTitle'),
-          data.error || t('unsubscribeFailed')
+          data.error || t('unsubscribeFailed'),
         );
         return;
       }
 
       showSuccessMessage(
         tAlerts('successTitle'),
-        data.message || t('unsubscribeSuccess')
+        data.message || t('unsubscribeSuccess'),
       );
 
       setError(null);
@@ -97,9 +97,7 @@ export default function Unsubscribe() {
           {t('title')}
         </h2>
 
-        <p className="text-center text-gray-600">
-          {t('subtitle')}
-        </p>
+        <p className="text-center text-gray-600">{t('subtitle')}</p>
 
         <form
           onSubmit={onSubmit}
@@ -133,6 +131,7 @@ export default function Unsubscribe() {
                 setFormValues({ ...formValues, email: e.target.value })
               }
               className="border border-gray-300 p-3 text-gray-700 rounded-md"
+              required
             />
 
             <button
