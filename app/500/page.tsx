@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 export default function ServerError() {
-  const router = useRouter();
+  const router = useRouter(); 
   return (
     <div className="flex items-center justify-center min-h-screen bg-[#0A1A27]">
       <div className="max-w-xl text-center">
