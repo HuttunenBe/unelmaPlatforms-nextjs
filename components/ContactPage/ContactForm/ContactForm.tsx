@@ -54,6 +54,7 @@ export default function ContactForm() {
         ? phoneCode + formValues.phone.trim().replace(/\D/g, '')
         : null,
       message: (formValues.message || '').trim(),
+      captchaToken: captchaToken,
 
       unelma: '',
       timeStamp: Date.now().toString(),
@@ -230,11 +231,7 @@ export default function ContactForm() {
               disabled={loading}
               className="rounded-md bg-primary hover:bg-[#1d6184] text-white p-4 font-bold cursor-pointer"
             >
-              {loading ? (
-                <LoadingSpinner size="small" color="#FF00FF" />
-              ) : (
-                t('submit')
-              )}
+              {loading ? <LoadingSpinner size="medium" color="white"/> : t('submit')}
             </button>
           </fieldset>
         </form>
