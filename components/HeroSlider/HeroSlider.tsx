@@ -49,21 +49,21 @@ export default function HeroSlider() {
       <div className="relative w-full max-w-5xl">
         {/* MOBILE CARD */}
         <div className="block md:hidden">
-          <div className="relative w-full max-w-[260px] mx-auto">
+          <div className="relative w-full max-w-[210px] mx-auto">
             {/* CARD */}
             <div
               className="
         bg-primary-shade-70 text-white rounded-4xl
         flex flex-col items-center
         w-full
-        pt-16 pb-10 px-0
+        pt-12 pb-8 px-0
       "
             >
               {/* IMAGE */}
               <div
                 className="
           overflow-hidden rounded-4xl shadow-xl
-          w-[320px] h-80 -mt-6
+          w-[240px] h-60 -mt-6
         "
               >
                 <Image
@@ -76,27 +76,27 @@ export default function HeroSlider() {
               </div>
 
               {/* TEXT */}
-              <div className="mt-6 px-6 text-center flex flex-col justify-between h-[220px]">
-                <p className="text-sm leading-relaxed">{quote}</p>
-                <div className="mt-4">
-                  <p className="font-semibold">{name}</p>
-                  <p className="text-xs opacity-80">
+              <div className="mt-5 px-4 text-center flex flex-col justify-between h-[180px]">
+                <p className="text-xs leading-relaxed">{quote}</p>
+                <div className="mt-3">
+                  <p className="font-semibold text-sm">{name}</p>
+                  <p className="text-[11px] opacity-80">
                     {role} at {company}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Left arrow */}
+            {/* LEFT ARROW */}
             <button
               onClick={goToPrev}
               aria-label={t('ariaPrev')}
               className="
         absolute
         top-1/2
-        -left-26
+        -left-15
         -translate-y-1/2
-        w-12 h-12 border border-white
+        w-9 h-9 border border-white
         rounded-full bg-primary
         flex items-center justify-center
         hover:bg-primary-shade-70 transition
@@ -108,22 +108,22 @@ export default function HeroSlider() {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
-                className="w-5 h-5 text-white"
+                className="w-4 h-4 text-white"
               >
                 <path d="M15 18l-6-6 6-6" />
               </svg>
             </button>
 
-            {/* Right arrow */}
+            {/* RIGHT ARROW */}
             <button
               onClick={goToNext}
               aria-label={t('ariaNext')}
               className="
         absolute
         top-1/2
-        -right-26
+        -right-15
         -translate-y-1/2
-        w-12 h-12 border border-white
+        w-9 h-9 border border-white
         rounded-full bg-primary shadow-xl
         flex items-center justify-center
         hover:bg-primary-shade-70 transition cursor-pointer
@@ -135,7 +135,7 @@ export default function HeroSlider() {
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
-                className="w-5 h-5 text-white"
+                className="w-4 h-4 text-white"
               >
                 <path d="M9 6l6 6-6 6" />
               </svg>
@@ -187,7 +187,7 @@ export default function HeroSlider() {
               </div>
             </div>
 
-            {/* Left arrow */}
+            {/* LEFT ARROW */}
             <button
               onClick={goToPrev}
               aria-label={t('ariaPrev')}
@@ -213,7 +213,7 @@ export default function HeroSlider() {
               </svg>
             </button>
 
-            {/* Right arrow */}
+            {/* RIGHT ARROW */}
             <button
               onClick={goToNext}
               aria-label={t('ariaNext')}
@@ -242,7 +242,7 @@ export default function HeroSlider() {
         </div>
       </div>
 
-      {/* Indicators */}
+      {/* INDICATORS */}
       <div className="flex items-center gap-3 mt-6">
         {testimonials.map((_, index) => (
           <button
@@ -258,7 +258,7 @@ export default function HeroSlider() {
         ))}
       </div>
 
-      {/* Bottom quote */}
+      {/* BOTTOM QUOTE */}
       <p className="mt-10 text-lg md:text-xl text-gray-800 text-center max-w-3xl">
         “{highlight}”
       </p>

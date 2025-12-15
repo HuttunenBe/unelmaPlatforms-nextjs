@@ -5,14 +5,16 @@ import {
   showSuccessMessage,
   showErrorMessage,
 } from '../../Common/SweetAlert/SweetAlert';
-import { NewsletterFormValues, ErrorMessage } from '@/types/contact.types';
+import { NewsletterFormValues } from '@/types/contact.types';
 import { validateNewsletter } from '@/lib/newsletterValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
+//import { ErrorMessage } from '@/types/contact.types';
+// import Swal from 'sweetalert2';
 import { useTranslations } from 'next-intl';
 
 export default function NewsletterForm() {
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<ErrorMessage>(null);
+  const [error, setError] = useState<Partial<NewsletterFormValues>>({});
 
   const [formValues, setFormValues] = useState<NewsletterFormValues>({
     name: '',
@@ -26,28 +28,21 @@ export default function NewsletterForm() {
     e.preventDefault();
     if (loading) return;
 
-    setError(null);
-
-    // Honeypot (still works because the field exists in the form)
-    const formEntries = Object.fromEntries(
-      new FormData(e.currentTarget).entries(),
-    );
-    if ((formEntries['unelma'] || '').toString().trim()) return;
+    setError({});
 
     const cleanedNewsletterValues = {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
       source: (formValues.source || '').trim() || null,
       unelma: '',
+      timeStamp: Date.now().toString(),
     };
 
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
     if (errorMessage) {
       setError(errorMessage);
-      showErrorMessage(errorMessage);
       return;
     }
-
     setLoading(true);
 
     try {
@@ -92,8 +87,6 @@ export default function NewsletterForm() {
               {t('introHeading')}
             </h2>
 
-            {error && <p className="text-red-300 text-sm">{error}</p>}
-
             <form
               onSubmit={onSubmit}
               aria-busy={loading}
@@ -110,7 +103,6 @@ export default function NewsletterForm() {
                   autoComplete="off"
                 />
 
-                {/* If you ever want timestamp back, do this: */}
                 {/* 
                 <input
                   type="hidden"
@@ -134,6 +126,7 @@ export default function NewsletterForm() {
                   id="newsletterName"
                   placeholder={t('placeholderName')}
                   value={formValues.name}
+                  // autoComplete="off" do we want this?
                   onChange={e =>
                     setFormValues({
                       ...formValues,
@@ -142,6 +135,8 @@ export default function NewsletterForm() {
                   }
                   className="w-full p-3 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                 />
+
+                {error && <p className="text-red-300 text-sm">{error.name}</p>}
 
                 <label htmlFor="newsletterEmail" className="text-white text-sm">
                   {t('labelEmail')}
@@ -152,6 +147,7 @@ export default function NewsletterForm() {
                   id="newsletterEmail"
                   placeholder={t('placeholderEmail')}
                   value={formValues.email}
+                  // autoComplete="off" ??
                   onChange={e =>
                     setFormValues({
                       ...formValues,
@@ -162,7 +158,7 @@ export default function NewsletterForm() {
                   required
                 />
 
-                {error && <p className="text-red-300 text-sm">{error}</p>}
+                {error && <p className="text-red-300 text-sm">{error.email}</p>}
 
                 <label
                   htmlFor="newsletterSource"
@@ -194,6 +190,10 @@ export default function NewsletterForm() {
                   <option value="other">{t('sourceOther')}</option>
                 </select>
 
+                {error && (
+                  <p className="text-red-300 text-sm">{error.source}</p>
+                )}
+
                 <div className="flex flex-col items-center mt-4">
                   <button
                     type="submit"
@@ -201,7 +201,7 @@ export default function NewsletterForm() {
                     className="py-2 px-5 mt-2 mb-4 bg-primary hover:bg-[#265f7c] text-white font-bold rounded-md text-sm cursor-pointer"
                   >
                     {loading ? (
-                      <LoadingSpinner size="small" color="#ab1ff1ff" />
+                      <LoadingSpinner size="small" />
                     ) : (
                       t('submit')
                     )}

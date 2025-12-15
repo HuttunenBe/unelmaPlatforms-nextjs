@@ -67,7 +67,7 @@ export default function BlogSearchAndList({
   const hasFilters = !!searchQuery || !!selectedCategory || !!selectedTag;
 
   return (
-    <div className="max-w-[1800px] mx-auto px-6 py-8 sm:py-12">
+    <div className="max-w-450 mx-auto px-6 py-8 sm:py-12">
       {selectedTag && (
         <BlogTagHeader selectedTag={selectedTag} onBackToAll={handleClear} />
       )}
@@ -88,14 +88,15 @@ export default function BlogSearchAndList({
 
         {!selectedTag && (
           <div className="flex justify-center">
-            <CategoryButtons
-              title="Browse by Category"
-              categories={categories}
-              selectedCategory={selectedCategory}
-              onSelect={handleCategorySelect}
-              allLabel="All"
-              showTitle={false}
-            />
+           <CategoryButtons
+  title={t('categoryTitle')}
+  categories={categories}
+  selectedCategory={selectedCategory}
+  onSelect={handleCategorySelect}
+  allLabel={t('allPostsLabel')}
+  showTitle={false}
+/>
+
           </div>
         )}
       </div>

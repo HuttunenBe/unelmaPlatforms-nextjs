@@ -3,21 +3,23 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Blog } from '@/types/blog.types';
-import { CalendarIcon, UserIcon, TagIcon } from '@heroicons/react/24/outline';
-import { useTranslations } from 'next-intl';
+import { UserIcon, TagIcon } from '@heroicons/react/24/outline';
+import { useTranslations, useLocale } from 'next-intl';
 
 export default function BlogPostCard({
   post,
-  strapiUrl,
 }: {
   post: Blog;
   strapiUrl: string;
 }) {
   const imageUrl = post.image?.url
-    ? `${strapiUrl}${post.image.url}`
+    ? `${post.image.url}`
     : '/blog_placeholder.jpg';
 
-  const t = useTranslations('BlogPostCard');
+  const t = useTranslations('Blogs');
+  const locale = useLocale();
+
+  const postHref = `/${locale}/blog/${post.slug}`;
 
   return (
     <div
@@ -28,7 +30,7 @@ export default function BlogPostCard({
       "
     >
       {post.image?.url && (
-        <Link href={`/blog/${post.slug}`}>
+        <Link href={postHref}>
           <div className="overflow-hidden">
             <Image
               src={imageUrl}
@@ -48,14 +50,14 @@ export default function BlogPostCard({
       <div className="px-8 py-6 text-center">
         {post.publishedAt && (
           <p className="text-sm text-white-shade-70 mb-2">
-            {new Date(post.publishedAt).toLocaleDateString()}
+            {new Date(post.publishedAt).toLocaleDateString(locale)}
           </p>
         )}
 
         <div className="flex justify-center flex-wrap gap-4 text-xs sm:text-sm text-white-shade-70 mb-4">
           <span className="flex items-center gap-1 opacity-90">
             <UserIcon className="w-4 h-4 text-white-shade-70" />
-            {post.author?.name || 'Unknown Author'}
+            {post.author?.name || t('unknownAuthor')}
           </span>
 
           {post.category?.name && (
@@ -67,7 +69,7 @@ export default function BlogPostCard({
         </div>
 
         {/* TITLE */}
-        <Link href={`/blog/${post.slug}`}>
+        <Link href={postHref}>
           <h2
             className="
               text-2xl sm:text-3xl font-semibold 
@@ -88,7 +90,7 @@ export default function BlogPostCard({
         {/* BUTTON */}
         <div className="flex justify-center">
           <Link
-            href={`/blog/${post.slug}`}
+            href={postHref}
             className="
               inline-flex items-center justify-center
               px-6 py-2 rounded-md

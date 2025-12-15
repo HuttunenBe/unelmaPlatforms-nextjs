@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
-const logoClass = 'h-8 sm:h-10 md:h-14 lg:h-20 xl:h-24 w-auto object-contain';
+const logoClass = 'h-7 sm:h-10 md:h-14 lg:h-20 xl:h-24 w-auto object-contain';
 
 export default function PartnersSection() {
   const t = useTranslations('Partners');

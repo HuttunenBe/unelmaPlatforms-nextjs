@@ -4,27 +4,14 @@ import {
   UserResponse,
   ResponseMessage,
 } from '@/types/contact.types';
-// import ratelimit from '@/lib/security/rateLimit';
-// import { checkHoneypotTimestamp } from '@/lib/security/honeypot';
 import sanitizeHtml from 'sanitize-html';
+import { formSafety } from '@/lib/formSafety/formSafetyWrapper';
 
-const subscribeHandler = async (req: Request) => {
+async function newsletterHandler(body: NewsletterFormValues) {
   try {
-    const body: NewsletterFormValues & {
-      unelma?: string;
-      timeStamp?: string;
-    } = await req.json();
-
-    const name = sanitizeHtml((body.name || '').trim());
-    const email = sanitizeHtml((body.email || '').trim().toLowerCase());
-    const source = sanitizeHtml((body.source || '').trim());
-    //const preferences = preferences = []
-
-    if (body.unelma) return new Response(null, { status: 204 });
-
-   /* if (!checkHoneypotTimestamp(body.timeStamp)) {
-      return new Response(null, { status: 204 });
-    }*/
+    const name = sanitizeHtml(body.name?.trim() || '');
+    const email = sanitizeHtml(body.email?.trim().toLowerCase() || '');
+    const source = sanitizeHtml(body.source?.trim() || '');
 
     const error = validateNewsletter(body);
     if (error) {
@@ -67,8 +54,8 @@ const subscribeHandler = async (req: Request) => {
         existingStatus = subscriber.status ?? null;
       }
     }
-    // Update if needed
 
+    // Update information if needed
     if (existingSubscriber !== null) {
       const updateRes = await fetch(
         `${apiEndpoint}/subscribers/${existingSubscriber}?api_token=${apiToken}`,
@@ -94,8 +81,8 @@ const subscribeHandler = async (req: Request) => {
           { status: updateRes.status },
         );
       }
-      // Resubscribe is unsub in system
 
+      // Resubscribe if person is as 'unsubscribed' in the system
       if (existingStatus === 'unsubscribed') {
         const reSubscribe = await fetch(
           `${apiEndpoint}/lists/${listUid}/subscribers/${existingSubscriber}/subscribe?api_token=${apiToken}`,
@@ -144,11 +131,10 @@ const subscribeHandler = async (req: Request) => {
         body: JSON.stringify({
           EMAIL: email,
           NAME: name,
-          FIND: source, // check
-          //FIND: source
+          FIND: source, 
           list_uid: listUid,
           status: 'subscribed',
-          //PREFERENCE: preferences,
+  
         }),
       },
     );
@@ -181,14 +167,6 @@ const subscribeHandler = async (req: Request) => {
       },
     );
   }
-};
+}
 
-export const POST = subscribeHandler;
-
-
-/*export const POST: (req: Request) => Promise<Response> = ratelimit(
-  10,
-  60_000,
-)(subscribeHandler);*/
-
-//export const POST = subscribeHandler;
+export const POST = formSafety(newsletterHandler);

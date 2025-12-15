@@ -1,27 +1,30 @@
-"use client";
+'use client';
 
-import { Product } from "@/types/product.types";
-import Image from "next/image";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "@/lib/store";
-import { addToCart } from "@/lib/features/cart/cartSlice";
-import { showErrorMessage, showSuccessMessage } from "@/components/Common/SweetAlert/SweetAlert";
+import { Product } from '@/types/product.types';
+import Image from 'next/image';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@/lib/store';
+import { addToCart } from '@/lib/features/cart/cartSlice';
+import {
+  showErrorMessage,
+  showSuccessMessage,
+} from '@/components/Common/SweetAlert/SweetAlert';
 
 export default function ProductHeader({ product }: { product: Product }) {
   const dispatch = useDispatch<AppDispatch>();
 
   const imageUrl = product.image?.url
-    ? `${process.env.NEXT_PUBLIC_STRAPI_URL}${product.image.url}`
-    : "/product_placeholder.png";
+    ? `${product.image.url}`
+    : '/product_placeholder.png';
 
   const imageAlt =
-    product.image?.alternativeText || product.title || "Product image";
+    product.image?.alternativeText || product.title || 'Product image';
 
   const handleAddToCart = () => {
     try {
       const imageUrl = product?.image?.url
-      ? `${process.env.NEXT_PUBLIC_STRAPI_URL}/${product.image.url}`
-      : "/product_placeholder.png";
+        ? `${product.image.url}`
+        : '/product_placeholder.png';
 
       dispatch(
         addToCart({
@@ -29,11 +32,14 @@ export default function ProductHeader({ product }: { product: Product }) {
           title: product.title,
           price: product.price,
           image: imageUrl,
-        })
+        }),
       );
-      showSuccessMessage("Item added to cart!", '<a style="color: #0d2535; font-size: 1.2rem" href="/cart">View cart</a>')
+      showSuccessMessage(
+        'Item added to cart!',
+        '<a style="color: #0d2535; font-size: 1.2rem" href="/cart">View cart</a>',
+      );
     } catch {
-      showErrorMessage("Something went wrong!")
+      showErrorMessage('Something went wrong!');
     }
   };
 
@@ -54,7 +60,6 @@ export default function ProductHeader({ product }: { product: Product }) {
       </div>
 
       <div className="md:w-1/2 flex flex-col justify-center">
-
         <h1
           className="
             text-3xl sm:text-4xl font-bold 
@@ -85,7 +90,7 @@ export default function ProductHeader({ product }: { product: Product }) {
             mb-8
           "
         >
-          {product.price ? `€${product.price}` : "Price not available"}
+          {product.price ? `€${product.price}` : 'Price not available'}
         </p>
 
         <button
