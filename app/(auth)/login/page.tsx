@@ -10,7 +10,7 @@ export default async function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50 py-20 px-4">
+    <div className="min-h-screen w-full flex items-center justify-center bg-primary-shade-70 py-20 px-4">
       <LoginForm />
     </div>
   );
