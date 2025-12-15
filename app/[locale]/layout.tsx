@@ -12,6 +12,7 @@ import { NextAuthProvider } from '@/components/NextAuthProvider/NextAuthProvider
 import { LOCALES, Locale } from '@/i18n/locales';
 import FloatingActions from '@/components/Common/FloatingActions/FloatingActions';
 import FloatingHelp from '@/components/Common/FloatingActions/FloatingHelp';
+import ChristmasModal from '@/components/ChristmasModal';
 
 type LocaleLayoutProps = {
   children: ReactNode;
@@ -52,6 +53,7 @@ export default async function LocaleLayout({
     <NextIntlClientProvider locale={locale} messages={messages}>
       <NextAuthProvider>
         <StoreProvider>
+          <ChristmasModal />
           <Header navLinks={NAV_LINKS} isUserLoggedIn={IS_USER_LOGGED_IN} />
           <main className="w-full">{children}</main>
           <Footer copyrightHolder={COPYRIGHT_HOLDER} />
