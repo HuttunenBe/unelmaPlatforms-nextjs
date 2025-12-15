@@ -1,12 +1,11 @@
 'use client';
 
-import { useSession } from 'next-auth/react';
+import { useSession, signIn } from 'next-auth/react';
 import { useActionState } from 'react';
 import { useFormStatus } from 'react-dom';
 import { useState } from 'react';
 import { postCommentAction } from '@/lib/actions/comments.actions';
-import Link from 'next/link';
-import { useTranslations, useLocale } from 'next-intl';
+import { useTranslations } from 'next-intl';
 
 interface CommentFormProps {
   blogId: string;
@@ -21,18 +20,17 @@ export default function CommentForm({ blogId }: CommentFormProps) {
   });
 
   const t = useTranslations('Blogs');
-  const locale = useLocale();
 
   if (!session)
     return (
       <div className="mt-4 text-sm text-gray-600 text-center">
         {t('commentLoginPrompt')}{' '}
-        <Link
-          href={`/${locale}/login`}
+        <button
+          onClick={() => signIn(undefined, { callbackUrl: window.location.href })}
           className="font-medium text-primary hover:underline"
         >
           {t('commentLoginLink')}
-        </Link>{' '}
+        </button>{' '}
         {t('commentLoginSuffix')}
       </div>
     );
@@ -47,14 +45,12 @@ export default function CommentForm({ blogId }: CommentFormProps) {
       action={handleSubmit}
       className="mt-6 flex gap-4 items-start"
     >
-      {/* Avatar */}
       <div className="shrink-0">
         <div className="w-10 h-10 rounded-full bg-primary-shade-20 flex items-center justify-center text-sm font-medium text-white">
           {session.user?.name?.[0]?.toUpperCase() ?? 'U'}
         </div>
       </div>
 
-      {/* Input + actions */}
       <div className="flex-1">
         <div className="group rounded-lg px-2 py-1 transition-colors focus-within:bg-gray-50">
           <textarea
@@ -120,3 +116,4 @@ function SubmitButton() {
     </button>
   );
 }
+
