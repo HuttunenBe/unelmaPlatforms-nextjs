@@ -10,15 +10,16 @@ export default function GlobalError({
   if (error) console.error(error);
 
   return (
-    <div className="flex items-center justify-center p-40 bg-[#0A1A27] min-h-screen">
+    <div className="flex items-center justify-center min-h-screen bg-[#0A1A27]">
       <div className="max-w-xl text-center">
-        <h2 className="text-6xl font-extrabold text-gray-200 mb-4">Error</h2>
+        <h2 className="text-6xl font-extrabold text-gray-200 mb-4">Oh no!</h2>
         <h3 className="text-4xl font-semibold text-gray-200 mb-6">
-          Application Failure
+          Application Failed
         </h3>
 
         <p className="text-gray-200 mb-10 text-xl">
-          An unexpected issue occurred. Please try to refresh the content.
+          Oops! An unexpected issue occurred. Try refreshing the page, or return
+          home to continue.{' '}
         </p>
 
         <div className="mb-6 flex justify-center space-x-4">

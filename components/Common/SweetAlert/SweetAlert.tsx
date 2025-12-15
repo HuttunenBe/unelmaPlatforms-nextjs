@@ -10,8 +10,8 @@ const Theme = {
     popup: 'shadow-lg rounded-2xl p-6',
     title: 'font-bold text-lg text-gray-900',
     content: 'text-sm md:text-base text-gray-800',
-    confirmButton: 'uppercase font-semibold w-32 py-3',
-    cancelButton: 'uppercase font-semibold w-32 py-3',
+    confirmButton: 'uppercase font-semibold py-3',
+    cancelButton: 'uppercase font-semibold py-3',
   },
   buttonsStyling: true,
 };
@@ -20,7 +20,7 @@ export const showSuccessMessage = (text: string, footer = '') => {
   return Swal.fire({
     icon: 'success',
     title: 'Success!',
-    text,
+    html: text,
     footer,
     ...Theme,
   });
@@ -30,7 +30,7 @@ export const showErrorMessage = (text: string, footer = '') => {
   return Swal.fire({
     icon: 'error',
     title: 'Oops!',
-    text,
+    html: text,
     footer,
     ...Theme,
   });
