@@ -82,13 +82,6 @@ export default function LoginForm() {
           />
         </div>
 
-        <div className="flex items-center gap-2">
-          <input type="checkbox" id="remember" className="h-4 w-4" />
-          <label htmlFor="remember" className="text-sm text-primary-shade-70">
-            {t('rememberMe')}
-          </label>
-        </div>
-
         <button
           type="submit"
           disabled={loading}
