@@ -6,7 +6,6 @@ import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 type Box = { left: number; top: number; width: number; height: number };
 
-// Desktop assets
 const DESKTOP_LINE_SVGS = [
   '/path/line1.svg',
   '/path/line2.svg',
@@ -14,7 +13,6 @@ const DESKTOP_LINE_SVGS = [
   '/path/line4.svg',
 ];
 
-// Real SVG sizes (from your files)
 const DESKTOP_LINE_WH = [
   { w: 265, h: 133 },
   { w: 282, h: 127 },
@@ -22,9 +20,8 @@ const DESKTOP_LINE_WH = [
   { w: 246, h: 160 },
 ];
 
-// Mobile: reuse one connector line
 const MOBILE_LINE = '/path/line2.svg';
-const MOBILE_LINE_WH = { w: 282, h: 127 }; // line2.svg
+const MOBILE_LINE_WH = { w: 282, h: 127 };
 
 export default function WorkflowSection() {
   const t = useTranslations('Workflow');
@@ -60,8 +57,6 @@ export default function WorkflowSection() {
     </section>
   );
 }
-
-/* ----------------------------- DESKTOP ----------------------------- */
 
 function DesktopWorkflow({
   steps,
@@ -206,7 +201,7 @@ function DesktopStep({
   );
 }
 
-/* ----------------------------- MOBILE (measured zig-zag) ----------------------------- */
+/* MOBILE */
 
 function MobileWorkflow({
   steps,
@@ -326,7 +321,7 @@ function MobileWorkflow({
         </div>
       </div>
 
-      {/* CONNECTORS (0->1, 1->2, 2->3, 3->4) */}
+      {/* CONNECTORS */}
       <div className="absolute inset-0 pointer-events-none">
         {boxes.length === 4 &&
           boxes.map((b, i) => (
@@ -386,9 +381,6 @@ function MobileStep({
         align === 'left' ? 'mr-auto' : 'ml-auto',
       ].join(' ')}
     >
-      {/* ✅ MB pushes icon down => lines move down automatically.
-          ✅ Except first (stepIndex 0).
-      */}
       <div
         ref={iconWrapRef}
         className={['leading-none', stepIndex === 0 ? '' : 'mb-3 sm:mb-4'].join(
