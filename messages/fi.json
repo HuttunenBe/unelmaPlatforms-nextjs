@@ -425,7 +425,7 @@
   "NotFound": {
     "title": "Sivua ei löytynyt",
     "description": "Hups! Etsimme kaikkialta, mutta emme löytäneet kyseistä sivua.",
-    "backHome": "Takaisin etusivulle",
+    "backHome": "Etusivulle",
     "orCheck": "Tai tutustu",
     "blogs": "blogeihimme?"
   },
