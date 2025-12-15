@@ -31,6 +31,19 @@ export default function ChristmasModal() {
     }
   }, [isHome]);
 
+  useEffect(() => {
+    if (!open) return;
+
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        close();
+      }
+    };
+
+    window.addEventListener('keydown', handleEsc);
+    return () => window.removeEventListener('keydown', handleEsc);
+  }, [open]);
+
   const close = () => {
     try {
       sessionStorage.setItem(STORAGE_KEY, '1');
@@ -59,7 +72,7 @@ export default function ChristmasModal() {
       role="dialog"
       aria-modal="true"
       aria-label="Christmas offer"
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4"
     >
       <button
         aria-label="Close modal"
