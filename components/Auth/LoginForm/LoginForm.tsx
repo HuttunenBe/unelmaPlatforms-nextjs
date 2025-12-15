@@ -61,6 +61,7 @@ export default function LoginForm() {
             {t('labelUsername')}
           </label>
           <input
+            id="username"
             type="text"
             name="username"
             placeholder={t('placeholderUsername')}
@@ -74,6 +75,7 @@ export default function LoginForm() {
             {t('labelPassword')}
           </label>
           <input
+            id="password"
             type="password"
             name="password"
             placeholder="••••••••"
