@@ -1,37 +1,35 @@
 {
-  "Common": {
-    "hello": "Hei",
-    "welcome": "Tervetuloa Unelmaan",
-     "search": "Hae",
-    "searchPlaceholder": "Hae..."
-  },
-  "Nav": {
-    "home": "Etusivu",
-    "products": "Tuotteet",
-    "blog": "Blogi",
-    "about": "Tietoa meistä",
-    "contact": "Yhteystiedot"
-  },
-  "Header": {
-    "newsletterBarLine1": "OLE ENSIMMÄINEN JOKA KUULEE MEISTÄ!",
-    "newsletterBarLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI!",
-    "newsletterLine1": "OLE ENSIMMÄINEN JOKA KUULEE",
-    "newsletterLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI",
-    "newsletterCta": "Tilaa",
-    "signUp": "Rekisteröidy",
-    "logIn": "Kirjaudu sisään",
-    "profile": "Profiili",
-    "logout": "Kirjaudu ulos"
-  },
-  "Home": {
-    "heroLine1": "Olemme",
-    "heroLine2": "ohjelmistoalustojen kehitykseen",
-    "heroLine3": "erikoistunut yritys",
-    "heroDescription": "Toisin sanoen olemme ohjelmistoalustoja kehittävä yritys, joka suunnittelee asiakaskohtaisia ratkaisuja ja tarjoaa IT-konsultointia.",
-    "searchPlaceholder": "Hae blogista...",
-    "searchButton": "Hae",
-    "getStarted": "Aloita"
-  },
+    "Common": {
+      "hello": "Hei",
+      "welcome": "Tervetuloa Unelmaan"
+    },
+    "Nav": {
+      "home": "Etusivu",
+      "products": "Tuotteet",
+      "blog": "Blogi",
+      "about": "Tietoa meistä",
+      "contact": "Ota yhteyttä"
+    },
+    "Header": {
+      "newsletterBarLine1": "KUULE UUTISISTA ENSIMMÄISENÄ!",
+      "newsletterBarLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI!",
+      "newsletterLine1": "KUULE ENSIMMÄISENÄ",
+      "newsletterLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI",
+      "newsletterCta": "Tilaa",
+      "signUp": "Rekisteröidy",
+      "logIn": "Kirjaudu sisään",
+      "profile": "Profiili",
+      "logout": "Kirjaudu ulos"
+    },
+    "Home": {
+      "heroLine1": "Olemme",
+      "heroLine2": "ohjelmistoalustojen kehitykseen",
+      "heroLine3": "erikoistunut yritys",
+ "heroDescription": "Suunnittelemme asiakaskohtaisia ohjelmistoratkaisuja ja tarjoamme modernia IT-konsultointia.",
+      "searchPlaceholder": "Hae blogista...",
+      "searchButton": "Hae",
+      "getStarted": "Aloita"
+    },
   "Partners": {
     "title": "Olet hyvässä seurassa",
     "subtitle": "Maailman inspiroivimpien organisaatioiden johtajien luottama"
@@ -42,7 +40,7 @@
 
     "cyber": {
       "title": "Kyberturvallisuus",
-      "description": "Kyberturvallisuus on tänä päivänä välttämätöntä. Tarjoamme kyberturvallisuuden työkaluja ja palveluja hyödyntäen laajasti Open Web Application Security Project® -työkalupakkia, joka auttaa sinua ja yritystäsi turvallisuustehtävissä tehokkaasti ja vaivattomasti."
+      "description": "Kyberturvallisuus on nykypäivänä välttämättömyys. Tarjoamme kyberturvallisuuden työkaluja ja palveluja hyödyntäen laajasti Open Web Application Security Project® -työkalupakkia, joka auttaa sinua ja yritystäsi turvallisuustehtävissä tehokkaasti ja vaivattomasti."
     },
     "dataManagement": {
       "title": "Datanhallinta",
@@ -50,11 +48,11 @@
     },
     "dataScience": {
       "title": "Data science",
-      "description": "Ydinosaamistamme ovat data science ja tekoäly – käytämme tieteellisiä menetelmiä ja algoritmeja monimutkaisesta datasta saatavan oivalluksen löytämiseen ja sovellamme niitä eri toimialoilla."
+      "description": "Ydinosaamistamme ovat data science ja tekoäly. Hyödynämme tieteellisiä menetelmiä ja algoritmeja monimutkaisesta datasta saatavan oivalluksen löytämiseen ja sovellamme niitä eri toimialoilla."
     },
     "cloud": {
       "title": "Pilvipalvelut",
-      "description": "Olemme pilvipalveluiden asiantuntijoita ja olemme kehittäneet esimerkiksi \"Unelma Cloud\" -alustan. Pilvipalveluilla tarkoitetaan laajaa joukkoa palveluja, joita toimitetaan yrityksille ja asiakkaille internetin kautta tarpeen mukaan."
+      "description": "Olemme pilvipalveluiden asiantuntijoita ja olemme kehittäneet esimerkiksi \"Unelma Cloud\" -alustan. Pilvipalveluilla tarkoitetaan laajaa joukkoa palveluja, joita toimitetaan yrityksille ja asiakkaille internetin kautta asiakkaan yksilökohtaisen tarpeen mukaan."
     },
     "aiMl": {
       "title": "Tekoäly ja koneoppiminen",
@@ -73,7 +71,7 @@
   },
   "Testimonials": {
     "title": "Yli 1 miljoonaa tyytyväistä käyttäjää",
-    "subtitle": "Löydä digitaalinen tasapaino yhdessä miljoonien muiden kanssa – Unelman avulla.",
+    "subtitle": "Löydä digitaalinen tasapaino yhdessä miljoonien muiden kanssa. Unelman avulla.",
     "stat1": {
       "title": "30 päivää",
       "desc": "Keskimääräinen projektin läpimenoaika"
@@ -145,7 +143,7 @@
   "Newsletter": {
     "sectionTitle": "Tilaa uutiskirje",
     "introSmall": "Täytetään lomake",
-    "introHeading": "Aloitetaan: mikä on nimesi ja sähköpostiosoitteesi?",
+    "introHeading": "Let's start: Täytä yhteystietosi",
     "optionalLabel": "(vapaaehtoinen)",
     "labelName": "Koko nimi",
     "placeholderName": "Matti Meikäläinen",
@@ -224,7 +222,7 @@
       "title": "Identiteettimme",
       "p1": "Identiteettiämme määrittävät innovaatio, rehellisyys ja tinkimätön laatu. Olemme asiantuntijatiimi, jota yhdistää halu edistää digitaalista muutosta ja auttaa organisaatioita menestymään nopeasti muuttuvassa teknologiaympäristössä.",
       "p2": "Uskomme, että kehitys syntyy uteliaisuudesta, yhteistyöstä ja rohkeudesta kyseenalaistaa totuttua. Tämä ajattelutapa ohjaa meitä etsimään uusia mahdollisuuksia, hiomaan tekemistämme ja luomaan ratkaisuja, jotka ovat sekä edistyksellisiä että luotettavia.",
-      "p3": "Ennen kaikkea näemme itsemme kumppanina matkallasi eteenpäin – tarjoamassa teknologiaa, joka parantaa suorituskykyä, vahvistaa resilienssiä ja avaa ovia uusiin mahdollisuuksiin.",
+      "p3": "Ennen kaikkea näemme itsemme kumppanina matkallasi eteenpäin. Tarjoamassa teknologiaa, joka parantaa suorituskykyä, vahvistaa resilienssiä ja avaa ovia uusiin mahdollisuuksiin.",
       "cta": "Lue lisää",
       "imgAlt": "Identiteettikuva",
       "bgAlt": "Abstrakti tausta"
@@ -233,7 +231,7 @@
 
   "Contact": {
     "heroTitle": "Haluaisimme kuulla sinusta!",
-    "keepInTouch": "Pidetään yhteyttä"
+    "keepInTouch": "Ota yhteyttä"
   },
 
   "ContactForm": {
@@ -301,7 +299,7 @@
   "ServiceAiMl": {
     "imagePlaceholder": "[Kuvan paikkamerkki: Tekoäly ja koneoppiminen]",
     "title": "Tekoäly ja koneoppiminen: Yksityiskohdat",
-    "body": "Toimitamme asiakkaillemme tekoälyratkaisuja tarjoamalla maailmanluokan tekoälyosaamista ja työkaluja tietokonenäköön, luonnollisen kielen käsittelyyn ja koneoppimiseen. Olemme aiemmin kehittäneet Unelma.AI:n, tekoäly palveluna -alustan (AIaaS), jolla on vahva perusta akateemisessa maailmassa ja käytännössä. Yrityksen tarkoituksena on demokratisoida tekoäly ja auttaa asiakkaitaan tulemaan tekoälyvetoisiksi yrityksiksi, jotka muuttavat ja luovat uutta liiketoimintaa tekoälyn avulla. Unelma.AI toteuttaa tekoälyprojekteja käytännön liiketoimintaongelmien ratkaisemiseksi.",
+    "body": "Toimitamme asiakkaillemme tekoälyratkaisuja tarjoamalla maailmanluokan tekoälyosaamista ja työkaluja tietokonenäköön, luonnollisen kielen käsittelyyn ja koneoppimiseen. Olemme aiemmin kehittäneet Unelma.AI:n, tekoäly palveluna alustan (AIaaS), jolla on vahva perusta akateemisessa maailmassa ja käytännössä. Yrityksen tarkoituksena on demokratisoida tekoäly ja auttaa asiakkaitaan tulemaan tekoälyvetoisiksi yrityksiksi, jotka muuttavat ja luovat uutta liiketoimintaa tekoälyn avulla. Unelma.AI toteuttaa tekoälyprojekteja käytännön liiketoimintaongelmien ratkaisemiseksi.",
     "backToServices": "← Takaisin palveluihin",
     "haveQuery": "Onko kysyttävää?"
   },
