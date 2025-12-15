@@ -60,7 +60,7 @@ export default function Unsubscribe() {
       await new Promise(resolve => setTimeout(resolve, 1000));
 
       const response = await fetch('/api/unsubscribe', {
-        method: 'PATCH',
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(cleanedEmail),
       });
@@ -146,7 +146,7 @@ export default function Unsubscribe() {
 
             {loading && (
               <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-51">
-                <LoadingSpinner size="large" color="#ff4d4f" />
+                <LoadingSpinner size="large" />
               </div>
             )}
           </fieldset>
