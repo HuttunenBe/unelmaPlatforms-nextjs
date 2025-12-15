@@ -19,6 +19,7 @@ export const MapDisplay = () => {
     locations[selectedLocations],
   )}&t=${mapType}&z=5&ie=UTF8&iwloc=&output=embed`;
 
+  
   return (
     <div>
       <div className="flex gap-2 mb-3 ml-2">
