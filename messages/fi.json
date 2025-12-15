@@ -409,9 +409,9 @@
   },
   "UnderConstruction": {
     "ohNo": "Voi ei!",
-    "title": "Rakenteilla",
-    "description": "Rakennamme jotain uutta. Pysy kuulolla ja palaa pian!",
-    "backHome": "Takaisin etusivulle",
+    "title": "Tämä sivu on työn alla",
+    "description": "Rakennamme uutta. Pysy kuulolla ja palaa pian!",
+    "backHome": "Etusivulle",
     "orExplore": "Tai tutustu",
     "blogsLink": "blogeihimme?"
   },

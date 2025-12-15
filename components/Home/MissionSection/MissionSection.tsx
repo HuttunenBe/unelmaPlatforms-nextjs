@@ -24,13 +24,13 @@ export default function MissionSection() {
           </div>
 
           <div className="flex flex-col items-center md:items-start md:pl-6 lg:pl-8">
-            <h2 className="text-3xl text-gray-900 mb-6">
-              {t('heading')}
-            </h2>
+            <h2 className="text-3xl text-gray-900 mb-6">{t('heading')}</h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-4">
               {t('body')}
             </p>
+
             <button
+              onClick={() => (window.location.href = '/underConstruction')}
               className="relative inline-flex items-center justify-center overflow-hidden
              py-2 px-4 rounded-lg
              bg-primary text-white
