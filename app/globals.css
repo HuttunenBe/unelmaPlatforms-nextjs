@@ -27,6 +27,8 @@ main {
   --color-black: #000000;
 
   --color-grey: #adb5bd;
+
+  --color-gray-light: #F0F0F0;
 }
 
 @layer components {

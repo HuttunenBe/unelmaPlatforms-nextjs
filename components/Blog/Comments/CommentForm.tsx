@@ -25,14 +25,15 @@ export default function CommentForm({ blogId }: CommentFormProps) {
 
   if (!session)
     return (
-      <div>
-        <p className="text-gray-600">
-          {t('commentLoginPrompt')}{' '}
-          <Link className="text-primary font-medium" href={`/${locale}/login`}>
-            {t('commentLoginLink')}
-          </Link>{' '}
-          {t('commentLoginSuffix')}
-        </p>
+      <div className="mt-4 text-sm text-gray-600 text-center">
+        {t('commentLoginPrompt')}{' '}
+        <Link
+          href={`/${locale}/login`}
+          className="font-medium text-primary hover:underline"
+        >
+          {t('commentLoginLink')}
+        </Link>{' '}
+        {t('commentLoginSuffix')}
       </div>
     );
 
@@ -42,47 +43,56 @@ export default function CommentForm({ blogId }: CommentFormProps) {
   };
 
   return (
-    <div className="max-w-xl mt-10 bg-white shadow-md rounded-2xl p-6 sm:p-8">
-      <form action={handleSubmit} className="flex flex-col gap-4">
-        <label
-          htmlFor="content"
-          className="text-sm font-semibold text-primary-shade-70"
-        >
-          {t('commentLabel')}
-        </label>
+    <form
+      action={handleSubmit}
+      className="mt-6 flex gap-4 items-start"
+    >
+      {/* Avatar */}
+      <div className="shrink-0">
+        <div className="w-10 h-10 rounded-full bg-primary-shade-20 flex items-center justify-center text-sm font-medium text-white">
+          {session.user?.name?.[0]?.toUpperCase() ?? 'U'}
+        </div>
+      </div>
 
-        <textarea
-          id="content"
-          name="content"
-          placeholder={t('commentPlaceholder')}
-          value={content}
-          onChange={e => setContent(e.target.value)}
-          required
-          className="
-            min-h-28 p-3 
-            rounded-xl 
-            bg-white-shade-20/20
-            text-primary-shade-70
-            placeholder:text-white-shade-30
-            focus:outline-none focus:ring-2 focus:ring-primary/60
-            resize-none
-          "
-        />
+      {/* Input + actions */}
+      <div className="flex-1">
+        <div className="group rounded-lg px-2 py-1 transition-colors focus-within:bg-gray-50">
+          <textarea
+            name="content"
+            placeholder={t('commentPlaceholder')}
+            value={content}
+            onChange={e => setContent(e.target.value)}
+            required
+            rows={2}
+            className="
+              w-full resize-none bg-transparent
+              border-b border-gray-300
+              pb-1 text-sm text-gray-800
+              placeholder:text-gray-400
+              focus:outline-none
+              focus:border-primary
+              transition-colors
+            "
+          />
+        </div>
 
         <input type="hidden" name="blogId" value={blogId} />
 
-        <SubmitButton />
-        {state.message && (
-          <p
-            className={`text-sm mt-1 ${
-              state.success ? 'text-green-600' : 'text-red-600'
-            }`}
-          >
-            {state.message}
-          </p>
-        )}
-      </form>
-    </div>
+        <div className="mt-2 flex items-center justify-between">
+          {state.message && (
+            <p
+              className={`text-xs ${
+                state.success ? 'text-green-600' : 'text-red-600'
+              }`}
+            >
+              {state.message}
+            </p>
+          )}
+
+          <SubmitButton />
+        </div>
+      </div>
+    </form>
   );
 }
 
@@ -95,13 +105,14 @@ function SubmitButton() {
       type="submit"
       disabled={pending}
       className={`
-        w-full py-3 rounded-xl 
-        text-white font-semibold text-base 
-        transition-all duration-200
+        inline-flex items-center gap-1
+        rounded-md border border-primary
+        px-3 py-1 text-sm font-medium
+        transition-all duration-200 cursor-pointer
         ${
           pending
-            ? 'bg-white-shade-30 cursor-not-allowed'
-            : 'bg-primary hover:bg-primary-shade-20 hover:scale-[1.015] active:scale-[0.985]'
+            ? 'text-gray-400 border-gray-300 cursor-not-allowed'
+            : 'text-primary hover:bg-primary hover:text-white'
         }
       `}
     >

@@ -109,10 +109,10 @@ export default async function BlogPostPage({
       </section>
 
       <section>
-        <h3 className="text-2xl font-semibold mb-6 flex items-center gap-2">
+        <h3 className="text-center text-xl">
           {t('commentsTitle')}
         </h3>
-        <CommentList comments={comments} blogId={blog.id} />
+        <CommentList comments={comments} blogId={blog.documentId} />
       </section>
     </div>
   );

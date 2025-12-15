@@ -2,7 +2,6 @@ import { getProductBySlug, getPurchaseStatus } from "@/lib/strapi/products";
 import ProductReviewSection from "@/components/Product/Review/ProductReviewSection";
 import ProductHeader from "@/components/Product/ProductPage/ProductHeader";
 import ProductDetails from "@/components/Product/ProductPage/ProductDetails";
-import RelatedProducts from "@/components/Product/ProductPage/RelatedProducts";
 import { checkExistingReview, getReviewsByProductId } from "@/lib/strapi/reviews";
 
 
@@ -15,8 +14,6 @@ export default async function ProductPage({
   const product = await getProductBySlug(slug);
   const purchaseInfo = await getPurchaseStatus(product.documentId);
   const existingReviewInfo = await checkExistingReview(product.documentId);
-
-  console.log("EXISTING REVIEW IS ", existingReviewInfo)
 
   const reviews = await getReviewsByProductId(product.documentId)
 
@@ -34,8 +31,6 @@ export default async function ProductPage({
         purchaseInfo={purchaseInfo}
         existingReviewInfo={existingReviewInfo}
       />
-      {/* commented out for sprint review, because is not properly implemented yet */}
-      {/* <RelatedProducts currentProductId={product.id} /> */}
     </div>
   );
 }

@@ -16,10 +16,15 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'renowned-ducks-862d968eaa.media.strapiapp.com',
       },
+      // temporarily for testing with second deployed backend
       {
         protocol: 'https',
-        hostname: 'api.dicebear.com',
+        hostname: 'cheerful-dog-796219912d.strapiapp.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'cheerful-dog-796219912d.strapiapp.com',
+      }
     ],
   },
 };
