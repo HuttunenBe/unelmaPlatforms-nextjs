@@ -1,42 +1,42 @@
 {
-    "Common": {
-      "hello": "Hei",
-      "welcome": "Tervetuloa Unelmaan"
-    },
-    "Nav": {
-      "home": "Etusivu",
-      "products": "Tuotteet",
-      "blog": "Blogi",
-      "about": "Tietoa meistä",
-      "contact": "Ota yhteyttä"
-    },
-    "Header": {
-      "newsletterBarLine1": "KUULE UUTISISTA ENSIMMÄISENÄ!",
-      "newsletterBarLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI!",
-      "newsletterLine1": "KUULE ENSIMMÄISENÄ",
-      "newsletterLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI",
-      "newsletterCta": "Tilaa",
-      "signUp": "Rekisteröidy",
-      "logIn": "Kirjaudu sisään",
-      "profile": "Profiili",
-      "logout": "Kirjaudu ulos"
-    },
-    "Home": {
-      "heroLine1": "Olemme",
-      "heroLine2": "ohjelmistoalustojen kehitykseen",
-      "heroLine3": "erikoistunut yritys",
- "heroDescription": "Suunnittelemme asiakaskohtaisia ohjelmistoratkaisuja ja tarjoamme modernia IT-konsultointia.",
-      "searchPlaceholder": "Hae blogista...",
-      "searchButton": "Hae",
-      "getStarted": "Aloita"
-    },
+  "Common": {
+    "hello": "Hei",
+    "welcome": "Tervetuloa Unelmaan"
+  },
+  "Nav": {
+    "home": "Etusivu",
+    "products": "Tuotteet",
+    "blog": "Blogi",
+    "about": "Tietoa meistä",
+    "contact": "Ota yhteyttä"
+  },
+  "Header": {
+    "newsletterBarLine1": "KUULE UUTISISTA ENSIMMÄISENÄ!",
+    "newsletterBarLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI!",
+    "newsletterLine1": "KUULE ENSIMMÄISENÄ",
+    "newsletterLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI",
+    "newsletterCta": "Tilaa",
+    "signUp": "Rekisteröidy",
+    "logIn": "Kirjaudu sisään",
+    "profile": "Profiili",
+    "logout": "Kirjaudu ulos"
+  },
+  "Home": {
+    "heroLine1": "Olemme",
+    "heroLine2": "ohjelmistoalustojen kehitykseen",
+    "heroLine3": "erikoistunut yritys",
+    "heroDescription": "Suunnittelemme asiakaskohtaisia ohjelmistoratkaisuja ja tarjoamme modernia IT-konsultointia.",
+    "searchPlaceholder": "Hae blogista...",
+    "searchButton": "Hae",
+    "getStarted": "Aloita"
+  },
   "Partners": {
     "title": "Olet hyvässä seurassa",
     "subtitle": "Maailman inspiroivimpien organisaatioiden johtajien luottama"
   },
   "Services": {
     "sectionTitle": "Tutustu palveluihimme",
-    "seeDetails": "Katso lisää",
+    "seeDetails": "Lue lisää",
 
     "cyber": {
       "title": "Kyberturvallisuus",
@@ -102,7 +102,7 @@
       "role": "Senior Product Manager",
       "company": "EDP",
       "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deserunt excepturi voluptatem, omnis nihil hic quae nam. Iure officiis explicabo id natus quos.",
-      "highlight": "Palautteesi on meille tärkeää – sen avulla kehitämme palveluistamme entistä parempia."
+      "highlight": "Palautteesi on meille tärkeää. Sen avulla kehitämme palveluistamme entistä parempia."
     },
     "t2": {
       "name": "Jasmine Carter",
@@ -132,7 +132,7 @@
   },
 
   "Workflow": {
-    "title": "Näin työskentelemme",
+    "title": "Työtapamme",
     "signIn": "Kirjaudu sisään",
     "selectProduct": "Valitse tuote",
     "submitOrder": "Lähetä tilaus",
@@ -142,8 +142,8 @@
 
   "Newsletter": {
     "sectionTitle": "Tilaa uutiskirje",
-    "introSmall": "Täytetään lomake",
-    "introHeading": "Let's start: Täytä yhteystietosi",
+    "introSmall": "Pysy ajan tasalla",
+    "introHeading": "Aloitetaan: Täytä yhteystietosi",
     "optionalLabel": "(vapaaehtoinen)",
     "labelName": "Koko nimi",
     "placeholderName": "Matti Meikäläinen",
@@ -235,9 +235,9 @@
   },
 
   "ContactForm": {
-    "labelName": "Nimesi", 
+    "labelName": "Koko nimi",
     "placeholderName": "Nimi",
-    "labelEmail": "Sähköpostisi",
+    "labelEmail": "Sähköposti",
     "placeholderEmail": "minä@sähköposti.fi",
     "labelPhone": "Puhelinnumero",
     "optional": "(vapaaehtoinen)",
@@ -252,8 +252,8 @@
   },
 
   "ContactInfo": {
-    "emailTitle": "Lähetä sähköpostia",
-    "phoneTitle": "Soita meille",
+    "emailTitle": "Sähköposti",
+    "phoneTitle": "Soita",
     "hoursTitle": "Aukioloajat",
     "locationsTitle": "Sijainnit",
 
@@ -278,7 +278,7 @@
   },
 
   "Auth": {
-    "signUpTitle": "Luo uusi käyttäjätili",
+    "signUpTitle": "Luo käyttäjätili",
     "name": "Nimi",
     "username": "Käyttäjätunnus",
     "email": "Sähköposti",
@@ -291,7 +291,7 @@
     "placeholderPassword": "••••••••",
     "placeholderPasswordConfirm": "••••••••",
     "submit": "Rekisteröidy",
-    "alreadyHaveAccount": "Onko sinulla jo tili?"
+    "alreadyHaveAccount": "Oletko jo rekisteröitynyt?"
   },
   "BlogPostCard": {
     "readMore": "Lue Lisää"
@@ -338,7 +338,7 @@
     "emptyTitle": "Ostoskorisi on tyhjä",
     "emptyDescription": "Näyttää siltä, ettet ole lisännyt vielä mitään.",
     "browseProducts": "Selaa tuotteita",
-    "bagLabel": "Laukku",
+    "bagLabel": "Ostoskori",
     "title": "Ostoskori",
     "summary": "{count, plural, one {{count} tuote • Välisumma {amount}} other {{count} tuotetta • Välisumma {amount}}}",
     "summaryTitle": "Tilausyhteenveto",
@@ -350,7 +350,7 @@
     "proceedToCheckout": "Siirry kassalle →",
     "checkoutError": "Jotain meni pieleen. Yritä uudelleen.",
     "backToHome": "Takaisin etusivulle",
-    "couponLabel": "Kuponkikoodi",
+    "couponLabel": "Alennuskoodi",
     "couponPlaceholder": "Syötä koodi",
     "couponApply": "Käytä",
     "couponHint": "Alennukset näkyvät tässä ennen maksua.",
@@ -378,7 +378,7 @@
     "backToAllBlogs": "← Takaisin blogeihin",
     "searchPlaceholder": "Hae blogikirjoituksia...",
     "categoryTitle": "Selaa kategorioita",
-    "allPostsLabel": "Kaikki artikkelit",
+    "allPostsLabel": "Kaikki blogit",
     "noPostsForFilters": "Nykyisille suodattimille ei löytynyt blogikirjoituksia.",
     "noPostsAtAll": "Blogikirjoituksia ei ole vielä julkaistu.",
     "tagHeaderTitleSimple": "Blogit tunnisteelle: {tag}",
@@ -397,38 +397,38 @@
     "paginationNext": "Seuraava",
     "paginationPage": "Sivu {page} / {pageCount}"
   },
-  
- "Payments": {
-  "successTitle": "Maksu onnistui!",
-  "successDescription": "Kiitos ostoksestasi — tilauksesi on vahvistettu!",
-  "sessionError": "Istunnon tietojen lataaminen epäonnistui.",
-  "cancelTitle": "Maksu peruutettiin.",
-  "cancelDescription": "Jotain meni pieleen, eikä maksua voitu suorittaa. Voit yrittää uudelleen milloin tahansa.",
-  "tryAgain": "Yritä uudelleen →",
-  "supportNote": "Jos ongelma jatkuu, ota rohkeasti yhteyttä — autamme mielellämme."
-},
-"UnderConstruction": {
-  "ohNo": "Voi ei!",
-  "title": "Rakenteilla",
-  "description": "Rakennamme jotain uutta. Pysy kuulolla ja palaa pian!",
-  "backHome": "Takaisin etusivulle",
-  "orExplore": "Tai tutustu",
-  "blogsLink": "blogeihimme?"
-},
-"Profile": {
-  "loading": "Ladataan...",
-  "notLoggedIn": "Et ole kirjautunut sisään",
-  "welcome": "Tervetuloa, {name}!",
-  "loggedInAs": "Kirjautuneena käyttäjänä",
-  "logout": "Kirjaudu ulos"
-},
-"NotFound": {
-  "title": "Sivua ei löytynyt",
-  "description": "Hups! Etsimme kaikkialta, mutta emme löytäneet kyseistä sivua.",
-  "backHome": "Takaisin etusivulle",
-  "orCheck": "Tai tutustu",
-  "blogs": "blogeihimme?"
-},
+
+  "Payments": {
+    "successTitle": "Maksu onnistui!",
+    "successDescription": "Kiitos ostoksestasi — tilauksesi on vahvistettu!",
+    "sessionError": "Istunnon tietojen lataaminen epäonnistui.",
+    "cancelTitle": "Maksu peruutettiin.",
+    "cancelDescription": "Jotain meni pieleen, eikä maksua voitu suorittaa. Voit yrittää uudelleen milloin tahansa.",
+    "tryAgain": "Yritä uudelleen →",
+    "supportNote": "Jos ongelma jatkuu, ota rohkeasti yhteyttä — autamme mielellämme."
+  },
+  "UnderConstruction": {
+    "ohNo": "Voi ei!",
+    "title": "Rakenteilla",
+    "description": "Rakennamme jotain uutta. Pysy kuulolla ja palaa pian!",
+    "backHome": "Takaisin etusivulle",
+    "orExplore": "Tai tutustu",
+    "blogsLink": "blogeihimme?"
+  },
+  "Profile": {
+    "loading": "Ladataan...",
+    "notLoggedIn": "Et ole kirjautunut sisään",
+    "welcome": "Tervetuloa, {name}!",
+    "loggedInAs": "Kirjautuneena käyttäjänä",
+    "logout": "Kirjaudu ulos"
+  },
+  "NotFound": {
+    "title": "Sivua ei löytynyt",
+    "description": "Hups! Etsimme kaikkialta, mutta emme löytäneet kyseistä sivua.",
+    "backHome": "Takaisin etusivulle",
+    "orCheck": "Tai tutustu",
+    "blogs": "blogeihimme?"
+  },
 
   "Unsubscribe": {
     "title": "Harmi, että lähdet!",
@@ -444,17 +444,15 @@
     "unsubscribeFailed": "Tilauksen peruminen ei onnistunut.",
     "genericError": "Jotain meni pieleen. Yritä uudelleen!"
   },
-    "Products": {
-      "buyNow": "Osta nyt",
-      "viewDetails": "Näytä tiedot",
-      "addedToCart": "Tuote lisätty ostoskoriin!",
-      "viewCart": "Näytä ostoskori",
-       "noProducts": "Tuotteita ei löytynyt.",
-       "searchPlaceholder": "Hae tuotteita...",
-       "categoryTitle": "Osta kategorian mukaan",
-       "allProductsLabel": "Kaikki tuotteet",
-       "noProductsForFilters": "Nykyisillä suodattimilla ei löytynyt tuotteita."
-    }
-  
+  "Products": {
+    "buyNow": "Osta",
+    "viewDetails": "Näytä tiedot",
+    "addedToCart": "Tuote lisätty ostoskoriin!",
+    "viewCart": "Näytä ostoskori",
+    "noProducts": "Tuotteita ei löytynyt.",
+    "searchPlaceholder": "Hae tuotteita...",
+    "categoryTitle": "Osta kategorian mukaan",
+    "allProductsLabel": "Kaikki tuotteet",
+    "noProductsForFilters": "Nykyisillä suodattimilla ei löytynyt tuotteita."
+  }
 }
-
