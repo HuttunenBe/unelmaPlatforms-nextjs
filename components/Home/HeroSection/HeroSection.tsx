@@ -77,7 +77,7 @@ export default function HeroSection() {
              transition duration-300 ease-out group
              text-sm sm:text-base"
             >
-              {/* Sliding overlay */}
+              {/* OVERLAY */}
               <span className="absolute inset-0 flex items-center justify-center w-full h-full text-white duration-300 -translate-x-full bg-primary group-hover:translate-x-0 ease-out">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -99,7 +99,7 @@ export default function HeroSection() {
                 {t('searchButton')}
               </span>
 
-              {/* Invisible copy */}
+              {/* INVISIBLE COPY */}
               <span className="relative invisible">{t('searchButton')}</span>
             </button>
           </div>
