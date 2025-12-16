@@ -67,7 +67,7 @@ async function contactHandler(
       );
     }
 
-    await sendContactConfirmation(email, name); // this line is for the confirm email
+    await sendContactConfirmation(email, name).catch(() => {});
 
     return new Response(
       JSON.stringify({
