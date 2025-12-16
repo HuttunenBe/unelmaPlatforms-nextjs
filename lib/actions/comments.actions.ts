@@ -10,7 +10,6 @@ export async function postCommentAction(
 ) {
   const content = formData.get('content') as string;
   const blogId = formData.get('blogId') as string;
-  console.log(`Blog id: ${blogId}`);
 
   const session = await getServerSession(authOptions);
 
@@ -30,7 +29,7 @@ export async function postCommentAction(
         body: JSON.stringify({
           data: {
             content,
-            blog: { connect: [{ id: blogId }] },
+            blog: { connect: [{ documentId: blogId }] },
             users_permissions_user: { connect: [{ id: session.user?.id }] },
           },
         }),

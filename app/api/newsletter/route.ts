@@ -33,12 +33,10 @@ async function newsletterHandler(body: NewsletterFormValues) {
       );
     }
 
-    // Fetch existing user
     const fetchUser = await fetch(
       `${apiEndpoint}/subscribers/email/${encodeURIComponent(email)}?api_token=${apiToken}`,
     );
 
-    // Check if user already exists
     let existingSubscriber: string | null = null;
     let existingStatus: 'subscribed' | 'unsubscribed' | null = null;
 
@@ -55,7 +53,6 @@ async function newsletterHandler(body: NewsletterFormValues) {
       }
     }
 
-    // Update information if needed
     if (existingSubscriber !== null) {
       const updateRes = await fetch(
         `${apiEndpoint}/subscribers/${existingSubscriber}?api_token=${apiToken}`,
@@ -70,19 +67,8 @@ async function newsletterHandler(body: NewsletterFormValues) {
         },
       );
 
-      const updateData = await updateRes.json();
+      await updateRes.json();
 
-      if (!updateRes.ok) {
-        return new Response(
-          JSON.stringify({
-            error:
-              updateData.message || 'Unable to update subscription details.',
-          }),
-          { status: updateRes.status },
-        );
-      }
-
-      // Resubscribe if person is as 'unsubscribed' in the system
       if (existingStatus === 'unsubscribed') {
         const reSubscribe = await fetch(
           `${apiEndpoint}/lists/${listUid}/subscribers/${existingSubscriber}/subscribe?api_token=${apiToken}`,
@@ -92,37 +78,17 @@ async function newsletterHandler(body: NewsletterFormValues) {
           },
         );
 
-        const reSubscribeData = await reSubscribe.json();
-
-        if (!reSubscribe.ok) {
-          return new Response(
-            JSON.stringify({
-              error:
-                reSubscribeData.message ||
-                'Unable to resubscribe you. Please try again.',
-            }),
-            { status: reSubscribe.status },
-          );
-        }
-
-        return new Response(
-          JSON.stringify({
-            message:
-              'You were unsubscribed before, but your subscription has now been restored and updated!',
-          }),
-          { status: 200 },
-        );
+        await reSubscribe.json();
       }
 
       return new Response(
         JSON.stringify({
-          message: 'Your subscription details have been updated successfully.',
+          message: 'Thank you! You’ve been added to our mailing list.',
         }),
         { status: 200 },
       );
     }
 
-    // Create new subscriber
     const response = await fetch(
       `${apiEndpoint}/subscribers?api_token=${apiToken}`,
       {
@@ -131,29 +97,17 @@ async function newsletterHandler(body: NewsletterFormValues) {
         body: JSON.stringify({
           EMAIL: email,
           NAME: name,
-          FIND: source, 
+          FIND: source,
           list_uid: listUid,
           status: 'subscribed',
-  
         }),
       },
     );
-    const data = (await response.json()) as ResponseMessage;
-
-    if (!response.ok) {
-      return new Response(
-        JSON.stringify({
-          error:
-            data.message || 'Subscription failed. Please try again shortly.',
-        }),
-        { status: response.status },
-      );
-    }
+    await response.json();
 
     return new Response(
       JSON.stringify({
-        message:
-          'Welcome! If your email was not already subscribed, it has now been added to our list.',
+        message: 'Thank you! You’ve been added to our newsletter.',
       }),
       { status: 200 },
     );
@@ -162,9 +116,7 @@ async function newsletterHandler(body: NewsletterFormValues) {
       JSON.stringify({
         error: 'Sorry, we encountered an unexpected error. Please try again.',
       }),
-      {
-        status: 500,
-      },
+      { status: 500 },
     );
   }
 }

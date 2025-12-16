@@ -30,7 +30,7 @@ export function validateContact(formData: ContactFormValues): Partial<ContactFor
     phone &&
     (!/^\+?[0-9\s\-]{7,15}$/.test(phone) || phone.length < 7 || phone.length > 15)
   ) {
-    errors.phone = 'Please enter a valid phone number. Only numbers and + are allowed.';
+    errors.phone = 'Please enter a valid phone number.';
   }
 
   if (!captchaToken) errors.captchaToken = 'Please complete the CAPTCHA.';

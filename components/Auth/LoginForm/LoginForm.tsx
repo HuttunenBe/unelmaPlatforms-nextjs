@@ -61,6 +61,7 @@ export default function LoginForm() {
             {t('labelUsername')}
           </label>
           <input
+            id="username"
             type="text"
             name="username"
             placeholder={t('placeholderUsername')}
@@ -74,19 +75,13 @@ export default function LoginForm() {
             {t('labelPassword')}
           </label>
           <input
+            id="password"
             type="password"
             name="password"
             placeholder="••••••••"
             className="w-full mt-1 p-3 rounded-lg border border-gray-300 bg-white text-gray-800 focus:ring-2 focus:ring-primary"
             required
           />
-        </div>
-
-        <div className="flex items-center gap-2">
-          <input type="checkbox" id="remember" className="h-4 w-4" />
-          <label htmlFor="remember" className="text-sm text-primary-shade-70">
-            {t('rememberMe')}
-          </label>
         </div>
 
         <button

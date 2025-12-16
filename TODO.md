@@ -30,14 +30,13 @@ Organized checklist of everything that needs to be completed, verified, or impro
 
 ## 🧠 Backend Requirements (Strapi / Unelma)
 
-- [?] Define clearly what we need to display from the backend
 - [ ] Make a checklist of all Strapi items we need to add + Unelma (mockup newsletter etc)
       - Unsubscribe email 
       - Testing 
 - [x] Fix "update form" issue — why won’t it update? 
-- [ ] Verify form security works properly(honey-pot, timeout, captcha) - Jest? 
+- [ ] Verify form security works properly (honey-pot, timeout, captcha) - Jest? 
 - [x] Confirm correct country code list and check code
-- [ ] Add Map addressess
+- [x] Add Map addressess
 - [ ] Check if category buttons and all search bars are be sorted chronologically
 - [ ] Check that all Strapi permissions/roles to make sense
 

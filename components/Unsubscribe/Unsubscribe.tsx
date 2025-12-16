@@ -45,7 +45,7 @@ export default function Unsubscribe() {
 
     const { isConfirmed } = await Swal.fire({
       title: t('confirmTitle'),
-      text: t('confirmText'),
+       html: t('confirmText'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonText: t('confirmButton'),

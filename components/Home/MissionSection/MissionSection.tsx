@@ -28,7 +28,9 @@ export default function MissionSection() {
             <p className="text-lg text-gray-700 leading-relaxed mb-4">
               {t('body')}
             </p>
+
             <button
+              onClick={() => (window.location.href = '/underConstruction')}
               className="relative inline-flex items-center justify-center overflow-hidden
              py-2 px-4 rounded-lg
              bg-primary text-white

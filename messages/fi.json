@@ -1,21 +1,19 @@
 {
   "Common": {
     "hello": "Hei",
-    "welcome": "Tervetuloa Unelmaan",
-     "search": "Hae",
-    "searchPlaceholder": "Hae..."
+    "welcome": "Tervetuloa Unelmaan"
   },
   "Nav": {
     "home": "Etusivu",
     "products": "Tuotteet",
     "blog": "Blogi",
     "about": "Tietoa meistä",
-    "contact": "Yhteystiedot"
+    "contact": "Ota yhteyttä"
   },
   "Header": {
-    "newsletterBarLine1": "OLE ENSIMMÄINEN JOKA KUULEE MEISTÄ!",
+    "newsletterBarLine1": "KUULE UUTISISTA ENSIMMÄISENÄ!",
     "newsletterBarLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI!",
-    "newsletterLine1": "OLE ENSIMMÄINEN JOKA KUULEE",
+    "newsletterLine1": "KUULE ENSIMMÄISENÄ",
     "newsletterLine2": "LIITY UUTISKIRJEEMME TILAAJAKSI",
     "newsletterCta": "Tilaa",
     "signUp": "Rekisteröidy",
@@ -27,7 +25,7 @@
     "heroLine1": "Olemme",
     "heroLine2": "ohjelmistoalustojen kehitykseen",
     "heroLine3": "erikoistunut yritys",
-    "heroDescription": "Toisin sanoen olemme ohjelmistoalustoja kehittävä yritys, joka suunnittelee asiakaskohtaisia ratkaisuja ja tarjoaa IT-konsultointia.",
+    "heroDescription": "Suunnittelemme asiakaskohtaisia ohjelmistoratkaisuja ja tarjoamme modernia IT-konsultointia.",
     "searchPlaceholder": "Hae blogista...",
     "searchButton": "Hae",
     "getStarted": "Aloita"
@@ -38,11 +36,11 @@
   },
   "Services": {
     "sectionTitle": "Tutustu palveluihimme",
-    "seeDetails": "Katso lisää",
+    "seeDetails": "Lue lisää",
 
     "cyber": {
       "title": "Kyberturvallisuus",
-      "description": "Kyberturvallisuus on tänä päivänä välttämätöntä. Tarjoamme kyberturvallisuuden työkaluja ja palveluja hyödyntäen laajasti Open Web Application Security Project® -työkalupakkia, joka auttaa sinua ja yritystäsi turvallisuustehtävissä tehokkaasti ja vaivattomasti."
+      "description": "Kyberturvallisuus on nykypäivänä välttämättömyys. Tarjoamme kyberturvallisuuden työkaluja ja palveluja hyödyntäen laajasti Open Web Application Security Project® -työkalupakkia, joka auttaa sinua ja yritystäsi turvallisuustehtävissä tehokkaasti ja vaivattomasti."
     },
     "dataManagement": {
       "title": "Datanhallinta",
@@ -50,11 +48,11 @@
     },
     "dataScience": {
       "title": "Data science",
-      "description": "Ydinosaamistamme ovat data science ja tekoäly – käytämme tieteellisiä menetelmiä ja algoritmeja monimutkaisesta datasta saatavan oivalluksen löytämiseen ja sovellamme niitä eri toimialoilla."
+      "description": "Ydinosaamistamme ovat data science ja tekoäly. Hyödynämme tieteellisiä menetelmiä ja algoritmeja monimutkaisesta datasta saatavan oivalluksen löytämiseen ja sovellamme niitä eri toimialoilla."
     },
     "cloud": {
       "title": "Pilvipalvelut",
-      "description": "Olemme pilvipalveluiden asiantuntijoita ja olemme kehittäneet esimerkiksi \"Unelma Cloud\" -alustan. Pilvipalveluilla tarkoitetaan laajaa joukkoa palveluja, joita toimitetaan yrityksille ja asiakkaille internetin kautta tarpeen mukaan."
+      "description": "Olemme pilvipalveluiden asiantuntijoita ja olemme kehittäneet esimerkiksi \"Unelma Cloud\" -alustan. Pilvipalveluilla tarkoitetaan laajaa joukkoa palveluja, joita toimitetaan yrityksille ja asiakkaille internetin kautta asiakkaan yksilökohtaisen tarpeen mukaan."
     },
     "aiMl": {
       "title": "Tekoäly ja koneoppiminen",
@@ -73,7 +71,7 @@
   },
   "Testimonials": {
     "title": "Yli 1 miljoonaa tyytyväistä käyttäjää",
-    "subtitle": "Löydä digitaalinen tasapaino yhdessä miljoonien muiden kanssa – Unelman avulla.",
+    "subtitle": "Löydä digitaalinen tasapaino yhdessä miljoonien muiden kanssa. Unelman avulla.",
     "stat1": {
       "title": "30 päivää",
       "desc": "Keskimääräinen projektin läpimenoaika"
@@ -104,7 +102,7 @@
       "role": "Senior Product Manager",
       "company": "EDP",
       "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deserunt excepturi voluptatem, omnis nihil hic quae nam. Iure officiis explicabo id natus quos.",
-      "highlight": "Palautteesi on meille tärkeää – sen avulla kehitämme palveluistamme entistä parempia."
+      "highlight": "Palautteesi on meille tärkeää. Sen avulla kehitämme palveluistamme entistä parempia."
     },
     "t2": {
       "name": "Jasmine Carter",
@@ -134,7 +132,7 @@
   },
 
   "Workflow": {
-    "title": "Näin työskentelemme",
+    "title": "Työtapamme",
     "signIn": "Kirjaudu sisään",
     "selectProduct": "Valitse tuote",
     "submitOrder": "Lähetä tilaus",
@@ -144,8 +142,8 @@
 
   "Newsletter": {
     "sectionTitle": "Tilaa uutiskirje",
-    "introSmall": "Täytetään lomake",
-    "introHeading": "Aloitetaan: mikä on nimesi ja sähköpostiosoitteesi?",
+    "introSmall": "Pysy ajan tasalla",
+    "introHeading": "Aloitetaan: Täytä yhteystietosi",
     "optionalLabel": "(vapaaehtoinen)",
     "labelName": "Koko nimi",
     "placeholderName": "Matti Meikäläinen",
@@ -224,7 +222,7 @@
       "title": "Identiteettimme",
       "p1": "Identiteettiämme määrittävät innovaatio, rehellisyys ja tinkimätön laatu. Olemme asiantuntijatiimi, jota yhdistää halu edistää digitaalista muutosta ja auttaa organisaatioita menestymään nopeasti muuttuvassa teknologiaympäristössä.",
       "p2": "Uskomme, että kehitys syntyy uteliaisuudesta, yhteistyöstä ja rohkeudesta kyseenalaistaa totuttua. Tämä ajattelutapa ohjaa meitä etsimään uusia mahdollisuuksia, hiomaan tekemistämme ja luomaan ratkaisuja, jotka ovat sekä edistyksellisiä että luotettavia.",
-      "p3": "Ennen kaikkea näemme itsemme kumppanina matkallasi eteenpäin – tarjoamassa teknologiaa, joka parantaa suorituskykyä, vahvistaa resilienssiä ja avaa ovia uusiin mahdollisuuksiin.",
+      "p3": "Ennen kaikkea näemme itsemme kumppanina matkallasi eteenpäin. Tarjoamassa teknologiaa, joka parantaa suorituskykyä, vahvistaa resilienssiä ja avaa ovia uusiin mahdollisuuksiin.",
       "cta": "Lue lisää",
       "imgAlt": "Identiteettikuva",
       "bgAlt": "Abstrakti tausta"
@@ -233,13 +231,13 @@
 
   "Contact": {
     "heroTitle": "Haluaisimme kuulla sinusta!",
-    "keepInTouch": "Pidetään yhteyttä"
+    "keepInTouch": "Ota yhteyttä"
   },
 
   "ContactForm": {
-    "labelName": "Nimesi", 
+    "labelName": "Koko nimi",
     "placeholderName": "Nimi",
-    "labelEmail": "Sähköpostisi",
+    "labelEmail": "Sähköposti",
     "placeholderEmail": "minä@sähköposti.fi",
     "labelPhone": "Puhelinnumero",
     "optional": "(vapaaehtoinen)",
@@ -254,8 +252,8 @@
   },
 
   "ContactInfo": {
-    "emailTitle": "Lähetä sähköpostia",
-    "phoneTitle": "Soita meille",
+    "emailTitle": "Sähköposti",
+    "phoneTitle": "Soita",
     "hoursTitle": "Aukioloajat",
     "locationsTitle": "Sijainnit",
 
@@ -280,7 +278,7 @@
   },
 
   "Auth": {
-    "signUpTitle": "Luo uusi käyttäjätili",
+    "signUpTitle": "Luo käyttäjätili",
     "name": "Nimi",
     "username": "Käyttäjätunnus",
     "email": "Sähköposti",
@@ -293,7 +291,7 @@
     "placeholderPassword": "••••••••",
     "placeholderPasswordConfirm": "••••••••",
     "submit": "Rekisteröidy",
-    "alreadyHaveAccount": "Onko sinulla jo tili?"
+    "alreadyHaveAccount": "Oletko jo rekisteröitynyt?"
   },
   "BlogPostCard": {
     "readMore": "Lue Lisää"
@@ -301,7 +299,7 @@
   "ServiceAiMl": {
     "imagePlaceholder": "[Kuvan paikkamerkki: Tekoäly ja koneoppiminen]",
     "title": "Tekoäly ja koneoppiminen: Yksityiskohdat",
-    "body": "Toimitamme asiakkaillemme tekoälyratkaisuja tarjoamalla maailmanluokan tekoälyosaamista ja työkaluja tietokonenäköön, luonnollisen kielen käsittelyyn ja koneoppimiseen. Olemme aiemmin kehittäneet Unelma.AI:n, tekoäly palveluna -alustan (AIaaS), jolla on vahva perusta akateemisessa maailmassa ja käytännössä. Yrityksen tarkoituksena on demokratisoida tekoäly ja auttaa asiakkaitaan tulemaan tekoälyvetoisiksi yrityksiksi, jotka muuttavat ja luovat uutta liiketoimintaa tekoälyn avulla. Unelma.AI toteuttaa tekoälyprojekteja käytännön liiketoimintaongelmien ratkaisemiseksi.",
+    "body": "Toimitamme asiakkaillemme tekoälyratkaisuja tarjoamalla maailmanluokan tekoälyosaamista ja työkaluja tietokonenäköön, luonnollisen kielen käsittelyyn ja koneoppimiseen. Olemme aiemmin kehittäneet Unelma.AI:n, tekoäly palveluna alustan (AIaaS), jolla on vahva perusta akateemisessa maailmassa ja käytännössä. Yrityksen tarkoituksena on demokratisoida tekoäly ja auttaa asiakkaitaan tulemaan tekoälyvetoisiksi yrityksiksi, jotka muuttavat ja luovat uutta liiketoimintaa tekoälyn avulla. Unelma.AI toteuttaa tekoälyprojekteja käytännön liiketoimintaongelmien ratkaisemiseksi.",
     "backToServices": "← Takaisin palveluihin",
     "haveQuery": "Onko kysyttävää?"
   },
@@ -340,7 +338,7 @@
     "emptyTitle": "Ostoskorisi on tyhjä",
     "emptyDescription": "Näyttää siltä, ettet ole lisännyt vielä mitään.",
     "browseProducts": "Selaa tuotteita",
-    "bagLabel": "Laukku",
+    "bagLabel": "Ostoskori",
     "title": "Ostoskori",
     "summary": "{count, plural, one {{count} tuote • Välisumma {amount}} other {{count} tuotetta • Välisumma {amount}}}",
     "summaryTitle": "Tilausyhteenveto",
@@ -352,7 +350,7 @@
     "proceedToCheckout": "Siirry kassalle →",
     "checkoutError": "Jotain meni pieleen. Yritä uudelleen.",
     "backToHome": "Takaisin etusivulle",
-    "couponLabel": "Kuponkikoodi",
+    "couponLabel": "Alennuskoodi",
     "couponPlaceholder": "Syötä koodi",
     "couponApply": "Käytä",
     "couponHint": "Alennukset näkyvät tässä ennen maksua.",
@@ -380,7 +378,7 @@
     "backToAllBlogs": "← Takaisin blogeihin",
     "searchPlaceholder": "Hae blogikirjoituksia...",
     "categoryTitle": "Selaa kategorioita",
-    "allPostsLabel": "Kaikki artikkelit",
+    "allPostsLabel": "Kaikki blogit",
     "noPostsForFilters": "Nykyisille suodattimille ei löytynyt blogikirjoituksia.",
     "noPostsAtAll": "Blogikirjoituksia ei ole vielä julkaistu.",
     "tagHeaderTitleSimple": "Blogit tunnisteelle: {tag}",
@@ -399,38 +397,38 @@
     "paginationNext": "Seuraava",
     "paginationPage": "Sivu {page} / {pageCount}"
   },
-  
- "Payments": {
-  "successTitle": "Maksu onnistui!",
-  "successDescription": "Kiitos ostoksestasi — tilauksesi on vahvistettu!",
-  "sessionError": "Istunnon tietojen lataaminen epäonnistui.",
-  "cancelTitle": "Maksu peruutettiin.",
-  "cancelDescription": "Jotain meni pieleen, eikä maksua voitu suorittaa. Voit yrittää uudelleen milloin tahansa.",
-  "tryAgain": "Yritä uudelleen →",
-  "supportNote": "Jos ongelma jatkuu, ota rohkeasti yhteyttä — autamme mielellämme."
-},
-"UnderConstruction": {
-  "ohNo": "Voi ei!",
-  "title": "Rakenteilla",
-  "description": "Rakennamme jotain uutta. Pysy kuulolla ja palaa pian!",
-  "backHome": "Takaisin etusivulle",
-  "orExplore": "Tai tutustu",
-  "blogsLink": "blogeihimme?"
-},
-"Profile": {
-  "loading": "Ladataan...",
-  "notLoggedIn": "Et ole kirjautunut sisään",
-  "welcome": "Tervetuloa, {name}!",
-  "loggedInAs": "Kirjautuneena käyttäjänä",
-  "logout": "Kirjaudu ulos"
-},
-"NotFound": {
-  "title": "Sivua ei löytynyt",
-  "description": "Hups! Etsimme kaikkialta, mutta emme löytäneet kyseistä sivua.",
-  "backHome": "Takaisin etusivulle",
-  "orCheck": "Tai tutustu",
-  "blogs": "blogeihimme?"
-},
+
+  "Payments": {
+    "successTitle": "Maksu onnistui!",
+    "successDescription": "Kiitos ostoksestasi — tilauksesi on vahvistettu!",
+    "sessionError": "Istunnon tietojen lataaminen epäonnistui.",
+    "cancelTitle": "Maksu peruutettiin.",
+    "cancelDescription": "Jotain meni pieleen, eikä maksua voitu suorittaa. Voit yrittää uudelleen milloin tahansa.",
+    "tryAgain": "Yritä uudelleen →",
+    "supportNote": "Jos ongelma jatkuu, ota rohkeasti yhteyttä — autamme mielellämme."
+  },
+  "UnderConstruction": {
+    "ohNo": "Voi ei!",
+    "title": "Tämä sivu on työn alla",
+    "description": "Rakennamme uutta. Pysy kuulolla ja palaa pian!",
+    "backHome": "Etusivulle",
+    "orExplore": "Tai tutustu",
+    "blogsLink": "blogeihimme?"
+  },
+  "Profile": {
+    "loading": "Ladataan...",
+    "notLoggedIn": "Et ole kirjautunut sisään",
+    "welcome": "Tervetuloa, {name}!",
+    "loggedInAs": "Kirjautuneena käyttäjänä",
+    "logout": "Kirjaudu ulos"
+  },
+  "NotFound": {
+    "title": "Sivua ei löytynyt",
+    "description": "Hups! Etsimme kaikkialta, mutta emme löytäneet kyseistä sivua.",
+    "backHome": "Etusivulle",
+    "orCheck": "Tai tutustu",
+    "blogs": "blogeihimme?"
+  },
 
   "Unsubscribe": {
     "title": "Harmi, että lähdet!",
@@ -446,17 +444,15 @@
     "unsubscribeFailed": "Tilauksen peruminen ei onnistunut.",
     "genericError": "Jotain meni pieleen. Yritä uudelleen!"
   },
-    "Products": {
-      "buyNow": "Osta nyt",
-      "viewDetails": "Näytä tiedot",
-      "addedToCart": "Tuote lisätty ostoskoriin!",
-      "viewCart": "Näytä ostoskori",
-       "noProducts": "Tuotteita ei löytynyt.",
-       "searchPlaceholder": "Hae tuotteita...",
-       "categoryTitle": "Osta kategorian mukaan",
-       "allProductsLabel": "Kaikki tuotteet",
-       "noProductsForFilters": "Nykyisillä suodattimilla ei löytynyt tuotteita."
-    }
-  
+  "Products": {
+    "buyNow": "Osta",
+    "viewDetails": "Näytä tiedot",
+    "addedToCart": "Tuote lisätty ostoskoriin!",
+    "viewCart": "Näytä ostoskori",
+    "noProducts": "Tuotteita ei löytynyt.",
+    "searchPlaceholder": "Hae tuotteita...",
+    "categoryTitle": "Osta kategorian mukaan",
+    "allProductsLabel": "Kaikki tuotteet",
+    "noProductsForFilters": "Nykyisillä suodattimilla ei löytynyt tuotteita."
+  }
 }
-
