@@ -34,6 +34,6 @@
     "components/Common/ShowMoreButton/ShowMoreButton.jsx",
     "components/Categorization/BlogCategoryButtons.tsx",
     "app/show-500/page.js"
-, "lib/email/sendContactConfirmation.js"  ],
+, "lib/email/sendContactConfirmation.ts"  ],
   "exclude": ["node_modules"]
 }
