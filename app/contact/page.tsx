@@ -24,7 +24,7 @@ export default function Contact() {
 
       <ContactInfo />
 
-      <div className="max-w-6xl mx-auto px-4 py-16">
+      <div className="max-w-6xl mx-auto px-4 py-16" id="contact-form">
         <div className="grid md:grid-cols-2 gap-3 items-stretch h-full">
           <div className="flex flex-col h-full">
             <h2 className="text-center text-3xl font-semibold text-gray-800 mb-10 mt-10">

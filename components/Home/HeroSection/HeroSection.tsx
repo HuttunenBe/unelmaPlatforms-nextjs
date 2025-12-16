@@ -24,7 +24,7 @@ export default function HeroSection() {
     <section
       className="relative
     min-h-[90vh] md:min-h-screen
-    bg-[url('/home-page/hero-img.jpg')]
+    bg-[url('/home-page/hero-img.avif')]
     bg-cover bg-center
     pt-24 md:pt-32       
     flex items-center    
@@ -35,7 +35,7 @@ export default function HeroSection() {
       <div className="max-w-3xl px-4">
         {/* LOGO  */}
         <Image
-          src="/home-page/unelma-logo-big.png"
+          src="/home-page/unelma-logo-big.svg"
           alt="Unelma logotype"
           width={127}
           height={154}

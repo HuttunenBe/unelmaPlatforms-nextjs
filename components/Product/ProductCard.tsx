@@ -54,7 +54,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
       showSuccessMessage(
         tAlerts('successTitle'),
-        `${t('addedToCart')} <a style="color: #0d2535; font-size: 1.2rem" href="${cartHref}">${t('viewCart')}</a>`
+        `${t('addedToCart')} <a style="color: #0d2535; font-size: 1.2rem" href="${cartHref}">${t('viewCart')}</a>`,
       );
     } catch {
       showErrorMessage(tAlerts('errorTitle'), tAlerts('defaultError'));
