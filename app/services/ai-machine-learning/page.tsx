@@ -10,7 +10,7 @@ const AiMachineLearningPage = () => {
   const t = useTranslations('ServiceAiMl'); // 👈 call the hook with namespace
 
   return (
-    <main className="min-h-screen flex flex-col items-center pt-10 bg-gray-900 text-white">
+    <main className="min-h-screen flex flex-col items-center pt-10 bg-gray-900">
       <div className="w-full max-w-5xl h-[450px] md:h-[550px] mb-8 mx-auto relative">
         <Image
           src="/services-section/ai.avif"
