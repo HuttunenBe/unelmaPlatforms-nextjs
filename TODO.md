@@ -45,7 +45,7 @@ Organized checklist of everything that needs to be completed, verified, or impro
 ## 🧪 Code Quality & Functionality
 - [ ] Check performance stats
 - [ ] Ensure all validations are complete & matching fields Strapi, Unelma, Backend, Frontend 
-   - [ ] Add review validations to match everywhere 
+   - [?] Add review validations to match everywhere 
 - [?] Add review security if needed
 
 - [ ] Fix folder & file names to follow consistent conventions and fix placement
@@ -56,14 +56,14 @@ Organized checklist of everything that needs to be completed, verified, or impro
 
 - [ ] Home → “See details” pages — define & complete & style 
 - [ ] Test how unsubscribe link works in email
-- [ ] Make and test email mockups (design + structure)
+- [ ] Make and test email mockups Unelma + Contact (design + structure)
 - [ ] Forms - does they work? 
 - [ ] Forms - validation messages and does it work? 
     - [x] If time: (Sanitize all user inputs (XSS protection)
           Check CORS configuration)
 - [ ] Make sure all safety features work & validation 
-- [ ] Check error, alert and validation naming + styling 
-- [ ] Check error pages tests + styling 
+- [x] Check error, alert and validation naming 
+- [ ] Check error pages work
 - [ ] Read Me write 
 - [ ] Alerts in Finnish 
 

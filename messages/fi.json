@@ -282,6 +282,7 @@
     "name": "Nimi",
     "username": "Käyttäjätunnus",
     "email": "Sähköposti",
+    "selectCountry": "Valitse maa",
     "password": "Salasana",
     "confirmPassword": "Vahvista salasana",
     "placeholderName": "Matti Meikäläinen",
