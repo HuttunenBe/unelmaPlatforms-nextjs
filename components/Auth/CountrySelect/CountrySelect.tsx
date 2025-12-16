@@ -23,7 +23,7 @@ export default function CountrySelect() {
           appearance-none
         "
       >
-        <option value="" disabled selected>
+        <option value="" disabled>
           {t('selectCountry')}
         </option>
         <option value="AF">Afghanistan</option>
