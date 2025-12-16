@@ -23,6 +23,7 @@ export default function NewsletterForm() {
   });
 
   const t = useTranslations('Newsletter');
+  const tAlerts = useTranslations('Alerts');
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -57,17 +58,17 @@ export default function NewsletterForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        showErrorMessage(data.error || 'Something went wrong.');
+        showErrorMessage(tAlerts('errorTitle'), data.error || t('errorGeneric'));
         return;
       }
 
       await new Promise(resolve => setTimeout(resolve, 700));
 
-      showSuccessMessage(data.message || 'Subscribed successfully!');
+      showSuccessMessage(tAlerts('successTitle'), data.message || t('success'));
 
       setFormValues({ email: '', name: '', source: '' });
     } catch {
-      showErrorMessage('Something went wrong. Try again!');
+      showErrorMessage(tAlerts('errorTitle'), t('errorTryAgain'));
     } finally {
       setLoading(false);
     }
@@ -134,7 +135,7 @@ export default function NewsletterForm() {
                   className="w-full p-3 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                 />
 
-                {error && <p className="text-red-300 text-sm">{error.name}</p>}
+                {error.name && <p className="text-red-300 text-sm">{error.name}</p>}
 
                 <label htmlFor="newsletterEmail" className="text-white text-sm">
                   {t('labelEmail')}
@@ -154,7 +155,7 @@ export default function NewsletterForm() {
                   required
                 />
 
-                {error && <p className="text-red-300 text-sm">{error.email}</p>}
+                {error.email && <p className="text-red-300 text-sm">{error.email}</p>}
 
                 <label
                   htmlFor="newsletterSource"
@@ -184,7 +185,7 @@ export default function NewsletterForm() {
                   <option value="other">{t('sourceOther')}</option>
                 </select>
 
-                {error && (
+                {error.source && (
                   <p className="text-red-300 text-sm">{error.source}</p>
                 )}
 

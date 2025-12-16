@@ -1,5 +1,7 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
+
 interface Category {
   id: number;
   name: string;
@@ -16,18 +18,23 @@ interface CategoryButtonsProps {
 }
 
 export default function CategoryButtons({
-  title = 'Browse by Category',
+  title,
   categories,
   selectedCategory,
   onSelect,
-  allLabel = 'All Products',
+  allLabel,
   showTitle = true,
 }: CategoryButtonsProps) {
+  const t = useTranslations('CategoryButtons');
+
+  const resolvedTitle = title ?? t('title');
+  const resolvedAllLabel = allLabel ?? t('allLabel');
+
   return (
     <section className="mb-2">
       {showTitle && (
         <h2 className="text-lg font-medium mb-3 text-white drop-shadow-sm">
-          {title}
+          {resolvedTitle}
         </h2>
       )}
 
@@ -36,15 +43,15 @@ export default function CategoryButtons({
         <span
           onClick={() => onSelect(null)}
           className={`
-  cursor-pointer px-2 pb-0.5 border-b-2
-  ${
-    selectedCategory === null
-      ? 'text-[--primary] border-[--primary]'
-      : 'text-[--primary-shade-70] border-transparent hover:text-[--primary-shade-20]'
-  }
-`}
+            cursor-pointer px-2 pb-0.5 border-b-2
+            ${
+              selectedCategory === null
+                ? 'text-[--primary] border-[--primary]'
+                : 'text-[--primary-shade-70] border-transparent hover:text-[--primary-shade-20]'
+            }
+          `}
         >
-          {allLabel}
+          {resolvedAllLabel}
         </span>
 
         {categories.map(cat => {

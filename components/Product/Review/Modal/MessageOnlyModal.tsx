@@ -1,6 +1,7 @@
 'use client';
 
 import BaseModal from './BaseModal';
+import { useTranslations } from 'next-intl';
 
 export default function MessageOnlyModal({
   isOpen,
@@ -11,6 +12,8 @@ export default function MessageOnlyModal({
   onClose: () => void;
   message: React.ReactNode;
 }) {
+  const t = useTranslations('Common');
+
   if (!isOpen) return null;
 
   return (
@@ -21,7 +24,7 @@ export default function MessageOnlyModal({
         onClick={onClose}
         className="mt-2 w-full py-3 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer"
       >
-        Close
+        {t('close')}
       </button>
     </BaseModal>
   );

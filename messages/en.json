@@ -3,7 +3,8 @@
     "hello": "Hello",
     "welcome": "Welcome to Unelma",
     "search": "Search",
-    "searchPlaceholder": "Search..."
+    "searchPlaceholder": "Search...",
+    "close": "Close"
   },
   "Nav": {
     "home": "Home",
@@ -149,26 +150,38 @@
   },
 
   "Newsletter": {
-    "sectionTitle": "Subscribe now",
-    "introSmall": "Let's fill this out",
-    "introHeading": "First off, what is your name and email?",
-    "optionalLabel": "(optional)",
-    "labelName": "Full Name",
-    "placeholderName": "John Wick",
-    "labelEmail": "Email",
-    "placeholderEmail": "me@email.com",
-    "labelSource": "Where did you hear from us?",
-    "sourcePlaceholder": "Please choose an option",
-    "sourceGoogle": "Google",
-    "sourceLinkedin": "LinkedIn",
-    "sourceFacebook": "Facebook",
-    "sourceSocialMedia": "Other Social Media (e.g., Instagram, TikTok)",
-    "sourceFriend": "Friend or Family",
-    "sourceOther": "Other / I Don't Remember",
-    "submit": "Send Message",
-    "quote": "Every project we create is built on trust, innovation and love for our clients. In cloud computing and cybersecurity, we're not just solving problems — we're making the world better!",
-    "signature": "Unelma"
-  },
+  "sectionTitle": "Subscribe now",
+  "introSmall": "Let's fill this out",
+  "introHeading": "First off, what is your name and email?",
+  "optionalLabel": "(optional)",
+  "labelName": "Full Name",
+  "placeholderName": "John Wick",
+  "labelEmail": "Email",
+  "placeholderEmail": "me@email.com",
+  "labelSource": "Where did you hear from us?",
+  "sourcePlaceholder": "Please choose an option",
+  "sourceGoogle": "Google",
+  "sourceLinkedin": "LinkedIn",
+  "sourceFacebook": "Facebook",
+  "sourceSocialMedia": "Other Social Media (e.g., Instagram, TikTok)",
+  "sourceFriend": "Friend or Family",
+  "sourceOther": "Other / I Don't Remember",
+  "submit": "Send Message",
+  "success": "Subscribed successfully!",
+  "errorGeneric": "Something went wrong.",
+  "errorTryAgain": "Something went wrong. Try again!",
+  "quote": "Every project we create is built on trust, innovation and love for our clients. In cloud computing and cybersecurity, we're not just solving problems — we're making the world better!",
+  "signature": "Unelma",
+  "validation": {
+    "emailRequired": "Email is required.",
+    "emailInvalid": "Not a valid email address.",
+    "emailTooShort": "Email must be at least 5 characters.",
+    "emailTooLong": "Email cannot exceed 254 characters.",
+    "nameTooShort": "Name must be at least 2 characters.",
+    "nameTooLong": "Name cannot exceed 100 characters."
+  }
+},
+
 
   "Footer": {
     "addressHeading": "Address",
@@ -253,10 +266,31 @@
     "labelMessage": "Message",
     "placeholderMessage": "How can we help?",
     "submit": "Send Message",
-    "errorCaptcha": "Please complete the CAPTCHA",
+    
     "errorGeneric": "Something went wrong.",
     "errorTryAgain": "Something went wrong. Try again!",
-    "success": "Message sent successfully!"
+    "success": "Message sent successfully!",
+    "validation": {
+  "nameRequired": "Name is required.",
+  "nameTooShort": "Name must be at least 2 characters.",
+  "nameTooLong": "Name cannot exceed 100 characters.",
+
+  "emailRequired": "Email is required.",
+  "emailInvalid": "Not a valid email address.",
+  "emailTooShort": "Email must be at least 5 characters.",
+  "emailTooLong": "Email cannot exceed 254 characters.",
+
+  "messageRequired": "Message is required.",
+  "messageTooShort": "Message must be at least 5 characters.",
+  "messageTooLong": "Message cannot exceed 2000 characters.",
+
+  "phoneTooShort": "Phone number must be at least 3 characters.",
+  "phoneTooLong": "Phone number cannot exceed 30 characters.",
+  "phoneInvalid": "Please enter a valid phone number.",
+
+  "captchaRequired": "Please complete the CAPTCHA."
+}
+
   },
 
   "ContactInfo": {
@@ -310,7 +344,8 @@
   "ServiceAiMl": {
     "imagePlaceholder": "[Image Placeholder: AI and machine learning]",
     "title": "AI Machine Learning Details",
-    "body": "We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing and machine learning. We have previously developed Unelma.AI, an artificial intelligence as a service platform with a strong foundation in academia and practice. The company’s purpose is to democratize artificial intelligence and help its customers become AI-first companies, transforming and creating new business using AI. Unelma.AI executes AI projects to solve practical business problems.",
+ "body": "We deliver AI-driven solutions by combining deep technical expertise with practical, business-focused implementation. Our team specializes in computer vision, natural language processing, and machine learning, helping organizations turn complex data into actionable intelligence.\n\nWe previously developed Unelma.AI, an artificial intelligence-as-a-service platform built on a strong foundation of academic research and real-world application. Our mission is to democratize artificial intelligence and enable organizations to become AI-first—using AI not only to optimize existing operations, but also to create new products, services, and business models.\n\nThrough Unelma.AI, we design and deliver AI solutions that address real business challenges and generate measurable value.",
+
     "backToServices": "Back to Services",
     "haveQuery": "Have a query?"
   },
@@ -451,19 +486,25 @@
   },
 
   "Unsubscribe": {
-    "title": "We’re sorry to see you go!",
-    "subtitle": "Enter your email below to unsubscribe from our mailing list.",
-    "emailLabel": "Email",
-    "emailPlaceholder": "Enter your email",
-    "submit": "Unsubscribe",
-    "confirmTitle": "Are you sure?",
-    "confirmText": "Press the button to unsubscribe.",
-    "confirmButton": "Confirm",
-    "cancelButton": "Cancel",
-    "unsubscribeSuccess": "Thank you. Unsubscribed successfully!",
-    "unsubscribeFailed": "Unable to unsubscribe.",
-    "genericError": "Something went wrong. Try again!"
-  },
+  "title": "We’re sorry to see you go!",
+  "subtitle": "Enter your email below to unsubscribe from our mailing list.",
+  "emailLabel": "Email",
+  "emailPlaceholder": "Enter your email",
+  "submit": "Unsubscribe",
+  "confirmTitle": "Are you sure?",
+  "confirmText": "Press the button to unsubscribe.",
+  "confirmButton": "Confirm",
+  "cancelButton": "Cancel",
+  "unsubscribeSuccess": "Thank you. Unsubscribed successfully!",
+  "unsubscribeFailed": "Unable to unsubscribe.",
+  "genericError": "Something went wrong. Try again!",
+  "validation": {
+    "emailRequired": "Email is required.",
+    "emailInvalid": "Not a valid email address.",
+    "emailTooShort": "Email must be at least 5 characters.",
+    "emailTooLong": "Email cannot exceed 254 characters."
+  }
+},
   "Products": {
     "buyNow": "Buy now",
     "viewDetails": "View details",
@@ -474,5 +515,108 @@
     "categoryTitle": "Shop by category",
     "allProductsLabel": "All products",
     "noProductsForFilters": "No products found for current filters."
+  },
+  "Alerts": {
+  "successTitle": "Success",
+  "errorTitle": "Error"
+},
+"ProductReview": {
+  "customerRating": "Customer Rating",
+  "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
+  "purchasedOn": "You purchased this product on <strong>{date}</strong>",
+  "leaveReview": "Leave a review",
+  "editMyReview": "Edit my review",
+  "noReviewsYet": "No reviews yet.",
+  "verifiedBuyersTitle": "Only verified buyers can leave reviews.",
+  "verifiedBuyersReason": "This helps everyone trust that the reviews are genuine and useful.",
+  "signInPrompt": "If you’d like to share your experience, please sign in first.",
+  "signIn": "sign in",
+  "notPurchasedTitle": "Only verified buyers can leave reviews.",
+  "notPurchasedBody": "Once you purchase this product, you’ll be able to leave your own review and share your experience!",
+    "verifiedBuyer": "Verified Buyer",
+  "anonymousUser": "Anonymous User",
+  "loadMore": "Load more",
+
+  "validation": {
+    "ratingRequired": "Rating is required.",
+    "reviewRequired": "Please write a review."
+  },
+  "edit": {
+    "title": "Edit Review",
+    "placeholder": "Write your thoughts...",
+    "saveChanges": "Save changes",
+    "success": "Your review was updated successfully!"
+  },
+  "errors": {
+    "generic": "Something went wrong.",
+    "tryAgain": "Something went wrong. Try again!"
+  },
+  "create": {
+    "title": "Leave a Review",
+    "placeholder": "Share your thoughts about this product...",
+    "submit": "Submit Review",
+    "success": "Your review was submitted successfully!"
   }
+},
+"Chatbot": {
+  "title": "Unelma Platforms Assistant",
+  "welcome": "Welcome to Unelma Platforms.",
+  "subtitle": "How can we assist you today?",
+  "you": "You",
+  "assistant": "Assistant",
+  "thinking": "Thinking…",
+  "send": "Send",
+  "reset": "Reset chat",
+  "inputPlaceholder": "Type your question...",
+  "disclaimer": "AI-generated answers may contain inaccuracies. Please verify when needed.",
+  "fallbackAnswer": "I'm not sure about this yet.",
+  "errorAnswer": "Something went wrong. Please try again.",
+  "suggestions": [
+    "Where can I download UnelmaBrowser and Unelma Code Translator?",
+    "How do I get started with UnelmaMail?",
+    "What services does Unelma offer?",
+    "How do I migrate to Unelma Platforms?"
+  ]
+},
+"HelpWidget": {
+  "openHelp": "Open help",
+  "closeHelp": "Close help",
+  "needHelp": "Need help?",
+  "callUs": "Call us",
+  "sendRequest": "Send us a request"
+},
+"SearchControls": {
+  "searchPlaceholder": "Search...",
+  "anyRating": "Any rating"
+},
+"CategoryButtons": {
+  "title": "Browse by Category",
+  "allLabel": "All Products"
+},
+"ProductDetails": {
+  "additionalInfoTitle": "Additional Information"
+},
+
+"ProductHeader": {
+  "viewCart": "View cart",
+  "addToCart": "Add to Cart",
+  "price": "€{price}",
+  "priceUnavailable": "Price not available",
+  "imageAltFallback": "Product image",
+
+  "alertAddedTitle": "Added to cart",
+  "alertAddedText": "Item added successfully.",
+
+  "alertErrorTitle": "Oops!",
+  "alertErrorText": "Something went wrong."
+},
+"RelatedProducts": {
+  "title": "You might also like",
+  "free": "Free",
+  "viewProduct": "View product →"
+}
+
+
+
+
 }

@@ -36,12 +36,12 @@ export default function Unsubscribe() {
       timeStamp: Date.now().toString(),
     };
 
-    const errorMessage = validateUnSubscribe(cleanedEmail);
-    if (errorMessage) {
-      setError(errorMessage);
-      //showErrorMessage(tAlerts('errorTitle'), errorMessage);
+    const errorKey = validateUnSubscribe(cleanedEmail);
+    if (errorKey) {
+      setError(t(errorKey));
       return;
     }
+    
 
     const { isConfirmed } = await Swal.fire({
       title: t('confirmTitle'),
