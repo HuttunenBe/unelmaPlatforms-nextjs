@@ -1,7 +1,7 @@
 import { ContactFormValues, ResponseMessage } from '@/types/contact.types';
 import { validateContact } from '@/lib/contactValidation';
 import { verifyCaptcha } from '@/lib/formSafety/verifyCaptcha';
-// import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
+import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
 import sanitizeHtml from 'sanitize-html';
 import { formSafety } from '@/lib/formSafety/formSafetyWrapper';
 
@@ -40,9 +40,21 @@ async function contactHandler(
       );
     }
 
-    const response = await fetch(`${apiEndpoint}/api/contacts`, {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/contacts`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          data: { name, email, phone: phone || null, message, date },
+        }),
+      },
+    );
+
+    /*const response = await fetch(`${apiEndpoint}/api/contacts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      
       body: JSON.stringify({
         data: {
           name,
@@ -52,7 +64,7 @@ async function contactHandler(
           date,
         },
       }),
-    });
+    });*/
 
     const data = (await response.json()) as ResponseMessage;
 
@@ -67,7 +79,7 @@ async function contactHandler(
       );
     }
 
-    // await sendContactConfirmation(email, name); // this line is for the confirm email
+    await sendContactConfirmation(email, name).catch(() => {});
 
     return new Response(
       JSON.stringify({

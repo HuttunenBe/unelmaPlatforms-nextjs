@@ -45,7 +45,7 @@ export default function Unsubscribe() {
 
     const { isConfirmed } = await Swal.fire({
       title: t('confirmTitle'),
-       html: t('confirmText'),
+      html: t('confirmText'),
       icon: 'warning',
       showCancelButton: true,
       confirmButtonText: t('confirmButton'),
@@ -127,9 +127,10 @@ export default function Unsubscribe() {
               id="unsubscribeEmail"
               placeholder={t('emailPlaceholder')}
               value={formValues.email}
-              onChange={e =>
-                setFormValues({ ...formValues, email: e.target.value })
-              }
+              onChange={e => {
+                setFormValues({ ...formValues, email: e.target.value });
+                setError(null);
+              }}
               className="border border-gray-300 p-3 text-gray-700 rounded-md"
               required
             />
