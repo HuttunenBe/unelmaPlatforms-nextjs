@@ -40,9 +40,21 @@ async function contactHandler(
       );
     }
 
-    const response = await fetch(`${apiEndpoint}/api/contacts`, {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/contacts`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          data: { name, email, phone: phone || null, message, date },
+        }),
+      },
+    );
+
+    /*const response = await fetch(`${apiEndpoint}/api/contacts`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      
       body: JSON.stringify({
         data: {
           name,
@@ -52,7 +64,7 @@ async function contactHandler(
           date,
         },
       }),
-    });
+    });*/
 
     const data = (await response.json()) as ResponseMessage;
 
