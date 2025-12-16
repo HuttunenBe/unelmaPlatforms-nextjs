@@ -19,7 +19,7 @@ export default async function UnderConstructionPage() {
         </p>
         <div className="mb-6">
           <Link
-            href="/"
+            href="/" 
             className="inline-flex items-center justify-center rounded-2xl bg-blue-600 px-8 py-4 text-base sm:text-lg font-semibold text-white shadow-lg transition hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-[#0A1A27]"
           >
             {t('backHome')}
