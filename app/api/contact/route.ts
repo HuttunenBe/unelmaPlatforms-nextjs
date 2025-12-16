@@ -1,7 +1,7 @@
 import { ContactFormValues, ResponseMessage } from '@/types/contact.types';
 import { validateContact } from '@/lib/contactValidation';
 import { verifyCaptcha } from '@/lib/formSafety/verifyCaptcha';
-// import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
+import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
 import sanitizeHtml from 'sanitize-html';
 import { formSafety } from '@/lib/formSafety/formSafetyWrapper';
 
@@ -67,7 +67,7 @@ async function contactHandler(
       );
     }
 
-    // await sendContactConfirmation(email, name); // this line is for the confirm email
+    await sendContactConfirmation(email, name); // this line is for the confirm email
 
     return new Response(
       JSON.stringify({
