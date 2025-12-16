@@ -107,6 +107,7 @@ export default function HeroSection() {
 
         {/* GET STARTED */}
         <button
+          onClick={() => (window.location.href = '/products')}
           className="relative inline-flex items-center justify-start overflow-hidden
              mt-10 px-6 py-2 rounded-lg
              bg-white text-black border-2 border-transparent

@@ -1,3 +1,3 @@
-import UnderConstruction from '@/app/underConstruction/page';
+import UnderConstruction from '@/app/underconstruction/page';
 
 export default UnderConstruction;

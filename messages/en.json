@@ -290,6 +290,7 @@
     "name": "Name",
     "username": "Username",
     "email": "Email",
+    "selectCountry": "Select your country",
     "password": "Password",
     "confirmPassword": "Confirm Password",
     "placeholderName": "John Doe",
