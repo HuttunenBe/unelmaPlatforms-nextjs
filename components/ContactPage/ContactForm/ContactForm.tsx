@@ -11,7 +11,7 @@ import { ErrorMessage } from '@/types/contact.types';
 import CountryCodeDropdown from './CountryCodeDropdown';
 import ReCAPTCHA from 'react-google-recaptcha';
 import { useTranslations } from 'next-intl';
-import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
+//import { sendContactConfirmation } from '@/lib/email/sendContactConfirmation';
 
 export default function ContactForm() {
   const [loading, setLoading] = useState(false);

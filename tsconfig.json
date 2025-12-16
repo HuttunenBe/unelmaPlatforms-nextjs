@@ -1,27 +1,32 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "allowJs": true,
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true, 
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
     "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "paths": {
-      "@/*": ["./*"]
-    },
     "plugins": [
       {
         "name": "next"
       }
-    ]
+    ],
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
   },
   "include": [
     "next-env.d.ts",
@@ -30,10 +35,14 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts",
-    "lib/formSafety/__tests__/safety.test.ts",
+    "jest.config.js",
     "components/Common/ShowMoreButton/ShowMoreButton.jsx",
     "components/Categorization/BlogCategoryButtons.tsx",
-    "app/show-500/page.js"
-, "lib/email/sendContactConfirmation.ts"  ],
-  "exclude": ["node_modules"]
+    ".next\\dev/types/**/*.ts",
+    ".next\\dev/types/**/*.ts"
+, "app/show-500/page.js", "lib/formSafety/__tests__/safety.test.ts"  ],
+  "exclude": [
+    "node_modules"
+  ]
 }
+
