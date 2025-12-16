@@ -29,14 +29,12 @@ export default function TestimonialSection() {
   return (
     <section
       className="w-full flex flex-col items-center py-16 text-white min-h-[33vh] bg-cover bg-center"
-      style={{ backgroundImage: "url('/info/info.png')" }}
+      style={{ backgroundImage: "url('/info/info.avif')" }}
     >
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
         <h2 className="text-3xl font-bold mb-4">{t('title')}</h2>
 
-        <p className="text-xl font-light mb-8 max-w-3xl">
-          {t('subtitle')}
-        </p>
+        <p className="text-xl font-light mb-8 max-w-3xl">{t('subtitle')}</p>
 
         <div className="flex items-center mb-10">
           {Array.from({ length: 7 }).map((_, i) => (

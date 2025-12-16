@@ -80,7 +80,7 @@ export default function NewsletterForm() {
       </h3>
       <div className="w-full max-w-5xl mx-auto px-4">
         <div className="grid md:grid-cols-2 bg-[#0e2839] rounded-xl overflow-hidden shadow-lg">
-          <div className="flex flex-col items-center text-center md:items-start md:text-left px-6 py-8 md:px-10 md:py-10">
+          <div className="order-2 md:order-1 flex flex-col items-center text-center md:items-start md:text-left px-6 py-8 md:px-10 md:py-10">
             <p className="text-lg text-white mb-5">{t('introSmall')}</p>
 
             <h2 className="text-3xl font-bold text-white mb-6">
@@ -200,11 +200,7 @@ export default function NewsletterForm() {
                     disabled={loading}
                     className="py-2 px-5 mt-2 mb-4 bg-primary hover:bg-[#265f7c] text-white font-bold rounded-md text-sm cursor-pointer"
                   >
-                    {loading ? (
-                      <LoadingSpinner size="small" />
-                    ) : (
-                      t('submit')
-                    )}
+                    {loading ? <LoadingSpinner size="small" /> : t('submit')}
                   </button>
 
                   <Image
@@ -219,9 +215,9 @@ export default function NewsletterForm() {
             </form>
           </div>
 
-          <div className="relative h-full min-h-80 md:min-h-[420px]">
+          <div className="order-1 md:order-2 relative h-full min-h-80 md:min-h-[420px]">
             <Image
-              src="/newscard/woman.jpg"
+              src="/newscard/woman.avif"
               alt="Woman"
               width={800}
               height={800}

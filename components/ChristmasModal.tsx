@@ -177,7 +177,7 @@ export default function ChristmasModal() {
         {/* BG */}
         <div
           className="h-[70vh] min-h-[540px] w-full bg-cover bg-center"
-          style={{ backgroundImage: 'url(/modal-christmas/christmas.jpg)' }}
+          style={{ backgroundImage: 'url(/modal-christmas/christmas.avif)' }}
         >
           <div className="h-full w-full bg-gradient-to-t from-black/65 via-black/45 to-black/30">
             <div className="flex h-full flex-col items-center justify-center gap-6 px-10 text-center">

@@ -39,7 +39,7 @@ export default function WorkflowSection() {
 
   return (
     <section className="w-full bg-black text-white">
-      <div className="w-full bg-[url('/path/bg-path.png')] bg-cover bg-center py-12 md:py-28">
+      <div className="w-full bg-[url('/path/bg-path.avif')] bg-cover bg-center py-12 md:py-28">
         <h2 className="text-xl md:text-4xl font-semibold mb-6 md:mb-12 text-center">
           {t('title')}
         </h2>

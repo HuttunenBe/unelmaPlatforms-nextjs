@@ -21,7 +21,7 @@ export default function About() {
         >
           <div className="relative w-full max-w-[1810px] aspect-1810/920 overflow-hidden">
             <Image
-              src="/about/hero.jpg"
+              src="/about/hero.avif"
               alt={t('hero.alt')}
               fill
               className="object-cover"
@@ -54,7 +54,7 @@ export default function About() {
       {/* ABOUT US */}
       <section className="relative w-full min-h-screen flex items-center justify-center">
         <Image
-          src="/about/us.jpg"
+          src="/about/us.avif"
           alt={t('identity.bgAlt')}
           fill
           className="object-cover"
@@ -99,7 +99,7 @@ export default function About() {
             <div className="w-full lg:col-span-2">
               <div className="relative w-full h-[850px] lg:h-[1000px] overflow-hidden shadow-md">
                 <Image
-                  src="/about/comp.jpg"
+                  src="/about/comp.avif"
                   alt={t('aboutCompany.imgAlt')}
                   fill
                   className="object-cover"
@@ -158,7 +158,7 @@ export default function About() {
             <div className="w-full lg:col-span-2">
               <div className="relative w-full h-[850px] lg:h-[1000px] overflow-hidden shadow-md">
                 <Image
-                  src="/about/iden.jpg"
+                  src="/about/iden.avif"
                   alt={t('identity.imgAlt')}
                   fill
                   className="object-cover"

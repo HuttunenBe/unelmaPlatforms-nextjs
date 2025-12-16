@@ -15,7 +15,7 @@ export default function MissionSection() {
         <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-16 items-center">
           <div className="flex flex-col gap-4 items-start">
             <Image
-              src="/mission/mission.png"
+              src="/mission/mission.avif"
               width={857}
               height={949}
               alt="Mission image"
@@ -24,9 +24,7 @@ export default function MissionSection() {
           </div>
 
           <div className="flex flex-col items-center md:items-start md:pl-6 lg:pl-8">
-            <h2 className="text-3xl text-gray-900 mb-6">
-              {t('heading')}
-            </h2>
+            <h2 className="text-3xl text-gray-900 mb-6">{t('heading')}</h2>
             <p className="text-lg text-gray-700 leading-relaxed mb-4">
               {t('body')}
             </p>

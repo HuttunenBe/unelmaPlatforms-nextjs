@@ -1,4 +1,3 @@
-
 // components/home/ServicesGrid.tsx
 'use client';
 
@@ -90,7 +89,7 @@ export default function ServicesGrid() {
     <section
       className="relative w-full py-14 md:py-16 bg-cover bg-center bg-no-repeat"
       style={{
-        backgroundImage: "url('/services-section/background-services.png')",
+        backgroundImage: "url('/services-section/background-services.avif')",
       }}
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-8">
@@ -229,9 +228,7 @@ export default function ServicesGrid() {
                   {t('seeDetails')}
                 </span>
 
-                <span className="relative invisible">
-                  {t('seeDetails')}
-                </span>
+                <span className="relative invisible">{t('seeDetails')}</span>
               </Link>
             </article>
           ))}

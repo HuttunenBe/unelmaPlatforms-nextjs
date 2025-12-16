@@ -21,9 +21,7 @@ export default function ProductList({
   const t = useTranslations('Products');
 
   if (!initialProducts || initialProducts.length === 0) {
-    return (
-      <p className="text-gray-200 text-center mt-10">{t('noProducts')}</p>
-    );
+    return <p className="text-gray-200 text-center mt-10">{t('noProducts')}</p>;
   }
 
   return (
