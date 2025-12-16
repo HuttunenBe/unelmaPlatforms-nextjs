@@ -127,12 +127,10 @@ export default function NewsletterForm() {
                   placeholder={t('placeholderName')}
                   value={formValues.name}
                   // autoComplete="off" do we want this?
-                  onChange={e =>
-                    setFormValues({
-                      ...formValues,
-                      name: e.target.value,
-                    })
-                  }
+                  onChange={e => {
+                    setFormValues({ ...formValues, name: e.target.value });
+                    setError(prev => ({ ...prev, name: undefined }));
+                  }}
                   className="w-full p-3 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                 />
 
@@ -148,12 +146,10 @@ export default function NewsletterForm() {
                   placeholder={t('placeholderEmail')}
                   value={formValues.email}
                   // autoComplete="off" ??
-                  onChange={e =>
-                    setFormValues({
-                      ...formValues,
-                      email: e.target.value,
-                    })
-                  }
+                  onChange={e => {
+                    setFormValues({ ...formValues, email: e.target.value });
+                    setError(prev => ({ ...prev, email: undefined })); // clear email error
+                  }}
                   className="w-full p-3 md:p-4 border bg-white border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                   required
                 />
@@ -173,12 +169,10 @@ export default function NewsletterForm() {
                   name="source"
                   id="newsletterSource"
                   value={formValues.source || ''}
-                  onChange={e =>
-                    setFormValues({
-                      ...formValues,
-                      source: e.target.value,
-                    })
-                  }
+                  onChange={e => {
+                    setFormValues({ ...formValues, source: e.target.value });
+                    setError(prev => ({ ...prev, source: undefined }));
+                  }}
                   className="w-full p-3 md:p-4 bg-white border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                 >
                   <option value="">{t('sourcePlaceholder')}</option>

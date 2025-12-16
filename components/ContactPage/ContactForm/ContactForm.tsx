@@ -132,12 +132,10 @@ export default function ContactForm() {
               id="contactName"
               value={formValues.name}
               // autoComplete="off" ??
-              onChange={e =>
-                setFormValues({
-                  ...formValues,
-                  name: e.target.value,
-                })
-              }
+              onChange={e => {
+                setFormValues({ ...formValues, name: e.target.value });
+                setError(prev => ({ ...prev, name: undefined }));
+              }}
               className="
                 mt-2 w-full p-3
                 border border-gray-300 rounded-xl
@@ -160,12 +158,10 @@ export default function ContactForm() {
               required
               // autoComplete="off" ??
 
-              onChange={e =>
-                setFormValues({
-                  ...formValues,
-                  email: e.target.value,
-                })
-              }
+              onChange={e => {
+                setFormValues({ ...formValues, email: e.target.value });
+                setError(prev => ({ ...prev, email: undefined }));
+              }}
               className="border border-gray-300 p-3 text-gray-700 rounded-md"
             />
             {error && <p className="text-red-300 text-sm">{error.email}</p>}
@@ -183,12 +179,10 @@ export default function ContactForm() {
                 placeholder={t('placeholderPhone')}
                 value={formValues.phone || ''}
                 // autoComplete="off" ??
-                onChange={e =>
-                  setFormValues({
-                    ...formValues,
-                    phone: e.target.value,
-                  })
-                }
+                onChange={e => {
+                  setFormValues({ ...formValues, phone: e.target.value });
+                  setError(prev => ({ ...prev, phone: undefined }));
+                }}
                 id="contactPhone"
                 className="w-full border border-gray-300 p-3 text-gray-700 rounded-md"
               />{' '}
@@ -201,12 +195,10 @@ export default function ContactForm() {
               name="message"
               placeholder={t('placeholderMessage')}
               value={formValues.message}
-              onChange={e =>
-                setFormValues({
-                  ...formValues,
-                  message: e.target.value,
-                })
-              }
+              onChange={e => {
+                setFormValues({ ...formValues, message: e.target.value });
+                setError(prev => ({ ...prev, message: undefined }));
+              }}
               id="contactMessage"
               className="border border-gray-300 p-3 text-gray-700 rounded-md"
               required
@@ -217,7 +209,10 @@ export default function ContactForm() {
                 <ReCAPTCHA
                   sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}
                   ref={recaptchaRef}
-                  onChange={token => setCaptchaToken(token)}
+                  onChange={token => {
+                    setCaptchaToken(token);
+                    setError(prev => ({ ...prev, captchaToken: undefined }));
+                  }}
                 />
                 {error.captchaToken && (
                   <p className="text-red-500 text-sm mt-1">
@@ -231,7 +226,11 @@ export default function ContactForm() {
               disabled={loading}
               className="rounded-md bg-primary hover:bg-[#1d6184] text-white p-4 font-bold cursor-pointer"
             >
-              {loading ? <LoadingSpinner size="medium" color="white"/> : t('submit')}
+              {loading ? (
+                <LoadingSpinner size="medium" color="white" />
+              ) : (
+                t('submit')
+              )}
             </button>
           </fieldset>
         </form>

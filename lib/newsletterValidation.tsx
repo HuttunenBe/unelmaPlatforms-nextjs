@@ -12,13 +12,13 @@ export function validateNewsletter(
     errors.email = 'Not a valid email address';
   else if (email.length < 5)
     errors.email = 'Email must be at least 5 characters.';
-  else if (email.length > 70)
-    errors.email = 'Email cannot exceed 70 characters.';
+  else if (email.length > 254)
+    errors.email = 'Email cannot exceed 254 characters.';
 
   if (name) {
     if (name.length < 2) errors.name = 'Name must be over 2 characters.';
-    else if (name.length > 60)
-      errors.name = 'Name must be under 60 characters.';
+    else if (name.length > 100)
+      errors.name = 'Name must be under 100 characters.';
   }
 
   return Object.keys(errors).length ? errors : null; 
