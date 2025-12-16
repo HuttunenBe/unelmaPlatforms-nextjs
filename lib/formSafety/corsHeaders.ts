@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export function corsHeaders() {
   return {
-    'Access-Control-Allow-Origin': 'http://localhost:3000', // Change this 
+    'Access-Control-Allow-Origin': '*', // Change this 
     'Access-Control-Allow-Credentials': 'true',
     'Access-Control-Allow-Methods':
       'GET, POST, PUT, PATCH, DELETE',
