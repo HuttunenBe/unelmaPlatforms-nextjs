@@ -63,7 +63,8 @@ export default function HelpWidget({
     router.push('/contact#contact-form');
   };
 
-  const WIDGET_WIDTH = 'w-56';
+  const NEED_HELP_WIDTH = 'w-34';
+  const WIDGET_WIDTH = 'w-50';
   const ACTION_BTN = `
     w-full px-5 py-3 rounded-2xl flex items-center gap-2 text-sm transition
   `;
@@ -79,7 +80,7 @@ export default function HelpWidget({
             aria-label="Open help"
             className="
               h-12 w-12 rounded-full bg-primary text-white shadow-lg
-              hover:bg-[#1d6184] hover:scale-110 transition
+              hover:bg-primary-shade-20 hover:scale-110 transition
               grid place-items-center cursor-pointer text-xl font-bold
             "
           >
@@ -103,12 +104,19 @@ export default function HelpWidget({
 
           <button
             onClick={onCtaClick}
-            aria-expanded={menuOpen}
-            aria-label="Need help"
             className={`
-              ${WIDGET_WIDTH} px-5 py-3 rounded-2xl bg-primary text-white font-semibold
-              shadow-2xl hover:bg-[#1d6184] transition flex items-center justify-center cursor-pointer
-            `}
+    ${NEED_HELP_WIDTH}
+    px-5 py-3
+    rounded-2xl
+    bg-primary
+    text-white
+    font-semibold
+    shadow-2xl
+    hover:bg-[#1d6184]
+    transition
+    flex items-center justify-center
+    cursor-pointer
+  `}
           >
             Need help?
           </button>
@@ -116,7 +124,7 @@ export default function HelpWidget({
           {menuOpen && (
             <div
               className={`
-                absolute top-[5.8rem] right-0 ${WIDGET_WIDTH}
+                mt-1 absolute top-[5.8rem] right-0 ${WIDGET_WIDTH}
                 rounded-2xl bg-white/95 backdrop-blur border border-black/10
                 shadow-2xl overflow-hidden z-40
               `}
@@ -132,7 +140,7 @@ export default function HelpWidget({
 
               <button
                 onClick={goToContact}
-                className={`${ACTION_BTN} text-gray-800 hover:bg-gray-100`}
+                className={`${ACTION_BTN} justify-center text-gray-800 hover:bg-gray-100`}
               >
                 <EnvelopeIcon className="w-5 h-5" />
                 Send us a request

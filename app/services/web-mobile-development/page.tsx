@@ -10,7 +10,7 @@ const WebMobileDevelopmentPage = () => {
   const t = useTranslations('ServiceWebMobile');
 
   return (
-    <main className="min-h-screen flex flex-col items-center pt-10 bg-gray-900 text-white">
+    <main className="min-h-screen flex flex-col items-center pt-10 bg-gray-900">
       <div className="w-full max-w-5xl h-[450px] md:h-[550px] mb-8 mx-auto relative">
         <Image
           src="/services-section/web.avif"
@@ -26,8 +26,6 @@ const WebMobileDevelopmentPage = () => {
       <p className="mt-4 text-gray-600 text-lg leading-relaxed text-center mb-16 items-center max-w-3xl">
         {t('body')}
       </p>
-
-      <p className="mb-8 text-center">{t('ctaLine')}</p>
 
       <button
         onClick={() => router.back()}
