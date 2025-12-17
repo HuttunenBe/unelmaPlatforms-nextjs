@@ -8,9 +8,11 @@ export interface CommentItem {
   id: number;
   content: string;
   createdAt: string;
-  users_permissions_user: {
+  author: {
     username: string;
+    email: string;
   },
   blogId: string;
+  documentId: string;
 }
 
