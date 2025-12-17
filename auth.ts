@@ -80,9 +80,9 @@ export const authOptions: NextAuthOptions = {
 
           const existing = await findRes.json();
 
-          if (existing) {
+          if (existing || existing.length > 0) {
             await fetch(
-              `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users?filters[email][$eq]=${existing.documentId}`,
+              `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users?filters[documentId][$eq]=${existing.documentId}`,
               {
                 method: 'PUT',
                 headers: {
