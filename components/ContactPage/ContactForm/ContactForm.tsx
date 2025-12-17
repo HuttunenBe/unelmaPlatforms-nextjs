@@ -102,7 +102,7 @@ export default function ContactForm() {
 
   return (
     <section className="pt-2">
-      <div className="max-w-md mx-auto">
+      <div className="max-w-3xl mx-auto">
         <form
           onSubmit={onSubmit}
           aria-busy={loading}
@@ -123,116 +123,154 @@ export default function ContactForm() {
               tabIndex={-1}
               autoComplete="off"
             />
-            <label htmlFor="contactName" className="text-gray-900">
-              {t('labelName')}
-            </label>
-            <input
-              type="text"
-              name="name"
-              placeholder={t('placeholderName')}
-              id="contactName"
-              value={formValues.name}
-              // autoComplete="off" ??
-              onChange={e => {
-                setFormValues({ ...formValues, name: e.target.value });
-                setError(prev => ({ ...prev, name: undefined }));
-              }}
-              className="
-                mt-2 w-full p-3
-                border border-gray-300 rounded-xl
-                text-gray-900
-                focus:ring-2 focus:ring-primary focus:border-primary
-                transition
-              "
-              required
-            />{' '}
-            {error && <p className="text-red-300 text-sm">{error.name}</p>}
-            <label htmlFor="contactEmail" className="text-gray-800 font-medium">
-              {t('labelEmail')}
-            </label>
-            <input
-              type="email"
-              name="email"
-              placeholder={t('placeholderEmail')}
-              id="contactEmail"
-              value={formValues.email}
-              required
-              // autoComplete="off" ??
 
-              onChange={e => {
-                setFormValues({ ...formValues, email: e.target.value });
-                setError(prev => ({ ...prev, email: undefined }));
-              }}
-              className="border border-gray-300 p-3 text-gray-700 rounded-md"
-            />
-            {error && <p className="text-red-300 text-sm">{error.email}</p>}
-            <label htmlFor="contactPhone" className="text-gray-900">
-              {t('labelPhone')}{' '}
-              <span className="text-gray-400 text-sm">{t('optional')}</span>
-            </label>
-            <div className="flex gap-2 w-full">
-              <div className="w-1/3 sm:w-1/2">
-                <CountryCodeDropdown onCodeChange={handleCodeChange} />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8">
+              {/* LEFT COLUMN */}
+              <div className="flex flex-col gap-4">
+                <div>
+                  <label htmlFor="contactName" className="text-gray-900">
+                    {t('labelName')}
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder={t('placeholderName')}
+                    id="contactName"
+                    value={formValues.name}
+                    // autoComplete="off" ??
+                    onChange={e => {
+                      setFormValues({ ...formValues, name: e.target.value });
+                      setError(prev => ({ ...prev, name: undefined }));
+                    }}
+                    className="
+                      mt-2 w-full p-3
+                      border border-gray-300 rounded-xl
+                      text-gray-900
+                      focus:ring-2 focus:ring-primary focus:border-primary
+                      transition
+                    "
+                    required
+                  />{' '}
+                  {error && (
+                    <p className="text-red-300 text-sm">{error.name}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contactEmail"
+                    className="text-gray-800 font-medium"
+                  >
+                    {t('labelEmail')}
+                  </label>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder={t('placeholderEmail')}
+                    id="contactEmail"
+                    value={formValues.email}
+                    required
+                    // autoComplete="off" ??
+                    onChange={e => {
+                      setFormValues({ ...formValues, email: e.target.value });
+                      setError(prev => ({ ...prev, email: undefined }));
+                    }}
+                    className="border border-gray-300 p-3 text-gray-700 rounded-md w-full mt-2"
+                  />
+                  {error && (
+                    <p className="text-red-300 text-sm">{error.email}</p>
+                  )}
+                </div>
               </div>
-              <input
-                type="tel"
-                name="phone"
-                placeholder={t('placeholderPhone')}
-                value={formValues.phone || ''}
-                // autoComplete="off" ??
-                onChange={e => {
-                  setFormValues({ ...formValues, phone: e.target.value });
-                  setError(prev => ({ ...prev, phone: undefined }));
-                }}
-                id="contactPhone"
-                className="w-full border border-gray-300 p-3 text-gray-700 rounded-md"
-              />{' '}
-              {error && <p className="text-red-300 text-sm">{error.phone}</p>}
-            </div>
-            <label htmlFor="contactMessage" className="text-gray-900">
-              {t('labelMessage')}
-            </label>
-            <textarea
-              name="message"
-              placeholder={t('placeholderMessage')}
-              value={formValues.message}
-              onChange={e => {
-                setFormValues({ ...formValues, message: e.target.value });
-                setError(prev => ({ ...prev, message: undefined }));
-              }}
-              id="contactMessage"
-              className="border border-gray-300 p-3 text-gray-700 rounded-md"
-              required
-            />{' '}
-            {error && <p className="text-red-300 text-sm">{error.message}</p>}
-            {formValues.name && formValues.email && formValues.message && (
-              <div className="w-full flex flex-col items-center mt-4">
-                <ReCAPTCHA
-                  sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}
-                  ref={recaptchaRef}
-                  onChange={token => {
-                    setCaptchaToken(token);
-                    setError(prev => ({ ...prev, captchaToken: undefined }));
-                  }}
-                />
-                {error.captchaToken && (
-                  <p className="text-red-500 text-sm mt-1">
-                    {error.captchaToken}
-                  </p>
-                )}
+
+              {/* RIGHT COLUMN */}
+              <div className="flex flex-col gap-4">
+                <div>
+                  <label htmlFor="contactPhone" className="text-gray-900">
+                    {t('labelPhone')}{' '}
+                    <span className="text-gray-400 text-sm">
+                      {t('optional')}
+                    </span>
+                  </label>
+                  <div className="flex gap-2 w-full mt-2">
+                    <div className="w-1/3 sm:w-1/2">
+                      <CountryCodeDropdown onCodeChange={handleCodeChange} />
+                    </div>
+                    <input
+                      type="tel"
+                      name="phone"
+                      placeholder={t('placeholderPhone')}
+                      value={formValues.phone || ''}
+                      // autoComplete="off" ??
+                      onChange={e => {
+                        setFormValues({ ...formValues, phone: e.target.value });
+                        setError(prev => ({ ...prev, phone: undefined }));
+                      }}
+                      id="contactPhone"
+                      className="w-full border border-gray-300 p-3 text-gray-700 rounded-md"
+                    />{' '}
+                    {error && (
+                      <p className="text-red-300 text-sm">{error.phone}</p>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="contactMessage" className="text-gray-900">
+                    {t('labelMessage')}
+                  </label>
+                  <textarea
+                    name="message"
+                    placeholder={t('placeholderMessage')}
+                    value={formValues.message}
+                    onChange={e => {
+                      setFormValues({ ...formValues, message: e.target.value });
+                      setError(prev => ({ ...prev, message: undefined }));
+                    }}
+                    id="contactMessage"
+                    className="border border-gray-300 p-3 text-gray-700 rounded-md w-full mt-2"
+                    required
+                  />{' '}
+                  {error && (
+                    <p className="text-red-300 text-sm">{error.message}</p>
+                  )}
+                </div>
               </div>
-            )}
-            <button
-              type="submit"
-              disabled={loading}
-              className="rounded-md bg-primary hover:bg-[#1d6184] text-white p-4 font-bold cursor-pointer"
-            >
-              {loading ? (
-                <LoadingSpinner size="medium" color="white" />
-              ) : (
-                t('submit')
+
+              {/* CAPTCHA */}
+              {formValues.name && formValues.email && formValues.message && (
+                <div className="w-full flex flex-col items-center mt-4 lg:col-span-2">
+                  <ReCAPTCHA
+                    sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY!}
+                    ref={recaptchaRef}
+                    onChange={token => {
+                      setCaptchaToken(token);
+                      setError(prev => ({ ...prev, captchaToken: undefined }));
+                    }}
+                  />
+                  {error.captchaToken && (
+                    <p className="text-red-500 text-sm mt-1">
+                      {error.captchaToken}
+                    </p>
+                  )}
+                </div>
               )}
-            </button>
+
+              {/* BUTTON */}
+              <div className="lg:col-span-2 flex justify-center">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="rounded-md bg-primary hover:bg-[#1d6184] text-white p-4 font-bold cursor-pointer"
+                >
+                  {loading ? (
+                    <LoadingSpinner size="medium" color="white" />
+                  ) : (
+                    t('submit')
+                  )}
+                </button>
+              </div>
+            </div>
           </fieldset>
         </form>
       </div>

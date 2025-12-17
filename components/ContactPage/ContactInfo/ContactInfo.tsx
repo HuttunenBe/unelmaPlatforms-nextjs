@@ -1,88 +1,73 @@
-import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useTranslations } from 'next-intl';
+import { MapPinIcon, PhoneIcon } from '@heroicons/react/24/solid';
 
-export default function ContactInfo() {
-  const t = useTranslations("ContactInfo");
+import type { LocationConfig } from '@/components/ContactPage/locations';
 
-  const card =
-    "p-8 rounded-2xl border border-gray-200 shadow-sm flex flex-col transition hover:shadow-md hover:border-gray-300 hover:bg-blue-50/40 bg-gray-50";
+type Props = {
+  title: string;
+  description: string;
+  location: LocationConfig;
+};
+
+export default function ContactInfo({ title, description, location }: Props) {
+  const t = useTranslations('ContactInfo');
+
+  const iconBox =
+    'w-10 h-10 rounded-xl bg-primary flex items-center justify-center';
+  const icon = 'w-5 h-5 text-white';
+  const sectionTitle = 'mt-4 font-semibold text-gray-800';
+  const text = 'text-base text-gray-600 leading-[1.8]';
 
   return (
-    <div className="grid gap-6 md:grid-cols-4 p-6 text-[#0E2839]">
-      
-      {/* EMAIL */}
-      <section className={card}>
-        <Image
-          src="/icons/email.svg"
-          alt="Mail icon"
-          width={24}
-          height={24}
-          className="w-6 h-6"
-        />
-        <h2 className="font-bold text-lg mt-2 mb-2 text-gray-800">
-          {t("emailTitle")}
-        </h2>
-        <p className="text-sm text-gray-600">info@unelmaplatforms.com</p>
-      </section>
+    <section className="w-full bg-white text-[#0E2839]">
+      <div className="w-full px-6 md:px-20 py-16">
+        <div className="md:border-0 border-l-4 border-primary/30 pl-6 md:pl-0">
+          <div className="grid gap-10 md:[grid-template-columns:2.2fr_0.9fr_0.9fr] md:gap-16 items-start">
+            {/* HEADER */}
+            <div>
+              <h2 className="text-4xl md:text-6xl font-semibold tracking-tight text-gray-900">
+                {title}
+              </h2>
 
-      {/* PHONE */}
-      <section className={card}>
-        <Image
-          src="/icons/phone.svg"
-          alt="Phone icon"
-          width={24}
-          height={24}
-          className="w-6 h-6"
-        />
-        <h2 className="font-bold text-lg mt-2 mb-2 text-gray-800">
-          {t("phoneTitle")}
-        </h2>
-        <ul className="text-sm text-gray-600">
-          <li>+358(0)449889771 (EU)</li>
-          <li>+1 (302) 703-7343 (US)</li>
-          <li>+977 56-562130 (NP)</li>
-        </ul>
-      </section>
+              {/* DESCRIPTION */}
+              <p className={`mt-4 max-w-[68ch] text-md ${text}`}>
+                {description}
+              </p>
+            </div>
 
-      {/* HOURS */}
-      <section className={card}>
-        <Image
-          src="/icons/clock.svg"
-          alt="Clock icon"
-          width={24}
-          height={24}
-          className="w-6 h-6"
-        />
-        <h2 className="font-bold text-lg mt-2 mb-2 text-gray-800">
-          {t("hoursTitle")}
-        </h2>
-        <p className="text-sm text-gray-600">
-          {t("hoursRange")}
-          <br />
-          {t("hoursTime")}
-        </p>
-      </section>
+            {/* ADDRESS */}
+            <div>
+              <div className={iconBox}>
+                <MapPinIcon className={icon} />
+              </div>
 
-      {/* LOCATIONS */}
-      <section className={card}>
-        <Image
-          src="/icons/location.svg"
-          alt="Location icon"
-          width={24}
-          height={24}
-          className="w-6 h-6"
-        />
-        <h2 className="font-bold text-lg mt-2 mb-2 text-gray-800">
-          {t("locationsTitle")}
-        </h2>
-        <ul className="text-sm text-gray-600">
-          <li>{t("location1")}</li>
-          <li>{t("location2")}</li>
-          <li>{t("location3")}</li>
-          <li>{t("location4")}</li>
-        </ul>
-      </section>
+              <h3 className={sectionTitle}>Our Address</h3>
 
-    </div>
+              <div className="mt-1 text-base text-gray-600 leading-[1.7]">
+                <div>{location.address.line1}</div>
+                <div>{location.address.line2}</div>
+              </div>
+            </div>
+
+            {/* NUMBER */}
+            <div>
+              <div className={iconBox}>
+                <PhoneIcon className={icon} />
+              </div>
+
+              <h3 className={sectionTitle}>Our Contact Info</h3>
+
+              <div className={`mt-2 ${text}`}>
+                {location.phones.map(phone => (
+                  <div key={phone}>{phone}</div>
+                ))}
+              </div>
+
+              <div className={`${text}`}>info@unelmaplatforms.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
