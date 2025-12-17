@@ -13,6 +13,8 @@ interface CommentListProps {
 export default function CommentList({ comments, blogId }: CommentListProps) {
   const t = useTranslations('Blogs');
 
+  console.log(comments)
+
   return (
     <section className="mt-12 max-w-2xl mx-auto">
       <div className="bg-gray-light px-6 py-6 rounded-md">
@@ -24,15 +26,13 @@ export default function CommentList({ comments, blogId }: CommentListProps) {
           )}
 
           {comments.map(item => (
-            <Comment
+           <Comment
               key={item.id}
+              id={item.documentId}
               content={item.content}
               createdAt={item.createdAt}
-              author={
-                item.users_permissions_user?.username ??
-                t('anonymousAuthor')
-              }
-              canEdit={false}
+              author={item.author?.username ?? t('anonymousAuthor')}
+              authorEmail={item.author?.email}
             />
           ))}
         </div>
