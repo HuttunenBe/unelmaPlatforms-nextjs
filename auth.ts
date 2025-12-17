@@ -150,17 +150,17 @@ export const authOptions: NextAuthOptions = {
             `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users/${token.id}?populate=avatar`,
             {
               headers: {
-                Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
+                Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
               },
             },
           );
           const data = await res.json();
           if (
-            data?.data?.attributes?.avatar?.data?.attributes?.url &&
+            data?.avatar.url &&
             session.user
           ) {
             session.user.image =
-              data.data.attributes.avatar.data.attributes.url;
+              data?.avatar.url
           }
         } catch (err) {
           console.error('Failed to fetch user avatar:', err);
