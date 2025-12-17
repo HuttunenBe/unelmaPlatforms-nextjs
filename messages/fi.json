@@ -246,7 +246,8 @@
   },
 
   "Contact": {
-    "heroTitle": "Haluaisimme kuulla sinusta!",
+    "contactTitle":  "Haluaisimme kuulla sinusta!",
+    "contactDescription": "We are committed to providing comprehensive support and thoughtful guidance. Please feel free to reach out to us with any questions, inquiries, or ideas you may have. Our team welcomes the opportunity to engage with you and will respond in a timely and professional manner to address your needs effectively.",
     "keepInTouch": "Ota yhteyttä"
   },
 
