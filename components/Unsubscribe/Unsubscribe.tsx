@@ -41,7 +41,6 @@ export default function Unsubscribe() {
       setError(t(errorKey));
       return;
     }
-    
 
     const { isConfirmed } = await Swal.fire({
       title: t('confirmTitle'),
@@ -91,68 +90,67 @@ export default function Unsubscribe() {
   };
 
   return (
-    <section className="bg-[#0A1A27] py-20 pt-50">
-      <div className="max-w-xl w-full mx-auto bg-white rounded-xl shadow-lg p-10 flex flex-col gap-6">
-        <h2 className="text-center text-3xl font-bold text-gray-800">
-          {t('title')}
-        </h2>
+    <section className="w-full bg-white py-28 border-t border-gray-200">
+      <div className="max-w-xl mx-auto px-4">
+        <div className="flex flex-col  bg-white rounded-3xl gap-10 shadow-[0_18px_45px_rgba(0,0,0,0.08)] border border-gray-200 p-10 sm:p-12">
+          <div className="flex flex-col text-center gap-4 ">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-gray-900 leading-tight">
+              {t('title')}
+            </h2>
 
-        <p className="text-center text-gray-600">{t('subtitle')}</p>
+            <p className="text-lg text-gray-700 leading-relaxed">
+              {t('subtitle')}
+            </p>
+          </div>
+          <form
+            onSubmit={onSubmit}
+            aria-busy={loading}
+            noValidate
+            className="flex flex-col gap-6"
+          >
+            <fieldset disabled={loading} className="flex flex-col gap-5">
+              <input
+                type="hidden"
+                name="unelma"
+                autoComplete="off"
+                tabIndex={-1}
+              />
 
-        <form
-          onSubmit={onSubmit}
-          aria-busy={loading}
-          noValidate
-          className="flex flex-col rounded-md bg-blue-100 p-11 gap-4"
-        >
-          <fieldset disabled={loading} className="flex flex-col gap-4">
-            <input
-              type="hidden"
-              name="unelma"
-              style={{ display: 'none' }}
-              autoComplete="off"
-              tabIndex={-1}
-            />
+              <input
+                type="email"
+                id="unsubscribeEmail"
+                name="email"
+                placeholder={t('emailPlaceholder')}
+                value={formValues.email}
+                onChange={e => {
+                  setFormValues({ ...formValues, email: e.target.value });
+                  setError(null);
+                }}
+                className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary"
+                required
+              />
 
-            <label
-              htmlFor="unsubscribeEmail"
-              className="text-center text-xl font-bold text-gray-700"
-            >
-              {t('emailLabel')}
-            </label>
+              <button
+                type="submit"
+                disabled={loading}
+                className="px-8 py-4 rounded-xl bg-primary text-white font-semibold text-lg transition-transform duration-200 hover:scale-[1.02] active:scale-[0.97] disabled:opacity-60"
+              >
+                {t('submit')} →
+              </button>
 
-            <input
-              type="email"
-              name="email"
-              id="unsubscribeEmail"
-              placeholder={t('emailPlaceholder')}
-              value={formValues.email}
-              onChange={e => {
-                setFormValues({ ...formValues, email: e.target.value });
-                setError(null);
-              }}
-              className="border border-gray-300 p-3 text-gray-700 rounded-md"
-              required
-            />
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="rounded-md bg-blue-800 text-white p-4 font-bold text-m"
-            >
-              {t('submit')}
-            </button>
-
-            {error && <p className="text-red-300 text-sm">{error}</p>}
-
-            {loading && (
-              <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-51">
-                <LoadingSpinner size="large" />
-              </div>
-            )}
-          </fieldset>
-        </form>
+              {error && (
+                <p className="text-s text-red-600 text-center">{error}</p>
+              )}
+            </fieldset>
+          </form>
+        </div>
       </div>
+
+      {loading && (
+        <div className="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50">
+          <LoadingSpinner size="large" />
+        </div>
+      )}
     </section>
   );
 }
