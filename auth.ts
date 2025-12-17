@@ -81,25 +81,23 @@ export const authOptions: NextAuthOptions = {
           const existing = await findRes.json();
 
           if (existing) {
-            // ✅ Update provider
             await fetch(
-              `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users/${existing.id}`,
+              `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users?filters[email][$eq]=${existing.documentId}`,
               {
                 method: 'PUT',
                 headers: {
                   'Content-Type': 'application/json',
-                  Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
+                  Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
                 },
                 body: JSON.stringify({ provider: account.provider }),
               },
             );
           } else {
-            // ✅ Create new user
             await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
-                Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
+                Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
               },
               body: JSON.stringify({
                 username: user.name || user.email,
@@ -110,24 +108,6 @@ export const authOptions: NextAuthOptions = {
               }),
             });
           }
-
-          // HERE JUST SIMPLE PUT REQUEST
-
-          // const callbackRes = await fetch(
-          //   `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/auth/${account.provider}/callback?access_token=${account.access_token}`
-          // );
-
-          // const callbackData = await callbackRes.json();
-
-          // if (!callbackRes.ok) {
-          //   console.error("Error getting Strapi JWT:", callbackData);
-          //   return false;
-          // }
-
-          // user.jwt = callbackData.jwt;
-          // user.id = callbackData.user.id;
-          // user.name = callbackData.user.username;
-          // user.email = callbackData.user.email;
         } catch (err) {
           console.error('OAuth ↔ Strapi sync failed:', err);
           return false;
