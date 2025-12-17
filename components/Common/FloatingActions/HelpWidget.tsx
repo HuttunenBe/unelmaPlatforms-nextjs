@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { XMarkIcon, PhoneIcon, EnvelopeIcon } from '@heroicons/react/24/solid';
+import { useTranslations } from 'next-intl';
 
 type HelpWidgetProps = {
   phone?: string;
@@ -12,6 +13,8 @@ export default function HelpWidget({
   phone = '+358401234567',
 }: HelpWidgetProps) {
   const router = useRouter();
+  
+  const t = useTranslations('HelpWidget');
 
   const [isVisible, setIsVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -37,8 +40,9 @@ export default function HelpWidget({
 
     const onDown = (e: MouseEvent) => {
       const target = e.target as Node;
-      if (wrapRef.current && !wrapRef.current.contains(target))
+      if (wrapRef.current && !wrapRef.current.contains(target)) {
         setMenuOpen(false);
+      }
     };
 
     document.addEventListener('mousedown', onDown);
@@ -77,7 +81,7 @@ export default function HelpWidget({
         <div className="flex justify-end">
           <button
             onClick={() => setExpanded(true)}
-            aria-label="Open help"
+            aria-label={t('openHelp')}
             className="
               h-12 w-12 rounded-full bg-primary text-white shadow-lg
               hover:bg-primary-shade-20 hover:scale-110 transition
@@ -93,7 +97,7 @@ export default function HelpWidget({
         <div className="relative flex flex-col items-end">
           <button
             onClick={closeAll}
-            aria-label="Close help"
+            aria-label={t('closeHelp')}
             className="
               mb-2 h-9 w-9 rounded-full bg-primary text-white shadow-lg
               hover:bg-[#1d6184] transition grid place-items-center cursor-pointer
@@ -105,20 +109,20 @@ export default function HelpWidget({
           <button
             onClick={onCtaClick}
             className={`
-    ${NEED_HELP_WIDTH}
-    px-5 py-3
-    rounded-2xl
-    bg-primary
-    text-white
-    font-semibold
-    shadow-2xl
-    hover:bg-[#1d6184]
-    transition
-    flex items-center justify-center
-    cursor-pointer
-  `}
+              ${NEED_HELP_WIDTH}
+              px-5 py-3
+              rounded-2xl
+              bg-primary
+              text-white
+              font-semibold
+              shadow-2xl
+              hover:bg-[#1d6184]
+              transition
+              flex items-center justify-center
+              cursor-pointer
+            `}
           >
-            Need help?
+            {t('needHelp')}
           </button>
 
           {menuOpen && (
@@ -135,7 +139,7 @@ export default function HelpWidget({
                 className={`md:hidden ${ACTION_BTN} text-gray-800 hover:bg-gray-100`}
               >
                 <PhoneIcon className="w-5 h-5" />
-                Call us
+                {t('callUs')}
               </a>
 
               <button
@@ -143,7 +147,7 @@ export default function HelpWidget({
                 className={`${ACTION_BTN} justify-center text-gray-800 hover:bg-gray-100`}
               >
                 <EnvelopeIcon className="w-5 h-5" />
-                Send us a request
+                {t('sendRequest')}
               </button>
             </div>
           )}

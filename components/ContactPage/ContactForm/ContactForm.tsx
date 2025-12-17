@@ -21,6 +21,8 @@ export default function ContactForm() {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const t = useTranslations('ContactForm');
+  const tAlerts = useTranslations('Alerts');
+
 
   const handleCodeChange = (code: string) => {
     setPhoneCode(code);
@@ -40,13 +42,15 @@ export default function ContactForm() {
     setError({});
 
     if (
-      formValues.name &&
-      formValues.email &&
-      formValues.message &&
+      formValues.name.trim() &&
+      formValues.email.trim() &&
+      formValues.message.trim() &&
       !captchaToken
     ) {
-      setError({ captchaToken: 'Please complete the CAPTCHA' });
+      setError({ captchaToken: t('validation.captchaRequired') });
+      return;
     }
+    
 
     const cleanedContactValues = {
       name: (formValues.name || '').trim(),
@@ -62,12 +66,21 @@ export default function ContactForm() {
       //timeStamp: formEntries['timeStamp']?.toString() || '',
     };
 
-    const errorMessage = validateContact(cleanedContactValues);
-    if (errorMessage) {
-      setError(errorMessage);
+    const errorKeys = validateContact(cleanedContactValues);
+    if (errorKeys) {
+      const translatedErrors: Partial<ContactFormValues> = {};
+    
+      (Object.keys(errorKeys) as (keyof ContactFormValues)[]).forEach(field => {
+        const key = errorKeys[field];
+        if (typeof key === 'string') {
+          translatedErrors[field] = t(key);
+        }
+      });
+    
+      setError(translatedErrors);
       return;
     }
-    setLoading(true);
+    
 
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
@@ -82,19 +95,21 @@ export default function ContactForm() {
 
       if (!response.ok) {
         recaptchaRef.current?.reset();
-        showErrorMessage(data.error || 'Something went wrong.');
+        showErrorMessage(tAlerts('errorTitle'), data.error || t('errorGeneric'));
         return;
       }
 
       await new Promise(resolve => setTimeout(resolve, 700));
 
-      showSuccessMessage(data.message || 'Message sent succesfully!');
+      showSuccessMessage(tAlerts('successTitle'), data.message || t('success'));
+
 
       setFormValues({ name: '', email: '', phone: '', message: '' });
       recaptchaRef.current?.reset();
       setCaptchaToken(null);
     } catch {
-      showErrorMessage('Something went wrong. Try again!');
+      showErrorMessage(tAlerts('errorTitle'), t('errorTryAgain'));
+
     } finally {
       setLoading(false);
     }

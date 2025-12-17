@@ -2,6 +2,7 @@
 
 import RatingChipFilter from '@/components/Product/RatingFilter';
 import SearchBar from '@/components/SearchBar/SearchBar';
+import { useTranslations } from 'next-intl';
 
 interface SearchControlsProps {
   searchQuery: string;
@@ -18,17 +19,19 @@ export default function SearchControls({
   onSearch,
   onClear,
   showRating = false,
-  placeholder = 'Search...',
+  placeholder,
   rating,
   onRatingChange,
 }: SearchControlsProps) {
+  const t = useTranslations('SearchControls');
+
   return (
     <div className="w-full flex flex-col gap-3 sm:gap-4">
       {/* SEARCH BAR ROW */}
       <div className="w-full">
         <SearchBar
           onSearch={onSearch}
-          placeholder={placeholder}
+          placeholder={placeholder ?? t('searchPlaceholder')}
           value={searchQuery}
         />
       </div>
@@ -41,10 +44,13 @@ export default function SearchControls({
             className="text-sm text-gray-700 underline-offset-2 hover:underline"
             onClick={() => onRatingChange(null)}
           >
-            Any rating
+            {t('anyRating')}
           </button>
 
-          <RatingChipFilter initialRating={rating} onSelect={onRatingChange} />
+          <RatingChipFilter
+            initialRating={rating}
+            onSelect={onRatingChange}
+          />
         </div>
       )}
     </div>
