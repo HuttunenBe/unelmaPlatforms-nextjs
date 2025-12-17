@@ -105,6 +105,7 @@ export const authOptions: NextAuthOptions = {
                 provider: account.provider,
                 confirmed: true,
                 password: Math.random().toString(36).slice(-12),
+                role: 1
               }),
             });
           }
