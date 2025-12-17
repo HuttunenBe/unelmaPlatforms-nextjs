@@ -27,6 +27,8 @@ export default function Comment({
         <div className="shrink-0">
           {avatar ? (
             <Image
+              width={10}
+              height={10}
               src={avatar}
               alt={author ?? "Avatar"}
               className="w-10 h-10 rounded-full object-cover"
