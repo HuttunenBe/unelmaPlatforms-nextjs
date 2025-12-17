@@ -80,7 +80,7 @@ export const authOptions: NextAuthOptions = {
 
           const existing = await findRes.json();
 
-          if (existing || existing.length > 0) {
+          if (existing &&  existing.length > 0) {
             await fetch(
               `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users?filters[documentId][$eq]=${existing.documentId}`,
               {
