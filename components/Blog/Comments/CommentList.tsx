@@ -33,6 +33,7 @@ export default function CommentList({ comments, blogId }: CommentListProps) {
               createdAt={item.createdAt}
               author={item.author?.username ?? t('anonymousAuthor')}
               authorEmail={item.author?.email}
+              avatar={item.author.avatar.url}
             />
           ))}
         </div>

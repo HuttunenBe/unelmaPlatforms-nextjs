@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useTransition } from 'react';
+import { useState, useEffect } from 'react';
 import { HeartIcon } from '@heroicons/react/24/outline';
 import { BsHeartFill } from 'react-icons/bs';
 import {
@@ -17,7 +17,7 @@ interface LikeButtonProps {
 export default function LikeButton({ commentId, onToggle }: LikeButtonProps) {
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(0);
-  const [isPending, startTransition] = useTransition();
+  const [isPending, setIsPending] = useState(false);
 
   useEffect(() => {
     const fetchLikes = async () => {
@@ -35,19 +35,32 @@ export default function LikeButton({ commentId, onToggle }: LikeButtonProps) {
     fetchLikes();
   }, [commentId]);
 
-  const handleClick = () => {
-    startTransition(async () => {
-      try {
-        const result = await likeCommentAction(commentId);
-        if (result.success) {
-          setLiked(result.liked!);
-          setLikeCount(prev => (result.liked ? prev + 1 : prev - 1));
-          if (onToggle) onToggle(result.liked!);
-        }
-      } catch (err) {
-        console.error(err);
+  const handleClick = async () => {
+    if (isPending) return;
+
+    setIsPending(true);
+
+    const optimisticLiked = !liked;
+    setLiked(optimisticLiked);
+    setLikeCount(prev => prev + (optimisticLiked ? 1 : -1));
+    if (onToggle) onToggle(optimisticLiked);
+
+    try {
+      const result = await likeCommentAction(commentId);
+
+      if (!result.success) {
+        setLiked(liked);
+        setLikeCount(prev => prev + (liked ? 1 : -1) * -1);
+        if (onToggle) onToggle(liked);
       }
-    });
+    } catch (err) {
+      console.error(err);
+      setLiked(liked);
+      setLikeCount(prev => prev + (liked ? 1 : -1) * -1);
+      if (onToggle) onToggle(liked);
+    } finally {
+      setIsPending(false);
+    }
   };
 
   return (

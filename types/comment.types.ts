@@ -11,6 +11,9 @@ export interface CommentItem {
   author: {
     username: string;
     email: string;
+    avatar: {
+      url: string;
+    }
   },
   blogId: string;
   documentId: string;
