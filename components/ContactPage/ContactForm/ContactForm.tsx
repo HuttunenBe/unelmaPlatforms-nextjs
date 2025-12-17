@@ -38,6 +38,7 @@ export default function ContactForm() {
     e.preventDefault();
     if (loading) return;
 
+    setLoading(true);
     setError({});
 
     if (
@@ -64,12 +65,20 @@ export default function ContactForm() {
       //timeStamp: formEntries['timeStamp']?.toString() || '',
     };
 
-    const errorMessage = validateContact(cleanedContactValues);
-    if (errorMessage) {
-      setError(errorMessage);
+    const errorKeys = validateContact(cleanedContactValues);
+    if (errorKeys) {
+      const translatedErrors: Partial<ContactFormValues> = {};
+
+      (Object.keys(errorKeys) as (keyof ContactFormValues)[]).forEach(field => {
+        const key = errorKeys[field];
+        if (typeof key === 'string') {
+          translatedErrors[field] = t(key);
+        }
+      });
+
+      setError(translatedErrors);
       return;
     }
-    setLoading(true);
 
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
@@ -269,7 +278,7 @@ export default function ContactForm() {
                   className="rounded-md bg-primary hover:bg-[#1d6184] text-white p-4 font-bold cursor-pointer"
                 >
                   {loading ? (
-                    <LoadingSpinner size="small" color="white" />
+                    <LoadingSpinner size="medium" color="white" />
                   ) : (
                     t('submit')
                   )}
