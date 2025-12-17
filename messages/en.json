@@ -268,9 +268,9 @@
     "placeholderMessage": "How can we help?",
     "submit": "Send Message",
     
-    "errorGeneric": "Something went wrong.",
-    "errorTryAgain": "Something went wrong. Try again!",
-    "success": "Message sent successfully!",
+    "errorGeneric": "Oops! We couldn’t send your message. Please try again.",
+    "errorTryAgain": "Sorry, we encountered an unexpected error. Please try again.",
+    "success": "Thank you for contacting Unelma! We will get back to you asap.",
     "validation": {
   "nameRequired": "Name is required.",
   "nameTooShort": "Name must be at least 2 characters.",
@@ -346,7 +346,7 @@
 
   "ServiceAiMl": {
     "imagePlaceholder": "[Image Placeholder: AI and machine learning]",
-    "title": "AI Machine Learning Details",
+    "title": "AI Machine Learning",
  "body": "We deliver AI-driven solutions by combining deep technical expertise with practical, business-focused implementation. Our team specializes in computer vision, natural language processing, and machine learning, helping organizations turn complex data into actionable intelligence.\n\nWe previously developed Unelma.AI, an artificial intelligence-as-a-service platform built on a strong foundation of academic research and real-world application. Our mission is to democratize artificial intelligence and enable organizations to become AI-first—using AI not only to optimize existing operations, but also to create new products, services, and business models.\n\nThrough Unelma.AI, we design and deliver AI solutions that address real business challenges and generate measurable value.",
 
     "backToServices": "Back to Services",
@@ -354,40 +354,41 @@
   },
 
   "ServiceCloud": {
-    "imagePlaceholder": "[Image Placeholder: Cloud services]",
-    "title": "Cloud Services Details",
-    "body": "We are masters of cloud services as we have developed one of the platforms called \"Unelma Cloud\". Cloud service as a term may refer to a wide range of services delivered on demand to companies and customers over the internet. These services are designed to provide easy, affordable access to applications and resources, without the need for internal infrastructure or hardware.",
-    "backToServices": "Back to Services"
-  },
+  "imagePlaceholder": "[Image Placeholder: Cloud services]",
+  "title": "Cloud Services",
+  "body": "Cloud services form the backbone of modern digital platforms. With hands-on experience building our own solution, Unelma Cloud, we help organizations design, deploy, and operate scalable cloud environments. Our cloud services provide secure, flexible access to applications and infrastructure on demand, eliminating the need for costly in-house hardware while supporting growth and innovation.",
+  "backToServices": "Back to Services"
+},
 
-  "ServiceCyber": {
-    "imagePlaceholder": "[Image Placeholder: Cyber security]",
-    "title": "Cyber Security Details",
-    "body": "Cyber security is fundamental in today’s day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company handle security-related tasks efficiently and conveniently.",
-    "backToServices": "Back to Services"
-  },
+"ServiceCyber": {
+  "imagePlaceholder": "[Image Placeholder: Cyber security]",
+  "title": "Cyber Security",
+  "body": "Cyber security is a critical requirement in today’s connected world. We help organizations protect their applications, systems, and data by applying proven security practices and tools aligned with OWASP® standards. Our approach enables teams to identify vulnerabilities, reduce risk, and manage security challenges efficiently and reliably.",
+  "backToServices": "Back to Services"
+},
 
-  "ServiceDataScience": {
-    "imagePlaceholder": "[Image Placeholder: Data Science]",
-    "title": "Data Science Details",
-    "body": "Our core set of skills lies in data science and artificial intelligence. Data science is an interdisciplinary field that uses scientific methods, processes, algorithms and systems to extract knowledge and insights from noisy, structured and unstructured data. We have previously developed AI-powered email applications that scaled to millions of users. Contact us if you need support with data-science-related services.",
-    "backToServices": "Back to Services"
-  },
+"ServiceDataScience": {
+  "imagePlaceholder": "[Image Placeholder: Data Science]",
+  "title": "Data Science",
+  "body": "Data science and artificial intelligence are at the core of our technical expertise. We apply advanced analytics, machine learning, and statistical methods to transform complex data into actionable insights. Our experience includes building AI-powered applications that scale to millions of users. If you need support turning data into measurable business value, we are ready to help.",
+  "backToServices": "Back to Services"
+},
 
-  "ServiceWebMobile": {
-    "imagePlaceholder": "[Image Placeholder: Web & Mobile development]",
-    "title": "Web & Mobile Development Details",
-    "body": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science. Many of the world’s largest technology companies maintain large-scale web applications, delivering services such as social media, search, advertising, and video and audio streaming. Mobile application development has become a major part of the software industry over the last decade, with both established and new companies creating thousands of applications and services.",
-    "ctaLine": "We know what we’re doing. Request a quote — you won’t be disappointed.",
-    "backToServices": "Back to Services"
-  },
+"ServiceWebMobile": {
+  "imagePlaceholder": "[Image Placeholder: Web & Mobile development]",
+  "title": "Web & Mobile Development",
+  "body": "Web and mobile development has been central to our work since 2015. We build robust, scalable applications that support real-world business needs, from customer-facing platforms to complex digital services. As web and mobile technologies continue to power everything from communication to media and commerce, we focus on delivering reliable, user-centered solutions that perform at scale.",
+  "ctaLine": "We know what we’re doing. Request a quote — you won’t be disappointed.",
+  "backToServices": "Back to Services"
+},
 
-  "ServiceDataManagement": {
-    "imagePlaceholder": "[Image Placeholder: Data management]",
-    "title": "Data Management Details",
-    "body": "Data management is the practice of collecting, organizing, protecting and storing an organization’s data so it can be analyzed and used for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of this growing volume of information. At Unelma Platforms, we can help you with a range of data management products and services. Some of the platforms we have developed include UnelmaCRM, analytics tools and social proof solutions.",
-    "backToServices": "Back to Services"
-  },
+"ServiceDataManagement": {
+  "imagePlaceholder": "[Image Placeholder: Data management]",
+  "title": "Data Management",
+  "body": "Effective data management ensures that information is accurate, secure, and accessible when it matters most. We help organizations structure, protect, and manage growing volumes of data so it can be confidently used for analytics and decision-making. Our experience includes building platforms such as UnelmaCRM, analytics solutions, and social proof tools that turn data into a strategic asset.",
+  "backToServices": "Back to Services"
+},
+
 
   "Cart": {
     "emptyTitle": "Your cart is empty",

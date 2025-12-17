@@ -58,13 +58,13 @@ export default function NewsletterForm() {
       const data = await response.json();
 
       if (!response.ok) {
-        showErrorMessage(tAlerts('errorTitle'), data.error || t('errorGeneric'));
+        showErrorMessage(tAlerts('errorTitle'), t('errorGeneric'));
         return;
       }
 
       await new Promise(resolve => setTimeout(resolve, 700));
 
-      showSuccessMessage(tAlerts('successTitle'), data.message || t('success'));
+      showSuccessMessage(tAlerts('successTitle'),  t('success'));
 
       setFormValues({ email: '', name: '', source: '' });
     } catch {

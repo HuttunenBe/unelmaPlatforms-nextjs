@@ -97,13 +97,13 @@ export default function ContactForm() {
 
       if (!response.ok) {
         recaptchaRef.current?.reset();
-        showErrorMessage(tAlerts('errorTitle'), data.error || t('errorGeneric'));
+        showErrorMessage(tAlerts('errorTitle'), t('errorGeneric'));
         return;
       }
 
       await new Promise(resolve => setTimeout(resolve, 700));
 
-      showSuccessMessage(tAlerts('successTitle'), data.message || t('success'));
+      showSuccessMessage(tAlerts('successTitle'), t('success'));
 
 
       setFormValues({ name: '', email: '', phone: '', message: '' });
