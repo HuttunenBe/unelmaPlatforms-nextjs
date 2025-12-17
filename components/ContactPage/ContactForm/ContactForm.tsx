@@ -42,7 +42,11 @@ export default function ContactForm() {
     setLoading(true);
     setError({});
 
-    if (
+    
+    
+
+    try {
+      if (
       formValues.name.trim() &&
       formValues.email.trim() &&
       formValues.message.trim() &&
@@ -81,9 +85,6 @@ export default function ContactForm() {
       setError(translatedErrors);
       return;
     }
-    
-
-    try {
       await new Promise(resolve => setTimeout(resolve, 1000));
 
       const response = await fetch('/api/contact', {
