@@ -69,37 +69,36 @@ export const authOptions: NextAuthOptions = {
 
       if (["google", "facebook", "github"].includes(account.provider)) {
         try {
-          if (!user.email) return false;
-
           const findRes = await fetch(
             `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users?filters[email][$eq]=${user.email}`,
             {
               headers: {
-                Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
+                Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
               },
             }
           );
 
-          const findData = await findRes.json();
-          const existingUser = findData?.data?.[0];
+          const existing = await findRes.json();
 
-          if (!existingUser) {
+          if (!existing || existing.length === 0) {
             console.log("Creating new Strapi user from", account.provider);
-
-            await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users`, {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
-              },
-              body: JSON.stringify({
-                username: user.name || user.email,
-                email: user.email,
-                provider: account.provider,
-                confirmed: true,
-                password: Math.random().toString(36).slice(-12),
-              }),
-            });
+            await fetch(
+              `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
+                },
+                body: JSON.stringify({
+                  username: user.name || user.email,
+                  email: user.email,
+                  provider: account.provider,
+                  confirmed: true,
+                  password: Math.random().toString(36).slice(-12),
+                }),
+              }
+            );
           }
 
           const callbackRes = await fetch(
@@ -127,42 +126,42 @@ export const authOptions: NextAuthOptions = {
       return true;
     },
 
+
     async jwt({ token, user, account }) {
       if (user) {
         token.jwt = user.jwt;
-        token.id = Number(user.id);
+        token.id = Number(user.id); 
         token.name = user.name;
         token.email = user.email;
       }
-
       if (account?.provider) {
         token.provider = account.provider;
       }
-
       return token;
     },
 
     async session({ session, token }) {
       if (token?.jwt) session.jwt = token.jwt as string;
-
       if (token?.id && session.user) {
         session.user.id = Number(token.id);
       }
-
       if (token?.provider) {
         session.provider = token.provider as string;
       }
-
       return session;
     },
 
     async redirect({ url, baseUrl }) {
-      if (url.startsWith("/")) return `${baseUrl}${url}`;
-      if (new URL(url).origin === baseUrl) return url;
-      if (new URL(url).origin === "https://checkout.stripe.com") return url;
+      // Allows relative callback URLs
+      if (url.startsWith("/")) return `${baseUrl}${url}`
+      // Allows callback URLs on the same origin
+      else if (new URL(url).origin === baseUrl) return url
 
-      return baseUrl;
-    },
+      // allow stripe redirects?
+      else if (new URL(url).origin === "https://checkout.stripe.com") return url
+
+      return baseUrl
+    }
   },
 };
 
