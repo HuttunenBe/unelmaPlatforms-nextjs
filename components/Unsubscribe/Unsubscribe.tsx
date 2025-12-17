@@ -69,14 +69,14 @@ export default function Unsubscribe() {
       if (!response.ok) {
         showErrorMessage(
           tAlerts('errorTitle'),
-          data.error || t('unsubscribeFailed'),
+          t('unsubscribeFailed'),
         );
         return;
       }
 
       showSuccessMessage(
         tAlerts('successTitle'),
-        data.message || t('unsubscribeSuccess'),
+         t('unsubscribeSuccess'),
       );
 
       setError(null);
