@@ -73,7 +73,7 @@ export const authOptions: NextAuthOptions = {
             `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users?filters[email][$eq]=${user.email}`,
             {
               headers: {
-                Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
+                Authorization: `Bearer ${process.env.STRAPI_API_TOKEN}`,
               },
             },
           );
