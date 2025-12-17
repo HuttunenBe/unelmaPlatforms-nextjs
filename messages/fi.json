@@ -99,21 +99,25 @@
   "UserSlider": {
     "title": "Tyytyväiset asiakkaamme"
   },
-  "HeroSlider": {
-    "t1": {
-      "name": "Martin Almeida",
-      "role": "Senior Product Manager",
-      "company": "EDP",
-      "quote": "Työskentely Unelman kanssa on ollut pelkkää unelmaa. Heidän tiiminsä ymmärsi tarpeemme nopeasti ja toimitti turvallisen ja skaalautuvan ratkaisun, josta asiakkaamme pitävät.",
-      "highlight": "Palautteesi on meille tärkeää. Sen avulla kehitämme palveluistamme entistä parempia."
-    },
-    "t2": {
-      "name": "Jasmine Carter",
-      "role": "CTO",
-      "company": "Northwind Systems",
-      "quote": "Yhteistyö Unelman kanssa on ollut erittäin sujuvaa. Tiimi ymmärsi tarpeemme nopeasti ja toimitti turvallisen, skaalautuvan ratkaisun, josta asiakkaamme pitävät.",
-      "highlight": "Meillä on vihdoin alusta, johon voimme luottaa joka päivä."
-    },
+
+ "HeroSlider": {
+  "t1": {
+    "name": "Jasmine Carter",
+    "role": "CTO",
+    "company": "Northwind Systems",
+    "quote": "Yhteistyö Unelman kanssa on ollut pelkkää unelmaa. Heidän tiiminsä ymmärsi tarpeemme nopeasti ja toimitti turvallisen ja skaalautuvan ratkaisun, josta asiakkaamme pitävät.",
+    "highlight": "Meillä on vihdoin alusta, johon voimme luottaa joka ikinen päivä."
+  },
+
+  "t2": {
+    "name": "Martin Almeida",
+    "role": "Senior Product Manager",
+    "company": "EDP",
+    "quote": "Yhteistyö Unelman kanssa oli ilo. Heidän tiiminsä oli reagoiva ja ammattitaitoinen, ja lopputulos ylitti odotuksemme sekä suorituskyvyn että laadun osalta.",
+    "highlight": "Palautteesi merkitsee meille paljon — se auttaa meitä kehittämään palveluitamme entistä paremmiksi."
+  },
+
+    
     "t3": {
       "name": "Lilith Tanaka",
       "role": "Head of Operations",
