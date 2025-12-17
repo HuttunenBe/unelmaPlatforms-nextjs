@@ -39,7 +39,7 @@ export default function CheckoutButton() {
       router.push(data.url);
     } catch (error) {
       console.error(error);
-      showErrorMessage(t("checkoutError"));
+      showErrorMessage(t("errorTitle"), t("checkoutError"));
     } finally {
       setLoading(false);
     }

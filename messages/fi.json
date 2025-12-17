@@ -1,7 +1,10 @@
 {
   "Common": {
     "hello": "Hei",
-    "welcome": "Tervetuloa Unelmaan"
+    "welcome": "Tervetuloa Unelmaan",
+    "search": "Etsi",
+    "searchPlaceholder": "Etsi...",
+    "close": "Sulje"
   },
   "Nav": {
     "home": "Etusivu",
@@ -101,7 +104,7 @@
       "name": "Martin Almeida",
       "role": "Senior Product Manager",
       "company": "EDP",
-      "quote": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Deserunt excepturi voluptatem, omnis nihil hic quae nam. Iure officiis explicabo id natus quos.",
+      "quote": "Työskentely Unelman kanssa on ollut pelkkää unelmaa. Heidän tiiminsä ymmärsi tarpeemme nopeasti ja toimitti turvallisen ja skaalautuvan ratkaisun, josta asiakkaamme pitävät.",
       "highlight": "Palautteesi on meille tärkeää. Sen avulla kehitämme palveluistamme entistä parempia."
     },
     "t2": {
@@ -159,7 +162,20 @@
     "sourceOther": "Muu / En muista",
     "submit": "Lähetä viesti",
     "quote": "Jokainen projektimme rakentuu luottamuksen, innovoinnin ja asiakkaista välittämisen varaan. Pilvipalveluissa ja kyberturvallisuudessa emme vain ratkaise ongelmia – teemme maailmasta parempaa paikkaa!",
-    "signature": "Unelma"
+    "signature": "Unelma",
+    "success": "Tilattu onnistuneesti!",
+"errorGeneric": "Jotain meni vikaan.",
+"errorTryAgain": "Jotain meni vikaan. Yritä uudelleen!",
+
+ "validation": {
+  "emailRequired": "Sähköposti on pakollinen.",
+  "emailInvalid": "Virheellinen sähköpostiosoite.",
+  "emailTooShort": "Sähköpostiosoitteen on oltava vähintään 5 merkkiä.",
+  "emailTooLong": "Sähköpostiosoite ei saa ylittää 254 merkkiä.",
+  "nameTooShort": "Nimen on oltava vähintään 2 merkkiä.",
+  "nameTooLong": "Nimi ei saa ylittää 100 merkkiä."
+}
+
   },
 
   "Footer": {
@@ -245,10 +261,31 @@
     "labelMessage": "Viesti",
     "placeholderMessage": "Kuinka voimme auttaa?",
     "submit": "Lähetä viesti",
-    "errorCaptcha": "Täytä CAPTCHA-varmistus",
+    
     "errorGeneric": "Jotain meni vikaan.",
     "errorTryAgain": "Jotain meni vikaan. Yritä uudelleen!",
-    "success": "Viesti lähetetty onnistuneesti!"
+    "success": "Viesti lähetetty onnistuneesti!",
+    "validation": {
+  "nameRequired": "Nimi on pakollinen.",
+  "nameTooShort": "Nimen on oltava vähintään 2 merkkiä.",
+  "nameTooLong": "Nimi ei saa ylittää 100 merkkiä.",
+
+  "emailRequired": "Sähköposti on pakollinen.",
+  "emailInvalid": "Virheellinen sähköpostiosoite.",
+  "emailTooShort": "Sähköpostiosoitteen on oltava vähintään 5 merkkiä.",
+  "emailTooLong": "Sähköpostiosoite ei saa ylittää 254 merkkiä.",
+
+  "messageRequired": "Viesti on pakollinen.",
+  "messageTooShort": "Viestin on oltava vähintään 5 merkkiä.",
+  "messageTooLong": "Viesti ei saa ylittää 2000 merkkiä.",
+
+  "phoneTooShort": "Puhelinnumeron on oltava vähintään 3 merkkiä.",
+  "phoneTooLong": "Puhelinnumero ei saa ylittää 30 merkkiä.",
+  "phoneInvalid": "Syötä kelvollinen puhelinnumero.",
+
+  "captchaRequired": "Täytä CAPTCHA-varmistus."
+}
+
   },
 
   "ContactInfo": {
@@ -443,7 +480,14 @@
     "cancelButton": "Peruuta",
     "unsubscribeSuccess": "Kiitos. Tilaus peruutettu onnistuneesti!",
     "unsubscribeFailed": "Tilauksen peruminen ei onnistunut.",
-    "genericError": "Jotain meni pieleen. Yritä uudelleen!"
+    "genericError": "Jotain meni pieleen. Yritä uudelleen!",
+    "validation": {
+  "emailRequired": "Sähköposti on pakollinen.",
+  "emailInvalid": "Virheellinen sähköpostiosoite.",
+  "emailTooShort": "Sähköpostiosoitteen on oltava vähintään 5 merkkiä.",
+  "emailTooLong": "Sähköpostiosoite ei saa ylittää 254 merkkiä."
+}
+
   },
   "Products": {
     "buyNow": "Osta",
@@ -455,5 +499,107 @@
     "categoryTitle": "Osta kategorian mukaan",
     "allProductsLabel": "Kaikki tuotteet",
     "noProductsForFilters": "Nykyisillä suodattimilla ei löytynyt tuotteita."
+  },
+  "Alerts": {
+  "successTitle": "Onnistui!",
+  "errorTitle": "Virhe!"
+},
+"ProductReview": {
+  "customerRating": "Asiakasarviot",
+  "reviewsCount": "{count, plural, one {# arvostelu} other {# arvostelua}}",
+  "purchasedOn": "Ostit tämän tuotteen <strong>{date}</strong>",
+  "leaveReview": "Jätä arvostelu",
+  "editMyReview": "Muokkaa arvosteluani",
+  "noReviewsYet": "Ei arvosteluja vielä.",
+  "verifiedBuyersTitle": "Vain vahvistetut ostajat voivat jättää arvosteluja.",
+  "verifiedBuyersReason": "Tämä auttaa varmistamaan, että arvostelut ovat aitoja ja hyödyllisiä.",
+  "signInPrompt": "Jos haluat jakaa kokemuksesi, kirjaudu ensin sisään.",
+  "signIn": "kirjaudu sisään",
+  "notPurchasedTitle": "Vain vahvistetut ostajat voivat jättää arvosteluja.",
+  "notPurchasedBody": "Kun olet ostanut tämän tuotteen, voit jättää oman arvostelusi ja jakaa kokemuksesi!",
+   "verifiedBuyer": "Vahvistettu ostaja",
+  "anonymousUser": "Anonyymi käyttäjä",
+  "loadMore": "Näytä lisää",
+
+  "validation": {
+    "ratingRequired": "Arvosana on pakollinen.",
+    "reviewRequired": "Kirjoita arvostelu."
+  },
+  "edit": {
+    "title": "Muokkaa arvostelua",
+    "placeholder": "Kirjoita ajatuksesi...",
+    "saveChanges": "Tallenna muutokset",
+    "success": "Arvostelusi päivitettiin onnistuneesti!"
+  },
+  "errors": {
+    "generic": "Jotain meni vikaan.",
+    "tryAgain": "Jotain meni vikaan. Yritä uudelleen!"
+  },
+  "create": {
+    "title": "Jätä arvostelu",
+    "placeholder": "Kerro ajatuksesi tästä tuotteesta...",
+    "submit": "Lähetä arvostelu",
+    "success": "Arvostelusi lähetettiin onnistuneesti!"
   }
+},
+"Chatbot": {
+  "title": "Unelma Platforms -avustaja",
+  "welcome": "Tervetuloa Unelma Platformsiin.",
+  "subtitle": "Miten voimme auttaa sinua tänään?",
+  "you": "Sinä",
+  "assistant": "Avustaja",
+  "thinking": "Ajattelee…",
+  "send": "Lähetä",
+  "reset": "Tyhjennä keskustelu",
+  "inputPlaceholder": "Kirjoita kysymyksesi...",
+  "disclaimer": "Tekoälyn tuottamat vastaukset voivat sisältää virheitä. Tarkista tarvittaessa.",
+  "fallbackAnswer": "En ole vielä varma tästä.",
+  "errorAnswer": "Jotain meni pieleen. Yritä uudelleen.",
+  "suggestions": [
+    "Mistä voin ladata UnelmaBrowserin ja Unelma Code Translatorin?",
+    "Miten pääsen alkuun UnelmaMailin kanssa?",
+    "Mitä palveluita Unelma tarjoaa?",
+    "Miten siirryn Unelma Platformsiin?"
+  ]
+},
+"HelpWidget": {
+  "openHelp": "Avaa apu",
+  "closeHelp": "Sulje apu",
+  "needHelp": "Tarvitsetko apua?",
+  "callUs": "Soita meille",
+  "sendRequest": "Lähetä yhteydenottopyyntö"
+},
+"SearchControls": {
+  "searchPlaceholder": "Hae...",
+  "anyRating": "Kaikki arviot"
+},
+"CategoryButtons": {
+  "title": "Selaa kategorioita",
+  "allLabel": "Kaikki tuotteet"
+},
+"ProductDetails": {
+  "additionalInfoTitle": "Lisätiedot"
+},
+"ProductHeader": {
+   "viewCart": "Näytä ostoskori",
+  "addToCart": "Lisää ostoskoriin",
+  "price": "€{price}",
+  "priceUnavailable": "Hinta ei saatavilla",
+  "imageAltFallback": "Tuotekuva",
+
+  "alertAddedTitle": "Lisätty ostoskoriin",
+  "alertAddedText": "Tuote lisätty onnistuneesti.",
+  "alertErrorTitle": "Hups!",
+  "alertErrorText": "Jotain meni pieleen."
+},
+"RelatedProducts": {
+  "title": "Saatat myös pitää näistä",
+  "free": "Ilmainen",
+  "viewProduct": "Näytä tuote →"
+}
+
+
+
+
+
 }
