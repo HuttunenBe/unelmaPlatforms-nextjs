@@ -156,7 +156,7 @@ export const authOptions: NextAuthOptions = {
           );
           const data = await res.json();
           if (
-            data?.avatar.url &&
+            data?.avatar?.url &&
             session.user
           ) {
             session.user.image =
