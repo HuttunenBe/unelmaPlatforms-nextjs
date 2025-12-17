@@ -1,21 +1,21 @@
-import NextAuth, { NextAuthOptions } from "next-auth";
-import CredentialsProvider from "next-auth/providers/credentials";
-import GoogleProvider from "next-auth/providers/google";
-import FacebookProvider from "next-auth/providers/facebook";
-import GitHubProvider from "next-auth/providers/github";
+import NextAuth, { NextAuthOptions } from 'next-auth';
+import CredentialsProvider from 'next-auth/providers/credentials';
+import GoogleProvider from 'next-auth/providers/google';
+import FacebookProvider from 'next-auth/providers/facebook';
+import GitHubProvider from 'next-auth/providers/github';
 
 export const authOptions: NextAuthOptions = {
   session: {
-    strategy: "jwt",
+    strategy: 'jwt',
   },
   secret: process.env.NEXTAUTH_SECRET,
 
   providers: [
     CredentialsProvider({
-      name: "Credentials",
+      name: 'Credentials',
       credentials: {
-        identifier: { label: "Email or Username", type: "text" },
-        password: { label: "Password", type: "password" },
+        identifier: { label: 'Email or Username', type: 'text' },
+        password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials) {
         if (!credentials) return null;
@@ -23,18 +23,18 @@ export const authOptions: NextAuthOptions = {
         const res = await fetch(
           `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/auth/local`,
           {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               identifier: credentials.identifier,
               password: credentials.password,
             }),
-          }
+          },
         );
 
         const data = await res.json();
         if (!res.ok) {
-          console.error("Invalid credentials:", data);
+          console.error('Invalid credentials:', data);
           return null;
         }
 
@@ -67,7 +67,7 @@ export const authOptions: NextAuthOptions = {
     async signIn({ user, account }) {
       if (!account) return true;
 
-      if (["google", "facebook", "github"].includes(account.provider)) {
+      if (['google', 'facebook', 'github'].includes(account.provider)) {
         try {
           const findRes = await fetch(
             `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users?filters[email][$eq]=${user.email}`,
@@ -75,40 +75,37 @@ export const authOptions: NextAuthOptions = {
               headers: {
                 Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
               },
-            }
+            },
           );
 
           const existing = await findRes.json();
 
           if (!existing || existing.length === 0) {
-            console.log("Creating new Strapi user from", account.provider);
-            await fetch(
-              `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users`,
-              {
-                method: "POST",
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
-                },
-                body: JSON.stringify({
-                  username: user.name || user.email,
-                  email: user.email,
-                  provider: account.provider,
-                  confirmed: true,
-                  password: Math.random().toString(36).slice(-12),
-                }),
-              }
-            );
+            console.log('Creating new Strapi user from', account.provider);
+            await fetch(`${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
+              },
+              body: JSON.stringify({
+                username: user.name || user.email,
+                email: user.email,
+                provider: account.provider,
+                confirmed: true,
+                password: Math.random().toString(36).slice(-12),
+              }),
+            });
           }
 
           const callbackRes = await fetch(
-            `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/auth/${account.provider}/callback?access_token=${account.access_token}`
+            `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/auth/${account.provider}/callback?access_token=${account.access_token}`,
           );
 
           const callbackData = await callbackRes.json();
 
           if (!callbackRes.ok) {
-            console.error("Error getting Strapi JWT:", callbackData);
+            console.error('Error getting Strapi JWT:', callbackData);
             return false;
           }
 
@@ -116,9 +113,8 @@ export const authOptions: NextAuthOptions = {
           user.id = callbackData.user.id;
           user.name = callbackData.user.username;
           user.email = callbackData.user.email;
-
         } catch (err) {
-          console.error("OAuth ↔ Strapi sync failed:", err);
+          console.error('OAuth ↔ Strapi sync failed:', err);
           return false;
         }
       }
@@ -126,11 +122,10 @@ export const authOptions: NextAuthOptions = {
       return true;
     },
 
-
     async jwt({ token, user, account }) {
       if (user) {
         token.jwt = user.jwt;
-        token.id = Number(user.id); 
+        token.id = Number(user.id);
         token.name = user.name;
         token.email = user.email;
       }
@@ -148,20 +143,44 @@ export const authOptions: NextAuthOptions = {
       if (token?.provider) {
         session.provider = token.provider as string;
       }
+
+      if (token?.id) {
+        try {
+          const res = await fetch(
+            `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/users/${token.id}?populate=avatar`,
+            {
+              headers: {
+                Authorization: `Bearer ${process.env.STRAPI_ADMIN_API_TOKEN}`,
+              },
+            },
+          );
+          const data = await res.json();
+          if (
+            data?.data?.attributes?.avatar?.data?.attributes?.url &&
+            session.user
+          ) {
+            session.user.image =
+              data.data.attributes.avatar.data.attributes.url;
+          }
+        } catch (err) {
+          console.error('Failed to fetch user avatar:', err);
+        }
+      }
+
       return session;
     },
 
     async redirect({ url, baseUrl }) {
       // Allows relative callback URLs
-      if (url.startsWith("/")) return `${baseUrl}${url}`
+      if (url.startsWith('/')) return `${baseUrl}${url}`;
       // Allows callback URLs on the same origin
-      else if (new URL(url).origin === baseUrl) return url
-
+      else if (new URL(url).origin === baseUrl) return url;
       // allow stripe redirects?
-      else if (new URL(url).origin === "https://checkout.stripe.com") return url
+      else if (new URL(url).origin === 'https://checkout.stripe.com')
+        return url;
 
-      return baseUrl
-    }
+      return baseUrl;
+    },
   },
 };
 
