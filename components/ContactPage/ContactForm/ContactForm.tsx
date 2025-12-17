@@ -23,6 +23,7 @@ export default function ContactForm() {
   const t = useTranslations('ContactForm');
   const tAlerts = useTranslations('Alerts');
 
+
   const handleCodeChange = (code: string) => {
     setPhoneCode(code);
   };
@@ -37,7 +38,7 @@ export default function ContactForm() {
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (loading) return;
-
+    
     setLoading(true);
     setError({});
 
@@ -50,6 +51,7 @@ export default function ContactForm() {
       setError({ captchaToken: t('validation.captchaRequired') });
       return;
     }
+    
 
     const cleanedContactValues = {
       name: (formValues.name || '').trim(),
@@ -68,17 +70,18 @@ export default function ContactForm() {
     const errorKeys = validateContact(cleanedContactValues);
     if (errorKeys) {
       const translatedErrors: Partial<ContactFormValues> = {};
-
+    
       (Object.keys(errorKeys) as (keyof ContactFormValues)[]).forEach(field => {
         const key = errorKeys[field];
         if (typeof key === 'string') {
           translatedErrors[field] = t(key);
         }
       });
-
+    
       setError(translatedErrors);
       return;
     }
+    
 
     try {
       await new Promise(resolve => setTimeout(resolve, 1000));
@@ -93,10 +96,7 @@ export default function ContactForm() {
 
       if (!response.ok) {
         recaptchaRef.current?.reset();
-        showErrorMessage(
-          tAlerts('errorTitle'),
-          data.error || t('errorGeneric'),
-        );
+        showErrorMessage(tAlerts('errorTitle'), data.error || t('errorGeneric'));
         return;
       }
 
@@ -104,11 +104,13 @@ export default function ContactForm() {
 
       showSuccessMessage(tAlerts('successTitle'), data.message || t('success'));
 
+
       setFormValues({ name: '', email: '', phone: '', message: '' });
       recaptchaRef.current?.reset();
       setCaptchaToken(null);
     } catch {
       showErrorMessage(tAlerts('errorTitle'), t('errorTryAgain'));
+
     } finally {
       setLoading(false);
     }
