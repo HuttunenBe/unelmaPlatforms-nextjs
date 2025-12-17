@@ -27,21 +27,21 @@ type FooterLinkId =
 
 const contactLinks: { id: FooterLinkId; href: string }[] = [
   { id: 'createAccount', href: '/register' },
-  { id: 'signIn', href: '/signin' },
-  { id: 'androidApp', href: '/android' },
-  { id: 'iosApp', href: '/ios' },
+  { id: 'signIn', href: '/login' },
+  { id: 'androidApp', href: '/underConstruction' },
+  { id: 'iosApp', href: '/underConstruction' },
 ];
 
 const companyLinks: { id: FooterLinkId; href: string }[] = [
   { id: 'aboutUnelma', href: '/about' },
-  { id: 'partners', href: '/partners' },
-  { id: 'forBusiness', href: '/business' },
-  { id: 'careers', href: '/careers' },
+  { id: 'partners', href: '/underConstruction' },
+  { id: 'forBusiness', href: '/underConstruction' },
+  { id: 'careers', href: '/underConstruction' },
 ];
 
 const resourceLinks: { id: FooterLinkId; href: string }[] = [
-  { id: 'helpCenter', href: '/help' },
-  { id: 'privacyTerms', href: '/privacy' },
+  { id: 'helpCenter', href: '/underConstruction' },
+  { id: 'privacyTerms', href: '/underConstruction' },
 ];
 
 const socialLinks = [
