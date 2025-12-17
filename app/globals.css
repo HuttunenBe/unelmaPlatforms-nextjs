@@ -1,15 +1,29 @@
 @import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   background-color: black;
+  overflow-x: hidden;
 }
 
 main {
   background-color: white;
+}
+
+.leaflet-pane,
+.leaflet-control,
+.leaflet-top,
+.leaflet-bottom {
+  z-index: 0 !important;
+}
+
+.leaflet-control {
+  z-index: 1 !important;
 }
 
 @theme {
@@ -28,7 +42,7 @@ main {
 
   --color-grey: #adb5bd;
 
-  --color-gray-light: #F0F0F0;
+  --color-gray-light: #f0f0f0;
 }
 
 @layer components {
