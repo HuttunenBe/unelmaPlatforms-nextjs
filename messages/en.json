@@ -251,8 +251,9 @@
   },
 
   "Contact": {
-    "heroTitle": "We would love to hear from you!",
-    "keepInTouch": "Keep In Touch"
+    "contactTitle": "Get In Touch",
+    "contactDescription": "We are committed to providing comprehensive support and thoughtful guidance. Please feel free to reach out to us with any questions, inquiries, or ideas you may have. Our team welcomes the opportunity to engage with you and will respond in a timely and professional manner to address your needs effectively.",
+    "keepInTouch": "Request a demo"
   },
 
   "ContactForm": {
@@ -302,10 +303,12 @@
     "hoursRange": "Mon – Fri",
     "hoursTime": "10AM – 5PM",
 
-    "location1": "Tallinn, EE",
-    "location2": "Espoo, FI",
-    "location3": "CO, US",
-    "location4": "Chitwan, NP"
+    "location1": "Unelma Platforms OÜ, Tallinn, Estonia region 10111, Estonia.",
+    "addressLine1": "Unelma Platforms OÜ, Tallinn,",
+    "addressLine2": "Estonia region 10111, Estonia.",
+    "location2": "Unelma Pay Ltd 215 Anne Street N, Barrie, Ontario, Canada Incorporation",
+    "location3": "Unelma Platforms Inc., Incorporation states: Delaware, Illinois Alabama, Montana",
+    "location4": "Unelma Platforms Pvt. Ltd Ratnanagar, Chitwan 44204, Nepal."
   },
 
   "Login": {

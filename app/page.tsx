@@ -10,7 +10,6 @@ import UserSliderSection from '@/components/Home/UserSliderSection/UserSlider';
 import WorkflowSection from '@/components/Home/WorkFlowSection/WorkFlow';
 import { FC } from 'react';
 // import Link from 'next/link';
-import FloatingActions from '@/components/Common/FloatingActions/FloatingActions';
 
 const Home: FC = () => {
   return (

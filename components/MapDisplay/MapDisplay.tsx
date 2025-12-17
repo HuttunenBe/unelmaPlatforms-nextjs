@@ -1,73 +1,125 @@
 'use client';
-import { useState } from 'react';
 
-export const MapDisplay = () => {
-  const locations = {
-    Estonia: 'Viru väljak 10111, Tallinn, Estonia',
-    Espoo: 'Espoo, Finland',
-    Canada: '215 Anne Street N, Barrie, Ontario, Canada',
-    Nepal: 'Ratnanagar, Chitwan 44204, Nepal',
-    USA: 'United States',
-  };
+import { useMemo } from 'react';
+import { MapContainer, TileLayer, Marker } from 'react-leaflet';
+import L from 'leaflet';
 
-  const [selectedLocations, setSelectedLocations] =
-    useState<keyof typeof locations>('Estonia');
+import type { LocationKey } from '@/components/ContactPage/locations';
+import { LOCATIONS } from '@/components/ContactPage/locations';
 
-  const [mapType, setMapType] = useState('m');
+const markerIcon = L.icon({
+  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+  iconRetinaUrl:
+    'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+});
 
-  const map = `https://www.google.com/maps?q=${encodeURIComponent(
-    locations[selectedLocations],
-  )}&t=${mapType}&z=5&ie=UTF8&iwloc=&output=embed`;
+type Props = {
+  selectedLocation: LocationKey;
+  onChangeLocation: (key: LocationKey) => void;
+};
 
-  
+export const MapDisplay = ({ selectedLocation, onChangeLocation }: Props) => {
+  const active = LOCATIONS[selectedLocation];
+
+  const tiles = useMemo(
+    () => ({
+      url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+      attribution: '&copy; OpenStreetMap contributors',
+    }),
+    [],
+  );
+
   return (
-    <div>
-      <div className="flex gap-2 mb-3 ml-2">
-        <div className="flex flex-col">
-          <label className="text-m mb-1  text-gray-800 font-bold">
-            Location
-          </label>
-          <select
-            value={selectedLocations}
-            onChange={e =>
-              setSelectedLocations(e.target.value as keyof typeof locations)
-            }
-            className="p-2 border rounded text-sm bg-white text-gray-800"
-          >
-            {Object.keys(locations).map(key => (
-              <option key={key} value={key}>
-                {key}
-              </option>
-            ))}
-          </select>
+    <div className="w-full relative z-0">
+      <div className="w-full h-[65vh] md:h-[85vh] relative overflow-hidden">
+        {/* LOCATION BUTTONS */}
+        <div className="absolute top-6 left-25 z-50 pointer-events-none">
+          <div className="pointer-events-auto flex flex-wrap gap-3">
+            {(Object.keys(LOCATIONS) as LocationKey[]).map(key => {
+              const isActive = key === selectedLocation;
+
+              return (
+                <button
+                  key={key}
+                  onClick={() => onChangeLocation(key)}
+                  className={`
+                    group relative inline-flex items-center justify-center
+                    overflow-hidden rounded-lg
+                    px-3 py-2 text-xs font-semibold
+sm:px-4 sm:py-2.5 sm:text-sm
+md:px-6 md:py-3
+                    transition-colors duration-300 ease-out
+                    ${
+                      isActive
+                        ? 'bg-white text-primary'
+                        : 'bg-primary text-white hover:text-primary'
+                    }
+                  `}
+                >
+                  {!isActive && (
+                    <span
+                      className="
+                        absolute inset-0 w-0 rounded-lg bg-white
+                        transition-[width] duration-300 ease-out
+                        group-hover:w-full
+                      "
+                    />
+                  )}
+
+                  <span className="relative z-10">{LOCATIONS[key].name}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="flex flex-col">
-          <label className="text-m mb-1 text-gray-800 font-bold">
-            Map Type
-          </label>
-          <select
-            value={mapType}
-            onChange={e => setMapType(e.target.value)}
-            className="border rounded p-2  text-sm bg-white text-gray-800"
-          >
-            <option value="m">Roadmap</option>
-            <option value="k">Satellite</option>
-            <option value="h">Hybrid</option>
-            <option value="p">Terrain</option>
-          </select>
+        {/* MAP */}
+        <MapContainer
+          key={selectedLocation}
+          center={active.center}
+          zoom={active.zoom}
+          scrollWheelZoom={false}
+          className="w-full h-full"
+        >
+          <TileLayer url={tiles.url} attribution={tiles.attribution} />
+          <Marker position={active.center} icon={markerIcon} />
+        </MapContainer>
+
+        {/* GET DIRECTIONS */}
+        <div className="absolute left-25 bottom-16 inset-x-6 bottom-6 z-50 pointer-events-none">
+          <div className="pointer-events-auto inline-block">
+            <a
+              href={`https://www.google.com/maps/dir/?api=1&destination=${active.center[0]},${active.center[1]}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="
+                group relative inline-flex items-center justify-center
+                overflow-hidden rounded-lg
+                bg-primary text-white
+                px-4 py-2.5 text-sm
+sm:px-6 sm:py-3 sm:text-base
+md:px-8 md:py-4 font-semibold
+                transition-colors duration-300 ease-out
+                hover:text-primary
+              "
+            >
+              <span
+                className="
+                  absolute inset-0 w-0 rounded-lg bg-white
+                  transition-[width] duration-300 ease-out
+                  group-hover:w-full
+                "
+              />
+              <span className="relative z-10 flex items-center gap-2">
+                Get Directions →
+              </span>
+            </a>
+          </div>
         </div>
       </div>
-      <iframe
-        title={`Map ${selectedLocations}`}
-        width="100%"
-        height="212%"
-        loading="lazy"
-        className="transition-opacity duration-500 opacity-100 rounded-2xl"
-        allowFullScreen
-        referrerPolicy="no-referrer-when-downgrade"
-        src={map}
-      />
     </div>
   );
 };
