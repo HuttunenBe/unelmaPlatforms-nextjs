@@ -626,7 +626,10 @@
     "save": "Save",
     "saving": "Saving...",
     "delete": "Delete",
-    "deleting": "Deleting..."
+    "deleting": "Deleting...",
+    "edit": "Edit",
+    "anonymous": "Anonymous",
+    "avatarAlt": "Avatar"
   },
     "Reviews": {
       "deleteReview": "Delete review",

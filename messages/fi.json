@@ -603,7 +603,10 @@
       "save": "Tallenna",
       "saving": "Tallennetaan...",
       "delete": "Poista",
-      "deleting": "Poistetaan..."
+      "deleting": "Poistetaan...",
+      "edit": "Muokkaa",
+      "anonymous": "Anonyymi",
+      "avatarAlt": "Profiilikuva"
     },
     
       "Reviews": {
