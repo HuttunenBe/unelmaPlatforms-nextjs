@@ -281,7 +281,7 @@ export default function ContactForm() {
                   className="rounded-md bg-primary hover:bg-[#1d6184] text-white p-4 font-bold cursor-pointer"
                 >
                   {loading ? (
-                    <LoadingSpinner size="medium" color="white" />
+                    <LoadingSpinner size="small" color="white" />
                   ) : (
                     t('submit')
                   )}

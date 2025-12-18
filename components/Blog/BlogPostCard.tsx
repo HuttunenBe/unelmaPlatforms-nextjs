@@ -12,9 +12,9 @@ export default function BlogPostCard({
   post: Blog;
   strapiUrl: string;
 }) {
-  const imageUrl = post.image?.url
+  const imageUrl = post.image?.url && !post.image.url.startsWith("/")
     ? `${post.image.url}`
-    : '/blog_placeholder.jpg';
+    : '/blog_placeholder.webp';
 
   const t = useTranslations('Blogs');
   const locale = useLocale();

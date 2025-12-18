@@ -148,7 +148,7 @@ export default function Unsubscribe() {
 
       {loading && (
         <div className="fixed inset-0 bg-white/70 backdrop-blur-sm flex items-center justify-center z-50">
-          <LoadingSpinner size="large" />
+          <LoadingSpinner size="medium" />
         </div>
       )}
     </section>
