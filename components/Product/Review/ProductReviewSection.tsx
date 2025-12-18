@@ -44,30 +44,30 @@ export default function ProductReviewSection({
 
   const hasReviews = totalReviews > 0;
   const formattedPurchaseDate =
-  typeof purchaseDate === 'string' && purchaseDate
-    ? formatDate(new Date(purchaseDate))
-    : purchaseDate instanceof Date
-      ? formatDate(purchaseDate)
-      : undefined;
+    typeof purchaseDate === 'string' && purchaseDate
+      ? formatDate(new Date(purchaseDate))
+      : purchaseDate instanceof Date
+        ? formatDate(purchaseDate)
+        : undefined;
 
   return (
     <section className="mt-10 border-t border-gray-200 pt-12">
       <div className="flex flex-col lg:flex-row lg:items-start lg:gap-12 mb-8">
         <div className="flex flex-col items-start gap-3 lg:w-1/3">
-          <h2 className="text-2xl font-semibold text-gray-800">
+          <h2 className="text-2xl font-semibold white-shade-80">
             {t('customerRating')}
           </h2>
 
           {hasReviews && (
             <div className="flex items-center gap-3">
-              <StarIcon className="w-8 h-8 text-yellow-400" />
-              <span className="text-3xl font-bold text-gray-900">
+              <StarIcon className="w-8 h-8 text-white-shade-80" />
+              <span className="text-3xl font-bold text-white-shade-80">
                 {averageRating.toFixed(1)}
               </span>
             </div>
           )}
 
-          <span className="text-gray-600">
+          <span className="white-shade-80">
             {t('reviewsCount', { count: totalReviews })}
           </span>
 
@@ -81,7 +81,7 @@ export default function ProductReviewSection({
                     <span className="w-6 text-sm font-medium">{star}★</span>
                     <div className="flex-1 h-3 bg-gray-200 rounded overflow-hidden">
                       <div
-                        className="h-3 bg-yellow-400"
+                        className="h-3 bg-black"
                         style={{ width: `${percentage}%` }}
                       />
                     </div>
@@ -99,15 +99,14 @@ export default function ProductReviewSection({
               <>
                 {!existingReview && (
                   <>
-                   {formattedPurchaseDate && (
-  <p className="text-gray-700 text-sm">
-    {t.rich('purchasedOn', {
-      date: formattedPurchaseDate, // <- always string here
-      strong: chunks => <strong>{chunks}</strong>,
-    })}
-  </p>
-)}
-
+                    {formattedPurchaseDate && (
+                      <p className="text-gray-700 text-sm">
+                        {t.rich('purchasedOn', {
+                          date: formattedPurchaseDate, // <- always string here
+                          strong: chunks => <strong>{chunks}</strong>,
+                        })}
+                      </p>
+                    )}
 
                     <button
                       onClick={handleLeaveReviewClick}
@@ -118,21 +117,21 @@ export default function ProductReviewSection({
                   </>
                 )}
 
-               {existingReview && (
-                <div className="flex flex-col gap-2 w-full">
-                  <button
-                    onClick={handleLeaveReviewClick}
-                    className="px-4 py-2 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer w-full"
-                  >
-                    {t('editMyReview')}
-                  </button>
+                {existingReview && (
+                  <div className="flex flex-col items-center gap-3">
+                    <button
+                      onClick={handleLeaveReviewClick}
+                      className="flex w-40 items-center justify-center px-4 py-2 rounded-lg bg-primary text-white transition hover:bg-[#1d6184] cursor-pointer"
+                    >
+                      {t('editMyReview')}
+                    </button>
 
-                  <DeleteReviewButton
-                    reviewId={existingReview.documentId}
-                    productId={product.documentId}
-                  />
-                </div>
-              )}
+                    <DeleteReviewButton
+                      reviewId={existingReview.documentId}
+                      productId={product.documentId}
+                    />
+                  </div>
+                )}
               </>
             ) : (
               <button
@@ -151,9 +150,7 @@ export default function ProductReviewSection({
           ) : (
             <div className="flex flex-col items-center justify-center p-8 border border-dashed border-gray-300 rounded-lg text-gray-500 gap-4">
               <StarIcon className="w-12 h-12 text-gray-300" />
-              <p className="text-center text-gray-600">
-                {t('noReviewsYet')}
-              </p>
+              <p className="text-center text-gray-600">{t('noReviewsYet')}</p>
             </div>
           )}
         </div>

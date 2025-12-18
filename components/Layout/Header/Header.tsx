@@ -11,7 +11,7 @@ import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/lib/store';
 import { useTranslations, useLocale } from 'next-intl';
-import { LOCALES } from '@/i18n/locales'; // 👈 centralized locales
+import { LOCALES } from '@/i18n/locales';
 import { clearCart } from '@/lib/features/cart/cartSlice';
 
 const Header: FC<HeaderProps> = ({ navLinks }) => {
@@ -28,18 +28,13 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
 
   const dispatch = useDispatch();
 
-  // --- HOME DETECTION (centralized, locale-aware) ---
-
   const segments = pathname.split('/').filter(Boolean);
-  // Home if:
-  // - `/`
-  // - or exactly `/{locale}` for any supported locale
+
   const isHome =
     segments.length === 0 ||
     (segments.length === 1 &&
       LOCALES.includes(segments[0] as (typeof LOCALES)[number]));
 
-  // Determine current locale from URL or fallback to hook locale
   type LocaleType = (typeof LOCALES)[number];
 
   const currentLocale: LocaleType =
@@ -47,7 +42,6 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
       ? (segments[0] as LocaleType)
       : (locale as LocaleType);
 
-  // Preserve current path when switching locale
   const restSegments =
     segments.length > 0 && LOCALES.includes(segments[0] as LocaleType)
       ? segments.slice(1)
@@ -307,6 +301,9 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                 navLinks={navLinks}
                 isUserLoggedIn={isUserLoggedIn}
                 isHome={isHome}
+                mobileView
+                locale={locale}
+                totalItems={totalItems}
               />
             </div>
           </div>

@@ -1,13 +1,8 @@
-export type NavLinkId =
-  | 'home'
-  | 'products'
-  | 'blog'
-  | 'about'
-  | 'contact';
+export type NavLinkId = 'home' | 'products' | 'blog' | 'about' | 'contact';
 
 export type NavLink = {
-  id: NavLinkId;   // translation key
-  name: string;    // legacy / fallback
+  id: NavLinkId;
+  name: string;
   path: string;
 };
 
@@ -16,6 +11,8 @@ export interface NavProps {
   isUserLoggedIn: boolean;
   mobileView?: boolean;
   isHome: boolean;
+  locale?: string;
+  totalItems?: number;
 }
 
 export interface HeaderProps {

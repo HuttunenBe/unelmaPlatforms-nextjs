@@ -78,17 +78,11 @@ export function EditReviewModal({
       const data = await response.json();
 
       if (!response.ok) {
-        showErrorMessage(
-          tAlerts('errorTitle'),
-           t('errors.generic'),
-        );
+        showErrorMessage(tAlerts('errorTitle'), t('errors.generic'));
         return;
       }
 
-      showSuccessMessage(
-        tAlerts('successTitle'),
-        t('edit.success'),
-      );
+      showSuccessMessage(tAlerts('successTitle'), t('edit.success'));
 
       onClose();
       router.refresh();
@@ -101,12 +95,12 @@ export function EditReviewModal({
 
   return (
     <BaseModal isOpen={isOpen} onClose={onClose}>
-      <h3 className="text-xl font-semibold text-primary-shade-70 mb-4">
+      <h3 className="text-xl font-semibold text-primary-shade-70 mb-4 text-center">
         {t('edit.title')}
       </h3>
 
       <form onSubmit={handleUpdate}>
-        <div className="flex gap-1 mb-4">
+        <div className="flex justify-center gap-1 mb-4">
           {Array.from({ length: 5 }).map((_, i) => (
             <StarIcon
               key={i}
@@ -115,7 +109,7 @@ export function EditReviewModal({
                 setError(null);
               }}
               className={`w-6 h-6 cursor-pointer ${
-                i < rating ? 'text-yellow-400' : 'text-primary-shade-20/30'
+                i < rating ? 'text-white-shade-80' : 'text-primary-shade-20/30'
               }`}
             />
           ))}
@@ -133,18 +127,23 @@ export function EditReviewModal({
 
         {error && <p className="text-red-500 text-sm mb-2">{error}</p>}
 
-        <button
-          disabled={loading || isUnchanged}
-          type="submit"
-          className={`
-            mt-2 w-full py-3 rounded-lg 
-            bg-primary text-white transition 
-            flex justify-center cursor-pointer
-            ${loading || isUnchanged ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#1d6184] cursor-pointer'}
-          `}
-        >
-          {loading ? <LoadingSpinner size="small" /> : t('edit.saveChanges')}
-        </button>
+        <div className="flex justify-center">
+          <button
+            disabled={loading || isUnchanged}
+            type="submit"
+            className={`
+      flex w-40 items-center justify-center px-4 py-2 rounded-lg
+      bg-primary text-white transition
+      ${
+        loading || isUnchanged
+          ? 'opacity-50 cursor-not-allowed'
+          : 'hover:bg-[#1d6184] cursor-pointer'
+      }
+    `}
+          >
+            {loading ? <LoadingSpinner size="small" /> : t('edit.saveChanges')}
+          </button>
+        </div>
       </form>
     </BaseModal>
   );

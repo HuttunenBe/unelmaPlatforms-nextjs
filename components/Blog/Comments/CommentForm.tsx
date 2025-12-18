@@ -27,7 +27,9 @@ export default function CommentForm({ blogId }: CommentFormProps) {
       <div className="mt-4 text-sm text-gray-600 text-center">
         {t('commentLoginPrompt')}{' '}
         <button
-          onClick={() => signIn(undefined, { callbackUrl: window.location.href })}
+          onClick={() =>
+            signIn(undefined, { callbackUrl: window.location.href })
+          }
           className="font-medium text-primary hover:underline"
         >
           {t('commentLoginLink')}
@@ -42,24 +44,21 @@ export default function CommentForm({ blogId }: CommentFormProps) {
   };
 
   return (
-    <form
-      action={handleSubmit}
-      className="mt-6 flex gap-4 items-start"
-    >
-     <div className="shrink-0">
-      <div className="w-10 h-10 rounded-full bg-primary-shade-20 flex items-center justify-center text-sm font-medium text-white overflow-hidden relative">
-        {session.user?.image ? (
-          <Image
-            src={session.user.image}
-            alt={session.user.name ?? 'User avatar'}
-            fill
-            className="object-cover"
-          />
-        ) : (
-          session.user?.name?.[0]?.toUpperCase() ?? 'U'
-        )}
+    <form action={handleSubmit} className="mt-6 flex gap-4 items-start">
+      <div className="shrink-0">
+        <div className="w-10 h-10 rounded-full bg-primary-shade-20 flex items-center justify-center text-sm font-medium text-white overflow-hidden relative">
+          {session.user?.image ? (
+            <Image
+              src={session.user.image}
+              alt={session.user.name ?? 'User avatar'}
+              fill
+              className="object-cover"
+            />
+          ) : (
+            (session.user?.name?.[0]?.toUpperCase() ?? 'U')
+          )}
+        </div>
       </div>
-    </div>
 
       <div className="flex-1">
         <div className="group rounded-lg px-2 py-1 transition-colors focus-within:bg-gray-50">
@@ -111,14 +110,14 @@ function SubmitButton() {
       type="submit"
       disabled={pending}
       className={`
-        inline-flex items-center gap-1
+        inline-flex items-center gap-1 mx-auto bg-primary
         rounded-md border border-primary
-        px-3 py-1 text-sm font-medium
+        px-3 py-2 text-sm font-medium
         transition-all duration-200 cursor-pointer
         ${
           pending
             ? 'text-gray-400 border-gray-300 cursor-not-allowed'
-            : 'text-primary hover:bg-primary hover:text-white'
+            : 'text-white hover:bg-white hover:text-primary'
         }
       `}
     >
@@ -126,4 +125,3 @@ function SubmitButton() {
     </button>
   );
 }
-
