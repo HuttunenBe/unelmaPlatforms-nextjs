@@ -10,7 +10,7 @@ export default function ProductDetails({ product }: { product: Product }) {
     <section className="border-t border-gray-200 pt-12">
       {product.description && (
         <div className="prose prose-gray max-w-none mb-12">
-          <p className="text-gray-700 whitespace-pre-line leading-relaxed text-lg">
+          <p className="text-gray-700 whitespace-pre-line leading-relaxed text-sm md:text-lg px-4">
             {product.description}
           </p>
         </div>
@@ -18,10 +18,12 @@ export default function ProductDetails({ product }: { product: Product }) {
 
       {product.additionalInfo && (
         <div className="bg-gray-50 border border-gray-200 rounded-xl p-6">
-          <h3 className="text-lg font-semibold mb-3 text-gray-800">
+          <h3 className="text-sm md:text-lg text-center font-semibold mb-3 text-gray-800">
             {t('additionalInfoTitle')}
           </h3>
-          <p className="text-gray-700">{product.additionalInfo}</p>
+          <p className="text-gray-700 text-center text-sm md:text-bg">
+            {product.additionalInfo}
+          </p>
         </div>
       )}
     </section>

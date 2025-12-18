@@ -7,6 +7,7 @@ import { signOut } from 'next-auth/react';
 import { NavProps } from '@/types/navigation.types';
 import { useTranslations } from 'next-intl';
 import { LOCALES, Locale, DEFAULT_LOCALE } from '@/i18n/locales';
+import ShoppingCartIcon from '@heroicons/react/24/solid/ShoppingCartIcon';
 
 const HamburgerToggleIcon: FC<{ open: boolean }> = ({ open }) => {
   return (
@@ -40,13 +41,18 @@ type BtnRect = {
   height: number;
 } | null;
 
-const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
+const Navigation: FC<NavProps> = ({
+  navLinks,
+  isUserLoggedIn,
+  isHome,
+  mobileView,
+  locale,
+  totalItems,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // overlay panel ref (inside click)
   const mobilePanelRef = useRef<HTMLDivElement | null>(null);
 
-  // hamburger button ref + rect (used to place close button exactly)
   const hamburgerBtnRef = useRef<HTMLButtonElement | null>(null);
   const [hamburgerRect, setHamburgerRect] = useState<BtnRect>(null);
 
@@ -54,7 +60,6 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
   const tNav = useTranslations('Nav');
   const tHeader = useTranslations('Header');
 
-  // Detect current locale from URL
   const segments = pathname.split('/').filter(Boolean);
   let currentLocale: Locale = DEFAULT_LOCALE;
 
@@ -79,12 +84,10 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
     return '/' + newSegments.join('/');
   };
 
-  // Close mobile menu when route changes
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  // Measure hamburger position when menu opens (and keep it updated on resize/scroll)
   useLayoutEffect(() => {
     const measure = () => {
       const el = hamburgerBtnRef.current;
@@ -109,7 +112,6 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
     }
   }, [mobileMenuOpen]);
 
-  // Close mobile menu on click outside (prevents click-through)
   useEffect(() => {
     const KEEP_OPEN_SELECTOR = '[data-keep-mobile-menu-open]';
 
@@ -118,7 +120,6 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
 
       const target = e.target as HTMLElement;
 
-      // Ignore clicks from help widget / chatbot (or anything marked keep-open)
       const path = (e as any).composedPath?.() as EventTarget[] | undefined;
       if (path?.length) {
         for (const node of path) {
@@ -134,10 +135,8 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
         return;
       }
 
-      // If click is inside the overlay panel, do nothing
       if (mobilePanelRef.current?.contains(target)) return;
 
-      // Outside click => close + prevent click-through to underlying hamburger
       e.preventDefault();
       e.stopPropagation();
       (e as any).stopImmediatePropagation?.();
@@ -154,7 +153,6 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
       } as any);
   }, [mobileMenuOpen]);
 
-  // ✅ Proper scroll lock (works on iOS Safari too) to prevent BackToTop appearing
   useEffect(() => {
     const body = document.body;
 
@@ -169,7 +167,6 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
       body.style.overflow = '';
       body.dataset.scrollY = '';
 
-      // restore scroll position
       window.scrollTo(0, y);
       return;
     }
@@ -303,6 +300,29 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
                   );
                 })}
               </div>
+              {mobileView && locale && (
+                <Link
+                  href={`/${locale}/cart`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="mt-6 relative inline-flex items-center justify-center"
+                  aria-label="Open cart"
+                >
+                  <ShoppingCartIcon className="h-7 w-7 text-black" />
+
+                  {(totalItems ?? 0) > 0 && (
+                    <span
+                      className="
+          absolute -top-2 -right-2
+          bg-pink-500 text-white
+          text-xs font-semibold
+          px-1.5 py-0.5 rounded-full
+        "
+                    >
+                      {totalItems}
+                    </span>
+                  )}
+                </Link>
+              )}
 
               {/* NEWSLETTER + AUTH */}
               <div className="mt-16 flex flex-col items-center gap-4">

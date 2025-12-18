@@ -62,7 +62,7 @@ export default function ReviewCard({ review }: { review: Review }) {
 
           <div className="flex items-center gap-1">
             <CheckBadgeIcon className="w-4 h-4 text-primary" />
-            <span className="text-xs text-primary-shade-20">
+            <span className="text-xs text-white-shade-60">
               {t('verifiedBuyer')}
             </span>
           </div>
@@ -74,7 +74,9 @@ export default function ReviewCard({ review }: { review: Review }) {
           <StarIcon
             key={idx}
             className={`w-5 h-5 ${
-              idx < review.rating ? 'text-yellow-400' : 'text-primary-shade-20/30'
+              idx < review.rating
+                ? 'text-white-shade-80'
+                : 'text-primary-shade-20/30'
             }`}
           />
         ))}
@@ -86,9 +88,11 @@ export default function ReviewCard({ review }: { review: Review }) {
         </h4>
       )}
 
-      <p className="text-primary-shade-70/90 leading-relaxed">{review.review}</p>
+      <p className="text-primary-shade-70/90 leading-relaxed">
+        {review.review}
+      </p>
 
-      <p className="text-xs text-primary-shade-20/70">{formattedDate}</p>
+      <p className="text-xs text-black">{formattedDate}</p>
     </div>
   );
 }

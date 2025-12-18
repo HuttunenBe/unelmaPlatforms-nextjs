@@ -5,34 +5,33 @@ import {
   getPrevBlog,
 } from '@/lib/strapi/blogs';
 import Image from 'next/image';
-import {BlocksRenderer} from '@strapi/blocks-react-renderer';
+import { BlocksRenderer } from '@strapi/blocks-react-renderer';
 import BlogTags from '@/components/Blog/Tags/BlogTags';
 import CommentList from '@/components/Blog/Comments/CommentList';
 
-import {UserIcon, CalendarIcon, TagIcon} from '@heroicons/react/24/outline';
-import {getTranslations} from 'next-intl/server';
+import { UserIcon, CalendarIcon, TagIcon } from '@heroicons/react/24/outline';
+import { getTranslations } from 'next-intl/server';
 
 export default async function BlogPostPage({
   params,
 }: {
-  params: Promise<{slug: string; locale: string}>;
+  params: Promise<{ slug: string; locale: string }>;
 }) {
-  const {slug, locale} = await params;
+  const { slug, locale } = await params;
 
   const t = await getTranslations('Blogs');
 
   const blog = await getBlogBySlug(slug);
   if (!blog) {
     return (
-      <p className="text-center text-gray-600 m-10">
-        {t('blogNotFound')}
-      </p>
+      <p className="text-center text-gray-600 m-10">{t('blogNotFound')}</p>
     );
   }
 
-  const imageUrl = blog.image?.url && !blog.image.url.startsWith("/")
-    ? `${blog.image.url}`
-    : '/blog_placeholder.webp';
+  const imageUrl =
+    blog.image?.url && !blog.image.url.startsWith('/')
+      ? `${blog.image.url}`
+      : '/blog_placeholder.webp';
 
   const comments = await getCommentsByBlogId(blog?.documentId);
   const prevBlog = await getPrevBlog(blog.publishedAt);
@@ -80,7 +79,7 @@ export default async function BlogPostPage({
         <BlogTags tags={blog.tags} />
       </div>
 
-      <article className="prose prose-gray max-w-none mb-12 text-[#0E2839] mx-auto">
+      <article className="text-sm md:text-base prose prose-gray max-w-none mb-12 text-[#0E2839] mx-auto">
         {Array.isArray(blog.content) ? (
           <BlocksRenderer content={blog.content} />
         ) : (
@@ -88,7 +87,7 @@ export default async function BlogPostPage({
         )}
       </article>
 
-      <section className="flex justify-between my-20 pt-10 border-t border-gray-200">
+      <section className="text-xs md:text-base flex justify-between my-20 pt-10 border-t border-gray-200">
         <div className="flex-1">
           {prevBlog && (
             <a
@@ -113,9 +112,7 @@ export default async function BlogPostPage({
       </section>
 
       <section>
-        <h3 className="text-center text-xl">
-          {t('commentsTitle')}
-        </h3>
+        <h3 className="text-center text-xl">{t('commentsTitle')}</h3>
         <CommentList comments={comments} blogId={blog.documentId} />
       </section>
     </div>
