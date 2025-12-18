@@ -96,95 +96,111 @@ export default function Chatbot() {
       </button>
 
       {open && (
-        <div className="absolute z-50 bottom-16 right-0 w-96 rounded-2xl p-5 shadow-2xl bg-white/90 backdrop-blur-xl border animate-fadeIn max-[400px]:scale-[0.9] max-[400px]:origin-bottom-right">
-          <div className="flex justify-between items-center mb-3">
-            <h3 className="font-semibold text-xl text-gray-900">
-              {t('title')}
-            </h3>
-            <button onClick={() => setOpen(false)}>
-              <XMarkIcon className="w-5 h-5 text-gray-500" />
-            </button>
-          </div>
+        <div className="absolute z-50 bottom-16 right-0 w-96 shadow-2xl bg-white border animate-fadeIn max-[400px]:scale-[0.9] max-[400px]:origin-bottom-right">
+          <div className="flex items-center justify-between px-6 py-4 bg-primary text-white">
+            <div className="flex items-center gap-3">
+              {/* BOT */}
+              <img
+                src="/bot.png"
+                alt="Assistant"
+                className="w-21 h-21 rounded-full object-cover"
+              />
 
-          {chatLog.length === 0 && (
-            <div className="mb-4">
-              <p className="text-gray-700 font-medium text-sm mb-3">
-                {t('welcome')}
-                <span className="block text-gray-500">{t('subtitle')}</span>
-              </p>
-
-              <div className="flex flex-col gap-2">
-                {SUGGESTIONS.map((s, i) => (
-                  <button
-                    key={i}
-                    onClick={() => sendMessage(s)}
-                    className="text-left px-3 py-2 rounded-lg text-sm bg-gray-50 hover:bg-gray-100 border shadow-sm transition cursor-pointer"
-                  >
-                    {s}
-                  </button>
-                ))}
-              </div>
-
-              <p className="mt-3 text-[10px] text-gray-500">
-                {t('disclaimer')}
-              </p>
+              {/* TITLE */}
+              <h3 className="font-semibold text-xl leading-tight text-center ">
+                {t('title')}
+              </h3>
             </div>
-          )}
 
-          <div
-            ref={scrollRef}
-            className="flex flex-col gap-4 max-h-72 overflow-y-auto"
-          >
-            {chatLog.map((msg, i) => {
-              const isLast = i === chatLog.length - 1;
-
-              return (
-                <div key={i}>
-                  <div className="text-sm text-gray-700 mb-1">
-                    <strong>{t('you')}:</strong> {msg.user}
-                  </div>
-
-                  {isLast && msg.bot === '...' && (
-                    <div className="text-sm text-gray-500 bg-gray-50 p-3 rounded-lg animate-pulse">
-                      <strong>{t('assistant')}:</strong> {t('thinking')}
-                    </div>
-                  )}
-
-                  {msg.bot !== '...' && (
-                    <div className="text-sm text-gray-800 bg-gray-50 p-3 rounded-lg">
-                      <strong>{t('assistant')}:</strong>{' '}
-                      {isLast && isTyping ? currentTyping : msg.bot}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="flex gap-2 mt-4">
-            <input
-              value={input}
-              onChange={e => setInput(e.target.value)}
-              placeholder={t('inputPlaceholder')}
-              onKeyDown={e => e.key === 'Enter' && sendMessage()}
-              className="flex-1 border rounded-xl px-3 py-2 text-sm"
-            />
-            <button
-              onClick={() => sendMessage()}
-              disabled={!input.trim()}
-              className="bg-primary text-white px-4 py-2 rounded-xl disabled:opacity-40"
-            >
-              {t('send')}
+            <button onClick={() => setOpen(false)}>
+              <XMarkIcon className="w-5 h-5 text-white/80 hover:text-white transition" />
             </button>
           </div>
 
-          <button
-            onClick={resetChat}
-            className="mt-4 flex items-center gap-1 text-xs text-gray-600 hover:text-gray-800"
-          >
-            <ArrowPathIcon className="w-4 h-4" />
-            {t('reset')}
-          </button>
+          {/* BODY */}
+          <div className="p-5 bg-white">
+            {chatLog.length === 0 && (
+              <div className="mb-4">
+                <p className="text-gray-700 font-semibold text-base mb-3 text-start">
+                  {t('welcome')}
+                  <span className="text-sm block text-gray-500 mb-8 text-start">
+                    {t('subtitle')}
+                  </span>
+                </p>
+
+                <div className="flex flex-col gap-2">
+                  {SUGGESTIONS.map((s, i) => (
+                    <button
+                      key={i}
+                      onClick={() => sendMessage(s)}
+                      className="text-left px-3 py-2 rounded-lg text-sm bg-gray-50 hover:bg-gray-100 border shadow-sm transition cursor-pointer"
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+
+                <p className="mt-3 text-[10px] text-gray-500">
+                  {t('disclaimer')}
+                </p>
+              </div>
+            )}
+
+            <div
+              ref={scrollRef}
+              className="flex flex-col gap-4 max-h-72 overflow-y-auto"
+            >
+              {chatLog.map((msg, i) => {
+                const isLast = i === chatLog.length - 1;
+
+                return (
+                  <div key={i}>
+                    <div className="text-sm text-gray-700 mb-1">
+                      <strong>{t('you')}:</strong> {msg.user}
+                    </div>
+
+                    {isLast && msg.bot === '...' && (
+                      <div className="text-sm text-gray-500 bg-gray-50 p-3 rounded-lg animate-pulse">
+                        <strong>{t('assistant')}:</strong> {t('thinking')}
+                      </div>
+                    )}
+
+                    {msg.bot !== '...' && (
+                      <div className="text-sm text-gray-800 bg-gray-50 p-3 rounded-lg">
+                        <strong>{t('assistant')}:</strong>{' '}
+                        {isLast && isTyping ? currentTyping : msg.bot}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex gap-2 mt-4">
+              <input
+                value={input}
+                onChange={e => setInput(e.target.value)}
+                placeholder={t('inputPlaceholder')}
+                onKeyDown={e => e.key === 'Enter' && sendMessage()}
+                className="flex-1 border rounded-xl px-3 py-2 text-sm"
+              />
+              <button
+                onClick={() => sendMessage()}
+                disabled={!input.trim()}
+                className="bg-primary text-white px-4 py-2 rounded-xl disabled:opacity-40"
+              >
+                {t('send')}
+              </button>
+            </div>
+
+            <button
+              onClick={resetChat}
+              className="mt-4 flex items-center gap-1 text-xs text-gray-600 hover:text-gray-800"
+            >
+              <ArrowPathIcon className="w-4 h-4" />
+              {t('reset')}
+            </button>
+          </div>
         </div>
       )}
     </div>
