@@ -27,6 +27,9 @@ export type Review = {
   users_permissions_user: {
     id: number,
     email: string,
-    username: string
+    username: string;
+    avatar: {
+      url: string;
+    }
   }
 }
