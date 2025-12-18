@@ -101,7 +101,7 @@ export default function ContactForm() {
   };
 
   return (
-    <section className="pt-2">
+    <section className="pt-2 p-4 md:px-0">
       <div className="max-w-3xl mx-auto">
         <form
           onSubmit={onSubmit}
@@ -124,7 +124,7 @@ export default function ContactForm() {
               autoComplete="off"
             />
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 text-sm md:text-base">
               {/* LEFT COLUMN */}
               <div className="flex flex-col gap-4">
                 <div>
@@ -143,9 +143,9 @@ export default function ContactForm() {
                       setError(prev => ({ ...prev, name: undefined }));
                     }}
                     className="
-                      mt-2 w-full p-3
-                      border border-gray-300 rounded-xl
-                      text-gray-900
+                      mt-1 md:mt-2 w-full p-2 md:p-3
+                      border border-white-shade-30 rounded-md
+                      text-white-shade-90
                       focus:ring-2 focus:ring-primary focus:border-primary
                       transition
                     "
@@ -157,10 +157,7 @@ export default function ContactForm() {
                 </div>
 
                 <div>
-                  <label
-                    htmlFor="contactEmail"
-                    className="text-gray-800 font-medium"
-                  >
+                  <label htmlFor="contactEmail" className="text-white-shade-90">
                     {t('labelEmail')}
                   </label>
                   <input
@@ -175,7 +172,11 @@ export default function ContactForm() {
                       setFormValues({ ...formValues, email: e.target.value });
                       setError(prev => ({ ...prev, email: undefined }));
                     }}
-                    className="border border-gray-300 p-3 text-gray-700 rounded-md w-full mt-2"
+                    className="mt-1 md:mt-2 w-full p-2 md:p-3
+                      border border-white-shade-30 rounded-md
+                      text-white-shade-90
+                      focus:ring-2 focus:ring-primary focus:border-primary
+                      transition"
                   />
                   {error && (
                     <p className="text-red-300 text-sm">{error.email}</p>
@@ -186,9 +187,9 @@ export default function ContactForm() {
               {/* RIGHT COLUMN */}
               <div className="flex flex-col gap-4">
                 <div>
-                  <label htmlFor="contactPhone" className="text-gray-900">
+                  <label htmlFor="contactPhone" className="text-white-shade-90">
                     {t('labelPhone')}{' '}
-                    <span className="text-gray-400 text-sm">
+                    <span className="text-white-shade-40 text-sm">
                       {t('optional')}
                     </span>
                   </label>
@@ -207,7 +208,7 @@ export default function ContactForm() {
                         setError(prev => ({ ...prev, phone: undefined }));
                       }}
                       id="contactPhone"
-                      className="w-full border border-gray-300 p-3 text-gray-700 rounded-md"
+                      className="w-full border border-white-shade-30 p-3 text-white-shade-70 rounded-md"
                     />{' '}
                     {error && (
                       <p className="text-red-300 text-sm">{error.phone}</p>
@@ -216,7 +217,10 @@ export default function ContactForm() {
                 </div>
 
                 <div>
-                  <label htmlFor="contactMessage" className="text-gray-900">
+                  <label
+                    htmlFor="contactMessage"
+                    className="text-white-shade-90"
+                  >
                     {t('labelMessage')}
                   </label>
                   <textarea
@@ -228,7 +232,7 @@ export default function ContactForm() {
                       setError(prev => ({ ...prev, message: undefined }));
                     }}
                     id="contactMessage"
-                    className="border border-gray-300 p-3 text-gray-700 rounded-md w-full mt-2"
+                    className="border border-white-shade-30 p-3 text-white-shade-70 rounded-md w-full mt-2"
                     required
                   />{' '}
                   {error && (
@@ -261,13 +265,39 @@ export default function ContactForm() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="rounded-md bg-primary hover:bg-[#1d6184] text-white p-4 font-bold cursor-pointer"
+                  className="
+    inline-flex items-center justify-between
+    min-w-[120px]
+    py-3 md:py-4 px-2 md:px-5
+    bg-primary text-white
+    rounded-md
+    shadow-[0_4px_12px_rgba(0,0,0,0.1)]
+    box-border
+    text-sm md:text-base font-semibold tracking-[1.2px]
+    overflow-hidden cursor-pointer
+    hover:opacity-95
+    disabled:opacity-60 disabled:cursor-not-allowed
+  "
                 >
-                  {loading ? (
-                    <LoadingSpinner size="medium" color="white" />
-                  ) : (
-                    t('submit')
-                  )}
+                  <i
+                    aria-hidden="true"
+                    className="ripple inline-block rounded-full"
+                    style={{ width: 0, height: 0 }}
+                  />
+
+                  <span className="px-3">
+                    {loading ? (
+                      <LoadingSpinner size="medium" color="white" />
+                    ) : (
+                      t('submit')
+                    )}
+                  </span>
+
+                  <i
+                    aria-hidden="true"
+                    className="ripple inline-block rounded-full"
+                    style={{ width: 0, height: 0 }}
+                  />
                 </button>
               </div>
             </div>

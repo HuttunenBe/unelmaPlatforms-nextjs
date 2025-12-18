@@ -192,13 +192,21 @@ export default function HeroSlider() {
               onClick={goToPrev}
               aria-label={t('ariaPrev')}
               className="
-    absolute 
-    top-1/2 left-0
+    absolute top-1/2 left-0
     -translate-x-1/2 -translate-y-1/2
-    w-12 h-12 border border-white
-    rounded-full bg-primary
+
+    w-12 h-12
+    rounded-full
+    bg-primary
+    border border-white
+    shadow-xl
+
     flex items-center justify-center
-    hover:bg-primary-shade-70 transition
+    cursor-pointer
+
+    transition-transform duration-150 ease-out
+    hover:scale-110
+    active:scale-100
   "
             >
               <svg
@@ -218,13 +226,21 @@ export default function HeroSlider() {
               onClick={goToNext}
               aria-label={t('ariaNext')}
               className="
-    absolute 
-    top-1/2 right-0
+    absolute top-1/2 right-0
     translate-x-1/2 -translate-y-1/2
-    w-12 h-12 border border-white
-    rounded-full bg-primary shadow-xl
+
+    w-12 h-12
+    rounded-full
+    bg-primary
+    border border-white
+    shadow-xl
+
     flex items-center justify-center
-    hover:bg-primary-shade-70 transition cursor-pointer
+    cursor-pointer
+
+    transition-transform duration-150 ease-out
+    hover:scale-110
+    active:scale-100
   "
             >
               <svg
@@ -259,10 +275,21 @@ export default function HeroSlider() {
       </div>
 
       {/* BOTTOM QUOTE */}
-      <p className="mt-10 text-lg md:text-xl text-gray-800 text-center max-w-3xl">
-        “{highlight}”
-      </p>
-      <p className="mt-3 text-sm text-gray-500">– {t('signature')}</p>
+      <div
+        className="
+  mt-10
+  w-full
+  max-w-3xl
+  h-[120px]
+  overflow-hidden
+  text-center
+"
+      >
+        <p className="text-base md:text-xl text-gray-800">“{highlight}”</p>
+        <p className="mt-3 text-sm md:text-base text-gray-500">
+          – {t('signature')}
+        </p>
+      </div>
     </div>
   );
 }

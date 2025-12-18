@@ -11,7 +11,10 @@ export default function FloatingHelp() {
   if (isContactPage) return null;
 
   return (
-    <div className="fixed top-1/2 right-6 -translate-y-1/2 z-40">
+    <div
+      data-keep-mobile-menu-open
+      className="fixed top-1/2 right-6 -translate-y-1/2 z-40"
+    >
       <HelpWidget />
     </div>
   );

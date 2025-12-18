@@ -62,7 +62,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="flex flex-col bg-white shadow-lg overflow-hidden h-220">
+    <div className="flex flex-col bg-white shadow-lg overflow-hidden h-190 [@media(max-width:1440px)]:h-160">
       {/* IMAGE */}
       <Link href={productHref}>
         <div className="relative w-full aspect-4/3 bg-gray-100">
@@ -78,7 +78,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       {/* CONTENT */}
-      <div className="flex flex-col px-12 pt-8 pb-6 h-full">
+      <div className="flex flex-col px-10 pt-6 pb-5 h-full">
         {/* RATING */}
         <div className="flex justify-center mb-10">
           {Array.from({ length: maxStars }).map((_, i) => {
@@ -94,19 +94,19 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* TITLE */}
-        <h2 className="text-4xl font-semibold text-gray-900 mb-6">
+        <h2 className="text-4xl [@media(max-width:1440px)]:text-3xl font-semibold text-gray-900 mb-6">
           {product.title}
         </h2>
 
         {/* PRICE ROW */}
         <div className="mb-6">
-          <p className="text-4xl font-light italic text-gray-900">
+          <p className="text-4xl [@media(max-width:1440px)]:text-3xl font-light italic text-gray-900">
             €{product.price.toFixed(2)}
             {product.originalPrice && product.originalPrice > product.price && (
               <span
                 className="
                   ml-3 
-                  text-3xl
+                  text-3xl [@media(max-width:1440px)]:text-2xl
                   italic 
                   text-gray-400 
                   line-through 
@@ -120,12 +120,12 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
 
         {/* DESCRIPTION */}
-        <p className="text-xl text-gray-600 leading-snug line-clamp-3 min-h-15">
+        <p className="[@media(max-width:1440px)]:text-base md:text-xl text-gray-600 leading-snug line-clamp-3 min-h-15">
           {product.shortDescription ?? ''}
         </p>
 
         {/* BUTTONS */}
-        <div className="mt-auto flex gap-4 pt-12 pb-4">
+        <div className="mt-auto flex gap-4 pt-4 [@media(max-width:1440px)]:pt-4 pb-4">
           <button
             onClick={handleAddToCart}
             className="
@@ -133,8 +133,8 @@ export default function ProductCard({ product }: ProductCardProps) {
               bg-primary
               text-white
               font-semibold
-              text-xl
-              px-6 py-5
+              text-xl [@media(max-width:1441px)]:text-base
+              px-6 py-5 [@media(max-width:1441px)]:px-2 [@media(max-width:1441px)]:py-3
               rounded-md
             "
           >
@@ -150,8 +150,9 @@ export default function ProductCard({ product }: ProductCardProps) {
               bg-white
               font-semibold
               px-6 py-5
+              [@media(max-width:1441px)]:px-2 [@media(max-width:1441px)]:py-3
               rounded-md
-              text-xl
+              text-xl [@media(max-width:1441px)]:text-base
               border border-primary
             "
           >

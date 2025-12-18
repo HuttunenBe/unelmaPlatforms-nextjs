@@ -57,7 +57,12 @@ export default function ServicesGrid() {
   const [vw, setVw] = useState(0);
 
   useEffect(() => {
-    const measure = () => setVw(viewportRef.current?.clientWidth ?? 0);
+    const measure = () => {
+      const el = viewportRef.current;
+      if (!el) return;
+      const w = el.getBoundingClientRect().width; // can be fractional
+      setVw(Math.round(w)); // avoid sub-pixel drift
+    };
     measure();
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
@@ -87,17 +92,17 @@ export default function ServicesGrid() {
 
   return (
     <section
-      className="relative w-full py-14 md:py-16 bg-cover bg-center bg-no-repeat"
+      className="relative w-full py-10 md:py-20 bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage: "url('/services-section/background-services.avif')",
       }}
     >
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-8">
-        <h2 className="mb-18 text-center text-white text-3xl sm:text-4xl">
+        <h2 className="mb-8 md:mb-18 text-center text-white text-xl md:text-3xl font-semibold">
           {t('sectionTitle')}
         </h2>
 
-        {/* Mobile carousel */}
+        {/* MOBILE */}
         <div
           ref={viewportRef}
           className="relative md:hidden overflow-hidden select-none"
@@ -108,7 +113,7 @@ export default function ServicesGrid() {
           <div
             className="flex will-change-transform"
             style={{
-              transform: `translateX(-${index * vw}px)`,
+              transform: `translate3d(-${index * vw}px, 0, 0)`,
               transition: 'transform 300ms ease',
             }}
           >
@@ -116,9 +121,9 @@ export default function ServicesGrid() {
               <article
                 key={s.id}
                 className="flex-none"
-                style={{ width: vw || '100%' }}
+                style={{ width: vw ? `${vw}px` : '100%' }}
               >
-                <div className="mx-auto max-w-sm px-4 py-6 text-center flex flex-col items-center">
+                <div className="mx-auto max-w-sm px-8 py-2 text-center flex flex-col items-center">
                   <div className="mb-4 flex h-16 w-16 items-center justify-center">
                     <Image
                       src={s.icon}
@@ -129,7 +134,7 @@ export default function ServicesGrid() {
                       priority={i === 0}
                     />
                   </div>
-                  <h3 className="mb-3 text-xl font-semibold text-white">
+                  <h3 className="mb-3 text-base font-semibold text-white">
                     {t(`${s.id}.title` as const)}
                   </h3>
                   <p className="mb-6 text-sm leading-relaxed text-white/90">
@@ -137,7 +142,7 @@ export default function ServicesGrid() {
                   </p>
                   <Link
                     href={s.href}
-                    className="rounded-lg bg-[#2e6f92] px-5 py-2 text-white hover:bg-[#265f7c] transition"
+                    className="rounded-lg bg-primary px-5 py-2 text-white hover:bg-primary transition"
                   >
                     {t('seeDetails')}
                   </Link>
@@ -182,7 +187,7 @@ export default function ServicesGrid() {
                 />
               </div>
 
-              <h3 className="mb-3 text-2xl font-semibold text-white">
+              <h3 className="mb-3 text-2xl font-base text-white">
                 {t(`${s.id}.title` as const)}
               </h3>
 

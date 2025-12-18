@@ -38,15 +38,15 @@
   },
   "Services": {
     "sectionTitle": "Discover our services",
-    "seeDetails": "See details",
+    "seeDetails": "See Details",
 
     "cyber": {
       "title": "Cyber security",
-      "description": "Cyber security is fundamental in today's day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company in security-related tasks efficiently and conveniently."
+      "description": "Cybersecurity is essential today. We provide tools and services based on the OWASP® toolkit to help your company handle security tasks efficiently and with confidence."
     },
     "dataManagement": {
       "title": "Data management",
-      "description": "Data management is collecting, organizing, protecting, and storing an organization's data so it can be analyzed for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of the vast data."
+      "description": "Data management organizes, protects, and stores business data so organizations can analyze information, gain insights, support decisions, and manage growing data volumes efficiently."
     },
     "dataScience": {
       "title": "Data science",
@@ -54,21 +54,21 @@
     },
     "cloud": {
       "title": "Cloud service",
-      "description": "We are masters of cloud services as we have developed one of the platforms called \"Unelma Cloud\". Cloud service may refer to a wide range of services delivered on demand to companies and customers over the internet."
+      "description": "We are experts in cloud services, having developed our own platform, Unelma Cloud. Cloud services deliver scalable, on-demand solutions to businesses and customers over the internet."
     },
     "aiMl": {
       "title": "AI and machine learning",
-      "description": "We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing, and machine learning. We have previously developed Unelma."
+      "description": "We deliver AI-driven solutions using world-class expertise in computer vision, natural language processing, and machine learning. We have also previously developed the Unelma platform."
     },
     "webMobile": {
       "title": "Web and mobile development",
-      "description": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science."
+      "description": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical and foundational application areas for computer science."
     }
   },
   "Mission": {
     "sectionTitle": "Our Mission",
     "heading": "With a blend of creativity, innovation and strategy",
-    "body": "Unelma Platforms is a private limited company in multiple jurisdictions (Asia, EU and North America). We are a software platform development agency specialising in state-of-the-art software intended to develop business-specific software and offer IT consulting services.",
+    "body": "Unelma Platforms is a privately held company operating across Europe, North America, and Asia. We design and develop advanced software platforms tailored to business needs, alongside providing strategic IT consulting services.",
     "cta": "Learn More"
   },
 
@@ -140,12 +140,12 @@
   },
 
   "Workflow": {
-    "title": "The way we work",
+    "title": "The Way We Work",
     "signIn": "Sign In",
-    "selectProduct": "Select a product",
-    "submitOrder": "Submit your order",
-    "provideContents": "Provide contents",
-    "paymentDelivery": "Payment & Delivery"
+    "selectProduct": "Pick a Product",
+    "submitOrder": "Confirm Order",
+    "provideContents": "Fill in Details",
+    "paymentDelivery": "Billing & Shipping"
   },
 
   "Newsletter": {
@@ -173,8 +173,8 @@
   "Footer": {
     "addressHeading": "Address",
     "addressLine1": "Unelma Platforms OÜ,",
-    "addressLine2": "Tallinn, Estonia region 10111,",
-    "addressLine3": "Estonia. Company",
+    "addressLine2": "Tallinn, 10111,",
+    "addressLine3": "Estonia",
     "addressLine4": "Registry code: 16069962",
 
     "contactHeading": "Contact us",
@@ -313,30 +313,33 @@
   "ServiceAiMl": {
     "imagePlaceholder": "[Image Placeholder: AI and machine learning]",
     "title": "AI Machine Learning Details",
-    "body": "We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing and machine learning. We have previously developed Unelma.AI, an artificial intelligence as a service platform with a strong foundation in academia and practice. The company’s purpose is to democratize artificial intelligence and help its customers become AI-first companies, transforming and creating new business using AI. Unelma.AI executes AI projects to solve practical business problems.",
+    "body": "We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing and machine learning. We have previously developed Unelma. AI, an artificial intelligence as a service platform with a strong foundation in academia and practice. The company’s purpose is to democratize artificial intelligence and help its customers become AI-first companies, transforming and creating new business using AI. Unelma. AI executes AI projects to solve practical business problems.",
     "backToServices": "Back to Services",
-    "haveQuery": "Have a query?"
+    "haveQuery": "Need advice?"
   },
 
   "ServiceCloud": {
     "imagePlaceholder": "[Image Placeholder: Cloud services]",
     "title": "Cloud Services Details",
     "body": "We are masters of cloud services as we have developed one of the platforms called \"Unelma Cloud\". Cloud service as a term may refer to a wide range of services delivered on demand to companies and customers over the internet. These services are designed to provide easy, affordable access to applications and resources, without the need for internal infrastructure or hardware.",
-    "backToServices": "Back to Services"
+    "backToServices": "Back to Services",
+    "haveQuery": "Need advice?"
   },
 
   "ServiceCyber": {
     "imagePlaceholder": "[Image Placeholder: Cyber security]",
     "title": "Cyber Security Details",
     "body": "Cyber security is fundamental in today’s day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company handle security-related tasks efficiently and conveniently.",
-    "backToServices": "Back to Services"
+    "backToServices": "Back to Services",
+    "haveQuery": "Need advice?"
   },
 
   "ServiceDataScience": {
     "imagePlaceholder": "[Image Placeholder: Data Science]",
     "title": "Data Science Details",
     "body": "Our core set of skills lies in data science and artificial intelligence. Data science is an interdisciplinary field that uses scientific methods, processes, algorithms and systems to extract knowledge and insights from noisy, structured and unstructured data. We have previously developed AI-powered email applications that scaled to millions of users. Contact us if you need support with data-science-related services.",
-    "backToServices": "Back to Services"
+    "backToServices": "Back to Services",
+    "haveQuery": "Need advice?"
   },
 
   "ServiceWebMobile": {
@@ -344,14 +347,16 @@
     "title": "Web & Mobile Development Details",
     "body": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science. Many of the world’s largest technology companies maintain large-scale web applications, delivering services such as social media, search, advertising, and video and audio streaming. Mobile application development has become a major part of the software industry over the last decade, with both established and new companies creating thousands of applications and services.",
     "ctaLine": "We know what we’re doing. Request a quote — you won’t be disappointed.",
-    "backToServices": "Back to Services"
+    "backToServices": "Back to Services",
+    "haveQuery": "Need advice?"
   },
 
   "ServiceDataManagement": {
     "imagePlaceholder": "[Image Placeholder: Data management]",
     "title": "Data Management Details",
     "body": "Data management is the practice of collecting, organizing, protecting and storing an organization’s data so it can be analyzed and used for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of this growing volume of information. At Unelma Platforms, we can help you with a range of data management products and services. Some of the platforms we have developed include UnelmaCRM, analytics tools and social proof solutions.",
-    "backToServices": "Back to Services"
+    "backToServices": "Back to Services",
+    "haveQuery": "Need advice?"
   },
 
   "Cart": {

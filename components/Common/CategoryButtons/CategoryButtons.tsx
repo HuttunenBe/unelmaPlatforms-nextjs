@@ -31,7 +31,7 @@ export default function CategoryButtons({
         </h2>
       )}
 
-      <div className="flex items-center text-sm">
+      <div className="flex flex-col items-center text-center gap-2 text-sm md:flex-row md:items-center md:text-left md:gap-0">
         {/* ALL */}
         <span
           onClick={() => onSelect(null)}
@@ -53,7 +53,10 @@ export default function CategoryButtons({
           return (
             <span key={cat.id} className="flex items-center">
               {/* Separator */}
-              <span aria-hidden="true" className="mx-4 h-5 w-px bg-black" />
+              <span
+                aria-hidden="true"
+                className="hidden md:inline-block mx-4 h-5 w-px bg-black"
+              />
               {/* REST */}
               <span
                 onClick={() => onSelect(cat.slug)}

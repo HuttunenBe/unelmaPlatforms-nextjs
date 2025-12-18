@@ -47,17 +47,17 @@ const resourceLinks: { id: FooterLinkId; href: string }[] = [
 const socialLinks = [
   {
     name: 'Facebook',
-    href: '#',
+    href: 'https://www.facebook.com/unelmaplatforms',
     src: '/footer/face.svg',
   },
   {
-    name: 'Instagram',
-    href: '#',
-    src: '/footer/insta.svg',
+    name: 'Linkedin',
+    href: 'https://www.linkedin.com/company/unelma-platforms/',
+    src: '/footer/lin.svg',
   },
   {
     name: 'X',
-    href: '#',
+    href: 'https://x.com/unelmaplatforms',
     src: '/footer/x.svg',
   },
 ];
@@ -91,9 +91,15 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
   };
 
   return (
-    <footer className="w-full bg-white text-gray-600 border-t border-gray-300">
-      <div className="w-full max-w-6xl mx-auto px-6 py-10 md:px-10 md:py-14">
-        <div className="grid gap-y-10 gap-x-8 grid-cols-3 md:grid-cols-5">
+    <footer className="w-full bg-white text-white-shade-60 border-t border-white-shade-30">
+      <div className="w-full max-w-6xl mx-auto px-6 py-10 md:px-8 md:py-12 lg:px-10 lg:py-14">
+        <div
+          className="
+    grid grid-cols-3 gap-y-10 gap-x-8
+    md:grid-cols-[max-content_max-content_max-content_max-content_max-content]
+    md:justify-between md:gap-x-0
+  "
+        >
           {/* LOGO */}
           <div className="order-4 col-span-2 md:col-span-1 md:order-1 flex flex-col items-start">
             <Image
@@ -112,13 +118,13 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
                     alt={social.name}
                     width={22}
                     height={22}
-                    className="opacity-90 hover:opacity-100 transition h-auto w-auto"
+                    className="transition duration-200 hover:brightness-70 ease-out h-auto w-auto"
                   />
                 </Link>
               ))}
             </div>
 
-            <p className="text-xs md:text-[11px] leading-relaxed">
+            <p className="text-xs md:text-xs leading-relaxed">
               Copyright &copy; {year} by {copyrightHolder}.
               <br />
               {t('copyrightAllRightsReserved')}
@@ -127,15 +133,16 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
 
           {/* ADDRESS */}
           <div className="order-1 md:order-2 text-left">
-            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+            <h4 className="font-semibold mb-3 text-white-shade-70 text-xs md:text-sm">
               {t('addressHeading')}
             </h4>
-            <p className="text-xs md:text-[11px] leading-relaxed">
+            <p className="text-xs md:text-sm leading-relaxed">
               {t('addressLine1')}
               <br />
               {t('addressLine2')}
               <br />
               {t('addressLine3')}
+              <br />
               <br />
               {t('addressLine4')}
             </p>
@@ -143,15 +150,15 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
 
           {/* CONTACT */}
           <div className="order-2 md:order-3 text-left">
-            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+            <h4 className="font-semibold mb-3 text-white-shade-70 text-xs md:text-sm">
               {t('contactHeading')}
             </h4>
-            <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
+            <nav className="flex flex-col gap-1.5 text-xs md:text-sm">
               {contactLinks.map(link => (
                 <Link
                   key={link.id}
                   href={withLocale(link.href)}
-                  className="hover:text-black transition"
+                  className="hover:text-black transition duration-200"
                 >
                   {t(`contact.${link.id}` as const)}
                 </Link>
@@ -161,15 +168,15 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
 
           {/* COMPANY */}
           <div className="order-3 md:order-4 text-left">
-            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+            <h4 className="font-semibold mb-3 text-white-shade-70 text-xs md:text-sm">
               {t('companyHeading')}
             </h4>
-            <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
+            <nav className="flex flex-col gap-1.5 text-xs md:text-sm">
               {companyLinks.map(link => (
                 <Link
                   key={link.id}
                   href={withLocale(link.href)}
-                  className="hover:text-black transition"
+                  className="hover:text-black transition duration-200"
                 >
                   {t(`company.${link.id}` as const)}
                 </Link>
@@ -179,15 +186,15 @@ const Footer: FC<FooterProps> = ({ copyrightHolder }) => {
 
           {/* RESOURCES */}
           <div className="order-5 md:order-5 text-left">
-            <h4 className="font-semibold mb-3 text-gray-700 text-sm md:text-xs">
+            <h4 className="font-semibold mb-3 text-white-shade-70 text-xs md:text-sm">
               {t('resourcesHeading')}
             </h4>
-            <nav className="flex flex-col gap-1.5 text-xs md:text-[11px]">
+            <nav className="flex flex-col gap-1.5 text-xs md:text-sm">
               {resourceLinks.map(link => (
                 <Link
                   key={link.id}
                   href={withLocale(link.href)}
-                  className="hover:text-black transition"
+                  className="hover:text-black transition duration-200"
                 >
                   {t(`resources.${link.id}` as const)}
                 </Link>

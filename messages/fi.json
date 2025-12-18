@@ -40,11 +40,11 @@
 
     "cyber": {
       "title": "Kyberturvallisuus",
-      "description": "Kyberturvallisuus on nykypäivänä välttämättömyys. Tarjoamme kyberturvallisuuden työkaluja ja palveluja hyödyntäen laajasti Open Web Application Security Project® -työkalupakkia, joka auttaa sinua ja yritystäsi turvallisuustehtävissä tehokkaasti ja vaivattomasti."
+      "description": "Kyberturvallisuus on välttämätöntä nykypäivänä. Tarjoamme OWASP®-työkalupakkiin perustuvia työkaluja ja palveluita, jotka auttavat yritystäsi hoitamaan tietoturvatehtävät tehokkaasti ja luotettavasti."
     },
     "dataManagement": {
       "title": "Datanhallinta",
-      "description": "Datanhallinta on organisaation datan keräämistä, järjestämistä, suojaamista ja tallentamista, jotta sitä voidaan analysoida ja hyödyntää päätöksenteossa. Kun organisaatiot tuottavat ja käyttävät dataa ennennäkemättömällä vauhdilla, datanhallintaratkaisut ovat välttämättömiä datamassan ymmärtämiseksi."
+      "description": "Datanhallinta organisoi, suojaa ja tallentaa liiketoimintadataa, jotta organisaatiot voivat analysoida tietoa, saada oivalluksia, tukea päätöksentekoa ja hallita kasvavia tietomääriä tehokkaasti."
     },
     "dataScience": {
       "title": "Data science",
@@ -52,21 +52,21 @@
     },
     "cloud": {
       "title": "Pilvipalvelut",
-      "description": "Olemme pilvipalveluiden asiantuntijoita ja olemme kehittäneet esimerkiksi \"Unelma Cloud\" -alustan. Pilvipalveluilla tarkoitetaan laajaa joukkoa palveluja, joita toimitetaan yrityksille ja asiakkaille internetin kautta asiakkaan yksilökohtaisen tarpeen mukaan."
+      "description": "Olemme pilvipalveluiden asiantuntijoita ja olemme kehittäneet oman alustamme, Unelma Cloudin. Pilvipalvelut tarjoavat skaalautuvia, tarpeen mukaan toimitettavia ratkaisuja yrityksille ja asiakkaille internetin kautta."
     },
     "aiMl": {
       "title": "Tekoäly ja koneoppiminen",
-      "description": "Toimitamme asiakkaillemme tekoälypohjaisia ratkaisuja tarjoamalla huippuluokan osaamista ja työkaluja muun muassa konenäköön, luonnollisen kielen käsittelyyn ja koneoppimiseen."
+      "description": "Toimitamme tekoälypohjaisia ratkaisuja hyödyntäen huippuluokan osaamista konenäössä, luonnollisen kielen käsittelyssä ja koneoppimisessa. Olemme myös aiemmin kehittäneet Unelma-alustan."
     },
     "webMobile": {
       "title": "Web- ja mobiilikehitys",
-      "description": "Aloitimme toimintamme vuonna 2015 web- ja mobiilisovellusten kehityksellä paikallisille asiakkaille, ja näemme ne edelleen tietojenkäsittelytieteen keskeisinä sovellusalueina."
+      "description": "Aloitimme yrityksemme vuonna 2015 verkkosivusto- ja mobiilikehityksellä pienille paikallisille asiakkaille, joita pidämme tietojenkäsittelytieteen kriittisinä ja perustavanlaatuisina sovellusalueina."
     }
   },
   "Mission": {
     "sectionTitle": "Missiomme",
     "heading": "Luovuuden, innovaatioiden ja strategian yhdistelmällä",
-    "body": "Unelma Platforms on useissa maantieteellisissä alueissa (Aasia, EU ja Pohjois-Amerikka) toimiva osakeyhtiö. Olemme ohjelmistoalustojen kehittämiseen erikoistunut toimisto, joka tuottaa nykyaikaisia ratkaisuja, kehittää asiakaskohtaisia järjestelmiä ja tarjoaa IT-konsultointipalveluja.",
+    "body": "Unelma Platforms on yksityinen yritys, joka toimii Euroopassa, Pohjois-Amerikassa ja Aasiassa. Suunnittelemme ja kehitämme kehittyneitä ohjelmistoalustoja yritysten tarpeisiin sekä tarjoamme strategisia IT-konsultointipalveluja.",
     "cta": "Lue lisää"
   },
   "Testimonials": {
@@ -136,8 +136,8 @@
     "signIn": "Kirjaudu sisään",
     "selectProduct": "Valitse tuote",
     "submitOrder": "Lähetä tilaus",
-    "provideContents": "Toimita materiaalit",
-    "paymentDelivery": "Maksu ja toimitus"
+    "provideContents": "Täytä tiedot",
+    "paymentDelivery": "Laskutus ja toimitus"
   },
 
   "Newsletter": {
@@ -165,8 +165,8 @@
   "Footer": {
     "addressHeading": "Osoite",
     "addressLine1": "Unelma Platforms OÜ,",
-    "addressLine2": "Tallinna, Viro 10111,",
-    "addressLine3": "Viro. Yhtiö",
+    "addressLine2": "Tallinna, 10111,",
+    "addressLine3": "Viro",
     "addressLine4": "Rekisterinumero: 16069962",
 
     "contactHeading": "Ota yhteyttä",
@@ -302,38 +302,43 @@
     "title": "Tekoäly ja koneoppiminen: Yksityiskohdat",
     "body": "Toimitamme asiakkaillemme tekoälyratkaisuja tarjoamalla maailmanluokan tekoälyosaamista ja työkaluja tietokonenäköön, luonnollisen kielen käsittelyyn ja koneoppimiseen. Olemme aiemmin kehittäneet Unelma.AI:n, tekoäly palveluna alustan (AIaaS), jolla on vahva perusta akateemisessa maailmassa ja käytännössä. Yrityksen tarkoituksena on demokratisoida tekoäly ja auttaa asiakkaitaan tulemaan tekoälyvetoisiksi yrityksiksi, jotka muuttavat ja luovat uutta liiketoimintaa tekoälyn avulla. Unelma.AI toteuttaa tekoälyprojekteja käytännön liiketoimintaongelmien ratkaisemiseksi.",
     "backToServices": "Takaisin palveluihin",
-    "haveQuery": "Onko kysyttävää?"
+    "haveQuery": "Tarvitsetko neuvoja?"
   },
   "ServiceCloud": {
     "imagePlaceholder": "[Kuvan paikkamerkki: Pilvipalvelut]",
     "title": "Pilvipalvelut: Yksityiskohdat",
     "body": "Olemme pilvipalveluiden mestareita, sillä olemme kehittäneet \"Unelma Cloud\" -nimisen alustan. Pilvipalvelu terminä voi viitata laajaan valikoimaan palveluita, joita toimitetaan yrityksille ja asiakkaille internetin välityksellä tarpeen mukaan. Nämä palvelut on suunniteltu tarjoamaan helppo ja edullinen pääsy sovelluksiin ja resursseihin ilman sisäistä infrastruktuuria tai laitteistoa.",
-    "backToServices": "Takaisin palveluihin"
+    "backToServices": "Takaisin palveluihin",
+    "haveQuery": "Tarvitsetko neuvoja?"
   },
   "ServiceCyber": {
     "imagePlaceholder": "[Kuvan paikkamerkki: Kyberturvallisuus]",
     "title": "Kyberturvallisuus: Yksityiskohdat",
     "body": "Kyberturvallisuus on perustavanlaatuista nykypäivänä. Tarjoamme kyberturvallisuustyökaluja ja -palveluita laajalla Open Web Application Security Project® -työkalupakilla, joka auttaa sinua ja yritystäsi hoitamaan turvallisuuteen liittyvät tehtävät tehokkaasti ja kätevästi.",
-    "backToServices": "Takaisin palveluihin"
+    "backToServices": "Takaisin palveluihin",
+    "haveQuery": "Tarvitsetko neuvoja?"
   },
   "ServiceDataScience": {
     "imagePlaceholder": "[Kuvan paikkamerkki: Datatiede]",
     "title": "Datatiede: Yksityiskohdat",
     "body": "Ydinosaamisemme on datatieteessä ja tekoälyssä. Datatiede on tieteidenvälinen ala, joka käyttää tieteellisiä menetelmiä, prosesseja, algoritmeja ja järjestelmiä tiedon ja oivallusten louhimiseen kohinaisesta, strukturoidusta ja strukturoimattomasta datasta. Olemme aiemmin kehittäneet tekoälypohjaisia sähköpostisovelluksia, jotka skaalautuivat miljoonille käyttäjille. Ota yhteyttä, jos tarvitset tukea datatieteeseen liittyvissä palveluissa.",
-    "backToServices": "Takaisin palveluihin"
+    "backToServices": "Takaisin palveluihin",
+    "haveQuery": "Tarvitsetko neuvoja?"
   },
   "ServiceWebMobile": {
     "imagePlaceholder": "[Kuvan paikkamerkki: Verkko- ja mobiilikehitys]",
     "title": "Verkko- ja mobiilikehitys: Yksityiskohdat",
     "body": "Aloitimme yrityksemme vuonna 2015 verkko- ja mobiilikehityksellä pienille paikallisille asiakkaille, mikä on mielestämme kriittinen sovellusalue tietojenkäsittelytieteessä. Monet maailman suurimmista teknologiayrityksistä ylläpitävät laajamittaisia verkkosovelluksia ja tarjoavat palveluita, kuten sosiaalinen media, haku, mainonta sekä video- ja ääni suoratoisto. Mobiilisovelluskehityksestä on tullut merkittävä osa ohjelmistoteollisuutta viimeisen vuosikymmenen aikana, ja sekä vakiintuneet että uudet yritykset luovat tuhansia sovelluksia ja palveluita.",
     "ctaLine": "Me tiedämme mitä teemme. Pyydä tarjous – et tule pettymään.",
-    "backToServices": "Takaisin palveluihin"
+    "backToServices": "Takaisin palveluihin",
+    "haveQuery": "Tarvitsetko neuvoja?"
   },
   "ServiceDataManagement": {
     "imagePlaceholder": "[Kuvapaikkamerkki: Tiedonhallinta]",
     "title": "Tiedonhallinnan lisätiedot",
     "body": "Tiedonhallinta tarkoittaa organisaation datan keräämistä, järjestämistä, suojaamista ja tallentamista, jotta sitä voidaan analysoida ja hyödyntää liiketoimintapäätöksissä. Kun organisaatiot tuottavat ja käyttävät dataa ennennäkemättömällä tahdilla, tiedonhallintaratkaisut ovat välttämättömiä suuren datamäärän ymmärtämiseksi. Unelma Platforms auttaa erilaisissa tiedonhallintaan liittyvissä tuotteissa ja palveluissa. Kehittämiimme alustoihin kuuluvat muun muassa UnelmaCRM, analytiikkatyökalut sekä sosiaalisen todisteen ratkaisut.",
-    "backToServices": "Takaisin palveluihin"
+    "backToServices": "Takaisin palveluihin",
+    "haveQuery": "Tarvitsetko neuvoja?"
   },
   "Cart": {
     "emptyTitle": "Ostoskorisi on tyhjä",

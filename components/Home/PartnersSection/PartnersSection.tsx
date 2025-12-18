@@ -12,10 +12,10 @@ export default function PartnersSection() {
     <section className="w-full py-8 bg-white">
       {/* TITLE */}
       <div className="max-w-6xl mx-auto px-4 flex flex-col items-center">
-        <h3 className="text-base sm:text-lg text-grey tracking-wider font-medium text-center mb-2 uppercase">
+        <h3 className="text-sm md:text-lg text-grey tracking-wider font-medium text-center mb-2 uppercase">
           {t('title')}
         </h3>
-        <p className="text-xs sm:text-sm text-grey tracking-wider font-medium text-center mb-10">
+        <p className="text-xs md:text-base text-grey tracking-wider font-medium text-center mb-10">
           {t('subtitle')}
         </p>
       </div>

@@ -35,8 +35,11 @@ main {
   --color-white-shade-20: #cccccc;
   --color-white-shade-30: #b3b3b3;
   --color-white-shade-40: #999999;
-  --color-white-sahde-60: #666666;
+  --color-white-shade-50: #808080;
+  --color-white-shade-60: #666666;
   --color-white-shade-70: #4c4c4c;
+  --color-white-shade-80: #333333;
+  --color-white-shade-90: #1a1a1a;
 
   --color-black: #000000;
 
@@ -73,5 +76,159 @@ main {
 
   100% {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(255, 255, 255, 0.1),
+      0 0 0 20px rgba(255, 255, 255, 0.1),
+      0 0 0 40px rgba(255, 255, 255, 0.1),
+      0 0 0 60px rgba(255, 255, 255, 0.1);
+  }
+  100% {
+    box-shadow:
+      0 0 0 20px rgba(255, 255, 255, 0.1),
+      0 0 0 40px rgba(255, 255, 255, 0.1),
+      0 0 0 60px rgba(255, 255, 255, 0.1),
+      0 0 0 80px rgba(255, 255, 255, 0);
+  }
+}
+
+.ripple {
+  animation: ripple 0.6s linear infinite;
+}
+
+:root {
+  --wf-cycle: 7s;
+}
+
+.wf-cycle {
+  opacity: 0;
+  animation: wfCycle var(--wf-cycle) linear infinite;
+}
+
+.wf-step {
+  opacity: 0;
+  transform: translateX(-10px);
+  animation-duration: var(--wf-cycle);
+  animation-timing-function: ease-out;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  will-change: opacity, transform;
+}
+
+.wf-d0 {
+  animation-name: wfReveal0;
+}
+.wf-d1 {
+  animation-name: wfReveal1;
+}
+.wf-d2 {
+  animation-name: wfReveal2;
+}
+.wf-d3 {
+  animation-name: wfReveal3;
+}
+.wf-d4 {
+  animation-name: wfReveal4;
+}
+
+@keyframes wfCycle {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes wfReveal0 {
+  0%,
+  18% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  22% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes wfReveal1 {
+  0%,
+  32% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  36% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes wfReveal2 {
+  0%,
+  46% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes wfReveal3 {
+  0%,
+  60% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  64% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes wfReveal4 {
+  0%,
+  74% {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  78% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
   }
 }

@@ -105,8 +105,8 @@ const CountryCodeDropdown: FC<CountryCodeDropdownProps> = ({
         value={inputValue}
         onChange={handleInputChange}
         onClick={handleInputClick}
-        className="block w-full appearance-none rounded-l-md border border-gray-300 py-3 pl-3 pr-8 text-gray-900 
-                   focus:ring-blue-500 focus:border-blue-500 bg-gray-50 cursor-pointer h-full text-base"
+        className="block w-full appearance-none rounded-l-md border border-white-shade-30 py-3 pl-3 pr-8 text-white-shade-30
+                   focus:ring-blue-500 focus:border-blue-500 bg-gray-50 cursor-pointer h-full"
         autoComplete="off"
         role="combobox"
         aria-expanded={isOpen}
@@ -120,7 +120,7 @@ const CountryCodeDropdown: FC<CountryCodeDropdownProps> = ({
         onClick={handleInputClick}
       >
         <svg
-          className="h-4 w-4 text-gray-400"
+          className="h-4 w-4 text-white-shade-40"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
