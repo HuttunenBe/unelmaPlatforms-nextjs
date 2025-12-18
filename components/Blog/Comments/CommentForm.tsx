@@ -6,6 +6,7 @@ import { useFormStatus } from 'react-dom';
 import { useState } from 'react';
 import { postCommentAction } from '@/lib/actions/comments.actions';
 import { useTranslations } from 'next-intl';
+import Image from 'next/image';
 
 interface CommentFormProps {
   blogId: string;
@@ -45,11 +46,20 @@ export default function CommentForm({ blogId }: CommentFormProps) {
       action={handleSubmit}
       className="mt-6 flex gap-4 items-start"
     >
-      <div className="shrink-0">
-        <div className="w-10 h-10 rounded-full bg-primary-shade-20 flex items-center justify-center text-sm font-medium text-white">
-          {session.user?.name?.[0]?.toUpperCase() ?? 'U'}
-        </div>
+     <div className="shrink-0">
+      <div className="w-10 h-10 rounded-full bg-primary-shade-20 flex items-center justify-center text-sm font-medium text-white overflow-hidden relative">
+        {session.user?.image ? (
+          <Image
+            src={session.user.image}
+            alt={session.user.name ?? 'User avatar'}
+            fill
+            className="object-cover"
+          />
+        ) : (
+          session.user?.name?.[0]?.toUpperCase() ?? 'U'
+        )}
       </div>
+    </div>
 
       <div className="flex-1">
         <div className="group rounded-lg px-2 py-1 transition-colors focus-within:bg-gray-50">

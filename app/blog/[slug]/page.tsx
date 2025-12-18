@@ -30,6 +30,10 @@ export default async function BlogPostPage({
     );
   }
 
+  const imageUrl = blog.image?.url && !blog.image.url.startsWith("/")
+    ? `${blog.image.url}`
+    : '/blog_placeholder.webp';
+
   const comments = await getCommentsByBlogId(blog?.documentId);
   const prevBlog = await getPrevBlog(blog.publishedAt);
   const nextBlog = await getNextBlog(blog.publishedAt);
@@ -50,7 +54,7 @@ export default async function BlogPostPage({
       {blog.image?.url && (
         <div className="mb-6 overflow-hidden shadow-sm">
           <Image
-            src={`${blog.image.url}`}
+            src={imageUrl}
             alt={blog.image.alternativeText || blog.title}
             width={1200}
             height={700}

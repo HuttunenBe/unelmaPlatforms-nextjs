@@ -10,6 +10,8 @@ import {
 } from '@/components/Common/SweetAlert/SweetAlert';
 import BaseModal from './BaseModal';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { validateProductReview } from '@/lib/productReviewValidation';
 
 export function EditReviewModal({
   review,
@@ -22,9 +24,14 @@ export function EditReviewModal({
   onClose: () => void;
   productId: string;
 }) {
+  const t = useTranslations('ProductReview');
+  const tAlerts = useTranslations('Alerts');
+
   const [rating, setRating] = useState(review?.rating ?? 0);
   const [text, setText] = useState(review?.review ?? '');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   const router = useRouter();
 
   const originalRating = review?.rating ?? 0;
@@ -33,16 +40,23 @@ export function EditReviewModal({
   const isUnchanged =
     rating === originalRating && text.trim() === originalText.trim();
 
-  const isInvalid = rating <= 0 || text.trim().length === 0;
-
   async function handleUpdate(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (loading) return;
+
+    setError(null);
 
     const formEntries = Object.fromEntries(
       new FormData(e.currentTarget).entries(),
     );
     if ((formEntries['unelma'] || '').toString().trim()) return;
+
+    // Validate (i18n keys)
+    const errorKey = validateProductReview({ rating, review: text });
+    if (errorKey) {
+      setError(t(errorKey));
+      return;
+    }
 
     const cleanedReview = {
       rating,
@@ -64,17 +78,22 @@ export function EditReviewModal({
       const data = await response.json();
 
       if (!response.ok) {
-        showErrorMessage(data.error || 'Something went wrong.');
+        showErrorMessage(
+          tAlerts('errorTitle'),
+           t('errors.generic'),
+        );
         return;
       }
 
       showSuccessMessage(
-        data.message || 'Your review was updated successfully!',
+        tAlerts('successTitle'),
+        t('edit.success'),
       );
+
       onClose();
       router.refresh();
     } catch {
-      showErrorMessage('Something went wrong. Try again!');
+      showErrorMessage(tAlerts('errorTitle'), t('errors.tryAgain'));
     } finally {
       setLoading(false);
     }
@@ -83,7 +102,7 @@ export function EditReviewModal({
   return (
     <BaseModal isOpen={isOpen} onClose={onClose}>
       <h3 className="text-xl font-semibold text-primary-shade-70 mb-4">
-        Edit Review
+        {t('edit.title')}
       </h3>
 
       <form onSubmit={handleUpdate}>
@@ -91,30 +110,40 @@ export function EditReviewModal({
           {Array.from({ length: 5 }).map((_, i) => (
             <StarIcon
               key={i}
-              onClick={() => setRating(i + 1)}
-              className={`w-6 h-6 cursor-pointer ${i < rating ? 'text-yellow-400' : 'text-primary-shade-20/30'}`}
+              onClick={() => {
+                setRating(i + 1);
+                setError(null);
+              }}
+              className={`w-6 h-6 cursor-pointer ${
+                i < rating ? 'text-yellow-400' : 'text-primary-shade-20/30'
+              }`}
             />
           ))}
         </div>
 
         <textarea
-          className="w-full p-3 h-28 rounded-lg border border-white-shade-30 bg-white/70 mb-4"
-          placeholder="Write your thoughts..."
+          className="w-full p-3 h-28 rounded-lg border border-white-shade-30 bg-white/70 mb-2"
+          placeholder={t('edit.placeholder')}
           value={text}
-          onChange={e => setText(e.target.value)}
+          onChange={e => {
+            setText(e.target.value);
+            setError(null);
+          }}
         />
 
+        {error && <p className="text-red-500 text-sm mb-2">{error}</p>}
+
         <button
-          disabled={loading || isUnchanged || isInvalid}
+          disabled={loading || isUnchanged}
           type="submit"
           className={`
             mt-2 w-full py-3 rounded-lg 
             bg-primary text-white transition 
             flex justify-center cursor-pointer
-            ${loading || isUnchanged || isInvalid ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#1d6184] cursor-pointer'}
+            ${loading || isUnchanged ? 'opacity-50 cursor-not-allowed' : 'hover:bg-[#1d6184] cursor-pointer'}
           `}
         >
-          {loading ? <LoadingSpinner size="small" /> : 'Save changes'}
+          {loading ? <LoadingSpinner size="small" /> : t('edit.saveChanges')}
         </button>
       </form>
     </BaseModal>

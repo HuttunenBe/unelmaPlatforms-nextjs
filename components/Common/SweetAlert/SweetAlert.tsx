@@ -1,7 +1,7 @@
 'use client';
 import Swal from 'sweetalert2';
 
-const Theme = {
+export const Theme = {
   background: '#ffffff',
   color: '#0e2839',
   confirmButtonColor: '#2a7db1',
@@ -16,20 +16,28 @@ const Theme = {
   buttonsStyling: true,
 };
 
-export const showSuccessMessage = (text: string, footer = '') => {
+export const showSuccessMessage = (
+  title: string,
+  text: string,
+  footer = '',
+) => {
   return Swal.fire({
     icon: 'success',
-    title: 'Success!',
+    title,
     html: text,
     footer,
     ...Theme,
   });
 };
 
-export const showErrorMessage = (text: string, footer = '') => {
+export const showErrorMessage = (
+  title: string,
+  text: string,
+  footer = '',
+) => {
   return Swal.fire({
     icon: 'error',
-    title: 'Oops!',
+    title,
     html: text,
     footer,
     ...Theme,

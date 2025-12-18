@@ -1,4 +1,5 @@
 'use client';
+
 import { useState } from 'react';
 import Image from 'next/image';
 import {
@@ -8,8 +9,6 @@ import {
 import { NewsletterFormValues } from '@/types/contact.types';
 import { validateNewsletter } from '@/lib/newsletterValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
-//import { ErrorMessage } from '@/types/contact.types';
-// import Swal from 'sweetalert2';
 import { useTranslations } from 'next-intl';
 
 export default function NewsletterForm() {
@@ -23,6 +22,7 @@ export default function NewsletterForm() {
   });
 
   const t = useTranslations('Newsletter');
+  const tAlerts = useTranslations('Alerts');
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -43,6 +43,7 @@ export default function NewsletterForm() {
       setError(errorMessage);
       return;
     }
+
     setLoading(true);
 
     try {
@@ -54,20 +55,20 @@ export default function NewsletterForm() {
         body: JSON.stringify(cleanedNewsletterValues),
       });
 
-      const data = await response.json();
+      // (Optional) only parse JSON if you actually use it
+      // const data = await response.json();
 
       if (!response.ok) {
-        showErrorMessage(data.error || 'Something went wrong.');
+        showErrorMessage(tAlerts('errorTitle'), t('errorGeneric'));
         return;
       }
 
       await new Promise(resolve => setTimeout(resolve, 700));
 
-      showSuccessMessage(data.message || 'Subscribed successfully!');
-
+      showSuccessMessage(tAlerts('successTitle'), t('success'));
       setFormValues({ email: '', name: '', source: '' });
     } catch {
-      showErrorMessage('Something went wrong. Try again!');
+      showErrorMessage(tAlerts('errorTitle'), t('errorTryAgain'));
     } finally {
       setLoading(false);
     }
@@ -78,6 +79,7 @@ export default function NewsletterForm() {
       <h2 className="text-black text-xl md:text-4xl font-semibold text-center mb-14 md:mb-16">
         {t('sectionTitle')}
       </h2>
+
       <div className="w-full max-w-5xl mx-auto px-8 md:px-4">
         <div className="grid md:grid-cols-2 bg-primary-shade-70 rounded-xl overflow-hidden shadow-lg">
           <div className="order-2 md:order-1 flex flex-col items-center md:items-start px-6 py-8 md:px-10 md:py-10">
@@ -108,16 +110,7 @@ export default function NewsletterForm() {
                   autoComplete="off"
                 />
 
-                {/* 
-                <input
-                  type="hidden"
-                  name="timeStamp"
-                  value={Date.now()}
-                  autoComplete="off"
-                  tabIndex={-1}
-                />
-                */}
-
+                {/* Name */}
                 <label
                   htmlFor="newsletterName"
                   className="text-white text-xs md:text-sm"
@@ -127,6 +120,7 @@ export default function NewsletterForm() {
                     {t('optionalLabel')}
                   </span>
                 </label>
+
                 <div className="relative pb-5">
                   <input
                     type="text"
@@ -134,7 +128,6 @@ export default function NewsletterForm() {
                     id="newsletterName"
                     placeholder={t('placeholderName')}
                     value={formValues.name}
-                    // autoComplete="off" do we want this?
                     onChange={e => {
                       setFormValues({ ...formValues, name: e.target.value });
                       setError(prev => ({ ...prev, name: undefined }));
@@ -142,13 +135,14 @@ export default function NewsletterForm() {
                     className="w-full p-2 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-white-shade-80 text-xs md:text-sm"
                   />
 
-                  {error && (
-                    <p className="absolute left-0 -bottom:1 md:bottom-0 text-red-300 text-[10px] md:text-sm">
-                      {error.name}
+                  {error.name && (
+                    <p className="absolute left-0 -bottom-1 md:bottom-0 text-red-300 text-[10px] md:text-sm">
+                      {t(String(error.name))}
                     </p>
                   )}
                 </div>
 
+                {/* Email */}
                 <label
                   htmlFor="newsletterEmail"
                   className="text-white text-xs md:text-sm"
@@ -163,21 +157,22 @@ export default function NewsletterForm() {
                     id="newsletterEmail"
                     placeholder={t('placeholderEmail')}
                     value={formValues.email}
-                    // autoComplete="off" ??
                     onChange={e => {
                       setFormValues({ ...formValues, email: e.target.value });
-                      setError(prev => ({ ...prev, email: undefined })); // clear email error
+                      setError(prev => ({ ...prev, email: undefined }));
                     }}
                     className="w-full p-2 md:p-4 border bg-white border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-white-shade-80 text-xs md:text-sm"
                     required
                   />
 
-                  {error && (
+                  {error.email && (
                     <p className="absolute left-0 bottom-0 text-red-300 text-[10px] md:text-sm">
-                      {error.email}
+                      {t(String(error.email))}
                     </p>
                   )}
                 </div>
+
+                {/* Source */}
                 <label
                   htmlFor="newsletterSource"
                   className="text-white text-xs md:text-sm"
@@ -187,6 +182,7 @@ export default function NewsletterForm() {
                     {t('optionalLabel')}
                   </span>
                 </label>
+
                 <select
                   name="source"
                   id="newsletterSource"
@@ -206,27 +202,30 @@ export default function NewsletterForm() {
                   <option value="other">{t('sourceOther')}</option>
                 </select>
 
-                {error && (
-                  <p className="text-red-300 text-sm">{error.source}</p>
+                {error.source && (
+                  <p className="text-red-300 text-sm">
+                    {t(String(error.source))}
+                  </p>
                 )}
 
+                {/* Submit */}
                 <div className="flex flex-col items-center mt-4">
                   <button
                     type="submit"
                     disabled={loading}
                     className="
-    inline-flex items-center justify-between
-    min-w-[120px]
-    py-3 md:py-4 px-2 md:px-5 mt-2 mb-4
-    bg-primary text-white
-    rounded-md
-    shadow-[0_4px_12px_rgba(0,0,0,0.1)]
-    box-border
-    text-sm md:text-base font-semibold tracking-[1.2px]
-    overflow-hidden cursor-pointer
-    hover:opacity-95
-    disabled:opacity-60 disabled:cursor-not-allowed
-  "
+                      inline-flex items-center justify-between
+                      min-w-[120px]
+                      py-3 md:py-4 px-2 md:px-5 mt-2 mb-4
+                      bg-primary text-white
+                      rounded-md
+                      shadow-[0_4px_12px_rgba(0,0,0,0.1)]
+                      box-border
+                      text-sm md:text-base font-semibold tracking-[1.2px]
+                      overflow-hidden cursor-pointer
+                      hover:opacity-95
+                      disabled:opacity-60 disabled:cursor-not-allowed
+                    "
                   >
                     <i
                       aria-hidden="true"

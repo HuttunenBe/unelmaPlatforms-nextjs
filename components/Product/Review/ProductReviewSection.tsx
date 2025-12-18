@@ -10,8 +10,9 @@ import { EditReviewModal } from './Modal/EditReviewModal';
 import MessageOnlyModal from './Modal/MessageOnlyModal';
 import { signIn, useSession } from 'next-auth/react';
 import { formatDate } from '@/lib/utils';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import DeleteReviewButton from './DeleteReviewButton';
 
 export default function ProductReviewSection({
   reviews,
@@ -21,9 +22,10 @@ export default function ProductReviewSection({
 }: {
   reviews: Review[];
   product: Product;
-  purchaseInfo: { hasPurchased: boolean; purchaseDate?: Date };
+  purchaseInfo: { hasPurchased: boolean; purchaseDate?: string | Date | null };
   existingReviewInfo: { hasReviewed: boolean; existingReview?: Review };
 }) {
+  const t = useTranslations('ProductReview');
   const [modalOpen, setModalOpen] = useState(false);
   const router = useRouter();
 
@@ -41,13 +43,19 @@ export default function ProductReviewSection({
   );
 
   const hasReviews = totalReviews > 0;
+  const formattedPurchaseDate =
+  typeof purchaseDate === 'string' && purchaseDate
+    ? formatDate(new Date(purchaseDate))
+    : purchaseDate instanceof Date
+      ? formatDate(purchaseDate)
+      : undefined;
 
   return (
     <section className="mt-10 border-t border-gray-200 pt-12">
       <div className="flex flex-col lg:flex-row lg:items-start lg:gap-12 mb-8">
         <div className="flex flex-col items-start gap-3 lg:w-1/3">
           <h2 className="text-2xl font-semibold text-gray-800">
-            Customer Rating
+            {t('customerRating')}
           </h2>
 
           {hasReviews && (
@@ -58,7 +66,10 @@ export default function ProductReviewSection({
               </span>
             </div>
           )}
-          <span className="text-gray-600">{totalReviews} reviews</span>
+
+          <span className="text-gray-600">
+            {t('reviewsCount', { count: totalReviews })}
+          </span>
 
           {hasReviews && (
             <div className="mt-4 w-full">
@@ -88,38 +99,47 @@ export default function ProductReviewSection({
               <>
                 {!existingReview && (
                   <>
-                    {purchaseDate && (
-                      <p className="text-gray-700 text-sm">
-                        You purchased this product on{' '}
-                        <strong>{formatDate(purchaseDate)}</strong>
-                      </p>
-                    )}
+                   {formattedPurchaseDate && (
+  <p className="text-gray-700 text-sm">
+    {t.rich('purchasedOn', {
+      date: formattedPurchaseDate, // <- always string here
+      strong: chunks => <strong>{chunks}</strong>,
+    })}
+  </p>
+)}
+
+
                     <button
                       onClick={handleLeaveReviewClick}
                       className="px-4 py-2 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer w-full"
                     >
-                      Leave a review
+                      {t('leaveReview')}
                     </button>
                   </>
                 )}
 
-                {existingReview && (
-                  <>
-                    <button
-                      onClick={handleLeaveReviewClick}
-                      className="px-4 py-2 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer w-full"
-                    >
-                      Edit my review
-                    </button>
-                  </>
-                )}
+               {existingReview && (
+                <div className="flex flex-col gap-2 w-full">
+                  <button
+                    onClick={handleLeaveReviewClick}
+                    className="px-4 py-2 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer w-full"
+                  >
+                    {t('editMyReview')}
+                  </button>
+
+                  <DeleteReviewButton
+                    reviewId={existingReview.documentId}
+                    productId={product.documentId}
+                  />
+                </div>
+              )}
               </>
             ) : (
               <button
                 onClick={handleLeaveReviewClick}
                 className="px-4 py-2 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer w-full"
               >
-                Leave a review
+                {t('leaveReview')}
               </button>
             )}
           </div>
@@ -131,58 +151,54 @@ export default function ProductReviewSection({
           ) : (
             <div className="flex flex-col items-center justify-center p-8 border border-dashed border-gray-300 rounded-lg text-gray-500 gap-4">
               <StarIcon className="w-12 h-12 text-gray-300" />
-              <p className="text-center text-gray-600">No reviews yet.</p>
+              <p className="text-center text-gray-600">
+                {t('noReviewsYet')}
+              </p>
             </div>
           )}
         </div>
       </div>
 
+      {/* Not logged in */}
       {modalOpen && !session.data?.user && (
         <MessageOnlyModal
           isOpen={modalOpen}
           onClose={() => setModalOpen(false)}
           message={
             <>
-              <p>
-                Only verified buyers can leave reviews. This helps everyone
-                trust that the reviews are genuine and useful.
-              </p>
+              <p>{t('verifiedBuyersTitle')}</p>
+              <p className="mt-2">{t('verifiedBuyersReason')}</p>
               <p className="mt-2">
-                If you’d like to share your experience, please{" "}
+                {t('signInPrompt')}{' '}
                 <button
                   className="font-bold text-primary cursor-pointer"
                   onClick={() =>
                     signIn(undefined, { callbackUrl: window.location.href })
                   }
                 >
-                  sign in
-                </button>{" "}
-                first.
+                  {t('signIn')}
+                </button>
               </p>
             </>
           }
         />
       )}
 
+      {/* Logged in, not purchased */}
       {modalOpen && session.data?.user && !hasPurchased && !existingReview && (
         <MessageOnlyModal
           isOpen={modalOpen}
           onClose={() => setModalOpen(false)}
           message={
             <>
-              <p>
-                Only verified buyers can leave reviews. This ensures feedback is
-                genuine.
-              </p>
-              <p className="mt-2">
-                Once you purchase this product, you’ll be able to leave your own
-                review and share your experience!
-              </p>
+              <p>{t('notPurchasedTitle')}</p>
+              <p className="mt-2">{t('notPurchasedBody')}</p>
             </>
           }
         />
       )}
 
+      {/* Create review */}
       {modalOpen && session.data?.user && hasPurchased && !existingReview && (
         <CreateReviewModal
           isOpen={modalOpen}
@@ -191,6 +207,7 @@ export default function ProductReviewSection({
         />
       )}
 
+      {/* Edit review */}
       {modalOpen && existingReview && (
         <EditReviewModal
           isOpen={modalOpen}

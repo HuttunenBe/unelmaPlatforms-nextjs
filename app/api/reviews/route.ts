@@ -316,3 +316,97 @@ export async function PUT(req: Request) {
     );
   }
 }
+
+export async function DELETE(req: Request) {
+  try {
+    const session = await getServerSession(authOptions);
+
+    if (!session || !session.jwt || !session.user?.id) {
+      return new Response(
+        JSON.stringify({ error: "You must be logged in to delete a review." }),
+        { status: 401 },
+      );
+    }
+
+    const { reviewId, productDocumentId } = (await req.json()) as {
+      reviewId?: string;
+      productDocumentId?: string;
+    };
+
+    if (!reviewId) {
+      return new Response(
+        JSON.stringify({ error: "Missing review ID." }),
+        { status: 400 },
+      );
+    }
+
+    const api = process.env.NEXT_PUBLIC_STRAPI_URL;
+    if (!api) {
+      return new Response(
+        JSON.stringify({ error: "Server configuration error." }),
+        { status: 500 },
+      );
+    }
+
+    // Fetch the review to verify ownership
+    const existingRes = await fetch(`${api}/api/reviews/${reviewId}?populate=users_permissions_user`, {
+      headers: { Authorization: `Bearer ${session.jwt}` },
+    });
+
+    const existingJson = await existingRes.json();
+    const ownerId =
+      existingJson?.data?.users_permissions_user?.id ??
+      existingJson?.data?.attributes?.users_permissions_user?.data?.id;
+
+    if (!ownerId || ownerId !== session.user.id) {
+      return new Response(
+        JSON.stringify({ error: "You can only delete your own reviews." }),
+        { status: 403 },
+      );
+    }
+
+    // Delete the review
+    const deleteRes = await fetch(`${api}/api/reviews/${reviewId}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${session.jwt}` },
+    });
+
+    if (!deleteRes.ok) {
+      const deleteData = await deleteRes.json();
+      return new Response(
+        JSON.stringify(deleteData.error || { error: "Could not delete review." }),
+        { status: deleteRes.status },
+      );
+    }
+
+    // Recalculate product rating if needed
+    if (productDocumentId) {
+      const reviewsResponse = await fetch(
+        `${api}/api/reviews?filters[product][documentId][$eq]=${productDocumentId}`,
+        { headers: { Authorization: `Bearer ${session.jwt}` } },
+      );
+      const reviewsData = await reviewsResponse.json();
+
+      const ratingSum = reviewsData.data.reduce(
+        (acc: number, curr: Review) => acc + curr.rating,
+        0,
+      );
+      const newRating = reviewsData.data.length ? ratingSum / reviewsData.data.length : 0;
+
+      await fetch(`${api}/api/products/${productDocumentId}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.jwt}`,
+        },
+        body: JSON.stringify({ data: { rating: newRating.toFixed(1) } }),
+      });
+    }
+
+    return new Response(JSON.stringify({ message: "Review deleted successfully!" }), { status: 200 });
+  } catch (err) {
+    console.error(err);
+    return new Response(JSON.stringify({ error: "Server error." }), { status: 500 });
+  }
+}
+

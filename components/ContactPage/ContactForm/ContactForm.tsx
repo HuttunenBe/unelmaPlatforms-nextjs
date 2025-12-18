@@ -21,6 +21,7 @@ export default function ContactForm() {
   const recaptchaRef = useRef<ReCAPTCHA>(null);
 
   const t = useTranslations('ContactForm');
+  const tAlerts = useTranslations('Alerts');
 
   const handleCodeChange = (code: string) => {
     setPhoneCode(code);
@@ -37,39 +38,50 @@ export default function ContactForm() {
     e.preventDefault();
     if (loading) return;
 
+    setLoading(true);
     setError({});
 
-    if (
-      formValues.name &&
-      formValues.email &&
-      formValues.message &&
-      !captchaToken
-    ) {
-      setError({ captchaToken: 'Please complete the CAPTCHA' });
-    }
-
-    const cleanedContactValues = {
-      name: (formValues.name || '').trim(),
-      email: (formValues.email || '').trim().toLowerCase(),
-      phone: formValues.phone
-        ? phoneCode + formValues.phone.trim().replace(/\D/g, '')
-        : null,
-      message: (formValues.message || '').trim(),
-      captchaToken: captchaToken,
-
-      unelma: '',
-      timeStamp: Date.now().toString(),
-      //timeStamp: formEntries['timeStamp']?.toString() || '',
-    };
-
-    const errorMessage = validateContact(cleanedContactValues);
-    if (errorMessage) {
-      setError(errorMessage);
-      return;
-    }
-    setLoading(true);
-
     try {
+      if (
+        formValues.name.trim() &&
+        formValues.email.trim() &&
+        formValues.message.trim() &&
+        !captchaToken
+      ) {
+        setError({ captchaToken: t('validation.captchaRequired') });
+        return;
+      }
+
+      const cleanedContactValues = {
+        name: (formValues.name || '').trim(),
+        email: (formValues.email || '').trim().toLowerCase(),
+        phone: formValues.phone
+          ? phoneCode + formValues.phone.trim().replace(/\D/g, '')
+          : null,
+        message: (formValues.message || '').trim(),
+        captchaToken: captchaToken,
+
+        unelma: '',
+        timeStamp: Date.now().toString(),
+        //timeStamp: formEntries['timeStamp']?.toString() || '',
+      };
+
+      const errorKeys = validateContact(cleanedContactValues);
+      if (errorKeys) {
+        const translatedErrors: Partial<ContactFormValues> = {};
+
+        (Object.keys(errorKeys) as (keyof ContactFormValues)[]).forEach(
+          field => {
+            const key = errorKeys[field];
+            if (typeof key === 'string') {
+              translatedErrors[field] = t(key);
+            }
+          },
+        );
+
+        setError(translatedErrors);
+        return;
+      }
       await new Promise(resolve => setTimeout(resolve, 1000));
 
       const response = await fetch('/api/contact', {
@@ -82,19 +94,19 @@ export default function ContactForm() {
 
       if (!response.ok) {
         recaptchaRef.current?.reset();
-        showErrorMessage(data.error || 'Something went wrong.');
+        showErrorMessage(tAlerts('errorTitle'), t('errorGeneric'));
         return;
       }
 
       await new Promise(resolve => setTimeout(resolve, 700));
 
-      showSuccessMessage(data.message || 'Message sent succesfully!');
+      showSuccessMessage(tAlerts('successTitle'), t('success'));
 
       setFormValues({ name: '', email: '', phone: '', message: '' });
       recaptchaRef.current?.reset();
       setCaptchaToken(null);
     } catch {
-      showErrorMessage('Something went wrong. Try again!');
+      showErrorMessage(tAlerts('errorTitle'), t('errorTryAgain'));
     } finally {
       setLoading(false);
     }

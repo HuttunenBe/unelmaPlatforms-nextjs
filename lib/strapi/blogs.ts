@@ -89,7 +89,7 @@ export async function getCommentsByBlogId(blogDocumentId?: string) {
 
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/comments?filters[blog][documentId][$eq]=${blogDocumentId}&populate=*`,
+      `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/comments?filters[blog][documentId][$eq]=${blogDocumentId}&populate[author][populate]=avatar`,
       { cache: 'no-store' },
     );
 

@@ -3,13 +3,23 @@
 import { Review } from '@/types/review.types';
 import { StarIcon, CheckBadgeIcon } from '@heroicons/react/24/solid';
 import Avatar from './Avatar';
+import { useLocale, useTranslations } from 'next-intl';
 
 export default function ReviewCard({ review }: { review: Review }) {
+  const t = useTranslations('ProductReview');
+  const locale = useLocale();
+
   const user = review.users_permissions_user;
 
   const username =
     user?.username ||
-    (user?.email ? user.email.split('@')[0] : 'Anonymous User');
+    (user?.email ? user.email.split('@')[0] : t('anonymousUser'));
+
+  const formattedDate = new Date(review.date).toLocaleDateString(locale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  });
 
   return (
     <div
@@ -35,7 +45,7 @@ export default function ReviewCard({ review }: { review: Review }) {
           <div className="flex items-center gap-1">
             <CheckBadgeIcon className="w-4 h-4 text-primary" />
             <span className="text-xs text-primary-shade-20">
-              Verified Buyer
+              {t('verifiedBuyer')}
             </span>
           </div>
         </div>
@@ -46,9 +56,7 @@ export default function ReviewCard({ review }: { review: Review }) {
           <StarIcon
             key={idx}
             className={`w-5 h-5 ${
-              idx < review.rating
-                ? 'text-yellow-400'
-                : 'text-primary-shade-20/30'
+              idx < review.rating ? 'text-yellow-400' : 'text-primary-shade-20/30'
             }`}
           />
         ))}
@@ -60,17 +68,9 @@ export default function ReviewCard({ review }: { review: Review }) {
         </h4>
       )}
 
-      <p className="text-primary-shade-70/90 leading-relaxed">
-        {review.review}
-      </p>
+      <p className="text-primary-shade-70/90 leading-relaxed">{review.review}</p>
 
-      <p className="text-xs text-primary-shade-20/70">
-        {new Date(review.date).toLocaleDateString('en-US', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        })}
-      </p>
+      <p className="text-xs text-primary-shade-20/70">{formattedDate}</p>
     </div>
   );
 }
