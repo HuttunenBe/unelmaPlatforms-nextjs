@@ -152,7 +152,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                     className="relative flex items-center hover:opacity-80"
                   >
                     <ShoppingCartIcon
-                      className={`h-6 w-6 ${
+                      className={`[@media(max-width:1199px)]:h-4 [@media(max-width:1199px)]:w-4  md:h-6 md:w-6 ${
                         isHome ? 'text-white' : 'text-black'
                       }`}
                     />
@@ -176,7 +176,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                       type="button"
                       onClick={() => setLocaleMenuOpen(open => !open)}
                       className={`
-                    flex items-center gap-1 text-xs font-semibold tracking-widest
+                    flex items-center gap-1 text-sm [@media(max-width:1199px)]:text-xs font-semibold tracking-widest
                     transition
                     ${
                       isHome
@@ -232,7 +232,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                         {tHeader('profile')}
                       </Link>
                       <button
-                        className={`inline-flex rounded-lg px-3 py-0.5 border-2 transition ease-in-out duration-300 ${
+                        className={`inline-flex rounded-lg px-3 py-0.5 border-2 transition ease-in-out duration-300 text-base [@media(max-width:1199px)]:text-sm ${
                           isHome
                             ? 'bg-primary text-white hover:border-white hover:bg-transparent hover:text-white'
                             : 'bg-primary text-white hover:border-black hover:bg-transparent hover:text-black'
@@ -246,7 +246,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                     <>
                       <Link
                         href={`/${locale}/register`}
-                        className={`font-normal transition ease-in-out duration-250 hover:[text-shadow:0_0_1px_currentColor] ${
+                        className={`font-normal transition ease-in-out text-base [@media(max-width:1199px)]:text-sm duration-250 hover:[text-shadow:0_0_1px_currentColor] ${
                           isHome
                             ? 'text-white hover:text-white-shade-30'
                             : 'text-black/70 hover:text-black'
@@ -260,7 +260,7 @@ const Header: FC<HeaderProps> = ({ navLinks }) => {
                       rounded-lg bg-primary px-4 py-1 text-white
                       border-2 border-transparent
                       transition-colors duration-300 ease-out
-                      hover:border-transparent group"
+                      hover:border-transparent group text-base [@media(max-width:1199px)]:text-sm"
                       >
                         <span
                           className="absolute inset-0 flex items-center justify-center w-full h-full

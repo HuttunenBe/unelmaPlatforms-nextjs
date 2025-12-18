@@ -28,13 +28,17 @@ export default function TestimonialSection() {
 
   return (
     <section
-      className="w-full flex flex-col items-center py-16 text-white min-h-[33vh] bg-cover bg-center"
+      className="w-full flex flex-col items-center py-10 md:py-20 text-white min-h-[33vh] bg-cover bg-center"
       style={{ backgroundImage: "url('/info/info.avif')" }}
     >
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
-        <h2 className="text-3xl font-bold mb-4">{t('title')}</h2>
+        <h2 className="text-xl md:text-4xl font-semibold mb-5 md:mb-10">
+          {t('title')}
+        </h2>
 
-        <p className="text-xl font-light mb-8 max-w-3xl">{t('subtitle')}</p>
+        <p className="text-base md:text-xl font-light mb-3 md:mb-6 max-w-3xl">
+          {t('subtitle')}
+        </p>
 
         <div className="flex items-center mb-10">
           {Array.from({ length: 7 }).map((_, i) => (
@@ -58,7 +62,7 @@ export default function TestimonialSection() {
               key={stat.id}
               className="flex-1 flex flex-col text-left md:text-center"
             >
-              <h3 className="text-2xl font-bold opacity-80">
+              <h3 className="text-2xl font-semibold opacity-80">
                 {t(`${stat.id}.title` as const)}
               </h3>
               <p className="text-md opacity-80">
@@ -69,7 +73,7 @@ export default function TestimonialSection() {
         </div>
 
         {/* MOBILE */}
-        <div className="relative flex md:hidden h-24 items-center justify-center overflow-hidden mt-4">
+        <div className="relative flex md:hidden h-24 items-center justify-center overflow-hidden">
           {stats.map((stat, index) => (
             <div
               key={stat.id}
@@ -83,7 +87,7 @@ export default function TestimonialSection() {
                 }
               `}
             >
-              <h3 className="text-2xl font-bold opacity-90">
+              <h3 className="text-xl font-semibold opacity-90">
                 {t(`${stat.id}.title` as const)}
               </h3>
               <p className="text-sm opacity-80">

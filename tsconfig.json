@@ -1,11 +1,7 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -23,9 +19,7 @@
       }
     ],
     "paths": {
-      "@/*": [
-        "./*"
-      ]
+      "@/*": ["./*"]
     }
   },
   "include": [
@@ -39,9 +33,9 @@
     "components/Common/ShowMoreButton/ShowMoreButton.jsx",
     "components/Categorization/BlogCategoryButtons.tsx",
     ".next\\dev/types/**/*.ts",
-    ".next\\dev/types/**/*.ts"
-, "app/show-500/page.js", "lib/formSafety/__tests__/safety.test.ts"  ],
-  "exclude": [
-    "node_modules"
-  ]
+    ".next\\dev/types/**/*.ts",
+    "app/show-500/page.js",
+    "lib/formSafety/__tests__/safety.test.ts"
+  ],
+  "exclude": ["node_modules"]
 }

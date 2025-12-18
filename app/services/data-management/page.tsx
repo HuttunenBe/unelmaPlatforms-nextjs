@@ -10,8 +10,9 @@ const DataManagementPage = () => {
   const t = useTranslations('ServiceDataManagement');
 
   return (
-    <main className="min-h-screen flex flex-col items-center pt-10 bg-gray-900">
-      <div className="w-full max-w-5xl h-[450px] md:h-[550px] mb-8 mx-auto relative">
+    <main className="min-h-screen flex flex-col items-center pt-10 bg-gray-900 px-4 md:px-0">
+      {/* IMAGE */}
+      <div className="w-full max-w-5xl h-[260px] md:h-[550px] mb-8 mx-auto relative">
         <Image
           src="/services-section/data.avif"
           alt={t('imagePlaceholder')}
@@ -21,26 +22,38 @@ const DataManagementPage = () => {
         />
       </div>
 
-      <h1 className="text-4xl font-bold">{t('title')}</h1>
+      {/* TITLE */}
+      <h1 className="text-xl md:text-3xl font-bold text-white-shade-90 text-center">
+        {t('title')}
+      </h1>
 
-      <p className="mt-4 text-gray-600 text-lg leading-relaxed text-center mb-16 max-w-3xl">
+      {/* BODY */}
+      <p
+        className="
+          mt-4 text-sm md:text-lg leading-relaxed text-center
+          mb-6 md:mb-10 px-6 md:px-0
+          text-white-shade-60
+          max-w-3xl
+        "
+      >
         {t('body')}
       </p>
 
+      {/* BACK BUTTON */}
       <button
         onClick={() => router.back()}
-        className="relative inline-flex items-center justify-center overflow-hidden
-              rounded-lg bg-primary px-5 py-3 mb-16 text-white
-              border-2 border-transparent
-              transition-colors duration-300 ease-out
-              hover:border-transparent group"
+        className="relative inline-flex text-sm md:text-base items-center justify-center overflow-hidden
+          rounded-lg bg-primary px-3 md:px-5 py-2 md:py-3 mb-8 md:mb-16 text-white
+          border-2 border-transparent
+          transition-colors duration-300 ease-out
+          hover:border-transparent group"
       >
         <span
           className="absolute inset-0 flex items-center justify-center w-full h-full
-                text-white bg-primary
-                transform -translate-x-full
-                transition-transform duration-300 ease-out
-                group-hover:translate-x-0"
+            text-white bg-primary
+            transform -translate-x-full
+            transition-transform duration-300 ease-out
+            group-hover:translate-x-0"
         >
           <svg
             className="w-5 h-5"
@@ -59,15 +72,23 @@ const DataManagementPage = () => {
 
         <span
           className="absolute flex items-center justify-center w-full h-full
-                text-white transition-transform duration-300 ease-out
-                transform group-hover:translate-x-full"
+            text-white transition-transform duration-300 ease-out
+            transform group-hover:translate-x-full"
         >
           {t('backToServices')}
         </span>
+
         <span className="relative invisible">{t('backToServices')}</span>
       </button>
 
-      <ContactForm />
+      {/* CONTACT */}
+      <h2 className="text-lg md:text-xl font-semibold text-white-shade-90 mb-4 text-center">
+        {t('haveQuery')}
+      </h2>
+
+      <div className="mb-10 w-full md:w-auto">
+        <ContactForm />
+      </div>
     </main>
   );
 };

@@ -1,4 +1,5 @@
 'use client';
+
 import { useState } from 'react';
 import Image from 'next/image';
 import {
@@ -8,8 +9,6 @@ import {
 import { NewsletterFormValues } from '@/types/contact.types';
 import { validateNewsletter } from '@/lib/newsletterValidation';
 import LoadingSpinner from '../../Common/LoadingSpinner/LoadingSpinner';
-//import { ErrorMessage } from '@/types/contact.types';
-// import Swal from 'sweetalert2';
 import { useTranslations } from 'next-intl';
 
 export default function NewsletterForm() {
@@ -44,6 +43,7 @@ export default function NewsletterForm() {
       setError(errorMessage);
       return;
     }
+
     setLoading(true);
 
     try {
@@ -55,7 +55,8 @@ export default function NewsletterForm() {
         body: JSON.stringify(cleanedNewsletterValues),
       });
 
-      const data = await response.json();
+      // (Optional) only parse JSON if you actually use it
+      // const data = await response.json();
 
       if (!response.ok) {
         showErrorMessage(tAlerts('errorTitle'), t('errorGeneric'));
@@ -65,7 +66,6 @@ export default function NewsletterForm() {
       await new Promise(resolve => setTimeout(resolve, 700));
 
       showSuccessMessage(tAlerts('successTitle'), t('success'));
-
       setFormValues({ email: '', name: '', source: '' });
     } catch {
       showErrorMessage(tAlerts('errorTitle'), t('errorTryAgain'));
@@ -75,18 +75,21 @@ export default function NewsletterForm() {
   };
 
   return (
-    <section className="w-full bg-white py-20">
-      <h3 className="text-black text-3xl md:text-4xl font-normal text-center mb-16">
+    <section className="w-full">
+      <h2 className="text-black text-xl md:text-4xl font-semibold text-center mb-14 md:mb-16">
         {t('sectionTitle')}
-      </h3>
-      <div className="w-full max-w-5xl mx-auto px-4">
-        <div className="grid md:grid-cols-2 bg-[#0e2839] rounded-xl overflow-hidden shadow-lg">
-          <div className="order-2 md:order-1 flex flex-col items-center text-center md:items-start md:text-left px-6 py-8 md:px-10 md:py-10">
-            <p className="text-lg text-white mb-5">{t('introSmall')}</p>
+      </h2>
 
-            <h2 className="text-3xl font-bold text-white mb-6">
+      <div className="w-full max-w-5xl mx-auto px-8 md:px-4">
+        <div className="grid md:grid-cols-2 bg-primary-shade-70 rounded-xl overflow-hidden shadow-lg">
+          <div className="order-2 md:order-1 flex flex-col items-center md:items-start px-6 py-8 md:px-10 md:py-10">
+            <h4 className="text-sm md:text-lg text-center md:text-left text-white mb-3 md:mb-5">
+              {t('introSmall')}
+            </h4>
+
+            <h3 className="text-xl md:text-3xl text-center md:text-left font-semibold text-white mb-4 md:mb-6">
               {t('introHeading')}
-            </h2>
+            </h3>
 
             <form
               onSubmit={onSubmit}
@@ -94,7 +97,10 @@ export default function NewsletterForm() {
               noValidate
               className="w-full flex flex-col gap-4"
             >
-              <fieldset disabled={loading} className="flex flex-col gap-4">
+              <fieldset
+                disabled={loading}
+                className="flex flex-col gap-2 md:gap-4"
+              >
                 {/* Honeypot */}
                 <input
                   type="hidden"
@@ -104,72 +110,79 @@ export default function NewsletterForm() {
                   autoComplete="off"
                 />
 
-                {/* 
-                <input
-                  type="hidden"
-                  name="timeStamp"
-                  value={Date.now()}
-                  autoComplete="off"
-                  tabIndex={-1}
-                />
-                */}
-
-                <label htmlFor="newsletterName" className="text-white text-sm">
+                {/* Name */}
+                <label
+                  htmlFor="newsletterName"
+                  className="text-white text-xs md:text-sm"
+                >
                   {t('labelName')}{' '}
-                  <span className="text-gray-400 text-sm">
+                  <span className="text-white-shade-40 text-xs md:text-sm">
                     {t('optionalLabel')}
                   </span>
                 </label>
 
-                <input
-                  type="text"
-                  name="name"
-                  id="newsletterName"
-                  placeholder={t('placeholderName')}
-                  value={formValues.name}
-                  // autoComplete="off" do we want this?
-                  onChange={e => {
-                    setFormValues({ ...formValues, name: e.target.value });
-                    setError(prev => ({ ...prev, name: undefined }));
-                  }}
-                  className="w-full p-3 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
-                />
+                <div className="relative pb-5">
+                  <input
+                    type="text"
+                    name="name"
+                    id="newsletterName"
+                    placeholder={t('placeholderName')}
+                    value={formValues.name}
+                    onChange={e => {
+                      setFormValues({ ...formValues, name: e.target.value });
+                      setError(prev => ({ ...prev, name: undefined }));
+                    }}
+                    className="w-full p-2 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-white-shade-80 text-xs md:text-sm"
+                  />
 
-                {error.name && (
-                  <p className="text-red-300 text-sm">{t(error.name)}</p>
-                )}
+                  {error.name && (
+                    <p className="absolute left-0 -bottom-1 md:bottom-0 text-red-300 text-[10px] md:text-sm">
+                      {t(String(error.name))}
+                    </p>
+                  )}
+                </div>
 
-                <label htmlFor="newsletterEmail" className="text-white text-sm">
+                {/* Email */}
+                <label
+                  htmlFor="newsletterEmail"
+                  className="text-white text-xs md:text-sm"
+                >
                   {t('labelEmail')}
                 </label>
-                <input
-                  type="email"
-                  name="email"
-                  id="newsletterEmail"
-                  placeholder={t('placeholderEmail')}
-                  value={formValues.email}
-                  // autoComplete="off" ??
-                  onChange={e => {
-                    setFormValues({ ...formValues, email: e.target.value });
-                    setError(prev => ({ ...prev, email: undefined })); // clear email error
-                  }}
-                  className="w-full p-3 md:p-4 border bg-white border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
-                  required
-                />
 
-                {error.email && (
-                  <p className="text-red-300 text-sm">{t(error.email)}</p>
-                )}
+                <div className="relative pb-5">
+                  <input
+                    type="email"
+                    name="email"
+                    id="newsletterEmail"
+                    placeholder={t('placeholderEmail')}
+                    value={formValues.email}
+                    onChange={e => {
+                      setFormValues({ ...formValues, email: e.target.value });
+                      setError(prev => ({ ...prev, email: undefined }));
+                    }}
+                    className="w-full p-2 md:p-4 border bg-white border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-white-shade-80 text-xs md:text-sm"
+                    required
+                  />
 
+                  {error.email && (
+                    <p className="absolute left-0 bottom-0 text-red-300 text-[10px] md:text-sm">
+                      {t(String(error.email))}
+                    </p>
+                  )}
+                </div>
+
+                {/* Source */}
                 <label
                   htmlFor="newsletterSource"
-                  className="text-white text-sm"
+                  className="text-white text-xs md:text-sm"
                 >
                   {t('labelSource')}{' '}
-                  <span className="text-gray-400 text-sm">
+                  <span className="text-white-shade-40 text-sm">
                     {t('optionalLabel')}
                   </span>
                 </label>
+
                 <select
                   name="source"
                   id="newsletterSource"
@@ -178,7 +191,7 @@ export default function NewsletterForm() {
                     setFormValues({ ...formValues, source: e.target.value });
                     setError(prev => ({ ...prev, source: undefined }));
                   }}
-                  className="w-full p-3 md:p-4 bg-white border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
+                  className="w-full p-2 md:p-4 bg-white border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-white-shade-80 text-xs md:text-sm"
                 >
                   <option value="">{t('sourcePlaceholder')}</option>
                   <option value="google">{t('sourceGoogle')}</option>
@@ -190,16 +203,45 @@ export default function NewsletterForm() {
                 </select>
 
                 {error.source && (
-                  <p className="text-red-300 text-sm">{t(error.source)}</p>
+                  <p className="text-red-300 text-sm">
+                    {t(String(error.source))}
+                  </p>
                 )}
 
+                {/* Submit */}
                 <div className="flex flex-col items-center mt-4">
                   <button
                     type="submit"
                     disabled={loading}
-                    className="py-2 px-5 mt-2 mb-4 bg-primary hover:bg-[#265f7c] text-white font-bold rounded-md text-sm cursor-pointer"
+                    className="
+                      inline-flex items-center justify-between
+                      min-w-[120px]
+                      py-3 md:py-4 px-2 md:px-5 mt-2 mb-4
+                      bg-primary text-white
+                      rounded-md
+                      shadow-[0_4px_12px_rgba(0,0,0,0.1)]
+                      box-border
+                      text-sm md:text-base font-semibold tracking-[1.2px]
+                      overflow-hidden cursor-pointer
+                      hover:opacity-95
+                      disabled:opacity-60 disabled:cursor-not-allowed
+                    "
                   >
-                    {loading ? <LoadingSpinner size="small" color="white" /> : t('submit')}
+                    <i
+                      aria-hidden="true"
+                      className="ripple inline-block rounded-full"
+                      style={{ width: 0, height: 0 }}
+                    />
+
+                    <span className="px-3">
+                      {loading ? <LoadingSpinner size="small" /> : t('submit')}
+                    </span>
+
+                    <i
+                      aria-hidden="true"
+                      className="ripple inline-block rounded-full"
+                      style={{ width: 0, height: 0 }}
+                    />
                   </button>
 
                   <Image
@@ -223,7 +265,7 @@ export default function NewsletterForm() {
               className="w-full h-full object-cover opacity-50"
             />
             <div className="absolute inset-0 flex items-end">
-              <p className="text-white text-xs md:text-sm p-6 mb-6">
+              <p className="text-white text-xs md:text-sm p-6 md-2 md:mb-6">
                 “{t('quote')}”
                 <br />
                 <br />- {t('signature')}

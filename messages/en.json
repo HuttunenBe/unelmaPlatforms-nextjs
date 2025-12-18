@@ -39,15 +39,15 @@
   },
   "Services": {
     "sectionTitle": "Discover our services",
-    "seeDetails": "See details",
+    "seeDetails": "See Details",
 
     "cyber": {
       "title": "Cyber security",
-      "description": "Cyber security is fundamental in today's day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company in security-related tasks efficiently and conveniently."
+      "description": "Cybersecurity is essential today. We provide tools and services based on the OWASP® toolkit to help your company handle security tasks efficiently and with confidence."
     },
     "dataManagement": {
       "title": "Data management",
-      "description": "Data management is collecting, organizing, protecting, and storing an organization's data so it can be analyzed for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of the vast data."
+      "description": "Data management organizes, protects, and stores business data so organizations can analyze information, gain insights, support decisions, and manage growing data volumes efficiently."
     },
     "dataScience": {
       "title": "Data science",
@@ -55,21 +55,21 @@
     },
     "cloud": {
       "title": "Cloud service",
-      "description": "We are masters of cloud services as we have developed one of the platforms called \"Unelma Cloud\". Cloud service may refer to a wide range of services delivered on demand to companies and customers over the internet."
+      "description": "We are experts in cloud services, having developed our own platform, Unelma Cloud. Cloud services deliver scalable, on-demand solutions to businesses and customers over the internet."
     },
     "aiMl": {
       "title": "AI and machine learning",
-      "description": "We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing, and machine learning. We have previously developed Unelma."
+      "description": "We deliver AI-driven solutions using world-class expertise in computer vision, natural language processing, and machine learning. We have also previously developed the Unelma platform."
     },
     "webMobile": {
       "title": "Web and mobile development",
-      "description": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science."
+      "description": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical and foundational application areas for computer science."
     }
   },
   "Mission": {
     "sectionTitle": "Our Mission",
     "heading": "With a blend of creativity, innovation and strategy",
-    "body": "Unelma Platforms is a private limited company in multiple jurisdictions (Asia, EU and North America). We are a software platform development agency specialising in state-of-the-art software intended to develop business-specific software and offer IT consulting services.",
+    "body": "Unelma Platforms is a privately held company operating across Europe, North America, and Asia. We design and develop advanced software platforms tailored to business needs, alongside providing strategic IT consulting services.",
     "cta": "Learn More"
   },
 
@@ -141,54 +141,53 @@
   },
 
   "Workflow": {
-    "title": "The way we work",
+    "title": "The Way We Work",
     "signIn": "Sign In",
-    "selectProduct": "Select a product",
-    "submitOrder": "Submit your order",
-    "provideContents": "Provide contents",
-    "paymentDelivery": "Payment & Delivery"
+    "selectProduct": "Pick a Product",
+    "submitOrder": "Confirm Order",
+    "provideContents": "Fill in Details",
+    "paymentDelivery": "Billing & Shipping"
   },
 
   "Newsletter": {
-  "sectionTitle": "Subscribe now",
-  "introSmall": "Let's fill this out",
-  "introHeading": "First off, what is your name and email?",
-  "optionalLabel": "(optional)",
-  "labelName": "Full Name",
-  "placeholderName": "John Wick",
-  "labelEmail": "Email",
-  "placeholderEmail": "me@email.com",
-  "labelSource": "Where did you hear from us?",
-  "sourcePlaceholder": "Please choose an option",
-  "sourceGoogle": "Google",
-  "sourceLinkedin": "LinkedIn",
-  "sourceFacebook": "Facebook",
-  "sourceSocialMedia": "Other Social Media (e.g., Instagram, TikTok)",
-  "sourceFriend": "Friend or Family",
-  "sourceOther": "Other / I Don't Remember",
-  "submit": "Send Message",
-  "success": "Subscribed successfully!",
-  "errorGeneric": "Something went wrong.",
-  "errorTryAgain": "Something went wrong. Try again!",
-  "quote": "Every project we create is built on trust, innovation and love for our clients. In cloud computing and cybersecurity, we're not just solving problems — we're making the world better!",
-  "signature": "Unelma",
-  
-  "validation": {
-    "emailRequired": "Email is required.",
-    "emailInvalid": "Not a valid email address.",
-    "emailTooShort": "Email must be at least 5 characters.",
-    "emailTooLong": "Email cannot exceed 254 characters.",
-    "nameTooShort": "Name must be at least 2 characters.",
-    "nameTooLong": "Name cannot exceed 100 characters."
-  }
-},
+    "sectionTitle": "Subscribe now",
+    "introSmall": "Let's fill this out",
+    "introHeading": "First off, what is your name and email?",
+    "optionalLabel": "(optional)",
+    "labelName": "Full Name",
+    "placeholderName": "John Wick",
+    "labelEmail": "Email",
+    "placeholderEmail": "me@email.com",
+    "labelSource": "Where did you hear from us?",
+    "sourcePlaceholder": "Please choose an option",
+    "sourceGoogle": "Google",
+    "sourceLinkedin": "LinkedIn",
+    "sourceFacebook": "Facebook",
+    "sourceSocialMedia": "Other Social Media (e.g., Instagram, TikTok)",
+    "sourceFriend": "Friend or Family",
+    "sourceOther": "Other / I Don't Remember",
+    "submit": "Send Message",
+    "success": "Subscribed successfully!",
+    "errorGeneric": "Something went wrong.",
+    "errorTryAgain": "Something went wrong. Try again!",
+    "quote": "Every project we create is built on trust, innovation and love for our clients. In cloud computing and cybersecurity, we're not just solving problems — we're making the world better!",
+    "signature": "Unelma",
 
+    "validation": {
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Not a valid email address.",
+      "emailTooShort": "Email must be at least 5 characters.",
+      "emailTooLong": "Email cannot exceed 254 characters.",
+      "nameTooShort": "Name must be at least 2 characters.",
+      "nameTooLong": "Name cannot exceed 100 characters."
+    }
+  },
 
   "Footer": {
     "addressHeading": "Address",
     "addressLine1": "Unelma Platforms OÜ,",
-    "addressLine2": "Tallinn, Estonia region 10111,",
-    "addressLine3": "Estonia. Company",
+    "addressLine2": "Tallinn, 10111,",
+    "addressLine3": "Estonia",
     "addressLine4": "Registry code: 16069962",
 
     "contactHeading": "Contact us",
@@ -268,31 +267,30 @@
     "labelMessage": "Message",
     "placeholderMessage": "How can we help?",
     "submit": "Send Message",
-    
+
     "errorGeneric": "Oops! We couldn’t send your message. Please try again.",
     "errorTryAgain": "Sorry, we encountered an unexpected error. Please try again.",
     "success": "Thank you for contacting Unelma! We will get back to you asap.",
     "validation": {
-  "nameRequired": "Name is required.",
-  "nameTooShort": "Name must be at least 2 characters.",
-  "nameTooLong": "Name cannot exceed 100 characters.",
+      "nameRequired": "Name is required.",
+      "nameTooShort": "Name must be at least 2 characters.",
+      "nameTooLong": "Name cannot exceed 100 characters.",
 
-  "emailRequired": "Email is required.",
-  "emailInvalid": "Not a valid email address.",
-  "emailTooShort": "Email must be at least 5 characters.",
-  "emailTooLong": "Email cannot exceed 254 characters.",
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Not a valid email address.",
+      "emailTooShort": "Email must be at least 5 characters.",
+      "emailTooLong": "Email cannot exceed 254 characters.",
 
-  "messageRequired": "Message is required.",
-  "messageTooShort": "Message must be at least 5 characters.",
-  "messageTooLong": "Message cannot exceed 2000 characters.",
+      "messageRequired": "Message is required.",
+      "messageTooShort": "Message must be at least 5 characters.",
+      "messageTooLong": "Message cannot exceed 2000 characters.",
 
-  "phoneTooShort": "Phone number must be at least 3 characters.",
-  "phoneTooLong": "Phone number cannot exceed 30 characters.",
-  "phoneInvalid": "Please enter a valid phone number.",
+      "phoneTooShort": "Phone number must be at least 3 characters.",
+      "phoneTooLong": "Phone number cannot exceed 30 characters.",
+      "phoneInvalid": "Please enter a valid phone number.",
 
-  "captchaRequired": "Please complete the CAPTCHA."
-}
-
+      "captchaRequired": "Please complete the CAPTCHA."
+    }
   },
 
   "ContactInfo": {
@@ -347,49 +345,52 @@
 
   "ServiceAiMl": {
     "imagePlaceholder": "[Image Placeholder: AI and machine learning]",
-    "title": "AI Machine Learning",
- "body": "We deliver AI-driven solutions by combining deep technical expertise with practical, business-focused implementation. Our team specializes in computer vision, natural language processing, and machine learning, helping organizations turn complex data into actionable intelligence.\n\nWe previously developed Unelma.AI, an artificial intelligence-as-a-service platform built on a strong foundation of academic research and real-world application. Our mission is to democratize artificial intelligence and enable organizations to become AI-first—using AI not only to optimize existing operations, but also to create new products, services, and business models.\n\nThrough Unelma.AI, we design and deliver AI solutions that address real business challenges and generate measurable value.",
-
+    "title": "AI Machine Learning Details",
+    "body": "We deliver AI-driven solutions to our clients by providing world-class AI expertise and tooling for computer vision, natural language processing and machine learning. We have previously developed Unelma. AI, an artificial intelligence as a service platform with a strong foundation in academia and practice. The company’s purpose is to democratize artificial intelligence and help its customers become AI-first companies, transforming and creating new business using AI. Unelma. AI executes AI projects to solve practical business problems.",
     "backToServices": "Back to Services",
-    "haveQuery": "Have a query?"
+    "haveQuery": "Need advice?"
   },
 
   "ServiceCloud": {
-  "imagePlaceholder": "[Image Placeholder: Cloud services]",
-  "title": "Cloud Services",
-  "body": "Cloud services form the backbone of modern digital platforms. With hands-on experience building our own solution, Unelma Cloud, we help organizations design, deploy, and operate scalable cloud environments. Our cloud services provide secure, flexible access to applications and infrastructure on demand, eliminating the need for costly in-house hardware while supporting growth and innovation.",
-  "backToServices": "Back to Services"
-},
+    "imagePlaceholder": "[Image Placeholder: Cloud services]",
+    "title": "Cloud Services Details",
+    "body": "We are masters of cloud services as we have developed one of the platforms called \"Unelma Cloud\". Cloud service as a term may refer to a wide range of services delivered on demand to companies and customers over the internet. These services are designed to provide easy, affordable access to applications and resources, without the need for internal infrastructure or hardware.",
+    "backToServices": "Back to Services",
+    "haveQuery": "Need advice?"
+  },
 
-"ServiceCyber": {
-  "imagePlaceholder": "[Image Placeholder: Cyber security]",
-  "title": "Cyber Security",
-  "body": "Cyber security is a critical requirement in today’s connected world. We help organizations protect their applications, systems, and data by applying proven security practices and tools aligned with OWASP® standards. Our approach enables teams to identify vulnerabilities, reduce risk, and manage security challenges efficiently and reliably.",
-  "backToServices": "Back to Services"
-},
+  "ServiceCyber": {
+    "imagePlaceholder": "[Image Placeholder: Cyber security]",
+    "title": "Cyber Security Details",
+    "body": "Cyber security is fundamental in today’s day and age. We provide you with cyber security tools and services with a wide range of Open Web Application Security Project® toolbox that can help you and your company handle security-related tasks efficiently and conveniently.",
+    "backToServices": "Back to Services",
+    "haveQuery": "Need advice?"
+  },
 
-"ServiceDataScience": {
-  "imagePlaceholder": "[Image Placeholder: Data Science]",
-  "title": "Data Science",
-  "body": "Data science and artificial intelligence are at the core of our technical expertise. We apply advanced analytics, machine learning, and statistical methods to transform complex data into actionable insights. Our experience includes building AI-powered applications that scale to millions of users. If you need support turning data into measurable business value, we are ready to help.",
-  "backToServices": "Back to Services"
-},
+  "ServiceDataScience": {
+    "imagePlaceholder": "[Image Placeholder: Data Science]",
+    "title": "Data Science Details",
+    "body": "Our core set of skills lies in data science and artificial intelligence. Data science is an interdisciplinary field that uses scientific methods, processes, algorithms and systems to extract knowledge and insights from noisy, structured and unstructured data. We have previously developed AI-powered email applications that scaled to millions of users. Contact us if you need support with data-science-related services.",
+    "backToServices": "Back to Services",
+    "haveQuery": "Need advice?"
+  },
 
-"ServiceWebMobile": {
-  "imagePlaceholder": "[Image Placeholder: Web & Mobile development]",
-  "title": "Web & Mobile Development",
-  "body": "Web and mobile development has been central to our work since 2015. We build robust, scalable applications that support real-world business needs, from customer-facing platforms to complex digital services. As web and mobile technologies continue to power everything from communication to media and commerce, we focus on delivering reliable, user-centered solutions that perform at scale.",
-  "ctaLine": "We know what we’re doing. Request a quote — you won’t be disappointed.",
-  "backToServices": "Back to Services"
-},
+  "ServiceWebMobile": {
+    "imagePlaceholder": "[Image Placeholder: Web & Mobile development]",
+    "title": "Web & Mobile Development Details",
+    "body": "We started our company in 2015 with web and mobile development for small local clients, which we believe are critical application areas for computer science. Many of the world’s largest technology companies maintain large-scale web applications, delivering services such as social media, search, advertising, and video and audio streaming. Mobile application development has become a major part of the software industry over the last decade, with both established and new companies creating thousands of applications and services.",
+    "ctaLine": "We know what we’re doing. Request a quote — you won’t be disappointed.",
+    "backToServices": "Back to Services",
+    "haveQuery": "Need advice?"
+  },
 
-"ServiceDataManagement": {
-  "imagePlaceholder": "[Image Placeholder: Data management]",
-  "title": "Data Management",
-  "body": "Effective data management ensures that information is accurate, secure, and accessible when it matters most. We help organizations structure, protect, and manage growing volumes of data so it can be confidently used for analytics and decision-making. Our experience includes building platforms such as UnelmaCRM, analytics solutions, and social proof tools that turn data into a strategic asset.",
-  "backToServices": "Back to Services"
-},
-
+  "ServiceDataManagement": {
+    "imagePlaceholder": "[Image Placeholder: Data management]",
+    "title": "Data Management Details",
+    "body": "Data management is the practice of collecting, organizing, protecting and storing an organization’s data so it can be analyzed and used for business decisions. As organizations create and consume data at unprecedented rates, data management solutions become essential for making sense of this growing volume of information. At Unelma Platforms, we can help you with a range of data management products and services. Some of the platforms we have developed include UnelmaCRM, analytics tools and social proof solutions.",
+    "backToServices": "Back to Services",
+    "haveQuery": "Need advice?"
+  },
 
   "Cart": {
     "emptyTitle": "Your cart is empty",
@@ -491,25 +492,25 @@
   },
 
   "Unsubscribe": {
-  "title": "We’re sorry to see you go!",
-  "subtitle": "Enter your email below to unsubscribe from our mailing list.",
-  "emailLabel": "Email",
-  "emailPlaceholder": "Enter your email",
-  "submit": "Unsubscribe",
-  "confirmTitle": "Are you sure?",
-  "confirmText": "Press the button to unsubscribe.",
-  "confirmButton": "Confirm",
-  "cancelButton": "Cancel",
-  "unsubscribeSuccess": "Thank you. Unsubscribed successfully!",
-  "unsubscribeFailed": "Unable to unsubscribe.",
-  "genericError": "Something went wrong. Try again!",
-  "validation": {
-    "emailRequired": "Email is required.",
-    "emailInvalid": "Not a valid email address.",
-    "emailTooShort": "Email must be at least 5 characters.",
-    "emailTooLong": "Email cannot exceed 254 characters."
-  }
-},
+    "title": "We’re sorry to see you go!",
+    "subtitle": "Enter your email below to unsubscribe from our mailing list.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "Enter your email",
+    "submit": "Unsubscribe",
+    "confirmTitle": "Are you sure?",
+    "confirmText": "Press the button to unsubscribe.",
+    "confirmButton": "Confirm",
+    "cancelButton": "Cancel",
+    "unsubscribeSuccess": "Thank you. Unsubscribed successfully!",
+    "unsubscribeFailed": "Unable to unsubscribe.",
+    "genericError": "Something went wrong. Try again!",
+    "validation": {
+      "emailRequired": "Email is required.",
+      "emailInvalid": "Not a valid email address.",
+      "emailTooShort": "Email must be at least 5 characters.",
+      "emailTooLong": "Email cannot exceed 254 characters."
+    }
+  },
   "Products": {
     "buyNow": "Buy now",
     "viewDetails": "View details",
@@ -522,104 +523,104 @@
     "noProductsForFilters": "No products found for current filters."
   },
   "Alerts": {
-  "successTitle": "Success",
-  "errorTitle": "Error"
-},
-"ProductReview": {
-  "customerRating": "Customer Rating",
-  "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
-  "purchasedOn": "You purchased this product on <strong>{date}</strong>",
-  "leaveReview": "Leave a review",
-  "editMyReview": "Edit my review",
-  "noReviewsYet": "No reviews yet.",
-  "verifiedBuyersTitle": "Only verified buyers can leave reviews.",
-  "verifiedBuyersReason": "This helps everyone trust that the reviews are genuine and useful.",
-  "signInPrompt": "If you’d like to share your experience, please sign in first.",
-  "signIn": "sign in",
-  "notPurchasedTitle": "Only verified buyers can leave reviews.",
-  "notPurchasedBody": "Once you purchase this product, you’ll be able to leave your own review and share your experience!",
+    "successTitle": "Success",
+    "errorTitle": "Error"
+  },
+  "ProductReview": {
+    "customerRating": "Customer Rating",
+    "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
+    "purchasedOn": "You purchased this product on <strong>{date}</strong>",
+    "leaveReview": "Leave a review",
+    "editMyReview": "Edit my review",
+    "noReviewsYet": "No reviews yet.",
+    "verifiedBuyersTitle": "Only verified buyers can leave reviews.",
+    "verifiedBuyersReason": "This helps everyone trust that the reviews are genuine and useful.",
+    "signInPrompt": "If you’d like to share your experience, please sign in first.",
+    "signIn": "sign in",
+    "notPurchasedTitle": "Only verified buyers can leave reviews.",
+    "notPurchasedBody": "Once you purchase this product, you’ll be able to leave your own review and share your experience!",
     "verifiedBuyer": "Verified Buyer",
-  "anonymousUser": "Anonymous User",
-  "loadMore": "Load more",
+    "anonymousUser": "Anonymous User",
+    "loadMore": "Load more",
 
-  "validation": {
-    "ratingRequired": "Rating is required.",
-    "reviewRequired": "Please write a review."
+    "validation": {
+      "ratingRequired": "Rating is required.",
+      "reviewRequired": "Please write a review."
+    },
+    "edit": {
+      "title": "Edit Review",
+      "placeholder": "Write your thoughts...",
+      "saveChanges": "Save changes",
+      "success": "Your review was updated successfully!"
+    },
+    "errors": {
+      "generic": "Something went wrong.",
+      "tryAgain": "Something went wrong. Try again!"
+    },
+    "create": {
+      "title": "Leave a Review",
+      "placeholder": "Share your thoughts about this product...",
+      "submit": "Submit Review",
+      "success": "Your review was submitted successfully!"
+    }
   },
-  "edit": {
-    "title": "Edit Review",
-    "placeholder": "Write your thoughts...",
-    "saveChanges": "Save changes",
-    "success": "Your review was updated successfully!"
+  "Chatbot": {
+    "title": "Unelma Platforms Assistant",
+    "welcome": "Welcome to Unelma Platforms.",
+    "subtitle": "How can we assist you today?",
+    "you": "You",
+    "assistant": "Assistant",
+    "thinking": "Thinking…",
+    "send": "Send",
+    "reset": "Reset chat",
+    "inputPlaceholder": "Type your question...",
+    "disclaimer": "AI-generated answers may contain inaccuracies. Please verify when needed.",
+    "fallbackAnswer": "I'm not sure about this yet.",
+    "errorAnswer": "Something went wrong. Please try again.",
+    "suggestions": [
+      "Where can I download UnelmaBrowser and Unelma Code Translator?",
+      "How do I get started with UnelmaMail?",
+      "What services does Unelma offer?",
+      "How do I migrate to Unelma Platforms?"
+    ]
   },
-  "errors": {
-    "generic": "Something went wrong.",
-    "tryAgain": "Something went wrong. Try again!"
+  "HelpWidget": {
+    "openHelp": "Open help",
+    "closeHelp": "Close help",
+    "needHelp": "Need help?",
+    "callUs": "Call us",
+    "sendRequest": "Send us a request"
   },
-  "create": {
-    "title": "Leave a Review",
-    "placeholder": "Share your thoughts about this product...",
-    "submit": "Submit Review",
-    "success": "Your review was submitted successfully!"
-  }
-},
-"Chatbot": {
-  "title": "Unelma Platforms Assistant",
-  "welcome": "Welcome to Unelma Platforms.",
-  "subtitle": "How can we assist you today?",
-  "you": "You",
-  "assistant": "Assistant",
-  "thinking": "Thinking…",
-  "send": "Send",
-  "reset": "Reset chat",
-  "inputPlaceholder": "Type your question...",
-  "disclaimer": "AI-generated answers may contain inaccuracies. Please verify when needed.",
-  "fallbackAnswer": "I'm not sure about this yet.",
-  "errorAnswer": "Something went wrong. Please try again.",
-  "suggestions": [
-    "Where can I download UnelmaBrowser and Unelma Code Translator?",
-    "How do I get started with UnelmaMail?",
-    "What services does Unelma offer?",
-    "How do I migrate to Unelma Platforms?"
-  ]
-},
-"HelpWidget": {
-  "openHelp": "Open help",
-  "closeHelp": "Close help",
-  "needHelp": "Need help?",
-  "callUs": "Call us",
-  "sendRequest": "Send us a request"
-},
-"SearchControls": {
-  "searchPlaceholder": "Search...",
-  "anyRating": "Any rating"
-},
-"CategoryButtons": {
-  "title": "Browse by Category",
-  "allLabel": "All Products"
-},
-"ProductDetails": {
-  "additionalInfoTitle": "Additional Information"
-},
+  "SearchControls": {
+    "searchPlaceholder": "Search...",
+    "anyRating": "Any rating"
+  },
+  "CategoryButtons": {
+    "title": "Browse by Category",
+    "allLabel": "All Products"
+  },
+  "ProductDetails": {
+    "additionalInfoTitle": "Additional Information"
+  },
 
-"ProductHeader": {
-  "viewCart": "View cart",
-  "addToCart": "Add to Cart",
-  "price": "€{price}",
-  "priceUnavailable": "Price not available",
-  "imageAltFallback": "Product image",
+  "ProductHeader": {
+    "viewCart": "View cart",
+    "addToCart": "Add to Cart",
+    "price": "€{price}",
+    "priceUnavailable": "Price not available",
+    "imageAltFallback": "Product image",
 
-  "alertAddedTitle": "Added to cart",
-  "alertAddedText": "Item added successfully.",
+    "alertAddedTitle": "Added to cart",
+    "alertAddedText": "Item added successfully.",
 
-  "alertErrorTitle": "Oops!",
-  "alertErrorText": "Something went wrong."
-},
-"RelatedProducts": {
-  "title": "You might also like",
-  "free": "Free",
-  "viewProduct": "View product →"
-},
+    "alertErrorTitle": "Oops!",
+    "alertErrorText": "Something went wrong."
+  },
+  "RelatedProducts": {
+    "title": "You might also like",
+    "free": "Free",
+    "viewProduct": "View product →"
+  },
 
   "Comments": {
     "editComment": "Edit comment",
@@ -632,17 +633,15 @@
     "anonymous": "Anonymous",
     "avatarAlt": "Avatar"
   },
-    "Reviews": {
-      "deleteReview": "Delete review",
-      "confirmTitle": "Are you sure?",
-      "confirmText": "This will permanently delete your review.",
-      "confirmDelete": "Yes, delete it",
-      "cancel": "Cancel",
-      "deletedTitle": "Deleted!",
-      "deletedMessage": "Your review has been deleted.",
-      "errorTitle": "Oops!",
-      "errorMessage": "Failed to delete review."
-    }
+  "Reviews": {
+    "deleteReview": "Delete review",
+    "confirmTitle": "Are you sure?",
+    "confirmText": "This will permanently delete your review.",
+    "confirmDelete": "Yes, delete it",
+    "cancel": "Cancel",
+    "deletedTitle": "Deleted!",
+    "deletedMessage": "Your review has been deleted.",
+    "errorTitle": "Oops!",
+    "errorMessage": "Failed to delete review."
   }
-  
-
+}

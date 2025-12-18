@@ -181,8 +181,8 @@ export default function ChristmasModal() {
         >
           <div className="h-full w-full bg-gradient-to-t from-black/65 via-black/45 to-black/30">
             <div className="flex h-full flex-col items-center justify-center gap-6 px-10 text-center">
-              <h2 className="mt-38 text-6xl font-medium italic text-white drop-shadow leading-snug">
-                Subscribe now
+              <h2 className="mt-38 text-xl md:text-6xl font-medium italic text-white drop-shadow leading-snug">
+                Subscribe
                 <br />
                 and get -20% discount!
               </h2>
@@ -195,7 +195,7 @@ export default function ChristmasModal() {
     overflow-hidden
     rounded-lg
     bg-primary text-white
-    px-15 py-6 text-2xl font-semibold
+    px-6 py-4 md:px-15 md:py-6 text-lg md:text-2xl font-semibold
     transition-colors duration-300 ease-out
     hover:text-primary
   "

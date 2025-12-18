@@ -1,25 +1,61 @@
 'use client';
 
 import Link from 'next/link';
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
 import { NavProps } from '@/types/navigation.types';
-import { XMarkIcon, Bars3Icon } from '@heroicons/react/24/solid';
 import { useTranslations } from 'next-intl';
 import { LOCALES, Locale, DEFAULT_LOCALE } from '@/i18n/locales';
+
+const HamburgerToggleIcon: FC<{ open: boolean }> = ({ open }) => {
+  return (
+    <span className="relative block h-6 w-6" aria-hidden="true">
+      <span
+        className={[
+          'absolute left-0 top-1 block h-[2px] w-6 rounded-full bg-current transition-transform duration-200 ease-in-out',
+          open ? 'translate-y-[8px] rotate-45' : '',
+        ].join(' ')}
+      />
+      <span
+        className={[
+          'absolute left-0 top-1/2 block h-[2px] w-6 -translate-y-1/2 rounded-full bg-current transition-all duration-200 ease-in-out',
+          open ? 'opacity-0 scale-x-75' : 'opacity-100',
+        ].join(' ')}
+      />
+      <span
+        className={[
+          'absolute left-0 bottom-1 block h-[2px] w-6 rounded-full bg-current transition-transform duration-200 ease-in-out',
+          open ? '-translate-y-[8px] -rotate-45' : '',
+        ].join(' ')}
+      />
+    </span>
+  );
+};
+
+type BtnRect = {
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+} | null;
 
 const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const mobileMenuRef = useRef<HTMLDivElement | null>(null);
+  // overlay panel ref (inside click)
+  const mobilePanelRef = useRef<HTMLDivElement | null>(null);
+
+  // hamburger button ref + rect (used to place close button exactly)
+  const hamburgerBtnRef = useRef<HTMLButtonElement | null>(null);
+  const [hamburgerRect, setHamburgerRect] = useState<BtnRect>(null);
 
   const pathname = usePathname() || '/';
   const tNav = useTranslations('Nav');
   const tHeader = useTranslations('Header');
 
   // Detect current locale from URL
-  const segments = pathname.split('/').filter(Boolean); // e.g. ['en', 'products', 'foo']
+  const segments = pathname.split('/').filter(Boolean);
   let currentLocale: Locale = DEFAULT_LOCALE;
 
   if (segments.length > 0 && LOCALES.includes(segments[0] as Locale)) {
@@ -27,7 +63,6 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
   }
 
   const buildLocaleHref = (locale: Locale, targetPath?: string) => {
-    // If explicit path is given, build /locale/targetPath
     if (targetPath) {
       const cleaned = targetPath.startsWith('/')
         ? targetPath.slice(1)
@@ -35,7 +70,6 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
       return cleaned ? `/${locale}/${cleaned}` : `/${locale}`;
     }
 
-    // Otherwise, preserve the current path, just swap locale
     const rest =
       segments.length > 0 && LOCALES.includes(segments[0] as Locale)
         ? segments.slice(1)
@@ -47,48 +81,137 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
 
   // Close mobile menu when route changes
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileMenuOpen(false);
   }, [pathname]);
 
-  // Close mobile menu on click outside
-  useEffect(() => {
-    const handleClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-
-      if (
-        mobileMenuOpen &&
-        !target.closest('.mobileMenu') &&
-        !target.closest('.mobileMenuButton')
-      ) {
-        setMobileMenuOpen(false);
-      }
+  // Measure hamburger position when menu opens (and keep it updated on resize/scroll)
+  useLayoutEffect(() => {
+    const measure = () => {
+      const el = hamburgerBtnRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      setHamburgerRect({
+        top: r.top,
+        left: r.left,
+        width: r.width,
+        height: r.height,
+      });
     };
 
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
+    if (mobileMenuOpen) {
+      measure();
+      window.addEventListener('resize', measure);
+      window.addEventListener('scroll', measure, { passive: true });
+      return () => {
+        window.removeEventListener('resize', measure);
+        window.removeEventListener('scroll', measure);
+      };
+    }
   }, [mobileMenuOpen]);
 
-  // Prevent body scroll when mobile menu is open
+  // Close mobile menu on click outside (prevents click-through)
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    const KEEP_OPEN_SELECTOR = '[data-keep-mobile-menu-open]';
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (!mobileMenuOpen) return;
+
+      const target = e.target as HTMLElement;
+
+      // Ignore clicks from help widget / chatbot (or anything marked keep-open)
+      const path = (e as any).composedPath?.() as EventTarget[] | undefined;
+      if (path?.length) {
+        for (const node of path) {
+          if (
+            node instanceof HTMLElement &&
+            (node.matches(KEEP_OPEN_SELECTOR) ||
+              node.closest?.(KEEP_OPEN_SELECTOR))
+          ) {
+            return;
+          }
+        }
+      } else if (target?.closest?.(KEEP_OPEN_SELECTOR)) {
+        return;
+      }
+
+      // If click is inside the overlay panel, do nothing
+      if (mobilePanelRef.current?.contains(target)) return;
+
+      // Outside click => close + prevent click-through to underlying hamburger
+      e.preventDefault();
+      e.stopPropagation();
+      (e as any).stopImmediatePropagation?.();
+
+      setMobileMenuOpen(false);
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown, {
+      capture: true,
+    });
+    return () =>
+      document.removeEventListener('pointerdown', handlePointerDown, {
+        capture: true,
+      } as any);
+  }, [mobileMenuOpen]);
+
+  // ✅ Proper scroll lock (works on iOS Safari too) to prevent BackToTop appearing
+  useEffect(() => {
+    const body = document.body;
+
+    if (!mobileMenuOpen) {
+      const y = body.dataset.scrollY ? parseInt(body.dataset.scrollY, 10) : 0;
+
+      body.style.position = '';
+      body.style.top = '';
+      body.style.left = '';
+      body.style.right = '';
+      body.style.width = '';
+      body.style.overflow = '';
+      body.dataset.scrollY = '';
+
+      // restore scroll position
+      window.scrollTo(0, y);
+      return;
+    }
+
+    const y = window.scrollY;
+    body.dataset.scrollY = String(y);
+
+    body.style.position = 'fixed';
+    body.style.top = `-${y}px`;
+    body.style.left = '0';
+    body.style.right = '0';
+    body.style.width = '100%';
+    body.style.overflow = 'hidden';
+
+    return () => {
+      const yy = body.dataset.scrollY ? parseInt(body.dataset.scrollY, 10) : 0;
+
+      body.style.position = '';
+      body.style.top = '';
+      body.style.left = '';
+      body.style.right = '';
+      body.style.width = '';
+      body.style.overflow = '';
+      body.dataset.scrollY = '';
+
+      window.scrollTo(0, yy);
+    };
   }, [mobileMenuOpen]);
 
   return (
     <>
       {/* LINKS, DESKTOP */}
-      <div className="hidden md:flex items-center gap-10">
+      <div className="hidden md:flex items-center gap-10 [@media(max-width:1199px)]:gap-6">
         {navLinks.map(link => (
           <Link
             key={link.path}
             href={buildLocaleHref(currentLocale, link.path)}
             className={`
-              whitespace-nowrap font-normal transition ease-in-out duration-250
-              ${
-                isHome
-                  ? 'text-white hover:text-white/70'
-                  : 'text-black hover:text-black/70'
-              }
+              whitespace-nowrap
+              md:text-base
+              [@media(max-width:1199px)]:text-sm transition ease-in-out duration-250
+              ${isHome ? 'text-white hover:text-white/70' : 'text-black hover:text-black/70'}
             `}
           >
             {tNav(link.id)}
@@ -98,6 +221,7 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
 
       {/* MOBILE HAMBURGER */}
       <button
+        ref={hamburgerBtnRef}
         type="button"
         aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
         aria-expanded={mobileMenuOpen}
@@ -106,45 +230,51 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
         className={`
           mobileMenuButton inline-flex md:hidden items-center justify-center h-10 w-10 rounded-md
           transition
-          ${isHome ? 'text-white hover:bg-white' : 'text-black hover:bg-black'}
+          ${isHome ? 'text-white hover:bg-white/10' : 'text-black hover:bg-black/10'}
         `}
       >
-        {mobileMenuOpen ? (
-          <XMarkIcon className="h-7 w-7" />
-        ) : (
-          <Bars3Icon className="h-9 w-9" />
-        )}
+        <HamburgerToggleIcon open={mobileMenuOpen} />
       </button>
 
       {/* MOBILE OVERLAY */}
       {mobileMenuOpen && (
         <div
+          ref={mobilePanelRef}
           id="mobileMenuPanel"
-          className="fixed inset-0 z-30 bg-white"
+          className="fixed inset-0 z-[9999] bg-white"
           role="dialog"
           aria-modal="true"
         >
-          <button
-            type="button"
-            aria-label="Close menu"
-            onClick={() => setMobileMenuOpen(false)}
-            className="absolute right-4 top-6 text-3xl"
-          >
-            <XMarkIcon className="h-8 w-8 text-black" />
-          </button>
+          {hamburgerRect && (
+            <button
+              type="button"
+              aria-label="Close menu"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`
+                mobileMenuButton fixed z-[10000] inline-flex items-center justify-center rounded-md
+                transition text-black hover:bg-black/10
+              `}
+              style={{
+                top: hamburgerRect.top,
+                left: hamburgerRect.left,
+                width: hamburgerRect.width,
+                height: hamburgerRect.height,
+              }}
+            >
+              <HamburgerToggleIcon open />
+            </button>
+          )}
 
-          <div
-            ref={mobileMenuRef}
-            className="mobileMenu flex h-full w-full items-center justify-center"
-          >
+          <div className="mobileMenu flex h-full w-full items-center justify-center">
             <div className="flex flex-col items-center w-full">
               {/* LINKS */}
-              <ul className="flex flex-col items-center gap-8 text-2xl mt-8">
+              <ul className="flex flex-col items-center gap-8 [@media(max-height:700px)]:gap-5 text-2xl mt-8 [@media(max-height:700px)]:text-lg">
                 {navLinks.map(link => (
                   <li key={link.path}>
                     <Link
                       href={buildLocaleHref(currentLocale, link.path)}
                       className="whitespace-nowrap text-black hover:opacity-70 transition"
+                      onClick={() => setMobileMenuOpen(false)}
                     >
                       {tNav(link.id)}
                     </Link>
@@ -164,12 +294,9 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
                       className={`
                         flex items-center gap-2 text-sm font-semibold tracking-widest
                         transition
-                        ${
-                          isActive
-                            ? 'text-black'
-                            : 'text-black/60 hover:text-black'
-                        }
+                        ${isActive ? 'text-black' : 'text-black/60 hover:text-black'}
                       `}
+                      onClick={() => setMobileMenuOpen(false)}
                     >
                       <span>{locale.toUpperCase()}</span>
                     </Link>
@@ -179,12 +306,14 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
 
               {/* NEWSLETTER + AUTH */}
               <div className="mt-16 flex flex-col items-center gap-4">
-                <div className="text-[11px] tracking-widest text-black/60 text-center leading-5">
+                <div className="text-xs tracking-widest text-black/60 text-center leading-5">
                   <p>{tHeader('newsletterLine1')}</p>
                   <p>{tHeader('newsletterLine2')}</p>
                 </div>
+
                 <Link
-                  href={buildLocaleHref(currentLocale, '/newsletter')}
+                  href={`${buildLocaleHref(currentLocale, '/')}#newsletter-signup`}
+                  onClick={() => setMobileMenuOpen(false)}
                   className="rounded-md bg-black px-5 py-2 text-white text-sm"
                 >
                   {tHeader('newsletterCta')}
@@ -194,13 +323,15 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
                   <>
                     <Link
                       href={buildLocaleHref(currentLocale, '/register')}
-                      className="mt-1 text-lg hover:opacity-70"
+                      className="mt-1 text-lg [@media(max-height:700px)]:text-base hover:opacity-70"
+                      onClick={() => setMobileMenuOpen(false)}
                     >
                       {tHeader('signUp')}
                     </Link>
                     <Link
                       href={buildLocaleHref(currentLocale, '/login')}
-                      className="text-lg hover:opacity-70"
+                      className="text-lg [@media(max-height:700px)]:text-base hover:opacity-70"
+                      onClick={() => setMobileMenuOpen(false)}
                     >
                       {tHeader('logIn')}
                     </Link>
@@ -209,7 +340,8 @@ const Navigation: FC<NavProps> = ({ navLinks, isUserLoggedIn, isHome }) => {
                   <>
                     <Link
                       href={buildLocaleHref(currentLocale, '/profile')}
-                      className="mt-3 text-lg hover:opacity-70"
+                      className="mt-3 text-base hover:opacity-70"
+                      onClick={() => setMobileMenuOpen(false)}
                     >
                       {tHeader('profile')}
                     </Link>
