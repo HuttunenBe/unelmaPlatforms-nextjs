@@ -595,5 +595,27 @@
     "title": "Saatat myös pitää näistä",
     "free": "Ilmainen",
     "viewProduct": "Näytä tuote →"
-  }
-}
+  },
+  
+    "Comments": {
+      "editComment": "Muokkaa kommenttia",
+      "cancel": "Peruuta",
+      "save": "Tallenna",
+      "saving": "Tallennetaan...",
+      "delete": "Poista",
+      "deleting": "Poistetaan..."
+    },
+    
+      "Reviews": {
+        "deleteReview": "Poista arvostelu",
+        "confirmTitle": "Oletko varma?",
+        "confirmText": "Arvostelusi poistetaan pysyvästi.",
+        "confirmDelete": "Kyllä, poista",
+        "cancel": "Peruuta",
+        "deletedTitle": "Poistettu!",
+        "deletedMessage": "Arvostelusi on poistettu.",
+        "errorTitle": "Hups!",
+        "errorMessage": "Arvostelun poistaminen epäonnistui."
+      }
+    }
+  

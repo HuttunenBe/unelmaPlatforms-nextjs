@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { AiOutlineLoading3Quarters } from 'react-icons/ai';
 import { showErrorMessage, showSuccessMessage, Theme } from '@/components/Common/SweetAlert/SweetAlert';
 import Swal from 'sweetalert2';
+import { useTranslations } from 'next-intl';
 
 export default function DeleteReviewButton({
   reviewId,
@@ -15,15 +16,16 @@ export default function DeleteReviewButton({
 }) {
   const [isPending, setIsPending] = useState(false);
   const router = useRouter();
+  const t = useTranslations('Reviews');
 
   const handleDelete = async () => {
     const result = await Swal.fire({
-      title: "Are you sure?",
-      text: "This will permanently delete your review.",
-      icon: "warning",
+      title: t('confirmTitle'),
+      text: t('confirmText'),
+      icon: 'warning',
       showCancelButton: true,
-      confirmButtonText: "Yes, delete it",
-      cancelButtonText: "Cancel",
+      confirmButtonText: t('confirmDelete'),
+      cancelButtonText: t('cancel'),
       ...Theme,
     });
 
@@ -40,16 +42,22 @@ export default function DeleteReviewButton({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to delete review.');
 
-      showSuccessMessage("Deleted!", "Your review has been deleted.");
+      showSuccessMessage(
+        t('deletedTitle'),
+        t('deletedMessage')
+      );
+
       router.refresh();
     } catch (err) {
       console.error(err);
-      showErrorMessage("Oops!", "Failed to delete review.");
+      showErrorMessage(
+        t('errorTitle'),
+        t('errorMessage')
+      );
     } finally {
       setIsPending(false);
     }
   };
-
 
   return (
     <button
@@ -57,8 +65,10 @@ export default function DeleteReviewButton({
       disabled={isPending}
       className="flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-rose-700 text-white transition cursor-pointer w-full disabled:opacity-50"
     >
-      {isPending && <AiOutlineLoading3Quarters className="w-4 h-4 animate-spin" />}
-      Delete review
+      {isPending && (
+        <AiOutlineLoading3Quarters className="w-4 h-4 animate-spin" />
+      )}
+      {t('deleteReview')}
     </button>
   );
 }
