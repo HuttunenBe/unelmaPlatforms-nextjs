@@ -25,19 +25,18 @@ export default function Comment({
     <>
       <div className="flex gap-4 p-4">
         <div className="shrink-0">
-          {avatar && !avatar?.startsWith('/') ? (
-            <Image
-              width={10}
-              height={10}
-              src={avatar}
-              alt={author ?? "Avatar"}
-              className="w-10 h-10 rounded-full object-cover"
-            />
-          ) : (
-            <div className="w-10 h-10 rounded-full bg-primary-shade-20 flex items-center justify-center text-sm font-medium text-white">
-              {author?.[0]?.toUpperCase() ?? "A"}
-            </div>
-          )}
+          <div className="w-10 h-10 rounded-full bg-primary-shade-20 flex items-center justify-center text-sm font-medium text-white overflow-hidden relative">
+            {avatar && !avatar.startsWith('/') ? (
+              <Image
+                src={avatar}
+                alt={author ?? "Avatar"}
+                fill
+                className="object-cover"
+              />
+            ) : (
+              author?.[0]?.toUpperCase() ?? "A"
+            )}
+          </div>
         </div>
 
         <div className="flex-1">
