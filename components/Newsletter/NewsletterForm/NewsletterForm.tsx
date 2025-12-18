@@ -64,7 +64,7 @@ export default function NewsletterForm() {
 
       await new Promise(resolve => setTimeout(resolve, 700));
 
-      showSuccessMessage(tAlerts('successTitle'),  t('success'));
+      showSuccessMessage(tAlerts('successTitle'), t('success'));
 
       setFormValues({ email: '', name: '', source: '' });
     } catch {
@@ -135,7 +135,9 @@ export default function NewsletterForm() {
                   className="w-full p-3 md:p-4 border border-gray-300 bg-white rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-800 text-sm"
                 />
 
-                {error.name && <p className="text-red-300 text-sm">{error.name}</p>}
+                {error.name && (
+                  <p className="text-red-300 text-sm">{t(error.name)}</p>
+                )}
 
                 <label htmlFor="newsletterEmail" className="text-white text-sm">
                   {t('labelEmail')}
@@ -155,7 +157,9 @@ export default function NewsletterForm() {
                   required
                 />
 
-                {error.email && <p className="text-red-300 text-sm">{error.email}</p>}
+                {error.email && (
+                  <p className="text-red-300 text-sm">{t(error.email)}</p>
+                )}
 
                 <label
                   htmlFor="newsletterSource"
@@ -186,7 +190,7 @@ export default function NewsletterForm() {
                 </select>
 
                 {error.source && (
-                  <p className="text-red-300 text-sm">{error.source}</p>
+                  <p className="text-red-300 text-sm">{t(error.source)}</p>
                 )}
 
                 <div className="flex flex-col items-center mt-4">
@@ -195,7 +199,7 @@ export default function NewsletterForm() {
                     disabled={loading}
                     className="py-2 px-5 mt-2 mb-4 bg-primary hover:bg-[#265f7c] text-white font-bold rounded-md text-sm cursor-pointer"
                   >
-                    {loading ? <LoadingSpinner size="small" /> : t('submit')}
+                    {loading ? <LoadingSpinner size="small" color="white" /> : t('submit')}
                   </button>
 
                   <Image

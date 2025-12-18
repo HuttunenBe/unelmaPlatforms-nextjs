@@ -3,7 +3,6 @@ import { Review } from '@/types/review.types';
 import { getServerSession } from 'next-auth';
 
 export async function getReviewsByProductId(productDocId?: string) {
-  console.log(`This is your answer!!!!! ${productDocId}`);
   if (!productDocId) {
     console.warn('getReviewsByProductId called without product documentId');
     return [];
@@ -50,11 +49,9 @@ export async function getReviewsByProductId(productDocId?: string) {
 export async function checkExistingReview(
   productDocumentId: string,
 ): Promise<{ hasReviewed: boolean; existingReview?: Review }> {
-  console.log('0');
   const session = await getServerSession(authOptions);
 
   if (!session || !session.jwt) return { hasReviewed: false };
-  console.log('1');
   const reviewRes = await fetch(
     `${process.env.NEXT_PUBLIC_STRAPI_URL}/api/reviews?populate=*&filters[users_permissions_user][id][$eq]=${session.user?.id}&filters[product][documentId][$eq]=${productDocumentId}`,
   );

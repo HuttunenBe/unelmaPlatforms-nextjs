@@ -1,15 +1,28 @@
 'use client';
 
+import { Theme } from "@/components/Common/SweetAlert/SweetAlert";
 import { deleteCommentAction } from "@/lib/actions/comments.actions";
 import { useTransition } from "react";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
 import { useTranslations } from 'next-intl';
+import Swal from "sweetalert2";
 
 export default function DeleteButton({ commentId }: { commentId: string }) {
   const [isPending, startTransition] = useTransition();
   const t = useTranslations('Comments');
 
-  const handleDelete = () => {
+  const handleDelete = async () => {
+  const result = await Swal.fire({
+        title: "Are you sure?",
+        text: "This will permanently delete your comment.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Yes, delete it",
+        cancelButtonText: "Cancel",
+        ...Theme,
+      });
+  
+  if (!result.isConfirmed) return;
     startTransition(() => {
       deleteCommentAction(commentId);
     });

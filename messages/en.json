@@ -172,6 +172,7 @@
   "errorTryAgain": "Something went wrong. Try again!",
   "quote": "Every project we create is built on trust, innovation and love for our clients. In cloud computing and cybersecurity, we're not just solving problems — we're making the world better!",
   "signature": "Unelma",
+  
   "validation": {
     "emailRequired": "Email is required.",
     "emailInvalid": "Not a valid email address.",
