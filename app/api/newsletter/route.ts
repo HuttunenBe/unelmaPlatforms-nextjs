@@ -21,6 +21,7 @@ async function newsletterHandler(body: NewsletterFormValues) {
     const apiEndpoint = process.env.UNELMA_API_ENDPOINT;
     const apiToken = process.env.YOUR_API_TOKEN;
     const listUid = process.env.UNELMA_LIST_UID;
+    
 
     if (!apiEndpoint || !apiToken || !listUid) {
       return new Response(
