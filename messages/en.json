@@ -619,9 +619,30 @@
   "title": "You might also like",
   "free": "Free",
   "viewProduct": "View product →"
-}
+},
 
+  "Comments": {
+    "editComment": "Edit comment",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saving": "Saving...",
+    "delete": "Delete",
+    "deleting": "Deleting...",
+    "edit": "Edit",
+    "anonymous": "Anonymous",
+    "avatarAlt": "Avatar"
+  },
+    "Reviews": {
+      "deleteReview": "Delete review",
+      "confirmTitle": "Are you sure?",
+      "confirmText": "This will permanently delete your review.",
+      "confirmDelete": "Yes, delete it",
+      "cancel": "Cancel",
+      "deletedTitle": "Deleted!",
+      "deletedMessage": "Your review has been deleted.",
+      "errorTitle": "Oops!",
+      "errorMessage": "Failed to delete review."
+    }
+  }
+  
 
-
-
-}

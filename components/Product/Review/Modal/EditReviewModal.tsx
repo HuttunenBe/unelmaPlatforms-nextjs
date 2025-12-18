@@ -80,14 +80,14 @@ export function EditReviewModal({
       if (!response.ok) {
         showErrorMessage(
           tAlerts('errorTitle'),
-          data.error || t('errors.generic'),
+           t('errors.generic'),
         );
         return;
       }
 
       showSuccessMessage(
         tAlerts('successTitle'),
-        data.message || t('edit.success'),
+        t('edit.success'),
       );
 
       onClose();
