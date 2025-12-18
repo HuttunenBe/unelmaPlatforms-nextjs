@@ -2,12 +2,14 @@
 
 import { Review } from '@/types/review.types';
 import { StarIcon, CheckBadgeIcon } from '@heroicons/react/24/solid';
-import Avatar from './Avatar';
 import { useLocale, useTranslations } from 'next-intl';
+import Image from 'next/image';
 
 export default function ReviewCard({ review }: { review: Review }) {
   const t = useTranslations('ProductReview');
   const locale = useLocale();
+
+  console.log(review)
 
   const user = review.users_permissions_user;
 
@@ -35,7 +37,23 @@ export default function ReviewCard({ review }: { review: Review }) {
       "
     >
       <div className="flex items-center gap-3">
-        <Avatar name={username} />
+        {/* <Avatar name={username} /> */}
+
+        <div className="shrink-0">
+                  {(review.users_permissions_user.avatar?.url && !review.users_permissions_user.avatar?.url.startsWith('/')) ? (
+                    <Image
+                      width={10}
+                      height={10}
+                      src={review.users_permissions_user.avatar?.url}
+                      alt={review.users_permissions_user.avatar?.url ?? t('avatarAlt')}
+                      className="w-10 h-10 rounded-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-10 h-10 rounded-full bg-primary-shade-20 flex items-center justify-center text-sm font-medium text-white">
+                      {username?.[0]?.toUpperCase() ?? 'A'}
+                    </div>
+                  )}
+                </div>
 
         <div className="flex flex-col">
           <p className="font-semibold text-primary-shade-70 text-sm">
