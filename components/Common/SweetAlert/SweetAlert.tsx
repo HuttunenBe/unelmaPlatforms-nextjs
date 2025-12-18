@@ -1,7 +1,7 @@
 'use client';
 import Swal from 'sweetalert2';
 
-const Theme = {
+export const Theme = {
   background: '#ffffff',
   color: '#0e2839',
   confirmButtonColor: '#2a7db1',

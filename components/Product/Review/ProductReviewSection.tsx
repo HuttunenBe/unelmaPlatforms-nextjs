@@ -12,6 +12,7 @@ import { signIn, useSession } from 'next-auth/react';
 import { formatDate } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
+import DeleteReviewButton from './DeleteReviewButton';
 
 export default function ProductReviewSection({
   reviews,
@@ -117,14 +118,21 @@ export default function ProductReviewSection({
                   </>
                 )}
 
-                {existingReview && (
+               {existingReview && (
+                <div className="flex flex-col gap-2 w-full">
                   <button
                     onClick={handleLeaveReviewClick}
                     className="px-4 py-2 rounded-lg bg-primary text-white hover:bg-[#1d6184] transition cursor-pointer w-full"
                   >
                     {t('editMyReview')}
                   </button>
-                )}
+
+                  <DeleteReviewButton
+                    reviewId={existingReview.documentId}
+                    productId={product.documentId}
+                  />
+                </div>
+              )}
               </>
             ) : (
               <button
