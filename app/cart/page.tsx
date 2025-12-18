@@ -1,29 +1,28 @@
-"use client";
+'use client';
 
-import { useSelector, useDispatch } from "react-redux";
-import type { RootState, AppDispatch } from "@/lib/store";
+import { useSelector, useDispatch } from 'react-redux';
+import type { RootState, AppDispatch } from '@/lib/store';
 import {
   changeQuantity,
   removeFromCart,
   clearCart,
-} from "@/lib/features/cart/cartSlice";
+} from '@/lib/features/cart/cartSlice';
 
-import CartSummary from "@/components/Cart/CartSummary";
-import CartItemsSection from "@/components/Cart/CartItemsSection";
-import MobileCheckoutBar from "@/components/Cart/MobileCheckoutBar";
-import Link from "next/link";
-import { ShoppingBagIcon } from "@heroicons/react/20/solid";
-import { useTranslations, useLocale } from "next-intl";
+import CartSummary from '@/components/Cart/CartSummary';
+import CartItemsSection from '@/components/Cart/CartItemsSection';
+import Link from 'next/link';
+import { ShoppingBagIcon } from '@heroicons/react/20/solid';
+import { useTranslations, useLocale } from 'next-intl';
 
 export default function CartPage() {
   const items = useSelector((state: RootState) => state.cart.items);
   const dispatch = useDispatch<AppDispatch>();
-  const t = useTranslations("Cart");
+  const t = useTranslations('Cart');
   const locale = useLocale();
 
   const subtotal = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
-    0
+    0,
   );
 
   const taxRate = 0.24;
@@ -37,11 +36,11 @@ export default function CartPage() {
           <ShoppingBagIcon className="text-primary-shade-20 w-20 h-20" />
 
           <h1 className="text-4xl font-bold text-primary-shade-70">
-            {t("emptyTitle")}
+            {t('emptyTitle')}
           </h1>
 
           <p className="text-primary-shade-20 mb-6 text-lg max-w-md">
-            {t("emptyDescription")}
+            {t('emptyDescription')}
           </p>
 
           <Link
@@ -52,7 +51,7 @@ export default function CartPage() {
               transition-transform duration-200 hover:scale-[1.03]
             "
           >
-            {t("browseProducts")} →
+            {t('browseProducts')} →
           </Link>
         </div>
       </div>
@@ -66,35 +65,29 @@ export default function CartPage() {
           <CartItemsSection
             items={items}
             subtotal={subtotal}
-            onIncrease={(id) =>
+            onIncrease={id =>
               dispatch(
                 changeQuantity({
                   id,
                   quantity: items.find(i => i.id === id)!.quantity + 1,
-                })
+                }),
               )
             }
-            onDecrease={(id) =>
+            onDecrease={id =>
               dispatch(
                 changeQuantity({
                   id,
                   quantity: items.find(i => i.id === id)!.quantity - 1,
-                })
+                }),
               )
             }
-            onRemove={(id) => dispatch(removeFromCart(id))}
+            onRemove={id => dispatch(removeFromCart(id))}
             onClear={() => dispatch(clearCart())}
           />
         </div>
 
-        <CartSummary
-          subtotal={subtotal}
-          tax={tax}
-          total={total}
-        />
+        <CartSummary subtotal={subtotal} tax={tax} total={total} />
       </div>
-
-      <MobileCheckoutBar total={subtotal} />
     </>
   );
 }
