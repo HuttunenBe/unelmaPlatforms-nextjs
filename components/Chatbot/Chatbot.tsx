@@ -74,9 +74,7 @@ export default function Chatbot() {
     } catch {
       setChatLog(prev =>
         prev.map((msg, i) =>
-          i === prev.length - 1
-            ? { ...msg, bot: t('errorAnswer') }
-            : msg,
+          i === prev.length - 1 ? { ...msg, bot: t('errorAnswer') } : msg,
         ),
       );
     }
@@ -98,7 +96,7 @@ export default function Chatbot() {
       </button>
 
       {open && (
-        <div className="absolute z-50 bottom-16 right-0 w-96 rounded-2xl p-5 shadow-2xl bg-white/90 backdrop-blur-xl border animate-fadeIn">
+        <div className="absolute z-50 bottom-16 right-0 w-96 rounded-2xl p-5 shadow-2xl bg-white/90 backdrop-blur-xl border animate-fadeIn max-[400px]:scale-[0.9] max-[400px]:origin-bottom-right">
           <div className="flex justify-between items-center mb-3">
             <h3 className="font-semibold text-xl text-gray-900">
               {t('title')}
@@ -112,9 +110,7 @@ export default function Chatbot() {
             <div className="mb-4">
               <p className="text-gray-700 font-medium text-sm mb-3">
                 {t('welcome')}
-                <span className="block text-gray-500">
-                  {t('subtitle')}
-                </span>
+                <span className="block text-gray-500">{t('subtitle')}</span>
               </p>
 
               <div className="flex flex-col gap-2">
