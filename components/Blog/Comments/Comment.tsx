@@ -25,7 +25,7 @@ export default function Comment({
     <>
       <div className="flex gap-4 p-4">
         <div className="shrink-0">
-          {avatar ? (
+          {avatar && !avatar?.startsWith('/') ? (
             <Image
               width={10}
               height={10}
