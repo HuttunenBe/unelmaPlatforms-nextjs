@@ -85,6 +85,7 @@ const Navigation: FC<NavProps> = ({
   };
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileMenuOpen(false);
   }, [pathname]);
 
@@ -120,6 +121,7 @@ const Navigation: FC<NavProps> = ({
 
       const target = e.target as HTMLElement;
 
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const path = (e as any).composedPath?.() as EventTarget[] | undefined;
       if (path?.length) {
         for (const node of path) {
@@ -139,6 +141,7 @@ const Navigation: FC<NavProps> = ({
 
       e.preventDefault();
       e.stopPropagation();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (e as any).stopImmediatePropagation?.();
 
       setMobileMenuOpen(false);
@@ -150,6 +153,7 @@ const Navigation: FC<NavProps> = ({
     return () =>
       document.removeEventListener('pointerdown', handlePointerDown, {
         capture: true,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } as any);
   }, [mobileMenuOpen]);
 
