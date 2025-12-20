@@ -1,8 +1,8 @@
-import { corsResponse } from './corsHeaders';
-
 const INTERVAL = 60_000;
 const LIMIT = 10;
 const requests = new Map<string, { count: number; firstRequest: number }>();
+
+import { NextResponse } from 'next/server';
 
 export function rateLimit(ip: string) {
   if (!requests.has(ip)) {
@@ -20,9 +20,13 @@ export function rateLimit(ip: string) {
   requests.set(ip, data);
 
   if (data.count > LIMIT) {
-    return corsResponse(
-      { message: 'Too many requests. Try again later.' },
-      429,
+
+    return new NextResponse(
+      JSON.stringify({ message: 'Too many requests. Try again later.' }),
+      {
+        status: 429,
+        headers: { 'Content-Type': 'application/json' },
+      }
     );
   }
 
