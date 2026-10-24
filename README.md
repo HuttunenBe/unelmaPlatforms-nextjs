@@ -56,7 +56,6 @@ The project was also an opportunity to gain hands-on experience in teamwork and 
 - Honeypot fields
 - Timestamp validation
 - Rate limiting
-- CORS headers
 - Google reCAPTCHA protection
 
 ### 🛒 Products & Reviews
