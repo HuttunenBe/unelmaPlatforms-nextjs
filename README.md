@@ -6,9 +6,24 @@ The app provides users with information about Unelma Platforms, including their 
 
 The project was also an opportunity to gain hands-on experience in teamwork and full-stack web development by combining Next.js and headless Strapi into a single app. 
 
-### My contribution 
-Newsletter API, contact form, error pages, 
+__________
 
+### My contribution 
+On our team, I was responsible for building the newsletter API and the contact form. I put extra effort into security and spam protection on both. I also built several other features and helped out wherever the team needed it.
+
+Newsletter and contact
+- Newsletter API with an unsubscribe option
+- Contact form with spam protection: a honeypot field, reCAPTCHA and rate limiting
+- SweetAlert popups to give users feedback after sending or subscribing
+
+Other front-end features, including:
+- Mobile menu
+- Map (Google Maps)
+- Search bar
+- Categorization (filtering by category)
+- "Show more" button
+
+______
 
 ### 🔗 Repositories
 - 🤖 Chatbot: https://github.com/Space-Frogs-Inc/unelma-chatbot
