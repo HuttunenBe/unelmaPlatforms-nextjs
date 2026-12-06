@@ -6,6 +6,9 @@ The app provides users with information about Unelma Platforms, including their 
 
 The project was also an opportunity to gain hands-on experience in teamwork and full-stack web development by combining Next.js and headless Strapi into a single app. 
 
+### My contribution 
+Newsletter API, contact form, error pages, 
+
 
 ### 🔗 Repositories
 - 🤖 Chatbot: https://github.com/Space-Frogs-Inc/unelma-chatbot
@@ -26,6 +29,7 @@ The project was also an opportunity to gain hands-on experience in teamwork and 
 **Home** • **Services** • **Products** • **Blogs** • **About Us** • **Contact** • **Unsubscribe**  
 **Authentication:** Sign up & log in  
 **Error Pages:** 404 • 500 • Global error handling
+**Other:** unsubscribe
 
 ---
 
