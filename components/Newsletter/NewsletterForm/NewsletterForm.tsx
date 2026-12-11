@@ -14,6 +14,8 @@ import { useTranslations } from 'next-intl';
 export default function NewsletterForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<Partial<NewsletterFormValues>>({});
+  const [honeypot, setHoneypot] = useState('');
+  const [formLoadedAt] = useState(() => Date.now().toString());
 
   const [formValues, setFormValues] = useState<NewsletterFormValues>({
     name: '',
@@ -34,8 +36,8 @@ export default function NewsletterForm() {
       name: (formValues.name || '').trim(),
       email: (formValues.email || '').trim().toLowerCase(),
       source: (formValues.source || '').trim() || null,
-      unelma: '',
-      timeStamp: Date.now().toString(),
+      unelma: honeypot,
+      timeStamp: formLoadedAt,
     };
 
     const errorMessage = validateNewsletter(cleanedNewsletterValues);
@@ -47,8 +49,6 @@ export default function NewsletterForm() {
     setLoading(true);
 
     try {
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
       const response = await fetch('/api/newsletter', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -58,12 +58,15 @@ export default function NewsletterForm() {
       // (Optional) only parse JSON if you actually use it
       // const data = await response.json();
 
+      if (response.status === 204) {
+        showErrorMessage(tAlerts('errorTitle'), t('errorTryAgain'));
+        return;
+      }
+
       if (!response.ok) {
         showErrorMessage(tAlerts('errorTitle'), t('errorGeneric'));
         return;
       }
-
-      await new Promise(resolve => setTimeout(resolve, 700));
 
       showSuccessMessage(tAlerts('successTitle'), t('success'));
       setFormValues({ email: '', name: '', source: '' });
@@ -97,18 +100,31 @@ export default function NewsletterForm() {
               noValidate
               className="w-full flex flex-col gap-4"
             >
-              <fieldset
+                  <fieldset
                 disabled={loading}
                 className="flex flex-col gap-2 md:gap-4"
               >
-                {/* Honeypot */}
-                <input
-                  type="hidden"
-                  name="unelma"
-                  style={{ display: 'none' }}
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
+                <div
+                  aria-hidden="true"
+                  style={{
+                    position: 'absolute',
+                    left: '-9999px',
+                    width: 1,
+                    height: 1,
+                    overflow: 'hidden',
+                  }}
+                >
+                  <label htmlFor="newsletterHoneypot">Leave this field empty</label>
+                  <input
+                    type="text"
+                    name="unelma"
+                    id="newsletterHoneypot"
+                    value={honeypot}
+                    onChange={e => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
 
                 {/* Name */}
                 <label
@@ -277,3 +293,4 @@ export default function NewsletterForm() {
     </section>
   );
 }
+
