@@ -1,6 +1,6 @@
-import { HiddenField } from "@/types/formSafety.types";
+import { HiddenField } from '@/types/formSafety.types';
 
-const MIN_HUMAN_TIME = 1000;
+const MIN_HUMAN_TIME = 3000;
 
 export function checkHoneypotTimestamp(tsValue?: string) {
   if (!tsValue) return false;
