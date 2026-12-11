@@ -19,6 +19,8 @@ export default function ContactForm() {
   const [error, setError] = useState<Partial<ContactFormValues>>({});
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
   const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const [honeypot, setHoneypot] = useState('');
+  const [formLoadedAt] = useState(() => Date.now().toString());
 
   const t = useTranslations('ContactForm');
   const tAlerts = useTranslations('Alerts');
@@ -60,10 +62,8 @@ export default function ContactForm() {
           : null,
         message: (formValues.message || '').trim(),
         captchaToken: captchaToken,
-
-        unelma: '',
-        timeStamp: Date.now().toString(),
-        //timeStamp: formEntries['timeStamp']?.toString() || '',
+        unelma: honeypot,
+        timeStamp: formLoadedAt,
       };
 
       const errorKeys = validateContact(cleanedContactValues);
@@ -82,7 +82,6 @@ export default function ContactForm() {
         setError(translatedErrors);
         return;
       }
-      await new Promise(resolve => setTimeout(resolve, 1000));
 
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -90,15 +89,20 @@ export default function ContactForm() {
         body: JSON.stringify(cleanedContactValues),
       });
 
-      const data = await response.json();
+      if (response.status === 204) {
+        recaptchaRef.current?.reset();
+        setCaptchaToken(null);
+        showErrorMessage(tAlerts('errorTitle'), t('errorTryAgain'));
+        return;
+      }
+
+      await response.json();
 
       if (!response.ok) {
         recaptchaRef.current?.reset();
         showErrorMessage(tAlerts('errorTitle'), t('errorGeneric'));
         return;
       }
-
-      await new Promise(resolve => setTimeout(resolve, 700));
 
       showSuccessMessage(tAlerts('successTitle'), t('success'));
 
@@ -128,13 +132,27 @@ export default function ContactForm() {
           "
         >
           <fieldset disabled={loading} className="flex flex-col gap-4">
-            <input
-              type="hidden"
-              name="unelma"
-              style={{ display: 'none' }}
-              tabIndex={-1}
-              autoComplete="off"
-            />
+            <div
+              aria-hidden="true"
+              style={{
+                position: 'absolute',
+                left: '-9999px',
+                width: 1,
+                height: 1,
+                overflow: 'hidden',
+              }}
+            >
+              <label htmlFor="contactWebsite">Leave this field empty</label>
+              <input
+                type="text"
+                name="unelma"
+                id="contactWebsite"
+                value={honeypot}
+                onChange={e => setHoneypot(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+            </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 text-sm md:text-base">
               {/* LEFT COLUMN */}
